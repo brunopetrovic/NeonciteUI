@@ -12,3 +12,7 @@ export function Kbd({ className, ...props }: React.HTMLAttributes<HTMLElement>) 
     />
   );
 }
+
+export function KbdGroup({ className, ...props }: React.ComponentPropsWithoutRef<"span">) {
+  return <span className={cn("inline-flex items-center gap-1", className)} {...props} />;
+}

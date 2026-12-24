@@ -2,9 +2,17 @@
 
 ## 0.3.0 (unreleased)
 
+### Component catalog and documentation
+
+- Added Attachment, Bubble, Code Block, Direction, Empty, Field, Item, Marker, Message, Message Scroller, Native Select, Questionnaire, Sidebar, Table, Toast, Trace and Typography. See the [catalog audit](docs/catalog-audit.md) for the comparison and scope.
+- Added range sliders, keyboard controls for each thumb and new group components for fields, buttons and inputs.
+- Added searchable grid and list views, individual demo modules, a homepage playground and block navigation from the command palette.
+- Fixed standalone block pages, restored the name of saved theme presets and removed a docs-only import from Dashboard Activity.
+- Added TypeScript checks for every primary usage example and expanded the fresh-app check to install every UI component and block.
+
 ### Dependency boundaries and bundle health
 
-- Button and Badge now render native elements by default and lazily load Framer Motion only when `animated={true}` is requested.
+- Button and Badge now use CSS for optional press feedback and respect reduced motion.
 - Framer Motion and Recharts are optional peer dependencies of the direct-consumption UI package rather than covert heavyweight core dependencies.
 - Chart registry items that actually import Recharts declare the peer explicitly so the CLI installs it only when required.
 - Added a <20 KiB gzipped core Button + Input + utils bundle budget and a production bundle-analysis command.
@@ -41,7 +49,7 @@
 
 ### Migration from v0.2.x
 
-- `Button` and `Badge` motion is now opt-in. Add `animated={true}` where hover/tap scale animation is desired and ensure `framer-motion >=10` is installed in that application.
+- `Button` and `Badge` motion is now opt-in. Add `animated={true}` for hover and press feedback. These controls no longer require Framer Motion.
 - Consumers of Recharts-backed chart registry items must make `recharts >=2` available; the Neoncite CLI installs it automatically for those items.
 - Code that imported types as runtime values may need `import type { ... }` under `verbatimModuleSyntax`.
 - Custom themes should override the canonical `--neon-*`, semantic surface, and glow/shadow tokens rather than relying on former hardcoded component colors.

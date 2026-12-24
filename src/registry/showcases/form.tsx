@@ -29,19 +29,21 @@ export function Demo() {
   )
 }`;
 
-export const preview = (
-  <div className="w-[300px] space-y-3">
-    <div className="space-y-1.5">
-      <Label htmlFor="form-demo">Hostname</Label>
-      <Input id="form-demo" placeholder="cluster-01.local" />
+export function Preview() {
+  return (
+    <div className="w-[300px] space-y-3">
+      <div className="space-y-1.5">
+        <Label htmlFor="form-demo">Hostname</Label>
+        <Input id="form-demo" placeholder="cluster-01.local" />
+      </div>
+      <div className="space-y-1.5">
+        <Label htmlFor="form-demo-2">Port</Label>
+        <Input id="form-demo-2" placeholder="8080" type="number" />
+      </div>
+      <p className="text-[12px] font-medium text-[#ff003c]">Hostname is required.</p>
+      <Button variant="primary" size="sm">
+        Submit
+      </Button>
     </div>
-    <div className="space-y-1.5">
-      <Label htmlFor="form-demo-2">Port</Label>
-      <Input id="form-demo-2" placeholder="8080" type="number" />
-    </div>
-    <p className="text-[12px] font-medium text-[#ff003c]">Hostname is required.</p>
-    <Button variant="primary" size="sm">
-      Submit
-    </Button>
-  </div>
-);
+  );
+}

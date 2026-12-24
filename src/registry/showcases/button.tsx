@@ -13,16 +13,18 @@ export function Demo() {
   )
 }`;
 
-export const preview = (
-  <div className="flex flex-wrap items-center justify-center gap-3">
-    <Button variant="primary">Deploy</Button>
-    <Button variant="neon">Connect</Button>
-    <Button variant="default">Settings</Button>
-    <Button variant="ghost">Cancel</Button>
-  </div>
-);
+export function Preview() {
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-3">
+      <Button variant="primary">Deploy</Button>
+      <Button variant="neon">Connect</Button>
+      <Button variant="default">Settings</Button>
+      <Button variant="ghost">Cancel</Button>
+    </div>
+  );
+}
 
-export const variations = [
+Preview.variations = [
   {
     name: "Sizes",
     usage: `<Button size="sm">Small</Button>

@@ -12,14 +12,16 @@ export function Demo() {
   )
 }`;
 
-export const preview = (
-  <div className="space-y-2 w-[260px] text-center">
-    <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-      Section A
-    </p>
-    <Separator />
-    <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-      Section B
-    </p>
-  </div>
-);
+export function Preview() {
+  return (
+    <div className="space-y-2 w-[260px] text-center">
+      <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+        Section A
+      </p>
+      <Separator />
+      <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+        Section B
+      </p>
+    </div>
+  );
+}

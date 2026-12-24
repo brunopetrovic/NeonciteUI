@@ -23,7 +23,7 @@ export const Switch = React.forwardRef<
       className={cn(
         "pointer-events-none block h-[16px] w-[16px] rounded-full bg-gradient-to-b from-[var(--foreground)] to-[var(--muted-foreground)]",
         "shadow-[var(--shadow-control-thumb)]",
-        "ring-0 transition-transform data-[state=checked]:translate-x-[19px] data-[state=unchecked]:translate-x-[2px]",
+        "ring-0 transition-transform data-[state=checked]:translate-x-[19px] data-[state=unchecked]:translate-x-[2px] rtl:data-[state=checked]:-translate-x-[19px] rtl:data-[state=unchecked]:-translate-x-[2px]",
       )}
     />
   </SwitchPrimitive.Root>

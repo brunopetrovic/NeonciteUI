@@ -11,10 +11,12 @@ export function Demo() {
   )
 }`;
 
-export const preview = (
-  <div className="space-y-2 w-[280px]">
-    <Skeleton className="h-4 w-3/4" />
-    <Skeleton className="h-4 w-1/2" />
-    <Skeleton className="h-12 w-full" />
-  </div>
-);
+export function Preview() {
+  return (
+    <div className="space-y-2 w-[280px]">
+      <Skeleton className="h-4 w-3/4" />
+      <Skeleton className="h-4 w-1/2" />
+      <Skeleton className="h-12 w-full" />
+    </div>
+  );
+}

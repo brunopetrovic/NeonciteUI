@@ -1,232 +1,291 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { ArrowRight, Zap, Hexagon, Code2, Palette, Layers, Terminal, Check } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
+import {
+  Activity,
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  Command,
+  Layers3,
+  SlidersHorizontal,
+  Terminal,
+} from "lucide-react";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
-import { CodeBlock } from "@/components/docs/CodeBlock";
+import { useCommandPalette } from "@/components/site/CommandPalette";
 import { REGISTRY } from "@/registry";
-import { FEATURED_SHOWCASES, FEATURED_SLUGS } from "@/registry/featured-showcases";
+import blocks from "@/registry/blocks.json";
+import { Switch } from "@/registry/ui/switch";
+import { CopyButton } from "@/registry/ui/copy-button";
+import { Slider } from "@/registry/ui/slider";
 
-export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Neoncite/UI — A premium machined UI design system" },
-      {
-        name: "description",
-        content:
-          "OLED black surfaces, hardware rim lighting, vibrant neon accents. Source-first React components built on Radix and Tailwind CSS v4.",
-      },
-    ],
-  }),
-  component: Landing,
-});
-
-function Landing() {
-  const navigate = useNavigate();
+export const Route = createFileRoute("/")({ component: Landing });
+const command = "npx neoncite@latest init -y";
+const samples = [
+  {
+    range: "1H",
+    value: "12,846",
+    change: "+18.4%",
+    line: "M0 68 11 63 21 66 33 51 46 58 59 42 70 48 78 35 89 39 100 59 113 55 124 64 137 47 152 51 162 33 175 37 189 16 201 27 214 21 228 43 239 34 251 44 263 28 273 35 285 13 300 18 315 6",
+  },
+  {
+    range: "24H",
+    value: "281,309",
+    change: "+9.7%",
+    line: "M0 70 15 54 28 59 40 37 54 43 66 29 78 35 89 26 104 48 120 62 132 51 146 55 158 48 168 51 180 33 193 48 210 42 230 26 242 30 255 20 273 29 292 21 305 31 315 19",
+  },
+  {
+    range: "7D",
+    value: "1,608,291",
+    change: "+6.2%",
+    line: "M0 45 12 55 24 40 40 56 50 50 63 64 80 46 95 54 106 48 122 22 137 36 150 45 161 33 180 54 191 47 209 55 224 47 237 30 250 35 261 23 274 30 290 24 302 12 315 16",
+  },
+];
+function Traffic() {
+  const [sample, setSample] = useState(samples[0]);
   return (
-    <div className="min-h-screen flex flex-col bg-[color:var(--surface-0)]">
-      <SiteHeader />
-
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-grid bg-grid-drift opacity-60 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
-        <div className="absolute left-1/2 top-32 -translate-x-1/2 h-[500px] w-[800px] rounded-full bg-[color:var(--neon-pink)]/10 blur-[120px] pointer-events-none" />
-        <div className="absolute left-1/4 top-64 h-[300px] w-[400px] rounded-full bg-[color:var(--neon-cyan)]/10 blur-[120px] pointer-events-none" />
-
-        <div className="relative mx-auto max-w-[1100px] px-4 md:px-8 pt-20 md:pt-32 pb-16 md:pb-24 text-center">
-          <h1 className="font-mono text-[40px] md:text-[72px] leading-[0.95] font-bold tracking-tighter mb-6 text-white">
-            <span className="block">Machined components</span>
-            <span className="block">for the modern web.</span>
-          </h1>
-
-          <p className="mx-auto max-w-[640px] text-[15px] md:text-[17px] text-muted-foreground leading-relaxed mb-10">
-            Neoncite is an opinionated React component library with deep OLED blacks, hardware rim
-            lighting, and nine vibrant neon accents. Built on Radix. Source-first, inspectable, and
-            yours to customize.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-3 justify-center items-center mb-12">
-            <Link
-              to="/docs/installation"
-              className="inline-flex items-center gap-2 h-11 px-6 rounded-[10px] bg-[#d11a7d] text-white font-mono text-[13px] font-semibold uppercase tracking-wider shadow-[0_0_32px_rgba(255,42,157,0.5),inset_0_1px_1px_rgba(255,255,255,0.3)] hover:shadow-[0_0_48px_rgba(255,42,157,0.7)] transition-all"
+    <article className="demo-panel flex flex-col">
+      <div className="flex items-center justify-between gap-2">
+        <h3 className="flex gap-2 items-center text-sm font-medium">
+          <Activity className="text-neon-cyan" size={17} />
+          Requests
+        </h3>
+        <div
+          role="group"
+          aria-label="Time range"
+          className="flex rounded-lg border border-hairline bg-black p-0.5"
+        >
+          {samples.map((s) => (
+            <button
+              type="button"
+              className="rounded-md px-2 py-1 font-mono text-[11px] text-muted-foreground aria-pressed:bg-surface-3 aria-pressed:text-white hover:text-white"
+              aria-pressed={s === sample}
+              key={s.range}
+              onClick={() => setSample(s)}
             >
-              Get started <ArrowRight size={14} />
-            </Link>
-            <Link
-              to="/components"
-              className="inline-flex items-center gap-2 h-11 px-6 rounded-[10px] border border-[color:var(--hairline)] text-foreground font-mono text-[13px] font-semibold uppercase tracking-wider hover:bg-white/5 transition-colors"
-            >
-              Browse components
-            </Link>
-          </div>
-
-          <div className="mx-auto max-w-[520px]">
-            <CodeBlock code="npx neoncite@latest init -y" language="bash" filename="terminal" />
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-[1200px] px-4 md:px-8 py-16 md:py-24">
-        <div className="text-center mb-12">
-          <p className="font-mono text-[11px] uppercase tracking-widest neon-cyan mb-3">
-            Why Neoncite
-          </p>
-          <h2 className="text-[28px] md:text-[40px] font-mono font-bold tracking-tighter neon-white">
-            Not another beige UI kit.
-          </h2>
-        </div>
-
-        <div className="grid md:grid-cols-3 gap-4">
-          {[
-            {
-              icon: Palette,
-              color: "neon-pink",
-              title: "Neoncite & Neon identity",
-              body: "Deep OLED surfaces, machined gradients, rim lighting, and a 9-color neon palette engineered for dark interfaces.",
-            },
-            {
-              icon: Code2,
-              color: "neon-cyan",
-              title: "Copy-paste, your code",
-              body: "Components ship as source files into your repo. No black-box dependency — own it, inspect it, customize it.",
-            },
-            {
-              icon: Hexagon,
-              color: "neon-purple",
-              title: "Built on Radix",
-              body: "Interactive primitives use Radix foundations for keyboard, focus, and ARIA behavior, with Neoncite-specific validation layered on top.",
-            },
-            {
-              icon: Terminal,
-              color: "neon-green",
-              title: "First-class CLI",
-              body: "Initialize tokens and utilities, add source components, resolve dependencies, list registry items, and inspect local drift.",
-            },
-            {
-              icon: Layers,
-              color: "neon-yellow",
-              title: "Themeable tokens",
-              body: "Dark-only CSS-variable theming with semantic surfaces and neon accents. Customize the system without forking every component.",
-            },
-            {
-              icon: Zap,
-              color: "neon-orange",
-              title: "Motion with intent",
-              body: "Scan-lines, ripples, and restrained micro-motion where they add feedback. Reduced-motion behavior is part of the token layer.",
-            },
-          ].map((f) => (
-            <div
-              key={f.title}
-              className="group relative rounded-[16px] border border-[color:var(--hairline)] bg-gradient-to-b from-[color:var(--surface-2)] to-[color:var(--surface-1)] p-6 hover:border-white/10 transition-all"
-            >
-              <div className="absolute inset-0 rounded-[16px] bg-gradient-to-b from-white/[0.03] to-transparent pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity" />
-              <f.icon size={20} className={`${f.color} mb-4`} strokeWidth={2} />
-              <h3 className="text-[15px] font-semibold mb-2 neon-white">{f.title}</h3>
-              <p className="text-[13px] text-muted-foreground leading-relaxed">{f.body}</p>
-            </div>
+              {s.range}
+            </button>
           ))}
         </div>
-      </section>
-
-      <section className="mx-auto max-w-[1200px] px-4 md:px-8 py-16">
-        <div className="flex items-end justify-between mb-8">
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-widest neon-yellow mb-3">
-              Showcase
-            </p>
-            <h2 className="text-[28px] md:text-[40px] font-mono font-bold tracking-tighter neon-white">
-              Featured components.
-            </h2>
-          </div>
-          <Link
-            to="/components"
-            className="hidden md:inline-flex items-center gap-1.5 font-mono text-[12px] uppercase tracking-wider text-muted-foreground hover:text-foreground transition-colors"
+      </div>
+      <p
+        className="mt-4 flex items-center gap-3 text-3xl font-semibold tracking-tight tabular-nums"
+        aria-live="polite"
+      >
+        {sample.value}
+        <span className="rounded-md bg-neon-green/10 px-2 py-1 font-mono text-xs font-medium text-neon-green">
+          {sample.change}
+        </span>
+      </p>
+      <svg
+        aria-hidden
+        className="mt-4 w-full flex-1"
+        viewBox="0 0 320 88"
+        preserveAspectRatio="none"
+      >
+        <defs>
+          <linearGradient id="traffic" x1="0" x2="0" y2="1">
+            <stop stopColor="var(--neon-cyan)" stopOpacity=".34" />
+            <stop offset="1" stopColor="var(--neon-cyan)" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <path d="M0 18H320M0 45H320M0 72H320" stroke="var(--hairline)" strokeDasharray="3 4" />
+        <path d={sample.line + "V88H0Z"} fill="url(#traffic)" />
+        <path
+          d={sample.line}
+          fill="none"
+          stroke="var(--neon-cyan)"
+          strokeLinejoin="round"
+          strokeWidth="2"
+        />
+      </svg>
+    </article>
+  );
+}
+function Controls() {
+  return (
+    <article className="demo-panel">
+      <h3 className="flex gap-2 items-center text-sm font-medium">
+        <SlidersHorizontal className="text-neon-pink" size={16} />
+        Deployment settings
+      </h3>
+      <div className="mt-3 divide-y divide-hairline">
+        {["Auto deploy", "Edge caching", "Debug logs"].map((name, i) => (
+          <label
+            className="flex cursor-pointer items-center justify-between gap-2 py-3.5 text-sm text-zinc-300"
+            key={name}
           >
-            All components <ArrowRight size={12} />
-          </Link>
-        </div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {FEATURED_SLUGS.map((slug) => REGISTRY.find((item) => item.slug === slug)!).map(
-            (item) => {
-              const Showcase = FEATURED_SHOWCASES[item.slug];
-              return (
-                <div
-                  key={item.slug}
-                  onClick={() => navigate({ to: "/components/$slug", params: { slug: item.slug } })}
-                  className="group rounded-[16px] border border-[color:var(--hairline)] bg-[color:var(--surface-1)] overflow-hidden hover:border-white/10 transition-all cursor-pointer"
-                >
-                  <div className="relative h-[180px] flex items-center justify-center bg-grid bg-[color:var(--surface-2)]/40 overflow-hidden pointer-events-none">
-                    <div className="scale-90">{Showcase ? <Showcase /> : null}</div>
-                  </div>
-                  <div className="border-t border-[color:var(--hairline)] p-4 flex items-center justify-between">
-                    <div>
-                      <div className="flex items-center gap-2 mb-0.5">
-                        <item.icon size={13} className={item.accent} strokeWidth={2.5} />
-                        <Link
-                          to="/components/$slug"
-                          params={{ slug: item.slug }}
-                          onClick={(e) => e.stopPropagation()}
-                          className="text-[14px] font-semibold neon-white hover:underline"
-                        >
-                          {item.name}
-                        </Link>
-                      </div>
-                      <p className="text-[12px] text-muted-foreground line-clamp-1">
-                        {item.description}
-                      </p>
-                    </div>
-                    <Link
-                      to="/components/$slug"
-                      params={{ slug: item.slug }}
-                      onClick={(e) => e.stopPropagation()}
-                      aria-label={`View ${item.name}`}
-                    >
-                      <ArrowRight
-                        size={14}
-                        className="text-muted-foreground group-hover:translate-x-0.5 group-hover:text-foreground transition-all"
-                      />
-                    </Link>
-                  </div>
-                </div>
-              );
-            },
-          )}
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-[1100px] px-4 md:px-8 py-16 md:py-24">
-        <div className="relative rounded-[24px] border border-[color:var(--hairline)] bg-gradient-to-br from-[color:var(--surface-3)] via-[color:var(--surface-1)] to-[color:var(--surface-1)] p-8 md:p-14 overflow-hidden">
-          <div className="absolute -top-20 -right-20 h-[400px] w-[400px] rounded-full bg-[color:var(--neon-pink)]/15 blur-[100px]" />
-          <div className="absolute -bottom-20 -left-20 h-[300px] w-[300px] rounded-full bg-[color:var(--neon-cyan)]/10 blur-[100px]" />
-          <div className="relative grid md:grid-cols-2 gap-8 items-center">
-            <div>
-              <p className="font-mono text-[11px] uppercase tracking-widest neon-pink mb-3">
-                Start from source
+            {name}
+            <Switch defaultChecked={i !== 2} />
+          </label>
+        ))}
+      </div>
+    </article>
+  );
+}
+const accents = ["pink", "purple", "blue", "cyan", "green", "yellow", "orange"];
+function Appearance() {
+  const [accent, setAccent] = useState("purple");
+  const [radius, setRadius] = useState(10);
+  const color = "var(--neon-" + accent + ")";
+  return (
+    <article className="demo-panel">
+      <div className="flex items-center justify-between">
+        <h3 className="flex gap-2 items-center text-sm font-medium">
+          <Layers3 size={17} className="text-purple-300" />
+          Appearance
+        </h3>
+        <Link
+          to="/themes"
+          aria-label="Open theme builder"
+          className="text-muted-foreground hover:text-white"
+        >
+          <ArrowUpRight size={17} />
+        </Link>
+      </div>
+      <div role="group" aria-label="Accent" className="my-5 flex justify-between">
+        {accents.map((c) => (
+          <button
+            type="button"
+            key={c}
+            aria-label={c + " accent"}
+            aria-pressed={accent === c}
+            onClick={() => setAccent(c)}
+            className="grid size-7 place-items-center rounded-full text-black aria-pressed:ring-1 aria-pressed:ring-white aria-pressed:ring-offset-2 aria-pressed:ring-offset-black"
+            style={{ background: `var(--neon-${c})` }}
+          >
+            {accent === c && <Check size={16} strokeWidth={3} />}
+          </button>
+        ))}
+      </div>
+      <div className="flex items-center gap-4 text-xs text-zinc-300">
+        Radius
+        <Slider
+          aria-label="Corner radius"
+          max={24}
+          value={[radius]}
+          onValueChange={([v]) => setRadius(v)}
+        />
+        <output className="font-mono">{radius}px</output>
+      </div>
+      <div
+        className="mt-5 grid h-10 place-items-center border text-sm font-medium"
+        style={{
+          borderRadius: radius,
+          borderColor: color,
+          background: `color-mix(in srgb,${color} 15%,transparent)`,
+        }}
+      >
+        Preview
+      </div>
+    </article>
+  );
+}
+function Landing() {
+  const { setOpen } = useCommandPalette();
+  return (
+    <div className="min-h-screen bg-black">
+      <SiteHeader />
+      <main>
+        <section className="relative isolate overflow-hidden border-b border-hairline">
+          <div aria-hidden className="home-grid bg-grid-drift absolute -z-10 opacity-60" />
+          <div className="mx-auto grid max-w-[1280px] items-center px-6 sm:px-10 lg:grid-cols-[1.05fr_1fr]">
+            <div className="relative z-10 pt-14 sm:pt-20 lg:py-[clamp(56px,5.25vw,84px)]">
+              <Link
+                to="/components"
+                className="inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[.13em] text-zinc-300 hover:text-white"
+              >
+                <span className="size-1.5 rounded-full bg-neon-pink shadow-[0_0_10px_var(--neon-pink)]" />
+                {REGISTRY.length} components <span className="text-zinc-600">/</span>{" "}
+                {blocks.length} blocks <ArrowUpRight size={13} className="text-muted-foreground" />
+              </Link>
+              <h1 className="mt-6 max-w-[610px] text-[clamp(36px,10.8vw,64px)] font-[620] leading-[1.015] tracking-[-.054em] text-white lg:text-[clamp(56px,5.55vw,78px)]">
+                <span>Machined components</span> <span>for the modern web.</span>
+              </h1>
+              <p className="mt-6 max-w-[485px] text-[16px] leading-[1.65] text-zinc-400 sm:text-[17px]">
+                Dark React components for developer tools and dashboards. Built with Radix and
+                Tailwind CSS.
               </p>
-              <h2 className="text-[28px] md:text-[36px] font-mono font-bold tracking-tighter neon-white mb-4">
-                Bootstrap it. Inspect it. Own it.
-              </h2>
-              <ul className="space-y-2 mb-6">
-                {[
-                  "Radix-based interactive foundations",
-                  "Tailwind CSS v4 native",
-                  "TypeScript first",
-                  "shadcn-style registry schema",
-                ].map((b) => (
-                  <li key={b} className="flex items-center gap-2 text-[13px] text-muted-foreground">
-                    <Check size={14} className="neon-green" /> {b}
-                  </li>
-                ))}
-              </ul>
+              <div className="mt-8 flex flex-wrap gap-3 text-sm font-semibold max-[380px]:[&>a]:w-full max-[380px]:[&>a]:justify-center">
+                <Link
+                  to="/docs/installation"
+                  className="inline-flex h-11 items-center gap-3 rounded-[10px] bg-neon-pink px-5 text-black shadow-[inset_0_1px_0_#ffffff55,0_4px_24px_#ff2a9d33] transition-colors hover:bg-pink-300"
+                >
+                  Get started <ArrowRight size={16} />
+                </Link>
+                <Link
+                  to="/components"
+                  className="inline-flex h-11 items-center gap-2 rounded-[10px] border border-zinc-700 bg-surface-2 px-4 font-medium shadow-[inset_0_1px_0_#ffffff0d] transition-colors hover:bg-surface-3"
+                >
+                  Browse components
+                </Link>
+              </div>
+              <div className="mt-5 flex items-center gap-2.5 text-zinc-400">
+                <Terminal aria-hidden size={15} />
+                <code className="text-[12px] sm:text-[13px]">{command}</code>
+                <CopyButton
+                  className="h-7 border-0 bg-transparent px-1.5 text-zinc-400 shadow-none hover:bg-surface-2 hover:text-white"
+                  value={command}
+                  idleLabel="Copy install command"
+                  iconOnly
+                />
+              </div>
             </div>
-            <CodeBlock
-              filename="terminal"
-              language="bash"
-              code={`npx neoncite@latest init -y\nnpx neoncite add button card dialog`}
-            />
+            <div className="relative -mx-4 -my-3 sm:mx-auto sm:w-[70%] lg:-mx-8 lg:my-0 lg:w-[114%]">
+              <img
+                src="/stack.svg"
+                alt=""
+                width={640}
+                height={540}
+                fetchPriority="high"
+                className="w-full"
+              />
+            </div>
           </div>
-        </div>
-      </section>
-
+        </section>
+        <section className="mx-auto max-w-[1280px] px-6 pt-10 sm:px-10 sm:pt-12">
+          <div className="mb-6 flex items-center justify-between gap-4">
+            <h2 className="text-xl font-semibold tracking-[-.04em] sm:text-[28px]">
+              Component playground
+            </h2>
+            <Link
+              to="/components"
+              className="flex shrink-0 items-center gap-2 text-sm text-zinc-400 hover:text-white"
+            >
+              View all <ArrowRight size={15} />
+            </Link>
+          </div>
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            <Traffic />
+            <Controls />
+            <Appearance />
+          </div>
+          <p className="mt-3 font-mono text-[11px] text-muted-foreground">
+            Interactive demos · Sample data
+          </p>
+          <nav aria-label="Explore" className="mt-12 grid gap-3 sm:grid-cols-3">
+            <Link
+              className="demo-panel flex items-center justify-between hover:border-zinc-500"
+              to="/blocks"
+            >
+              Browse blocks <ArrowUpRight size={16} />
+            </Link>
+            <Link
+              className="demo-panel flex items-center justify-between hover:border-zinc-500"
+              to="/docs/motion"
+            >
+              Explore Motion Lab <ArrowUpRight size={16} />
+            </Link>
+            <button
+              type="button"
+              className="demo-panel flex items-center justify-between hover:border-zinc-500"
+              onClick={() => setOpen(true)}
+            >
+              Search the library <Command size={16} />
+            </button>
+          </nav>
+        </section>
+      </main>
       <SiteFooter />
     </div>
   );

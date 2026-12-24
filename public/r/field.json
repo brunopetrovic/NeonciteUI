@@ -1,0 +1,18 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "field",
+  "type": "registry:ui",
+  "description": "Group a control with a label, help text and validation errors.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "integrity": "sha256-Ru5K7d/W2myQiGyZoGMk2NYcxYGq9g6df5r4VLRmjWU=",
+  "files": [
+    {
+      "path": "components/neoncite/field.tsx",
+      "content": "import type * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\nexport function Field({\n  orientation = \"vertical\",\n  className,\n  ...props\n}: React.ComponentPropsWithoutRef<\"div\"> & {\n  orientation?: \"vertical\" | \"horizontal\" | \"responsive\";\n}) {\n  return (\n    <div\n      role=\"group\"\n      data-orientation={orientation}\n      className={cn(\n        \"flex min-w-0 gap-2 text-sm text-foreground\",\n        orientation === \"vertical\"\n          ? \"flex-col\"\n          : orientation === \"horizontal\"\n            ? \"items-center\"\n            : \"flex-col sm:flex-row sm:items-center\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\nexport function FieldError({\n  errors,\n  children,\n  className,\n  ...props\n}: React.ComponentPropsWithoutRef<\"div\"> & { errors?: Array<{ message?: string } | undefined> }) {\n  const messages = [...new Set(errors?.map((e) => e?.message).filter(Boolean))];\n  if (!children && !messages.length) return null;\n  return (\n    <div role=\"alert\" className={cn(\"text-xs text-neon-red\", className)} {...props}>\n      {children ?? messages.map((message) => <p key={message}>{message}</p>)}\n    </div>\n  );\n}\n\nexport function FieldSet({ className, ...props }: React.ComponentPropsWithoutRef<\"fieldset\">) {\n  return <fieldset className={cn(\"grid min-w-0 gap-4\", className)} {...props} />;\n}\n\nexport function FieldLegend({ className, ...props }: React.ComponentPropsWithoutRef<\"legend\">) {\n  return <legend className={cn(\"mb-2 font-semibold text-foreground\", className)} {...props} />;\n}\n\nexport function FieldGroup({ className, ...props }: React.ComponentPropsWithoutRef<\"div\">) {\n  return <div className={cn(\"grid min-w-0 gap-4\", className)} {...props} />;\n}\n\nexport function FieldLabel({ className, ...props }: React.ComponentPropsWithoutRef<\"label\">) {\n  return <label className={cn(\"text-sm font-medium text-foreground\", className)} {...props} />;\n}\n\nexport function FieldTitle({ className, ...props }: React.ComponentPropsWithoutRef<\"div\">) {\n  return <div className={cn(\"text-sm font-medium text-foreground\", className)} {...props} />;\n}\n\nexport function FieldContent({ className, ...props }: React.ComponentPropsWithoutRef<\"div\">) {\n  return <div className={cn(\"grid min-w-0 flex-1 gap-1\", className)} {...props} />;\n}\n\nexport function FieldDescription({ className, ...props }: React.ComponentPropsWithoutRef<\"p\">) {\n  return (\n    <p className={cn(\"text-xs leading-relaxed text-muted-foreground\", className)} {...props} />\n  );\n}\n\nexport function FieldSeparator({ className, ...props }: React.ComponentPropsWithoutRef<\"hr\">) {\n  return <hr className={cn(\"border-hairline\", className)} {...props} />;\n}\n",
+      "integrity": "sha256-Ru5K7d/W2myQiGyZoGMk2NYcxYGq9g6df5r4VLRmjWU=",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ]
+}

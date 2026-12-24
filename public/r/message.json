@@ -1,0 +1,18 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "message",
+  "type": "registry:ui",
+  "description": "An accessible conversation turn with author, content and actions.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "integrity": "sha256-s4gELaLNPlJMTdwcW+kwcx6CgGhEi1m00WWrIh72NdE=",
+  "files": [
+    {
+      "path": "components/neoncite/message.tsx",
+      "content": "import type * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\nexport function Message({\n  align = \"start\",\n  className,\n  ...props\n}: React.ComponentPropsWithoutRef<\"article\"> & { align?: \"start\" | \"end\" }) {\n  return (\n    <article\n      className={cn(\n        \"flex items-start gap-3 text-sm leading-relaxed\",\n        align === \"end\" && \"flex-row-reverse text-end\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function MessageGroup({ className, ...props }: React.ComponentPropsWithoutRef<\"div\">) {\n  return <div className={cn(\"grid gap-4\", className)} {...props} />;\n}\n\nexport function MessageAvatar({ className, ...props }: React.ComponentPropsWithoutRef<\"div\">) {\n  return (\n    <div\n      className={cn(\n        \"grid size-8 shrink-0 place-items-center overflow-hidden rounded-full bg-surface-3 font-mono text-xs text-neon-cyan\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function MessageContent({ className, ...props }: React.ComponentPropsWithoutRef<\"div\">) {\n  return (\n    <div\n      className={cn(\"min-w-0 flex-1 space-y-1 [overflow-wrap:anywhere]\", className)}\n      {...props}\n    />\n  );\n}\n\nexport function MessageHeader({ className, ...props }: React.ComponentPropsWithoutRef<\"header\">) {\n  return <header className={cn(\"text-xs font-medium\", className)} {...props} />;\n}\n\nexport function MessageFooter({ className, ...props }: React.ComponentPropsWithoutRef<\"footer\">) {\n  return (\n    <footer\n      className={cn(\"flex items-center gap-2 text-xs text-muted-foreground\", className)}\n      {...props}\n    />\n  );\n}\n",
+      "integrity": "sha256-s4gELaLNPlJMTdwcW+kwcx6CgGhEi1m00WWrIh72NdE=",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ]
+}

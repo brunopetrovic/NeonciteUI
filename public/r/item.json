@@ -1,0 +1,20 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "item",
+  "type": "registry:ui",
+  "description": "A compact row for media, metadata and actions.",
+  "dependencies": [
+    "@radix-ui/react-slot"
+  ],
+  "registryDependencies": [],
+  "integrity": "sha256-oQq/bXfZcqH1UUMhRkC/W8O3cQ/EW10ow6CB4flQ/xs=",
+  "files": [
+    {
+      "path": "components/neoncite/item.tsx",
+      "content": "import type * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\nimport { Slot } from \"@radix-ui/react-slot\";\nexport function Item({\n  asChild,\n  variant = \"outline\",\n  className,\n  ...props\n}: React.ComponentPropsWithoutRef<\"div\"> & {\n  asChild?: boolean;\n  variant?: \"outline\" | \"plain\" | \"muted\";\n}) {\n  const Root = asChild ? Slot : \"div\";\n  return (\n    <Root\n      className={cn(\n        \"flex min-w-0 flex-wrap items-center gap-3 rounded-xl p-3 text-sm focus-visible:outline-2 focus-visible:outline-ring\",\n        variant === \"outline\" && \"border border-hairline bg-surface-1\",\n        variant === \"muted\" && \"bg-surface-2\",\n        asChild && \"hover:bg-surface-3\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function ItemGroup({ className, ...props }: React.ComponentPropsWithoutRef<\"div\">) {\n  return <div className={cn(\"grid gap-2\", className)} {...props} />;\n}\n\nexport function ItemSeparator({ className, ...props }: React.ComponentPropsWithoutRef<\"hr\">) {\n  return <hr className={cn(\"border-hairline\", className)} {...props} />;\n}\n\nexport function ItemMedia({ className, ...props }: React.ComponentPropsWithoutRef<\"div\">) {\n  return (\n    <div\n      className={cn(\n        \"grid size-9 shrink-0 place-items-center rounded-lg bg-surface-3 text-neon-cyan\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function ItemContent({ className, ...props }: React.ComponentPropsWithoutRef<\"div\">) {\n  return <div className={cn(\"grid min-w-0 flex-1 gap-1\", className)} {...props} />;\n}\n\nexport function ItemTitle({ className, ...props }: React.ComponentPropsWithoutRef<\"div\">) {\n  return <div className={cn(\"font-medium text-foreground\", className)} {...props} />;\n}\n\nexport function ItemDescription({ className, ...props }: React.ComponentPropsWithoutRef<\"p\">) {\n  return <p className={cn(\"text-xs text-muted-foreground\", className)} {...props} />;\n}\n\nexport function ItemActions({ className, ...props }: React.ComponentPropsWithoutRef<\"div\">) {\n  return <div className={cn(\"flex items-center gap-2\", className)} {...props} />;\n}\n\nexport function ItemHeader({ className, ...props }: React.ComponentPropsWithoutRef<\"div\">) {\n  return (\n    <div className={cn(\"flex w-full items-center justify-between gap-2\", className)} {...props} />\n  );\n}\n\nexport function ItemFooter({ className, ...props }: React.ComponentPropsWithoutRef<\"div\">) {\n  return (\n    <div className={cn(\"flex w-full items-center justify-between gap-2\", className)} {...props} />\n  );\n}\n",
+      "integrity": "sha256-oQq/bXfZcqH1UUMhRkC/W8O3cQ/EW10ow6CB4flQ/xs=",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ]
+}

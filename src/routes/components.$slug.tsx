@@ -113,7 +113,7 @@ function ComponentPage() {
           <section className="mb-12">
             <SectionTitle>Preview</SectionTitle>
             <ComponentPreview
-              preview={showcase.preview}
+              preview={<showcase.Preview />}
               code={showcase.usage}
               filename={`${item.slug}-demo.tsx`}
             />
@@ -121,15 +121,25 @@ function ComponentPage() {
         ) : (
           <section className="mb-12 rounded-[16px] border border-[color:var(--hairline)] bg-[color:var(--surface-1)] p-6">
             <SectionTitle>Preview</SectionTitle>
-            <p className="text-sm text-muted-foreground">
-              This newly registered component is fully installable and documented. Its dedicated
-              interactive showcase is generated in the extended preview pass; use the canonical
-              source and API contract below in the meantime.
-            </p>
+            {showcase === null ? (
+              <div
+                role="status"
+                className="grid min-h-64 place-items-center text-sm text-muted-foreground"
+              >
+                Loading preview…
+              </div>
+            ) : (
+              <p role="alert">
+                Preview unavailable.{" "}
+                <button className="underline" onClick={() => window.location.reload()}>
+                  Reload
+                </button>
+              </p>
+            )}
           </section>
         )}
 
-        {showcase?.variations?.map((variation) => (
+        {showcase?.Preview.variations?.map((variation) => (
           <section key={variation.name} className="mb-12">
             <h2 className="font-mono text-[12px] uppercase tracking-widest mb-4 text-muted-foreground">
               {variation.name}

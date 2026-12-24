@@ -241,7 +241,14 @@ export function useThemeBuilder() {
       }
 
       const saved = localStorage.getItem(ACTIVE_THEME_KEY);
-      if (saved) applyConfig(normalizeImportedTheme(JSON.parse(saved)), "Custom");
+      if (saved) {
+        const config = normalizeImportedTheme(JSON.parse(saved));
+        const keys = Object.keys(ThemeConfigSchema.shape) as (keyof ThemeConfig)[];
+        const preset = THEME_PRESETS.find((candidate) =>
+          keys.every((key) => candidate[key] === config[key]),
+        );
+        applyConfig(config, preset?.name);
+      }
     } catch (error) {
       console.error("Failed to hydrate Neoncite theme state", error);
     }

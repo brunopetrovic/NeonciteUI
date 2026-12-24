@@ -1,0 +1,18 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "table",
+  "type": "registry:ui",
+  "description": "Responsive semantic tables with captions, headers and totals.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "integrity": "sha256-/PKm1fMQtisqY8R6Qd3d1oqvYu2iiZrO4hs/uqEREDE=",
+  "files": [
+    {
+      "path": "components/neoncite/table.tsx",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\nconst Table = React.forwardRef<HTMLTableElement, React.HTMLAttributes<HTMLTableElement>>(\n  ({ className, ...props }, ref) => (\n    <div className=\"relative w-full overflow-auto rounded-[14px] border border-[color:var(--hairline)]\">\n      <table ref={ref} className={cn(\"w-full caption-bottom text-[13px]\", className)} {...props} />\n    </div>\n  ),\n);\nTable.displayName = \"Table\";\n\nconst TableHeader = React.forwardRef<\n  HTMLTableSectionElement,\n  React.HTMLAttributes<HTMLTableSectionElement>\n>(({ className, ...props }, ref) => (\n  <thead\n    ref={ref}\n    className={cn(\n      \"bg-[color:var(--surface-1)] [&_tr]:border-b [&_tr]:border-[color:var(--hairline)]\",\n      className,\n    )}\n    {...props}\n  />\n));\nTableHeader.displayName = \"TableHeader\";\n\nconst TableBody = React.forwardRef<\n  HTMLTableSectionElement,\n  React.HTMLAttributes<HTMLTableSectionElement>\n>(({ className, ...props }, ref) => (\n  <tbody ref={ref} className={cn(\"[&_tr:last-child]:border-0\", className)} {...props} />\n));\nTableBody.displayName = \"TableBody\";\n\nconst TableRow = React.forwardRef<HTMLTableRowElement, React.HTMLAttributes<HTMLTableRowElement>>(\n  ({ className, ...props }, ref) => (\n    <tr\n      ref={ref}\n      className={cn(\n        \"border-b border-[color:var(--hairline)] transition-colors hover:bg-white/[0.02] data-[state=selected]:bg-white/[0.04]\",\n        className,\n      )}\n      {...props}\n    />\n  ),\n);\nTableRow.displayName = \"TableRow\";\n\nconst TableHead = React.forwardRef<\n  HTMLTableCellElement,\n  React.ThHTMLAttributes<HTMLTableCellElement>\n>(({ className, ...props }, ref) => (\n  <th\n    ref={ref}\n    className={cn(\n      \"h-10 px-4 text-start align-middle font-mono text-[11px] uppercase tracking-widest text-muted-foreground [&:has([role=checkbox])]:pr-0\",\n      className,\n    )}\n    {...props}\n  />\n));\nTableHead.displayName = \"TableHead\";\n\nconst TableCell = React.forwardRef<\n  HTMLTableCellElement,\n  React.TdHTMLAttributes<HTMLTableCellElement>\n>(({ className, ...props }, ref) => (\n  <td\n    ref={ref}\n    className={cn(\n      \"px-4 py-3 align-middle text-foreground [&:has([role=checkbox])]:pr-0\",\n      className,\n    )}\n    {...props}\n  />\n));\nTableCell.displayName = \"TableCell\";\n\nexport function TableCaption({ className, ...props }: React.ComponentPropsWithoutRef<\"caption\">) {\n  return (\n    <caption\n      className={cn(\"px-4 py-3 text-start text-xs text-muted-foreground\", className)}\n      {...props}\n    />\n  );\n}\nexport function TableFooter({ className, ...props }: React.ComponentPropsWithoutRef<\"tfoot\">) {\n  return (\n    <tfoot\n      className={cn(\"border-t border-hairline bg-surface-2 font-medium\", className)}\n      {...props}\n    />\n  );\n}\nexport { Table, TableHeader, TableBody, TableHead, TableRow, TableCell };\n",
+      "integrity": "sha256-/PKm1fMQtisqY8R6Qd3d1oqvYu2iiZrO4hs/uqEREDE=",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ]
+}

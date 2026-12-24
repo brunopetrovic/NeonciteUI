@@ -13,3 +13,22 @@ export function ButtonGroup({ className, ...props }: React.HTMLAttributes<HTMLDi
     />
   );
 }
+
+export function ButtonGroupText({ className, ...props }: React.ComponentPropsWithoutRef<"span">) {
+  return (
+    <span
+      className={cn(
+        "inline-flex h-10 items-center rounded-md border border-hairline bg-surface-2 px-3 text-sm",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+export function ButtonGroupSeparator({
+  className,
+  ...props
+}: React.ComponentPropsWithoutRef<"span">) {
+  return <span className={cn("h-6 w-px bg-hairline", className)} {...props} />;
+}

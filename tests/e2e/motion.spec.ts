@@ -41,9 +41,15 @@ test("Motion Lab switches recipes, exposes source formats, and preserves keyboar
   // Trigger the async deploy flow and verify status morphs.
   const deployButton = page.getByRole("button", { name: "Deploy build" });
   await expect(deployButton).toBeVisible();
-  await deployButton.click();
-  await expect(page.getByText("Deploying")).toBeVisible({ timeout: 2_000 });
-  await expect(page.getByText("Deployed")).toBeVisible({ timeout: 4_000 });
+  await Promise.all([
+    expect(page.getByRole("button", { name: "Deploying…" })).toBeVisible(),
+    deployButton.click(),
+  ]);
+  await expect(
+    page
+      .getByRole("button", { name: "Deployed successfully" })
+      .getByText("Deployed", { exact: true }),
+  ).toBeVisible({ timeout: 4_000 });
 
   // Switch to the Focus relay recipe.
   await page.getByTestId("motion-recipe-focus-relay").click();
@@ -63,6 +69,7 @@ test("Motion Lab switches recipes, exposes source formats, and preserves keyboar
   await expectNoSeriousA11yViolations(page);
 
   if (testInfo.project.name === "chromium-desktop") {
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
     await expect(page).toHaveScreenshot("motion-lab-desktop.png", { fullPage: true });
   }
 });

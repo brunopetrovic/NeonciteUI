@@ -44,6 +44,14 @@ try {
     cwd: appDir,
   });
 
+  fs.writeFileSync(
+    path.join(appDir, "vite.config.ts"),
+    `import {defineConfig} from "vite"
+import react from "@vitejs/plugin-react"
+import tailwind from "@tailwindcss/vite"
+export default defineConfig({plugins:[react(),tailwind()]})
+`,
+  );
   const cssPath = path.join(appDir, "src/index.css");
   fs.writeFileSync(cssPath, '@import "tailwindcss";\n');
 
@@ -55,6 +63,24 @@ try {
       cli,
       "add",
       "button",
+      "badge",
+      "field",
+      "native-select",
+      "direction",
+      "empty",
+      "item",
+      "table",
+      "typography",
+      "code-block",
+      "attachment",
+      "bubble",
+      "marker",
+      "message",
+      "message-scroller",
+      "trace",
+      "questionnaire",
+      "sidebar",
+      "toast",
       "data-table",
       "dialog",
       "form",
@@ -72,6 +98,8 @@ try {
   fs.writeFileSync(
     path.join(appDir, "src/App.tsx"),
     `import "./styles/theme-neoncite.css";
+import { CodeBlock } from "./components/neoncite/code-block";
+import { NativeSelect } from "./components/neoncite/native-select";
 import { Button } from "./components/neoncite/button";
 import { Combobox } from "./components/neoncite/combobox";
 import { DatePicker } from "./components/neoncite/date-picker";
@@ -88,6 +116,8 @@ export default function App() {
           <Combobox options={[{ value: "iad", label: "iad-1" }, { value: "fra", label: "fra-1" }]} />
           <DatePicker />
         </div>
+        <NativeSelect aria-label="Region"><option>Paris</option></NativeSelect>
+        <CodeBlock code="npm run build" lineNumbers />
         <Terminal><TerminalLine>neoncite doctor</TerminalLine></Terminal>
         <ServerCard name="edge-01" region="fra" cpu={34} memory={61} storage={48} />
         <TelemetryDashboard />
@@ -99,7 +129,13 @@ export default function App() {
   );
 
   run("npm", ["run", "build"], { cwd: appDir });
-  run("npx", ["tsc", "--noEmit"], { cwd: appDir });
+  // Verify the selective build first so a full install cannot mask missing dependencies.
+  run(process.execPath, [cli, "add", "--all", "-y"], { cwd: appDir });
+  const blocks = JSON.parse(fs.readFileSync(path.join(root, "src/registry/blocks.json"), "utf8"));
+  run(process.execPath, [cli, "add", ...blocks.map((block) => block.slug), "-y"], {
+    cwd: appDir,
+  });
+  run("npx", ["tsc", "--noEmit", "-p", "tsconfig.app.json"], { cwd: appDir });
   console.log(`[clean-room] passed at ${appDir}`);
 } finally {
   server?.kill();

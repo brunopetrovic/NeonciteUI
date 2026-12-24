@@ -1,5 +1,5 @@
 import * as React from "react";
-import { AnimatePresence, MotionConfig, motion, useReducedMotion } from "framer-motion";
+import { MotionConfig, motion, useReducedMotion } from "framer-motion";
 import { Check, Gauge, Keyboard, MousePointer2, Sparkles } from "lucide-react";
 import { CodeBlock } from "@/components/docs/CodeBlock";
 import {
@@ -67,36 +67,39 @@ function StateMorphPreview({ transition }: { transition: object }) {
       className="inline-flex h-16 min-w-[220px] items-center justify-center rounded-[12px] border border-[color:var(--neon-pink)]/40 bg-[color:var(--surface-3)] px-5 font-mono text-[12px] font-bold uppercase tracking-[0.16em] text-foreground shadow-[0_0_26px_rgba(255,42,157,0.16)] transition-colors hover:border-[color:var(--neon-pink)]/70 disabled:cursor-wait disabled:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--surface-2)]"
       whileTap={{ scale: 0.98 }}
       transition={transition}
-      aria-label={status === "success" ? "Deployed successfully" : "Deploy build"}
+      aria-label={
+        status === "success"
+          ? "Deployed successfully"
+          : status === "loading"
+            ? "Deploying…"
+            : "Deploy build"
+      }
+      aria-live="polite"
     >
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.span
-          key={status}
-          className="inline-flex items-center gap-2"
-          initial={{ opacity: 0, y: 4 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -4 }}
-          transition={transition}
-          aria-live="polite"
-        >
-          {status === "loading" ? (
-            <>
-              <span
-                className="h-3 w-3 animate-spin rounded-full border border-[color:var(--neon-yellow)] border-t-transparent motion-reduce:animate-none"
-                aria-hidden="true"
-              />
-              Deploying…
-            </>
-          ) : status === "success" ? (
-            <>
-              <Check size={15} className="neon-green" aria-hidden="true" />
-              Deployed
-            </>
-          ) : (
-            "Deploy build"
-          )}
-        </motion.span>
-      </AnimatePresence>
+      <motion.span
+        key={status}
+        className="inline-flex items-center gap-2"
+        initial={status === "idle" ? false : { opacity: 0.6, y: 4 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={transition}
+      >
+        {status === "loading" ? (
+          <>
+            <span
+              className="h-3 w-3 animate-spin rounded-full border border-[color:var(--neon-yellow)] border-t-transparent motion-reduce:animate-none"
+              aria-hidden="true"
+            />
+            Deploying…
+          </>
+        ) : status === "success" ? (
+          <>
+            <Check size={15} className="neon-green" aria-hidden="true" />
+            Deployed
+          </>
+        ) : (
+          "Deploy build"
+        )}
+      </motion.span>
     </motion.button>
   );
 }
@@ -199,7 +202,6 @@ export function MotionLab() {
           <div
             className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[color:var(--hairline)] bg-[color:var(--surface-1)] px-3 py-2 font-mono text-[10px] uppercase tracking-wider text-muted-foreground"
             role="status"
-            aria-live="polite"
           >
             <span
               className={`h-1.5 w-1.5 rounded-full ${reducedMotion ? "bg-[color:var(--neon-yellow)]" : "bg-[color:var(--neon-green)]"}`}

@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useHydrated } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { Button } from "@/registry/ui/button";
@@ -24,7 +24,7 @@ import {
   Trash2,
   Upload,
 } from "lucide-react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export const Route = createFileRoute("/themes")({
   head: () => ({
@@ -55,15 +55,23 @@ function ThemesPage() {
   const fileInput = useRef<HTMLInputElement>(null);
   const [themeName, setThemeName] = useState("");
   const [notice, setNotice] = useState("");
+  const hydrated = useHydrated();
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
 
   const flash = (message: string) => {
     setNotice(message);
-    window.setTimeout(() => setNotice(""), 1800);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setNotice(""), 2400);
   };
 
   const copy = async (value: string, message: string) => {
-    await navigator.clipboard.writeText(value);
-    flash(message);
+    try {
+      await navigator.clipboard.writeText(value);
+      flash(message);
+    } catch {
+      flash("Clipboard unavailable. Allow clipboard access and try again.");
+    }
   };
 
   const importFile = async (file?: File) => {
@@ -84,7 +92,7 @@ function ThemesPage() {
       <main className="flex-1 mx-auto w-full max-w-[1400px] px-4 md:px-8 py-12 md:py-16">
         <header className="mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-widest neon-purple mb-3">
+            <p className="font-mono text-[11px] uppercase tracking-widest text-accent mb-3">
               Visual
             </p>
             <h1 className="text-[40px] md:text-[56px] font-mono font-bold tracking-tighter neon-white mb-3">
@@ -152,6 +160,8 @@ function ThemesPage() {
               <button
                 key={preset.slug}
                 type="button"
+                disabled={!hydrated}
+                aria-pressed={theme.activePreset === preset.name}
                 onClick={() => theme.applyPreset(preset)}
                 className={`group relative rounded-[14px] border p-4 text-left transition-all ${
                   theme.activePreset === preset.name
@@ -258,6 +268,7 @@ function ThemesPage() {
                   <span>{theme.radius[0]}rem</span>
                 </div>
                 <Slider
+                  aria-label="Corner radius"
                   value={theme.radius}
                   onValueChange={(value) => {
                     theme.setRadius(value);
@@ -353,7 +364,18 @@ function ThemesPage() {
               <Button variant="outline" size="sm" onClick={theme.resetToDefaults}>
                 <RotateCcw className="h-3.5 w-3.5" /> Reset
               </Button>
-              <Button variant="outline" size="sm" onClick={theme.saveTheme}>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => {
+                  try {
+                    theme.saveTheme();
+                    flash("Active theme saved");
+                  } catch {
+                    flash("Unable to save. Check your browser storage settings.");
+                  }
+                }}
+              >
                 <Check className="h-3.5 w-3.5" /> Persist active
               </Button>
             </div>

@@ -21,7 +21,7 @@ import { SettingsPanel } from "@/components/blocks/SettingsPanel";
 import { OnboardingPanel } from "@/components/blocks/OnboardingPanel";
 import { ErrorStatePage } from "@/components/blocks/ErrorStatePage";
 
-export const Route = createFileRoute("/blocks")({
+export const Route = createFileRoute("/blocks/")({
   head: () => ({
     meta: [
       { title: "Blocks — Neoncite/UI" },

@@ -19,15 +19,17 @@ export function Demo() {
   )
 }`;
 
-export const preview = (
-  <Select>
-    <SelectTrigger className="w-[220px]">
-      <SelectValue placeholder="Select region" />
-    </SelectTrigger>
-    <SelectContent>
-      <SelectItem value="us-east-1">us-east-1</SelectItem>
-      <SelectItem value="eu-west-1">eu-west-1</SelectItem>
-      <SelectItem value="ap-south-1">ap-south-1</SelectItem>
-    </SelectContent>
-  </Select>
-);
+export function Preview() {
+  return (
+    <Select>
+      <SelectTrigger className="w-[220px]">
+        <SelectValue placeholder="Select region" />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectItem value="us-east-1">us-east-1</SelectItem>
+        <SelectItem value="eu-west-1">eu-west-1</SelectItem>
+        <SelectItem value="ap-south-1">ap-south-1</SelectItem>
+      </SelectContent>
+    </Select>
+  );
+}

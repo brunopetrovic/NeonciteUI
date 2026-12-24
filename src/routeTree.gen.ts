@@ -10,11 +10,11 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as BlocksRouteImport } from './routes/blocks'
 import { Route as ChangelogRouteImport } from './routes/changelog'
 import { Route as DocsRouteImport } from './routes/docs'
 import { Route as ThemeBuilderRouteImport } from './routes/theme-builder'
 import { Route as ThemesRouteImport } from './routes/themes'
+import { Route as BlocksIndexRouteImport } from './routes/blocks.index'
 import { Route as BlocksSlugRouteImport } from './routes/blocks.$slug'
 import { Route as ComponentsIndexRouteImport } from './routes/components.index'
 import { Route as ComponentsSlugRouteImport } from './routes/components.$slug'
@@ -28,11 +28,6 @@ import { Route as DocsThemingRouteImport } from './routes/docs.theming'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BlocksRoute = BlocksRouteImport.update({
-  id: '/blocks',
-  path: '/blocks',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ChangelogRoute = ChangelogRouteImport.update({
@@ -55,10 +50,15 @@ const ThemesRoute = ThemesRouteImport.update({
   path: '/themes',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlocksIndexRoute = BlocksIndexRouteImport.update({
+  id: '/blocks/',
+  path: '/blocks/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlocksSlugRoute = BlocksSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => BlocksRoute,
+  id: '/blocks/$slug',
+  path: '/blocks/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ComponentsIndexRoute = ComponentsIndexRouteImport.update({
   id: '/components/',
@@ -103,7 +103,6 @@ const DocsThemingRoute = DocsThemingRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/blocks': typeof BlocksRouteWithChildren
   '/changelog': typeof ChangelogRoute
   '/docs': typeof DocsRouteWithChildren
   '/theme-builder': typeof ThemeBuilderRoute
@@ -115,12 +114,12 @@ export interface FileRoutesByFullPath {
   '/docs/installation': typeof DocsInstallationRoute
   '/docs/motion': typeof DocsMotionRoute
   '/docs/theming': typeof DocsThemingRoute
+  '/blocks/': typeof BlocksIndexRoute
   '/components/': typeof ComponentsIndexRoute
   '/docs/': typeof DocsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/blocks': typeof BlocksRouteWithChildren
   '/changelog': typeof ChangelogRoute
   '/theme-builder': typeof ThemeBuilderRoute
   '/themes': typeof ThemesRoute
@@ -131,13 +130,13 @@ export interface FileRoutesByTo {
   '/docs/installation': typeof DocsInstallationRoute
   '/docs/motion': typeof DocsMotionRoute
   '/docs/theming': typeof DocsThemingRoute
+  '/blocks': typeof BlocksIndexRoute
   '/components': typeof ComponentsIndexRoute
   '/docs': typeof DocsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/blocks': typeof BlocksRouteWithChildren
   '/changelog': typeof ChangelogRoute
   '/docs': typeof DocsRouteWithChildren
   '/theme-builder': typeof ThemeBuilderRoute
@@ -149,6 +148,7 @@ export interface FileRoutesById {
   '/docs/installation': typeof DocsInstallationRoute
   '/docs/motion': typeof DocsMotionRoute
   '/docs/theming': typeof DocsThemingRoute
+  '/blocks/': typeof BlocksIndexRoute
   '/components/': typeof ComponentsIndexRoute
   '/docs/': typeof DocsIndexRoute
 }
@@ -156,7 +156,6 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/blocks'
     | '/changelog'
     | '/docs'
     | '/theme-builder'
@@ -168,12 +167,12 @@ export interface FileRouteTypes {
     | '/docs/installation'
     | '/docs/motion'
     | '/docs/theming'
+    | '/blocks/'
     | '/components/'
     | '/docs/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/blocks'
     | '/changelog'
     | '/theme-builder'
     | '/themes'
@@ -184,12 +183,12 @@ export interface FileRouteTypes {
     | '/docs/installation'
     | '/docs/motion'
     | '/docs/theming'
+    | '/blocks'
     | '/components'
     | '/docs'
   id:
     | '__root__'
     | '/'
-    | '/blocks'
     | '/changelog'
     | '/docs'
     | '/theme-builder'
@@ -201,18 +200,20 @@ export interface FileRouteTypes {
     | '/docs/installation'
     | '/docs/motion'
     | '/docs/theming'
+    | '/blocks/'
     | '/components/'
     | '/docs/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  BlocksRoute: typeof BlocksRouteWithChildren
   ChangelogRoute: typeof ChangelogRoute
   DocsRoute: typeof DocsRouteWithChildren
   ThemeBuilderRoute: typeof ThemeBuilderRoute
   ThemesRoute: typeof ThemesRoute
+  BlocksSlugRoute: typeof BlocksSlugRoute
   ComponentsSlugRoute: typeof ComponentsSlugRoute
+  BlocksIndexRoute: typeof BlocksIndexRoute
   ComponentsIndexRoute: typeof ComponentsIndexRoute
 }
 
@@ -223,13 +224,6 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blocks': {
-      id: '/blocks'
-      path: '/blocks'
-      fullPath: '/blocks'
-      preLoaderRoute: typeof BlocksRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/changelog': {
@@ -260,12 +254,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ThemesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blocks/': {
+      id: '/blocks/'
+      path: '/blocks'
+      fullPath: '/blocks/'
+      preLoaderRoute: typeof BlocksIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blocks/$slug': {
       id: '/blocks/$slug'
-      path: '/$slug'
+      path: '/blocks/$slug'
       fullPath: '/blocks/$slug'
       preLoaderRoute: typeof BlocksSlugRouteImport
-      parentRoute: typeof BlocksRoute
+      parentRoute: typeof rootRouteImport
     }
     '/components/': {
       id: '/components/'
@@ -326,17 +327,6 @@ declare module '@tanstack/react-router' {
   }
 }
 
-interface BlocksRouteChildren {
-  BlocksSlugRoute: typeof BlocksSlugRoute
-}
-
-const BlocksRouteChildren: BlocksRouteChildren = {
-  BlocksSlugRoute: BlocksSlugRoute,
-}
-
-const BlocksRouteWithChildren =
-  BlocksRoute._addFileChildren(BlocksRouteChildren)
-
 interface DocsRouteChildren {
   DocsAccessibilityRoute: typeof DocsAccessibilityRoute
   DocsCliRoute: typeof DocsCliRoute
@@ -359,12 +349,13 @@ const DocsRouteWithChildren = DocsRoute._addFileChildren(DocsRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  BlocksRoute: BlocksRouteWithChildren,
   ChangelogRoute: ChangelogRoute,
   DocsRoute: DocsRouteWithChildren,
   ThemeBuilderRoute: ThemeBuilderRoute,
   ThemesRoute: ThemesRoute,
+  BlocksSlugRoute: BlocksSlugRoute,
   ComponentsSlugRoute: ComponentsSlugRoute,
+  BlocksIndexRoute: BlocksIndexRoute,
   ComponentsIndexRoute: ComponentsIndexRoute,
 }
 export const routeTree = rootRouteImport

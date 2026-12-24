@@ -134,7 +134,7 @@
   {
     "slug": "slider",
     "name": "Slider",
-    "description": "Hardware slider with track ticks and a metallic thumb.",
+    "description": "Single-value or range slider with a neon track and metallic thumbs.",
     "category": "form",
     "targetPath": "components/neoncite/slider.tsx",
     "dependencies": ["@radix-ui/react-slider"],
@@ -336,7 +336,7 @@
     "category": "data",
     "targetPath": "components/neoncite/data-table.tsx",
     "dependencies": ["@tanstack/react-table@^8", "lucide-react"],
-    "registryDeps": [],
+    "registryDeps": ["table"],
     "accent": "text-neon-blue",
     "icon": "Table2"
   },

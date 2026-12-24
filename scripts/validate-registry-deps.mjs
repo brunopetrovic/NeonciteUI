@@ -26,7 +26,11 @@ function packageName(specifier) {
 
 function importsFrom(source) {
   const imports = new Set();
-  const patterns = [/\bfrom\s+["']([^"']+)["']/g, /\bimport\s+["']([^"']+)["']/g];
+  const patterns = [
+    /\bimport\(\s*["\x27]([^"\x27]+)["\x27]/g,
+    /\bfrom\s+["']([^"']+)["']/g,
+    /\bimport\s+["']([^"']+)["']/g,
+  ];
   for (const pattern of patterns) {
     for (const match of source.matchAll(pattern)) imports.add(match[1]);
   }
@@ -61,8 +65,11 @@ for (const item of items) {
       continue;
     }
 
-    if (specifier.startsWith("@/") || specifier.startsWith("./") || specifier.startsWith("../"))
+    if (specifier === "@/lib/utils") continue;
+    if (specifier.startsWith("@/") || specifier.startsWith(".") || specifier.startsWith("/")) {
+      errors.push(`${item.slug}: imports non-installable module "${specifier}"`);
       continue;
+    }
 
     const pkg = packageName(specifier);
     if (!declaredPackages.has(pkg))

@@ -1,4 +1,52 @@
 @import "../packages/ui/tokens.css";
 
 @source "./**/*.{ts,tsx,html}";
-@source "../packages/ui/src/**/*.{ts,tsx}";
+
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2")
+    format("woff2");
+}
+:where(a, button, input, textarea, select, summary):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+:where(button:not(:disabled), summary) {
+  cursor: pointer;
+}
+:where(section[id]) {
+  scroll-margin-block-start: 5rem;
+}
+/* Move the grid on its own layer instead of repainting the hero every frame. */
+@keyframes home-grid-pan {
+  to {
+    transform: translate3d(64px, 64px, 0);
+  }
+}
+.home-grid {
+  inset: -64px 0 0 -64px;
+  animation-name: home-grid-pan;
+  background-image:
+    linear-gradient(to right, #ffffff0b 1px, transparent 1px),
+    linear-gradient(#ffffff0b 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(to right, transparent, black 62%, transparent);
+}
+.demo-panel {
+  background: linear-gradient(125deg, #151518, #0c0c0f 70%);
+  box-shadow: inset 0 1px 0 #ffffff0d;
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  min-width: 0;
+  padding: 1.35rem;
+}

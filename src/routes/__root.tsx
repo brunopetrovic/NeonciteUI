@@ -1,18 +1,15 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
   Link,
-  createRootRouteWithContext,
+  createRootRoute,
   useRouter,
-  useLocation,
   HeadContent,
   Scripts,
-  ScrollRestoration,
 } from "@tanstack/react-router";
-import React from "react";
+import type React from "react";
 
 import appCss from "../styles.css?url";
-import "../styles.css";
+
 import { Toaster } from "@/registry/ui/sonner";
 import { CommandPaletteProvider } from "@/components/site/CommandPalette";
 
@@ -59,7 +56,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-[10px] bg-[color:var(--neon-pink)] px-4 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+            className="inline-flex items-center justify-center rounded-[10px] bg-[color:var(--neon-pink)] px-4 py-2 text-sm font-semibold text-black transition-opacity hover:opacity-90"
           >
             Try again
           </button>
@@ -75,7 +72,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   );
 }
 
-export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -112,13 +109,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap",
-      },
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/neoncite.svg", type: "image/svg+xml" },
       { rel: "manifest", href: "/site.webmanifest" },
     ],
   }),
@@ -137,7 +128,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
       <body>
         <a
           href="#main-content"
-          className="sr-only fixed left-4 top-4 z-[100] rounded-[10px] bg-[color:var(--neon-pink)] px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider text-white focus:not-sr-only"
+          className="sr-only fixed left-4 top-4 z-[100] rounded-[10px] bg-[color:var(--neon-pink)] px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider text-black focus:not-sr-only"
         >
           Skip to content
         </a>
@@ -149,20 +140,12 @@ function RootShell({ children }: { children: React.ReactNode }) {
 }
 
 function RootComponent() {
-  const { queryClient } = Route.useRouteContext();
-  const location = useLocation();
-  React.useEffect(() => {
-    if (typeof window !== "undefined") window.scrollTo(0, 0);
-  }, [location.pathname]);
   return (
-    <QueryClientProvider client={queryClient}>
-      <CommandPaletteProvider>
-        <ScrollRestoration />
-        <div id="main-content">
-          <Outlet />
-        </div>
-        <Toaster />
-      </CommandPaletteProvider>
-    </QueryClientProvider>
+    <CommandPaletteProvider>
+      <div id="main-content">
+        <Outlet />
+      </div>
+      <Toaster />
+    </CommandPaletteProvider>
   );
 }

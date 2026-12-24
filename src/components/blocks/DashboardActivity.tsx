@@ -3,7 +3,22 @@ import { Button } from "@/registry/ui/button";
 import { Separator } from "@/registry/ui/separator";
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/registry/ui/chart";
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid } from "recharts";
-import { chartConfig, chartData } from "@/routes/-blocks.data";
+
+// Sample data for this installable block.
+const chartData = [
+  { name: "Mon", requests: 4000, latency: 240 },
+  { name: "Tue", requests: 3000, latency: 139 },
+  { name: "Wed", requests: 2000, latency: 980 },
+  { name: "Thu", requests: 2780, latency: 390 },
+  { name: "Fri", requests: 1890, latency: 480 },
+  { name: "Sat", requests: 2390, latency: 380 },
+  { name: "Sun", requests: 3490, latency: 430 },
+];
+
+const chartConfig = {
+  requests: { label: "Requests", color: "var(--neon-pink)" },
+  latency: { label: "Latency", color: "var(--neon-cyan)" },
+};
 
 export function DashboardActivity() {
   return (
@@ -15,7 +30,7 @@ export function DashboardActivity() {
             Requests and latency over the last 7 days
           </p>
         </div>
-        <Badge variant="pink">Live</Badge>
+        <Badge variant="pink">Demo</Badge>
       </header>
 
       <div className="grid lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[color:var(--hairline)]">
@@ -26,7 +41,7 @@ export function DashboardActivity() {
               Total Requests
             </span>
             <div className="text-[32px] font-mono font-bold neon-white tabular-nums tracking-tighter">
-              19,550
+              {chartData.reduce((total, row) => total + row.requests, 0).toLocaleString("en-US")}
             </div>
             <div className="flex items-center gap-1.5 text-[12px]">
               <span className="text-[var(--neon-green)]">↑ 12%</span>
@@ -39,7 +54,10 @@ export function DashboardActivity() {
               Avg Latency
             </span>
             <div className="text-[32px] font-mono font-bold neon-cyan tabular-nums tracking-tighter">
-              142ms
+              {Math.round(
+                chartData.reduce((total, row) => total + row.latency, 0) / chartData.length,
+              )}
+              ms
             </div>
             <div className="flex items-center gap-1.5 text-[12px]">
               <span className="text-[var(--neon-green)]">↓ 8ms</span>

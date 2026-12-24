@@ -4,11 +4,11 @@
 
 Neoncite/UI is an opinionated, dark-mode-only React component system built around OLED-black surfaces, hardware-inspired rim lighting, nine neon accents, Radix UI primitives, and Tailwind CSS v4. It is designed for developer tools, AI interfaces, observability products, dashboards, and other high-density applications.
 
-[Live site](https://neoncite-ui.thorus.workers.dev/) · [Components](https://neoncite-ui.thorus.workers.dev/components) · [Docs](https://neoncite-ui.thorus.workers.dev/docs/installation) · [Motion Lab source](src/routes/docs.motion.tsx) · [Registry](https://neoncite-ui.thorus.workers.dev/r/index.json)
+[Live site](https://neoncite-ui.thorus.workers.dev/) · [Components](https://neoncite-ui.thorus.workers.dev/components) · [Docs](https://neoncite-ui.thorus.workers.dev/docs/installation) · [Catalog audit](docs/catalog-audit.md) · [Motion Lab source](src/routes/docs.motion.tsx) · [Registry](https://neoncite-ui.thorus.workers.dev/r/index.json)
 
 ## Status
 
-Neoncite/UI v0.2.0 is the current public release. Source currently targets v0.3.0, which has not yet been published to npm or tagged as a GitHub release. The public registry contains 84 UI components, 18 blocks, and 5 installable dark themes. APIs and installation behavior remain under active development.
+Neoncite/UI v0.2.0 is the current public release. Source currently targets v0.3.0, which has not yet been published to npm or tagged as a GitHub release. Browse the [generated registry](public/r/index.json) for the current inventory of UI components, blocks, and themes. APIs and installation behavior remain under active development.
 
 > **Accessibility constraint:** Neoncite/UI is intentionally dark-mode only. It does not support light mode. Projects with accessibility requirements for light interfaces or high-contrast modes should evaluate whether this constraint is compatible with their needs. `prefers-contrast: more` is partially supported through increased glow intensity.
 >
@@ -38,7 +38,7 @@ The direct-consumption package and registry use peers to keep framework and heav
 - `react >=18.0.0`
 - `react-dom >=18.0.0`
 - `tailwindcss >=4.0.0`
-- `framer-motion >=10.0.0` — required only when using an `animated={true}` component path such as `Button` or `Badge`.
+- Button and Badge use CSS for optional press feedback and respect reduced motion without a JavaScript animation dependency.
 - `recharts >=2.0.0` — required only when installing chart components that actually import Recharts. Registry metadata installs it automatically for those items.
 
 Framer Motion and Recharts are optional peers of `@neoncite/ui`; plain Button/Input/core usage does not require either package at runtime.

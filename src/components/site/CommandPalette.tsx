@@ -1,19 +1,7 @@
 "use client";
+import { useHydrated } from "@tanstack/react-router";
 import * as React from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { useNavigate } from "@tanstack/react-router";
-import {
-  Command,
-  CommandEmpty,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-  CommandSeparator,
-  CommandShortcut,
-} from "@/registry/ui/command";
-import { REGISTRY } from "@/registry";
-import { BookOpen, Layers, Palette, Sparkles, Terminal, Home } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 type Ctx = { open: boolean; setOpen: (v: boolean) => void };
@@ -25,20 +13,9 @@ export function useCommandPalette() {
   return ctx;
 }
 
-const PAGES = [
-  { to: "/", label: "Home", icon: Home },
-  { to: "/components", label: "Components", icon: Layers },
-  { to: "/blocks", label: "Blocks", icon: Sparkles },
-  { to: "/themes", label: "Themes", icon: Palette },
-  { to: "/docs/installation", label: "Installation", icon: BookOpen },
-  { to: "/docs/cli", label: "CLI", icon: Terminal },
-  { to: "/docs/theming", label: "Theming", icon: Palette },
-  { to: "/docs/motion", label: "Motion Lab", icon: Sparkles },
-] as const;
-
+const PaletteResults = React.lazy(() => import("./PaletteResults"));
 export function CommandPaletteProvider({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = React.useState(false);
-  const navigate = useNavigate();
 
   React.useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -50,14 +27,6 @@ export function CommandPaletteProvider({ children }: { children: React.ReactNode
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
-
-  const go = React.useCallback(
-    (to: string, params?: Record<string, string>) => {
-      setOpen(false);
-      navigate({ to, params } as never);
-    },
-    [navigate],
-  );
 
   return (
     <PaletteCtx.Provider value={{ open, setOpen }}>
@@ -83,43 +52,15 @@ export function CommandPaletteProvider({ children }: { children: React.ReactNode
             <DialogPrimitive.Description className="sr-only">
               Search components, pages, and documentation.
             </DialogPrimitive.Description>
-            <Command className="border-0 bg-transparent">
-              <CommandInput placeholder="Search components, pages, docs…" />
-              <CommandList>
-                <CommandEmpty>No results.</CommandEmpty>
-                <CommandGroup heading="Pages">
-                  {PAGES.map((p) => (
-                    <CommandItem key={p.to} value={`page ${p.label}`} onSelect={() => go(p.to)}>
-                      <p.icon size={14} className="text-muted-foreground" />
-                      {p.label}
-                    </CommandItem>
-                  ))}
-                </CommandGroup>
-                <CommandSeparator />
-                <CommandGroup heading="Components">
-                  {REGISTRY.map((item) => (
-                    <CommandItem
-                      key={item.slug}
-                      value={`component ${item.name} ${item.description}`}
-                      onSelect={() => go("/components/$slug", { slug: item.slug })}
-                    >
-                      <item.icon size={14} className={item.accent} strokeWidth={2.5} />
-                      {item.name}
-                      <CommandShortcut>{item.category}</CommandShortcut>
-                    </CommandItem>
-                  ))}
-                </CommandGroup>
-              </CommandList>
-              <div className="flex items-center justify-between border-t border-[color:var(--hairline)] px-3 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-                <span>Neoncite/UI</span>
-                <span className="flex items-center gap-1">
-                  <kbd className="rounded border border-[color:var(--hairline)] bg-[color:var(--surface-3)] px-1.5 py-0.5">
-                    ↵
-                  </kbd>
-                  to open
-                </span>
-              </div>
-            </Command>
+            <React.Suspense
+              fallback={
+                <div role="status" className="p-5 text-sm text-muted-foreground">
+                  Loading search…
+                </div>
+              }
+            >
+              <PaletteResults setOpen={setOpen} />
+            </React.Suspense>
           </DialogPrimitive.Content>
         </DialogPrimitive.Portal>
       </DialogPrimitive.Root>
@@ -129,6 +70,7 @@ export function CommandPaletteProvider({ children }: { children: React.ReactNode
 
 export function CommandPaletteTrigger({ className }: { className?: string }) {
   const { setOpen } = useCommandPalette();
+  const hydrated = useHydrated();
   return (
     <button
       type="button"
@@ -137,6 +79,7 @@ export function CommandPaletteTrigger({ className }: { className?: string }) {
         "group inline-flex h-8 items-center gap-2 rounded-[10px] border border-[color:var(--hairline)] bg-[color:var(--surface-2)]/60 px-2.5 text-muted-foreground hover:text-foreground hover:border-white/10 transition-colors",
         className,
       )}
+      disabled={!hydrated}
       aria-label="Open command palette"
     >
       <svg

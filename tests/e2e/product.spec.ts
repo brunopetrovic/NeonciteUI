@@ -140,13 +140,15 @@ test("Theme Builder persists, shares, and remains accessible", async ({ page }, 
   await expect(page.getByRole("heading", { name: "Theme Builder" })).toBeVisible({
     timeout: 30_000,
   });
-  await page.getByRole("button", { name: /Ocean/ }).first().click();
+  const ocean = page.getByRole("button", { name: /Ocean/ });
+  await ocean.click();
+  await expect(ocean).toHaveAttribute("aria-pressed", "true");
   await page
     .getByRole("button", { name: /Persist active/ })
     .first()
     .click();
   await page.reload();
-  await expect(page.getByText(/Active:/).first()).toBeVisible({ timeout: 10_000 });
+  await expect(ocean).toHaveAttribute("aria-pressed", "true", { timeout: 30_000 });
   await expectNoSeriousA11yViolations(page);
   if (testInfo.project.name === "chromium-desktop") {
     await expect(page).toHaveScreenshot("theme-builder-desktop.png", { fullPage: true });

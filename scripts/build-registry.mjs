@@ -75,8 +75,9 @@ function blockDependencies(content, slug) {
       continue;
     }
     if (specifier === "react" || specifier.startsWith("react/")) continue;
+    if (specifier === "@/lib/utils") continue;
     if (specifier.startsWith("@/") || specifier.startsWith(".") || specifier.startsWith("/"))
-      continue;
+      throw new Error(`[registry] block ${slug} imports non-installable module ${specifier}`);
     dependencies.add(packageName(specifier));
   }
   return {

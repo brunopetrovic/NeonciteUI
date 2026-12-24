@@ -24,22 +24,24 @@ export function Demo() {
   )
 }`;
 
-export const preview = (
-  <div className="w-[320px]">
-    <Command>
-      <CommandInput placeholder="Type a command…" autoFocus={false} />
-      <CommandList>
-        <CommandEmpty>No results.</CommandEmpty>
-        <CommandGroup heading="Actions">
-          <CommandItem>
-            Deploy<CommandShortcut>⌘D</CommandShortcut>
-          </CommandItem>
-          <CommandItem>
-            Restart<CommandShortcut>⌘R</CommandShortcut>
-          </CommandItem>
-          <CommandItem>Drain node</CommandItem>
-        </CommandGroup>
-      </CommandList>
-    </Command>
-  </div>
-);
+export function Preview() {
+  return (
+    <div className="w-[320px]">
+      <Command>
+        <CommandInput placeholder="Type a command…" autoFocus={false} />
+        <CommandList>
+          <CommandEmpty>No results.</CommandEmpty>
+          <CommandGroup heading="Actions">
+            <CommandItem>
+              Deploy<CommandShortcut>⌘D</CommandShortcut>
+            </CommandItem>
+            <CommandItem>
+              Restart<CommandShortcut>⌘R</CommandShortcut>
+            </CommandItem>
+            <CommandItem>Drain node</CommandItem>
+          </CommandGroup>
+        </CommandList>
+      </Command>
+    </div>
+  );
+}

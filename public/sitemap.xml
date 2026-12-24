@@ -31,10 +31,7 @@
     <loc>https://neoncite-ui.thorus.workers.dev/docs/accessibility</loc>
   </url>
   <url>
-    <loc>https://neoncite-ui.thorus.workers.dev/docs/dark-mode</loc>
-  </url>
-  <url>
-    <loc>https://neoncite-ui.thorus.workers.dev/docs/roadmap</loc>
+    <loc>https://neoncite-ui.thorus.workers.dev/docs/motion</loc>
   </url>
   <url>
     <loc>https://neoncite-ui.thorus.workers.dev/components/button</loc>
@@ -287,6 +284,57 @@
   </url>
   <url>
     <loc>https://neoncite-ui.thorus.workers.dev/components/metric-grid</loc>
+  </url>
+  <url>
+    <loc>https://neoncite-ui.thorus.workers.dev/components/field</loc>
+  </url>
+  <url>
+    <loc>https://neoncite-ui.thorus.workers.dev/components/native-select</loc>
+  </url>
+  <url>
+    <loc>https://neoncite-ui.thorus.workers.dev/components/direction</loc>
+  </url>
+  <url>
+    <loc>https://neoncite-ui.thorus.workers.dev/components/empty</loc>
+  </url>
+  <url>
+    <loc>https://neoncite-ui.thorus.workers.dev/components/item</loc>
+  </url>
+  <url>
+    <loc>https://neoncite-ui.thorus.workers.dev/components/table</loc>
+  </url>
+  <url>
+    <loc>https://neoncite-ui.thorus.workers.dev/components/typography</loc>
+  </url>
+  <url>
+    <loc>https://neoncite-ui.thorus.workers.dev/components/code-block</loc>
+  </url>
+  <url>
+    <loc>https://neoncite-ui.thorus.workers.dev/components/attachment</loc>
+  </url>
+  <url>
+    <loc>https://neoncite-ui.thorus.workers.dev/components/bubble</loc>
+  </url>
+  <url>
+    <loc>https://neoncite-ui.thorus.workers.dev/components/marker</loc>
+  </url>
+  <url>
+    <loc>https://neoncite-ui.thorus.workers.dev/components/message</loc>
+  </url>
+  <url>
+    <loc>https://neoncite-ui.thorus.workers.dev/components/message-scroller</loc>
+  </url>
+  <url>
+    <loc>https://neoncite-ui.thorus.workers.dev/components/trace</loc>
+  </url>
+  <url>
+    <loc>https://neoncite-ui.thorus.workers.dev/components/questionnaire</loc>
+  </url>
+  <url>
+    <loc>https://neoncite-ui.thorus.workers.dev/components/sidebar</loc>
+  </url>
+  <url>
+    <loc>https://neoncite-ui.thorus.workers.dev/components/toast</loc>
   </url>
   <url>
     <loc>https://neoncite-ui.thorus.workers.dev/blocks/hero-console</loc>

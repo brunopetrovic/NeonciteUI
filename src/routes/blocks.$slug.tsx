@@ -1,9 +1,9 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { Check, ChevronLeft, Copy, ExternalLink, Monitor, Smartphone, Tablet } from "lucide-react";
+import { ChevronLeft, ExternalLink, Monitor, Smartphone, Tablet } from "lucide-react";
 import * as React from "react";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
-import { Button } from "@/registry/ui/button";
+import { CopyButton } from "@/registry/ui/copy-button";
 import { BLOCKS, getBlock, useBlockPreview } from "@/registry/block-loader";
 
 export const Route = createFileRoute("/blocks/$slug")({
@@ -41,17 +41,10 @@ function BlockDetailPage() {
   const { block } = Route.useLoaderData() as { block: ReturnType<typeof getBlock> & object };
   const Preview = useBlockPreview(block.slug);
   const [viewport, setViewport] = React.useState<Viewport>("desktop");
-  const [copied, setCopied] = React.useState(false);
   const command = `npx neoncite add ${block.slug}`;
   const currentIndex = BLOCKS.findIndex((item) => item.slug === block.slug);
   const previous = currentIndex > 0 ? BLOCKS[currentIndex - 1] : null;
   const next = currentIndex < BLOCKS.length - 1 ? BLOCKS[currentIndex + 1] : null;
-
-  const copy = async () => {
-    await navigator.clipboard.writeText(command);
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1500);
-  };
 
   return (
     <div className="min-h-screen flex flex-col bg-[color:var(--surface-0)]">
@@ -78,14 +71,7 @@ function BlockDetailPage() {
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <Button variant="outline" size="sm" onClick={copy}>
-              {copied ? (
-                <Check className="h-3.5 w-3.5 text-[color:var(--neon-green)]" />
-              ) : (
-                <Copy className="h-3.5 w-3.5" />
-              )}
-              {copied ? "Copied" : "Copy install"}
-            </Button>
+            <CopyButton value={command} idleLabel="Copy install" />
             <a
               href={`/r/${block.slug}.json`}
               target="_blank"

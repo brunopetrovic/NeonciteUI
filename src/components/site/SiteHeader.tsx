@@ -1,5 +1,5 @@
-import { Link } from "@tanstack/react-router";
-import { Github, Hexagon, Menu } from "lucide-react";
+import { Link, useHydrated } from "@tanstack/react-router";
+import { Github, Menu } from "lucide-react";
 import { CommandPaletteTrigger } from "@/components/site/CommandPalette";
 import {
   Sheet,
@@ -19,29 +19,26 @@ const nav = [
 ] as const;
 
 export function SiteHeader() {
+  const hydrated = useHydrated();
   return (
     <header className="sticky top-0 z-40 w-full border-b border-[color:var(--hairline)] bg-[color:var(--surface-0)]/80 backdrop-blur-xl">
-      <div className="mx-auto flex h-14 max-w-[1400px] items-center justify-between px-4 md:px-8">
+      <div className="mx-auto flex h-[68px] max-w-[1280px] items-center justify-between gap-6 px-6 sm:px-10">
         <Link to="/" className="group flex items-center gap-2.5">
-          <div className="relative flex h-8 w-8 items-center justify-center rounded-[10px] border border-[color:var(--neon-pink)]/40 bg-[color:var(--neon-pink)]/5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08),0_0_16px_rgba(255,42,157,0.25)] transition-all group-hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.12),0_0_24px_rgba(255,42,157,0.5)]">
-            <Hexagon size={16} className="neon-pink" strokeWidth={2.5} />
-          </div>
-          <div className="flex items-baseline gap-1.5">
-            <span className="font-mono text-[14px] font-bold tracking-tight neon-white">
-              neoncite
-            </span>
-            <span className="hidden font-mono text-[10px] uppercase tracking-widest text-muted-foreground sm:inline">
-              /ui
-            </span>
-          </div>
+          <img src="/neoncite.svg" alt="" width="31" height="27" />
+          <span className="text-xl font-semibold tracking-[-.05em] text-white">
+            Neoncite<span className="font-normal text-muted-foreground">/ui</span>
+          </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Primary navigation">
+        <nav
+          className="hidden items-center gap-1 lg:flex me-auto ms-6"
+          aria-label="Primary navigation"
+        >
           {nav.map((item) => (
             <Link
               key={item.to}
               to={item.to}
-              className="rounded-[10px] px-3 py-1.5 text-[13px] font-medium text-muted-foreground transition-colors hover:bg-white/5 hover:text-foreground"
+              className="rounded-[10px] px-3 py-1.5 text-sm font-medium text-zinc-400 transition-colors hover:bg-white/5 hover:text-foreground"
               activeProps={{
                 className:
                   "rounded-[10px] border border-[color:var(--hairline)] bg-white/[0.06] px-3 py-1.5 text-[13px] font-medium text-foreground",
@@ -63,18 +60,12 @@ export function SiteHeader() {
           >
             <Github size={15} strokeWidth={2} />
           </a>
-          <Link
-            to="/docs/installation"
-            className="hidden h-8 items-center gap-1.5 rounded-[10px] bg-[#d11a7d] px-3.5 font-mono text-[12px] font-semibold uppercase tracking-wider text-white shadow-[0_0_24px_rgba(255,42,157,0.4),inset_0_1px_1px_rgba(255,255,255,0.3)] transition-all hover:shadow-[0_0_32px_rgba(255,42,157,0.6)] sm:inline-flex"
-          >
-            Install
-          </Link>
-
           <Sheet>
             <SheetTrigger asChild>
               <button
                 type="button"
-                className="flex h-8 w-8 items-center justify-center rounded-[10px] border border-transparent text-muted-foreground transition-colors hover:border-[color:var(--hairline)] hover:bg-white/5 hover:text-foreground md:hidden"
+                className="flex h-8 w-8 items-center justify-center rounded-[10px] border border-transparent text-muted-foreground transition-colors hover:border-[color:var(--hairline)] hover:bg-white/5 hover:text-foreground lg:hidden"
+                disabled={!hydrated}
                 aria-label="Open navigation menu"
               >
                 <Menu size={18} strokeWidth={2} />
@@ -92,10 +83,10 @@ export function SiteHeader() {
               <div className="flex h-14 items-center border-b border-[color:var(--hairline)] px-4">
                 <SheetClose asChild>
                   <Link to="/" className="flex items-center gap-2">
-                    <div className="flex h-7 w-7 items-center justify-center rounded-[8px] border border-[color:var(--neon-pink)]/40 bg-[color:var(--neon-pink)]/5">
-                      <Hexagon size={14} className="neon-pink" strokeWidth={2.5} />
-                    </div>
-                    <span className="font-mono text-[13px] font-bold neon-white">neoncite/ui</span>
+                    <img src="/neoncite.svg" alt="" width="24" height="22" />
+                    <span className="text-lg font-semibold tracking-[-.05em] text-white">
+                      Neoncite<span className="font-normal text-muted-foreground">/ui</span>
+                    </span>
                   </Link>
                 </SheetClose>
               </div>
@@ -121,7 +112,7 @@ export function SiteHeader() {
                 <SheetClose asChild>
                   <Link
                     to="/docs/installation"
-                    className="flex h-9 items-center justify-center rounded-[10px] bg-[color:var(--neon-pink)] font-mono text-[12px] font-semibold uppercase tracking-wider text-white shadow-[0_0_24px_rgba(255,42,157,0.4),inset_0_1px_1px_rgba(255,255,255,0.3)]"
+                    className="flex h-9 items-center justify-center rounded-[10px] bg-[color:var(--neon-pink)] font-mono text-[12px] font-semibold uppercase tracking-wider text-black shadow-[0_0_24px_rgba(255,42,157,0.4),inset_0_1px_1px_rgba(255,255,255,0.3)]"
                   >
                     Install
                   </Link>

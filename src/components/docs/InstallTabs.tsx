@@ -18,6 +18,8 @@ export function InstallTabs({ slug, className }: { slug: string; className?: str
         {tabs.map((t) => (
           <button
             key={t.id}
+            type="button"
+            aria-pressed={t.id === active}
             onClick={() => setActive(t.id)}
             className={cn(
               "h-7 px-3 rounded-[7px] text-[11px] font-mono uppercase tracking-wider transition-colors",

@@ -96,20 +96,18 @@ export const MOTION_RECIPES: readonly MotionRecipe[] = [
     transition: none;
   }
 }`,
-    react: `import { AnimatePresence, motion } from "framer-motion";
+    react: `import { motion } from "framer-motion";
 
-<AnimatePresence mode="wait" initial={false}>
+<span aria-live="polite">
   <motion.span
     key={status}
-    initial={{ opacity: 0, y: 4 }}
+    initial={status === "idle" ? false : { opacity: 0.6, y: 4 }}
     animate={{ opacity: 1, y: 0 }}
-    exit={{ opacity: 0, y: -4 }}
     transition={{ type: "spring", stiffness: 280, damping: 22 }}
-    aria-live="polite"
   >
     {status === "loading" ? "Deploying…" : status === "success" ? "Deployed" : "Deploy build"}
   </motion.span>
-</AnimatePresence>`,
+</span>`,
     prompt:
       "Build a compact async action with idle, loading, success, and error states. Morph only the label/icon region, announce status politely, prevent duplicate submits, and use a 280/22 spring that becomes an instant opacity change for reduced-motion users.",
     reducedMotion:

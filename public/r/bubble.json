@@ -1,0 +1,18 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "bubble",
+  "type": "registry:ui",
+  "description": "Group incoming and outgoing replies with optional reactions.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "integrity": "sha256-+qL//fZqUTZ7ayCy0htkYTScjQFvqvT0rQ+giNaTl6c=",
+  "files": [
+    {
+      "path": "components/neoncite/bubble.tsx",
+      "content": "import type * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\nexport function Bubble({\n  align = \"start\",\n  variant = \"default\",\n  className,\n  ...props\n}: React.ComponentPropsWithoutRef<\"div\"> & {\n  align?: \"start\" | \"end\";\n  variant?: \"default\" | \"accent\" | \"quiet\";\n}) {\n  return (\n    <div\n      className={cn(\n        \"w-fit max-w-[90%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed [overflow-wrap:anywhere]\",\n        align === \"end\" ? \"ms-auto rounded-ee-sm\" : \"rounded-es-sm\",\n        variant === \"accent\"\n          ? \"border border-primary/30 bg-primary/10\"\n          : variant === \"default\"\n            ? \"border border-hairline bg-surface-2\"\n            : \"bg-surface-1\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function BubbleContent({ className, ...props }: React.ComponentPropsWithoutRef<\"div\">) {\n  return <div className={cn(\"space-y-2\", className)} {...props} />;\n}\n\nexport function BubbleGroup({ className, ...props }: React.ComponentPropsWithoutRef<\"div\">) {\n  return <div className={cn(\"grid gap-1\", className)} {...props} />;\n}\n\nexport function BubbleReactions({ className, ...props }: React.ComponentPropsWithoutRef<\"div\">) {\n  return <div className={cn(\"flex flex-wrap gap-1 text-xs\", className)} {...props} />;\n}\n",
+      "integrity": "sha256-+qL//fZqUTZ7ayCy0htkYTScjQFvqvT0rQ+giNaTl6c=",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ]
+}

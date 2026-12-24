@@ -27,8 +27,7 @@ const staticRoutes = [
   "/docs/cli",
   "/docs/theming",
   "/docs/accessibility",
-  "/docs/dark-mode",
-  "/docs/roadmap",
+  "/docs/motion",
 ];
 
 const componentRoutes = items.map((item) => `/components/${item.slug}`);

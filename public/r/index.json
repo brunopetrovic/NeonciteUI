@@ -11,7 +11,7 @@
         "class-variance-authority"
       ],
       "registryDependencies": [],
-      "integrity": "sha256-B9GPlQkeKSS7teapxmTswjsGsg4hYtiE3QPzEgrAMOM="
+      "integrity": "sha256-hbFeG2W9bJhF1CNdAAeOnFS9TV/yrzUeVdoNNtSapRU="
     },
     {
       "name": "input",
@@ -45,7 +45,7 @@
         "class-variance-authority"
       ],
       "registryDependencies": [],
-      "integrity": "sha256-EJ5tPJgBGmX85bY28ieFz75KGNYsXfPTMGYHvDSynH4="
+      "integrity": "sha256-0Sf+PXfSvzTUMsUgc2pl4FMX5gC8YObGstWQQN08/SU="
     },
     {
       "name": "separator",
@@ -124,12 +124,12 @@
     {
       "name": "slider",
       "type": "registry:ui",
-      "description": "Hardware slider with track ticks and a metallic thumb.",
+      "description": "Single-value or range slider with a neon track and metallic thumbs.",
       "dependencies": [
         "@radix-ui/react-slider"
       ],
       "registryDependencies": [],
-      "integrity": "sha256-5sZ42jrCbNS+Gy4tjbBeT0bOYmSY928OczKriISXl0k="
+      "integrity": "sha256-QhLi+01Pqsoab9DvmE3wDsRCY18WBezV6dsOpHDd9TA="
     },
     {
       "name": "progress",
@@ -240,7 +240,7 @@
         "@radix-ui/react-switch"
       ],
       "registryDependencies": [],
-      "integrity": "sha256-mcdgjdfrT5bnW/ZlT/PwxImdXX1DWxWFSFpFQSfI7Bo="
+      "integrity": "sha256-Kwkc3+BefQzTVNxol8B+Bg4l7w0PbbVV6Ao+E+W4KCI="
     },
     {
       "name": "accordion",
@@ -302,7 +302,7 @@
         "recharts"
       ],
       "registryDependencies": [],
-      "integrity": "sha256-DmNPX9JqCvLxDh9RmjSmXvZGEC2wiSgtiRmcJqZCNws="
+      "integrity": "sha256-FFXLn1dqcVJe+o5BpBs9FNfRVJGyoRqKhWJufjYwgew="
     },
     {
       "name": "data-table",
@@ -312,8 +312,10 @@
         "@tanstack/react-table@^8",
         "lucide-react"
       ],
-      "registryDependencies": [],
-      "integrity": "sha256-e2NSsLwOhNWtQWhmdoDQdH2vxezymDwE0SERWRKG91M="
+      "registryDependencies": [
+        "table"
+      ],
+      "integrity": "sha256-lFBgee/7TPgUdzC4juY/vGxsxMpGXZcmPOmrrZWIpNI="
     },
     {
       "name": "calendar",
@@ -549,15 +551,17 @@
       "description": "Machined keyboard-key hint for shortcuts and command surfaces.",
       "dependencies": [],
       "registryDependencies": [],
-      "integrity": "sha256-2Ya5fnNDkZQBN4Sj8smQ21tHWKeP/QMi4TlPFqLrPtk="
+      "integrity": "sha256-MzCMUOzY25iy6W2DMhP2AVTaOEYw/NuMuMcb6tjwG9g="
     },
     {
       "name": "code",
       "type": "registry:ui",
       "description": "Inline and block code typography helpers.",
       "dependencies": [],
-      "registryDependencies": [],
-      "integrity": "sha256-VLOSbi+5j9IUUN6VT1ObmTTgk6doKBTrOguTnF+Q4TI="
+      "registryDependencies": [
+        "code-block"
+      ],
+      "integrity": "sha256-FTEHHFvkUXPnoDj5wDfwK/spYYFTzTlRSJySsp3TqpE="
     },
     {
       "name": "copy-button",
@@ -569,7 +573,7 @@
       "registryDependencies": [
         "button"
       ],
-      "integrity": "sha256-+De/Z2h3/gfaZVHc2ReQmiND9GmsgOVxUDOb22WLhJk="
+      "integrity": "sha256-JHGltGXgz2KU8qwSHBplrJnzCjM6jBp85b9na2B1S4s="
     },
     {
       "name": "icon-button",
@@ -597,7 +601,7 @@
       "description": "Composed input shell with leading and trailing addons.",
       "dependencies": [],
       "registryDependencies": [],
-      "integrity": "sha256-Mn1TNzN2XntxtiE/oc8mcvxDlCZb0y7XXW0oBDYilH8="
+      "integrity": "sha256-grh9dgDO6fwm7Rte2cNq0+0oxK/Garz/YWJ32EzmvKI="
     },
     {
       "name": "button-group",
@@ -605,7 +609,7 @@
       "description": "Visually joins adjacent buttons into one control cluster.",
       "dependencies": [],
       "registryDependencies": [],
-      "integrity": "sha256-l6woBbU6PYGgH2glkGm6HabNYn3zigF9osDDGlc/kgM="
+      "integrity": "sha256-p+3rmLZ698BxWp3mZpcqiLwyXgktqQs/Hvv14/2e9dc="
     },
     {
       "name": "search-input",
@@ -853,6 +857,162 @@
       "integrity": "sha256-xJ65UQG1AgwU1nqUzdDAoQAeNlE+qU0VMf/zYZHAWqk="
     },
     {
+      "name": "field",
+      "type": "registry:ui",
+      "description": "Group a control with a label, help text and validation errors.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-Ru5K7d/W2myQiGyZoGMk2NYcxYGq9g6df5r4VLRmjWU="
+    },
+    {
+      "name": "native-select",
+      "type": "registry:ui",
+      "description": "A native picker with platform keyboard search and mobile menus.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "integrity": "sha256-+HB/zmVZY3m9yZH11tdFZidkQvlLDBdW/orvA7ZfROU="
+    },
+    {
+      "name": "direction",
+      "type": "registry:ui",
+      "description": "Synchronize text flow and Radix controls across writing directions.",
+      "dependencies": [
+        "@radix-ui/react-direction"
+      ],
+      "registryDependencies": [],
+      "integrity": "sha256-Uxg7RyByKQc0wEdWyjOxO0RIZYJrPOgFoel2y3etbRI="
+    },
+    {
+      "name": "empty",
+      "type": "registry:ui",
+      "description": "Compose a quiet empty state with guidance and a next step.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-hnYigmVtzHHL/CSlK1bRxgSNGpmABWnwuVqXDnIs6is="
+    },
+    {
+      "name": "item",
+      "type": "registry:ui",
+      "description": "A compact row for media, metadata and actions.",
+      "dependencies": [
+        "@radix-ui/react-slot"
+      ],
+      "registryDependencies": [],
+      "integrity": "sha256-oQq/bXfZcqH1UUMhRkC/W8O3cQ/EW10ow6CB4flQ/xs="
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "description": "Responsive semantic tables with captions, headers and totals.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-/PKm1fMQtisqY8R6Qd3d1oqvYu2iiZrO4hs/uqEREDE="
+    },
+    {
+      "name": "typography",
+      "type": "registry:ui",
+      "description": "A semantic type scale for headings, prose, lists and code.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-760GnXwOV87NC6yLVxevTPD9zmJOJZhJmjtM7MV5B8M="
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "description": "Copyable snippets with line numbers, highlights and wrapping.",
+      "dependencies": [],
+      "registryDependencies": [
+        "copy-button"
+      ],
+      "integrity": "sha256-nyLsPL3nwRm6BaI9Ut4lb2K3xTHlXF3d3B59RaZuShU="
+    },
+    {
+      "name": "attachment",
+      "type": "registry:ui",
+      "description": "File metadata, upload progress, failure and removal in one row.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "integrity": "sha256-fKRYiJ9lsVEcPdCuDgzBIjs69C5BJVlyAwDCH+I5PYY="
+    },
+    {
+      "name": "bubble",
+      "type": "registry:ui",
+      "description": "Group incoming and outgoing replies with optional reactions.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-+qL//fZqUTZ7ayCy0htkYTScjQFvqvT0rQ+giNaTl6c="
+    },
+    {
+      "name": "marker",
+      "type": "registry:ui",
+      "description": "Mark a timeline boundary, unread messages or a live update.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-sqSiUDzTCD+rhDFl1Wdshe+rX3DPxC4mpOINJrMoNxQ="
+    },
+    {
+      "name": "message",
+      "type": "registry:ui",
+      "description": "An accessible conversation turn with author, content and actions.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-s4gELaLNPlJMTdwcW+kwcx6CgGhEi1m00WWrIh72NdE="
+    },
+    {
+      "name": "message-scroller",
+      "type": "registry:ui",
+      "description": "Follow streaming replies and preserve your place in history.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "integrity": "sha256-14L0sWjnn6JNzOrOos7gyO4mueLmt8WgsEuvFs91aqo="
+    },
+    {
+      "name": "trace",
+      "type": "registry:ui",
+      "description": "Expandable event details with a visible execution state.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-b9ujzPyldqbP2Y6nVC3EYuxg9g+ECjMU7Atb30hZ+OY="
+    },
+    {
+      "name": "questionnaire",
+      "type": "registry:ui",
+      "description": "Multi-step forms with choice groups, free text and optional steps.",
+      "dependencies": [],
+      "registryDependencies": [
+        "button"
+      ],
+      "integrity": "sha256-zW/sDLfcc27B11zu3IgZkHLgCe8Po00qNoMMV5sq2Zk="
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "description": "A collapsible workspace rail that becomes a mobile sheet.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "sheet"
+      ],
+      "integrity": "sha256-19iiYQvMLMbMdtNvUyFNemchK0MZBZYLrUFuUr7Zmwc="
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "description": "Trigger temporary notifications, errors and undo actions via Sonner.",
+      "dependencies": [],
+      "registryDependencies": [
+        "sonner"
+      ],
+      "integrity": "sha256-Fsq/nV3lqWmFpy+tM36s5guHCUyjViywV53cYdTtIoU="
+    },
+    {
       "name": "hero-console",
       "type": "registry:block",
       "dependencies": [],
@@ -974,7 +1134,7 @@
         "chart",
         "separator"
       ],
-      "integrity": "sha256-92bmzW74CRd59tzzsjMUGAgK0LzJxVs+6X82TkNsCZU="
+      "integrity": "sha256-ST6H/H/LbhH8f922gaHykgbtBkNiprVUZgma+AaTxfA="
     },
     {
       "name": "dashboard-shell",

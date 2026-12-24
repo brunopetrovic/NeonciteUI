@@ -12,12 +12,14 @@ export function Demo() {
       <AlertDescription>Node-02 at 91% utilization.</AlertDescription>
     </Alert>\n  )\n}`;
 
-export const preview = (
-  <div className="w-[340px]">
-    <Alert variant="warning">
-      <AlertTriangle className="h-4 w-4" />
-      <AlertTitle>Disk pressure</AlertTitle>
-      <AlertDescription>Node-02 at 91% utilization.</AlertDescription>
-    </Alert>
-  </div>
-);
+export function Preview() {
+  return (
+    <div className="w-[340px]">
+      <Alert variant="warning">
+        <AlertTriangle className="h-4 w-4" />
+        <AlertTitle>Disk pressure</AlertTitle>
+        <AlertDescription>Node-02 at 91% utilization.</AlertDescription>
+      </Alert>
+    </div>
+  );
+}

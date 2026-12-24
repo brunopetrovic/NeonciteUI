@@ -215,7 +215,7 @@
     "category": "primitives",
     "targetPath": "components/neoncite/code.tsx",
     "dependencies": [],
-    "registryDeps": [],
+    "registryDeps": ["code-block"],
     "accent": "text-neon-cyan",
     "icon": "Type"
   },
@@ -559,5 +559,192 @@
     "registryDeps": [],
     "accent": "text-neon-blue",
     "icon": "LayoutPanelTop"
+  },
+  {
+    "slug": "field",
+    "name": "Field",
+    "description": "Group a control with a label, help text and validation errors.",
+    "category": "form",
+    "targetPath": "components/neoncite/field.tsx",
+    "dependencies": [],
+    "registryDeps": [],
+    "accent": "text-neon-cyan",
+    "icon": "TextCursorInput"
+  },
+  {
+    "slug": "native-select",
+    "name": "Native Select",
+    "description": "A native picker with platform keyboard search and mobile menus.",
+    "category": "form",
+    "targetPath": "components/neoncite/native-select.tsx",
+    "dependencies": ["lucide-react"],
+    "registryDeps": [],
+    "accent": "text-neon-cyan",
+    "icon": "ChevronDown"
+  },
+  {
+    "slug": "direction",
+    "name": "Direction",
+    "description": "Synchronize text flow and Radix controls across writing directions.",
+    "category": "primitives",
+    "targetPath": "components/neoncite/direction.tsx",
+    "dependencies": ["@radix-ui/react-direction"],
+    "registryDeps": [],
+    "accent": "text-neon-pink",
+    "icon": "ChevronsUpDown"
+  },
+  {
+    "slug": "empty",
+    "name": "Empty",
+    "description": "Compose a quiet empty state with guidance and a next step.",
+    "category": "feedback",
+    "targetPath": "components/neoncite/empty.tsx",
+    "dependencies": [],
+    "registryDeps": [],
+    "accent": "text-neon-yellow",
+    "icon": "LayoutPanelTop"
+  },
+  {
+    "slug": "item",
+    "name": "Item",
+    "description": "A compact row for media, metadata and actions.",
+    "category": "primitives",
+    "targetPath": "components/neoncite/item.tsx",
+    "dependencies": ["@radix-ui/react-slot"],
+    "registryDeps": [],
+    "accent": "text-neon-pink",
+    "icon": "LayoutPanelTop"
+  },
+  {
+    "slug": "table",
+    "name": "Table",
+    "description": "Responsive semantic tables with captions, headers and totals.",
+    "category": "data",
+    "targetPath": "components/neoncite/table.tsx",
+    "dependencies": [],
+    "registryDeps": [],
+    "accent": "text-neon-blue",
+    "icon": "Table2"
+  },
+  {
+    "slug": "typography",
+    "name": "Typography",
+    "description": "A semantic type scale for headings, prose, lists and code.",
+    "category": "primitives",
+    "targetPath": "components/neoncite/typography.tsx",
+    "dependencies": [],
+    "registryDeps": [],
+    "accent": "text-neon-pink",
+    "icon": "Type"
+  },
+  {
+    "slug": "code-block",
+    "name": "Code Block",
+    "description": "Copyable snippets with line numbers, highlights and wrapping.",
+    "category": "data",
+    "targetPath": "components/neoncite/code-block.tsx",
+    "dependencies": [],
+    "registryDeps": ["copy-button"],
+    "accent": "text-neon-blue",
+    "icon": "FileInput"
+  },
+  {
+    "slug": "attachment",
+    "name": "Attachment",
+    "description": "File metadata, upload progress, failure and removal in one row.",
+    "category": "data",
+    "targetPath": "components/neoncite/attachment.tsx",
+    "dependencies": ["lucide-react"],
+    "registryDeps": [],
+    "accent": "text-neon-blue",
+    "icon": "FileInput"
+  },
+  {
+    "slug": "bubble",
+    "name": "Bubble",
+    "description": "Group incoming and outgoing replies with optional reactions.",
+    "category": "primitives",
+    "targetPath": "components/neoncite/bubble.tsx",
+    "dependencies": [],
+    "registryDeps": [],
+    "accent": "text-neon-pink",
+    "icon": "MessageSquare"
+  },
+  {
+    "slug": "marker",
+    "name": "Marker",
+    "description": "Mark a timeline boundary, unread messages or a live update.",
+    "category": "feedback",
+    "targetPath": "components/neoncite/marker.tsx",
+    "dependencies": [],
+    "registryDeps": [],
+    "accent": "text-neon-yellow",
+    "icon": "Minus"
+  },
+  {
+    "slug": "message",
+    "name": "Message",
+    "description": "An accessible conversation turn with author, content and actions.",
+    "category": "primitives",
+    "targetPath": "components/neoncite/message.tsx",
+    "dependencies": [],
+    "registryDeps": [],
+    "accent": "text-neon-pink",
+    "icon": "MessageSquare"
+  },
+  {
+    "slug": "message-scroller",
+    "name": "Message Scroller",
+    "description": "Follow streaming replies and preserve your place in history.",
+    "category": "data",
+    "targetPath": "components/neoncite/message-scroller.tsx",
+    "dependencies": ["lucide-react"],
+    "registryDeps": [],
+    "accent": "text-neon-blue",
+    "icon": "MessageSquare"
+  },
+  {
+    "slug": "trace",
+    "name": "Trace",
+    "description": "Expandable event details with a visible execution state.",
+    "category": "data",
+    "targetPath": "components/neoncite/trace.tsx",
+    "dependencies": [],
+    "registryDeps": [],
+    "accent": "text-neon-blue",
+    "icon": "Activity"
+  },
+  {
+    "slug": "questionnaire",
+    "name": "Questionnaire",
+    "description": "Multi-step forms with choice groups, free text and optional steps.",
+    "category": "form",
+    "targetPath": "components/neoncite/questionnaire.tsx",
+    "dependencies": [],
+    "registryDeps": ["button"],
+    "accent": "text-neon-cyan",
+    "icon": "CheckSquare"
+  },
+  {
+    "slug": "sidebar",
+    "name": "Sidebar",
+    "description": "A collapsible workspace rail that becomes a mobile sheet.",
+    "category": "overlay",
+    "targetPath": "components/neoncite/sidebar.tsx",
+    "dependencies": ["lucide-react"],
+    "registryDeps": ["sheet"],
+    "accent": "text-neon-green",
+    "icon": "PanelRight"
+  },
+  {
+    "slug": "toast",
+    "name": "Toast",
+    "description": "Trigger temporary notifications, errors and undo actions via Sonner.",
+    "category": "feedback",
+    "targetPath": "components/neoncite/toast.tsx",
+    "dependencies": [],
+    "registryDeps": ["sonner"],
+    "accent": "text-neon-yellow",
+    "icon": "Bell"
   }
 ]

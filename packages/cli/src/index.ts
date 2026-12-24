@@ -139,8 +139,11 @@ async function fetchItem(registry: string, name: string): Promise<TRegistryItem>
 async function resolveAll(registry: string, names: string[]) {
   const items = new Map<string, TRegistryItem>();
 
+  // Reserve a name before fetching. Sibling items can share dependencies.
+  const visited = new Set<string>();
   async function visit(name: string) {
-    if (items.has(name)) return;
+    if (visited.has(name)) return;
+    visited.add(name);
     const item = await fetchItem(registry, name);
     items.set(name, item);
     if (item.registryDependencies?.length) {

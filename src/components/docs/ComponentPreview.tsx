@@ -24,6 +24,8 @@ export function ComponentPreview({ preview, code, filename, className }: Compone
           {(["preview", "code"] as const).map((t) => (
             <button
               key={t}
+              aria-pressed={tab === t}
+              type="button"
               onClick={() => setTab(t)}
               className={cn(
                 "h-7 px-3 rounded-[8px] text-[12px] font-mono uppercase tracking-wider transition-colors",
@@ -40,10 +42,10 @@ export function ComponentPreview({ preview, code, filename, className }: Compone
       {tab === "preview" ? (
         <div
           data-preview-container
-          className="relative min-h-[260px] flex items-center justify-center p-10 bg-grid"
+          className="relative min-h-[260px] flex items-center justify-center p-4 sm:p-10 bg-grid overflow-auto"
         >
           <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[color:var(--surface-1)]/40 pointer-events-none" />
-          <div className="relative z-10">{preview}</div>
+          <div className="relative z-10 max-w-full">{preview}</div>
         </div>
       ) : (
         <CodeBlock

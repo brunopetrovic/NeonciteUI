@@ -1,0 +1,18 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "marker",
+  "type": "registry:ui",
+  "description": "Mark a timeline boundary, unread messages or a live update.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "integrity": "sha256-sqSiUDzTCD+rhDFl1Wdshe+rX3DPxC4mpOINJrMoNxQ=",
+  "files": [
+    {
+      "path": "components/neoncite/marker.tsx",
+      "content": "import type * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\nexport function Marker({\n  variant = \"separator\",\n  className,\n  ...props\n}: React.ComponentPropsWithoutRef<\"div\"> & { variant?: \"status\" | \"separator\" | \"bordered\" }) {\n  return (\n    <div\n      role={variant === \"status\" ? \"status\" : undefined}\n      className={cn(\n        \"flex items-center justify-center gap-2 font-mono text-xs text-muted-foreground\",\n        variant === \"separator\" &&\n          \"before:h-px before:flex-1 before:bg-hairline after:h-px after:flex-1 after:bg-hairline\",\n        variant === \"bordered\" && \"rounded-lg border border-hairline p-2\",\n        variant === \"status\" && \"text-neon-cyan\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function MarkerContent({ className, ...props }: React.ComponentPropsWithoutRef<\"span\">) {\n  return <span className={cn(\"text-xs\", className)} {...props} />;\n}\n\nexport function MarkerIcon({ className, ...props }: React.ComponentPropsWithoutRef<\"span\">) {\n  return <span className={cn(\"inline-flex size-4 items-center\", className)} {...props} />;\n}\n",
+      "integrity": "sha256-sqSiUDzTCD+rhDFl1Wdshe+rX3DPxC4mpOINJrMoNxQ=",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ]
+}

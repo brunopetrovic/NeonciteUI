@@ -1,51 +1,29 @@
 import * as React from "react";
-import extraItems from "./items-extra.json";
-import type { Showcase } from "./showcases";
 
-const showcaseModules = import.meta.glob("./showcases/*.tsx");
-const phase2Slugs = new Set(extraItems.map((item) => item.slug));
-
-type ShowcaseModule = {
+type Showcase = {
   usage: string;
-  preview: React.ReactNode;
-  variations?: { name: string; preview: React.ReactNode; usage: string }[];
-};
-
-function normalize(showcase: ShowcaseModule, slug: string): Showcase {
-  return {
-    usage: showcase.usage,
-    preview: showcase.preview,
-    variations: showcase.variations,
-    source: `// canonical source at src/registry/ui/${slug}.tsx`,
+  Preview: React.ComponentType & {
+    variations?: { name: string; preview: React.ReactNode; usage: string }[];
   };
-}
-
-async function loadShowcase(slug: string): Promise<Showcase | null> {
-  if (phase2Slugs.has(slug)) {
-    const module = await import("./showcases/phase2");
-    const showcase = module.PHASE2_SHOWCASES[slug];
-    return showcase ? normalize(showcase, slug) : null;
-  }
-
-  const loader = showcaseModules[`./showcases/${slug}.tsx`];
-  if (!loader) return null;
-  const module = (await loader()) as ShowcaseModule;
-  return normalize(module, slug);
-}
-
+};
+const modules = import.meta.glob<Showcase>("./showcases/*.tsx");
 export function useComponentShowcase(slug: string) {
-  const [showcase, setShowcase] = React.useState<Showcase | null>(null);
-
+  const [result, setResult] = React.useState<{ slug: string; showcase?: Showcase }>();
   React.useEffect(() => {
+    const load = modules[`./showcases/${slug}.tsx`];
+    if (!load) return;
     let active = true;
-    setShowcase(null);
-    loadShowcase(slug).then((value) => {
-      if (active) setShowcase(value);
-    });
+    load().then(
+      (showcase) => {
+        if (active) setResult({ slug, showcase });
+      },
+      () => {
+        if (active) setResult({ slug });
+      },
+    );
     return () => {
       active = false;
     };
   }, [slug]);
-
-  return showcase;
+  return result?.slug === slug ? result.showcase : null;
 }
