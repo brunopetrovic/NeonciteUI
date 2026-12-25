@@ -111,10 +111,9 @@ export function Stage({
       frame = requestAnimationFrame(tick);
     }
     frame = requestAnimationFrame(tick);
-    return () => {
-      cancelAnimationFrame(frame);
-      clips.forEach((clip) => clip.pause());
-    };
+    // The next effect pauses only the clips still attached to the stage.
+    // Pausing a CSS animation canceled by a media query restarts it at frame 0.
+    return () => cancelAnimationFrame(frame);
   }, [track, request, visible, reduced, duration, rate, loop, seek]);
   return (
     <section
