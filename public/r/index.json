@@ -678,7 +678,7 @@
       "description": "Chronological event timeline with optional icons and timestamps.",
       "dependencies": [],
       "registryDependencies": [],
-      "integrity": "sha256-d0TukEJUnCPm3ok3UyQkjKn0/IO1MUomvFNLSX8sKQo="
+      "integrity": "sha256-h80bPiPhsWjhcN+xYYP+bUlbBsVVeyGc+lEsDcCDipw="
     },
     {
       "name": "data-list",

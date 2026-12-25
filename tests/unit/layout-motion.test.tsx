@@ -123,6 +123,8 @@ describe("layout motion", () => {
     fireEvent.resize(window);
     fireEvent.scroll(host, { target: { scrollTop: 200 } });
     await waitFor(() => expect(fill.style.transform).toBe("scaleY(0.5)"));
+    fireEvent.scroll(host, { target: { scrollTop: 399.55 } });
+    await waitFor(() => expect(fill.style.transform).toBe("scaleY(1)"));
     reduce();
     expect(fill.style.transform).toBe("scaleY(0)");
     expect(screen.getByText("Finished")).toBeVisible();

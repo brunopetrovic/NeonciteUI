@@ -168,7 +168,7 @@ function ThemesPage() {
                 disabled={!hydrated}
                 aria-pressed={theme.activePreset === preset.name}
                 onClick={() => theme.applyPreset(preset)}
-                className={`group relative rounded-[14px] border p-4 text-left transition-all ${
+                className={`group relative rounded-[14px] border p-4 text-left motion-safe:transition-colors motion-safe:active:scale-[.99] ${
                   theme.activePreset === preset.name
                     ? "border-white/20 bg-white/[0.06] shadow-[0_0_20px_rgba(255,255,255,.05)]"
                     : "border-[color:var(--hairline)] bg-[color:var(--surface-1)] hover:border-white/10"
@@ -212,12 +212,14 @@ function ThemesPage() {
                         <button
                           key={color.name}
                           type="button"
+                          disabled={!hydrated}
+                          aria-pressed={field.value === color.value}
                           aria-label={`${field.label}: ${color.name}`}
                           onClick={() => {
                             field.set(color.value);
                             theme.setActivePreset("Custom");
                           }}
-                          className={`h-8 w-8 rounded-full border-2 transition-transform ${field.value === color.value ? "scale-110 border-white" : "border-transparent hover:scale-105"}`}
+                          className={`h-8 w-8 rounded-full border-2 motion-safe:transition-transform motion-safe:duration-(--motion-fast) motion-safe:active:scale-95 ${field.value === color.value ? "motion-safe:scale-110 border-white" : "border-transparent motion-safe:hover:scale-105"}`}
                           style={{
                             backgroundColor: color.value,
                             boxShadow:

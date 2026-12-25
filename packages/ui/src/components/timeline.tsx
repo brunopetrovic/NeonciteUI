@@ -43,14 +43,24 @@ export function Timeline({ items, progressive = false, className, ...props }: Ti
 
     function update() {
       frame = 0;
-      const bounds = root!.getBoundingClientRect();
-      // Nested readers trace the available scroll range. On a full page the
-      // reading point stays just below the middle of the viewport.
-      const distance = host
-        ? (host.getBoundingClientRect().top + host.clientTop - bounds.top) /
-          Math.max(1, bounds.height - host.clientHeight)
-        : (window.innerHeight * 0.55 - track.getBoundingClientRect().top) /
-          Math.max(1, track.offsetHeight);
+      let distance: number;
+      if (host) {
+        // scrollHeight and clientHeight are rounded, while scrollTop and the
+        // painted bounds can be fractional at mobile pixel ratios or CSS zoom.
+        const end = host.scrollHeight - host.clientHeight;
+        if (host.scrollTop > 0 && end - host.scrollTop <= 1) {
+          distance = 1;
+        } else {
+          const viewport = host.getBoundingClientRect();
+          const scale = host.offsetHeight ? viewport.height / host.offsetHeight : 1;
+          const bounds = root!.getBoundingClientRect();
+          const offset = viewport.top + host.clientTop * scale - bounds.top;
+          distance = offset / Math.max(1, bounds.height - host.clientHeight * scale);
+        }
+      } else {
+        const bounds = track.getBoundingClientRect();
+        distance = (window.innerHeight * 0.55 - bounds.top) / Math.max(1, bounds.height);
+      }
       line!.style.transform = "scaleY(" + Math.max(0, Math.min(1, distance)) + ")";
     }
 
