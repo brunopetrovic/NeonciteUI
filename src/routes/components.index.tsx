@@ -57,6 +57,7 @@ const Tile = memo(function Tile({
   selected: boolean;
   toggle: (slug: string) => void;
 }) {
+  const hydrated = useHydrated();
   const initial = initialPreviews[`../registry/showcases/${item.slug}.tsx`];
   const ref = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
@@ -82,6 +83,7 @@ const Tile = memo(function Tile({
     >
       <button
         type="button"
+        disabled={!hydrated}
         onClick={() => toggle(item.slug)}
         aria-pressed={selected}
         aria-label={`Select ${item.name} for installation`}

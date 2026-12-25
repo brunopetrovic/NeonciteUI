@@ -48,7 +48,9 @@ test("share a Studio component install selection", async ({ page }) => {
   await page.goto("/components?collection=studio");
   await page.waitForLoadState("networkidle");
   for (const name of ["Action Dock", "Glow Field"]) {
-    await page.getByRole("button", { name: "Select " + name + " for installation" }).click();
+    const button = page.getByRole("button", { name: "Select " + name + " for installation" });
+    await button.click();
+    await expect(button).toHaveAttribute("aria-pressed", "true");
   }
   await expect(page.getByLabel("Install selection")).toContainText("2 selected");
   await page.reload();
