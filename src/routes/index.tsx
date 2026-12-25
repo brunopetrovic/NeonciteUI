@@ -1,3 +1,4 @@
+import { Studio } from "@/components/site/Studio";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import {
@@ -263,6 +264,7 @@ function Landing() {
           <p className="mt-3 font-mono text-[11px] text-muted-foreground">
             Interactive demos · Sample data
           </p>
+          <Studio />
           <nav aria-label="Explore" className="mt-12 grid gap-3 sm:grid-cols-3">
             <Link
               className="demo-panel flex items-center justify-between hover:border-zinc-500"

@@ -18,6 +18,7 @@ const PAGES = [
   { to: "/blocks", label: "Blocks", icon: Sparkles },
   { to: "/themes", label: "Themes", icon: Palette },
   { to: "/docs/installation", label: "Installation", icon: BookOpen },
+  { to: "/docs/accessibility", label: "Accessibility", icon: BookOpen },
   { to: "/docs/cli", label: "CLI", icon: Terminal },
   { to: "/docs/theming", label: "Theming", icon: Palette },
   { to: "/docs/motion", label: "Motion Lab", icon: Sparkles },
@@ -35,8 +36,8 @@ export default function PaletteResults({ setOpen }: { setOpen: (open: boolean) =
   }
 
   return (
-    <Command className="border-0 bg-transparent">
-      <CommandInput autoFocus placeholder="Search components, pages, docs…" />
+    <Command loop className="border-0 bg-transparent">
+      <CommandInput autoFocus placeholder="Search components, blocks, docs…" />
       <CommandList>
         <CommandEmpty>No results.</CommandEmpty>
         <CommandGroup heading="Pages">
@@ -66,11 +67,12 @@ export default function PaletteResults({ setOpen }: { setOpen: (open: boolean) =
           {blocks.map((block) => (
             <CommandItem
               key={block.slug}
-              value={`block ${block.name}`}
+              value={`block ${block.name} ${block.category}`}
               onSelect={() => go({ to: "/blocks/$slug", params: { slug: block.slug } })}
             >
               <Layers size={14} className="text-muted-foreground" />
               {block.name}
+              <CommandShortcut>{block.category}</CommandShortcut>
             </CommandItem>
           ))}
         </CommandGroup>

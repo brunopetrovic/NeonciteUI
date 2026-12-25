@@ -105,12 +105,51 @@ function assertDarkTheme(config: ThemeConfig) {
   }
 }
 
+// Accept the token tree produced by this builder alongside the flat theme format.
+const colorToken = z
+  .object({ $type: z.literal("color"), $value: HexColorSchema })
+  .transform((token) => token.$value);
+const exportedTokens = z
+  .object({
+    neoncite: z.object({
+      color: z.object({
+        primary: colorToken,
+        accent: colorToken,
+        foreground: colorToken,
+        "muted-foreground": colorToken,
+        hairline: colorToken,
+        surface: z.object({ "0": colorToken, "1": colorToken, "2": colorToken, "3": colorToken }),
+      }),
+      radius: z.object({
+        base: z.object({
+          $type: z.literal("dimension"),
+          $value: z.object({ unit: z.literal("rem"), value: z.number() }),
+        }),
+      }),
+    }),
+  })
+  .transform(({ neoncite: { color, radius } }) => ({
+    primary: color.primary,
+    accent: color.accent,
+    foreground: color.foreground,
+    mutedFg: color["muted-foreground"],
+    hairline: color.hairline,
+    surface0: color.surface[0],
+    surface1: color.surface[1],
+    surface2: color.surface[2],
+    surface3: color.surface[3],
+    radius: radius.base.$value.value,
+  }));
 function normalizeImportedTheme(value: unknown): ThemeConfig {
   const candidate =
     typeof value === "object" && value !== null && "tokens" in value
       ? (value as { tokens: unknown }).tokens
       : value;
-  const config = ThemeConfigSchema.parse(candidate);
+  const config = ThemeConfigSchema.parse(
+    typeof candidate === "object" && candidate && "neoncite" in candidate
+      ? exportedTokens.parse(candidate)
+      : candidate,
+  );
   assertDarkTheme(config);
   return config;
 }

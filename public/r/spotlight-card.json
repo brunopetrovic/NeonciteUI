@@ -1,0 +1,18 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "spotlight-card",
+  "type": "registry:ui",
+  "description": "Pointer-tracking illumination with a keyboard focus treatment.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "integrity": "sha256-5/pZ5FmKFWTtYiMgHk5AFV6tIM4Lk+vBHmBA/EFAzQ4=",
+  "files": [
+    {
+      "path": "components/neoncite/spotlight-card.tsx",
+      "content": "\"use client\";\nimport type * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport function SpotlightCard({\n  className,\n  children,\n  onPointerMove,\n  onPointerLeave,\n  radius = 240,\n  ...props\n}: React.ComponentPropsWithoutRef<\"div\"> & { radius?: number }) {\n  return (\n    <div\n      {...props}\n      onPointerMove={(event) => {\n        onPointerMove?.(event);\n        if (event.defaultPrevented || event.pointerType === \"touch\") return;\n        const node = event.currentTarget;\n        const rect = node.getBoundingClientRect();\n        node.style.setProperty(\"--spot-x\", `${(100 * (event.clientX - rect.left)) / rect.width}%`);\n        node.style.setProperty(\"--spot-y\", `${(100 * (event.clientY - rect.top)) / rect.height}%`);\n      }}\n      onPointerLeave={(event) => {\n        event.currentTarget.style.removeProperty(\"--spot-x\");\n        event.currentTarget.style.removeProperty(\"--spot-y\");\n        onPointerLeave?.(event);\n      }}\n      className={cn(\n        \"group/spot relative isolate overflow-hidden rounded-2xl border border-hairline bg-surface-1 p-6 text-foreground focus-within:border-primary/60 hover:border-primary/60 motion-safe:transition-colors\",\n        className,\n      )}\n    >\n      <div\n        aria-hidden\n        className=\"pointer-events-none absolute inset-0 -z-10 opacity-45 group-hover/spot:opacity-100 group-focus-within/spot:opacity-100 motion-safe:transition-opacity\"\n        style={{\n          background: `radial-gradient(${Math.max(1, radius)}px circle at var(--spot-x,30%) var(--spot-y,0%), color-mix(in srgb,var(--primary) 25%, transparent), transparent)`,\n        }}\n      />\n      {children}\n    </div>\n  );\n}\n",
+      "integrity": "sha256-5/pZ5FmKFWTtYiMgHk5AFV6tIM4Lk+vBHmBA/EFAzQ4=",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ]
+}

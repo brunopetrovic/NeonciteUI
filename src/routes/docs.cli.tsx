@@ -38,9 +38,9 @@ const commands = [
     example: "npx neoncite add --all -y",
   },
   {
-    cmd: "list",
-    desc: "List every available registry item and its type (registry:ui, registry:block, or registry:theme).",
-    example: "npx neoncite list",
+    cmd: "list [query]",
+    desc: "Browse the project registry. The source CLI adds search by name or description, --type ui|block|theme filters and --json output for scripts.",
+    example: "npx neoncite list\n# Source CLI\nneoncite list workspace --type block --json",
   },
   {
     cmd: "diff <item>",

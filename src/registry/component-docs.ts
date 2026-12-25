@@ -56,7 +56,222 @@ const nativeProps: PropDoc[] = [
   },
 ];
 
-const reference: Record<string, { props: PropDoc[]; guidance: string }> = {
+const reference: Record<
+  string,
+  { props: PropDoc[]; guidance: string; states?: string[]; keyboard?: KeyboardDoc[] }
+> = {
+  "glow-field": {
+    props: [
+      { name: "density", type: "number", description: "Render 4 to 64 contours. Defaults to 22." },
+      {
+        name: "variant",
+        type: '"spectrum" | "ice" | "ember"',
+        description: "Select a palette from the neon tokens.",
+      },
+    ],
+    guidance:
+      "Place this decorative SVG inside a relatively positioned container. Check contrast when placing copy on top.",
+    states: ["spectrum", "ice", "ember"],
+  },
+  "border-beam": {
+    props: [
+      { name: "duration", type: "number", description: "Seconds per rotation. Defaults to three." },
+      { name: "reverse", type: "boolean", description: "Reverse the travel direction." },
+      { name: "repeat", type: "boolean", description: "Loop until disabled. Off by default." },
+    ],
+    guidance:
+      "Use a rounded, relatively positioned parent. Supply a pause control for ongoing motion and avoid using animation as the only status cue.",
+    states: ["stationary", "rotating", "reduced motion"],
+  },
+  "spotlight-card": {
+    props: [
+      {
+        name: "radius",
+        type: "number",
+        description: "Radius of the light in pixels. Defaults to 240.",
+      },
+      {
+        name: "children",
+        type: "ReactNode",
+        description: "Card content, including links or buttons.",
+      },
+    ],
+    guidance:
+      "Use real interactive children. The light is decorative and remains centered near the heading on touch devices.",
+    states: ["resting", "pointer tracking", "focus within"],
+  },
+  "gradient-text": {
+    props: [
+      {
+        name: "variant",
+        type: '"prism" | "solar" | "polar"',
+        description: "Choose a set of three gradient stops.",
+      },
+      { name: "children", type: "ReactNode", description: "Provide readable text." },
+    ],
+    guidance:
+      "Use on dark surfaces with large, bold type. Keep a semantic heading or paragraph around the span.",
+    states: ["default", "hover", "forced colors"],
+  },
+  "text-reveal": {
+    props: [
+      { name: "text", type: "string", description: "Complete phrase to reveal." },
+      {
+        name: "stagger",
+        type: "number",
+        description: "Milliseconds between words, with the final delay capped at 900 ms.",
+      },
+    ],
+    guidance:
+      "Render short phrases inside a heading. Assistive technology reads the complete phrase immediately. Reduced motion shows every word at once.",
+    states: ["entering", "visible", "reduced motion"],
+  },
+  "number-roll": {
+    props: [
+      { name: "value", type: "number", description: "Number to display." },
+      { name: "locale", type: "string", description: "Intl locale, defaulting to en-US." },
+      {
+        name: "options",
+        type: "Intl.NumberFormatOptions",
+        description: "Customize rounding, units, currency and separators.",
+      },
+    ],
+    guidance:
+      "Use tabular numerals. A single formatted string is exposed to assistive technology. Non-ASCII digits remain static. Set the same locale and options on the server and client.",
+    states: ["static", "updating", "reduced motion"],
+  },
+  "segmented-control": {
+    props: [
+      { name: "label", type: "string", description: "Accessible group name." },
+      {
+        name: "options",
+        type: "{ value: string; label: string; disabled?: boolean }[]",
+        description: "A short list of choices.",
+      },
+      {
+        name: "value / defaultValue",
+        type: "string",
+        description: "Set a controlled or initial selection.",
+      },
+      { name: "name", type: "string", description: "Field name for form submission." },
+      {
+        name: "onValueChange",
+        type: "(value: string) => void",
+        description: "Called on selection.",
+      },
+      { name: "disabled", type: "boolean", description: "Disable the entire group." },
+    ],
+    guidance:
+      "Use a concise group label and distinct option values. The native radio group submits its selected value when included in a form.",
+    states: ["selected", "unselected", "focus visible", "disabled"],
+    keyboard: [
+      { key: "Tab", behavior: "Focus the checked option or enter the group." },
+      { key: "Arrow keys", behavior: "Select another enabled option." },
+      { key: "Space", behavior: "Check the focused option." },
+    ],
+  },
+  "action-dock": {
+    props: [
+      { name: "label", type: "string", description: "Name the group of related actions." },
+      {
+        name: "actions",
+        type: "{ label: string; icon: ReactNode; onClick: MouseEventHandler; pressed?: boolean; disabled?: boolean }[]",
+        description: "Provide the icon, accessible name, handler and state for each action.",
+      },
+    ],
+    guidance:
+      "Use unique action labels. Pass pressed only for toggles. Keep essential destinations visible outside the dock on narrow touch displays.",
+    states: ["default", "hover", "focus visible", "pressed", "disabled"],
+    keyboard: [
+      { key: "Tab / Shift+Tab", behavior: "Move through enabled actions." },
+      { key: "Space / Enter", behavior: "Activate an action." },
+      { key: "Escape", behavior: "Dismiss a tooltip." },
+    ],
+  },
+  "compare-slider": {
+    props: [
+      { name: "label", type: "string", description: "Name the comparison." },
+      {
+        name: "before / after",
+        type: "ReactNode",
+        description: "Non-interactive content on each side.",
+      },
+      {
+        name: "value / defaultValue",
+        type: "number",
+        description: "Controlled or initial percentage of the before layer, default 50.",
+      },
+      {
+        name: "onValueChange",
+        type: "(value: number) => void",
+        description: "Called when the position changes.",
+      },
+      { name: "disabled", type: "boolean", description: "Prevent adjustments." },
+    ],
+    guidance:
+      "Use decorative, non-interactive layers of matching dimensions. Give the range a descriptive label and explain the visual differences nearby. The divider uses physical left and right in all locales.",
+    states: ["split", "before", "after", "disabled"],
+    keyboard: [
+      { key: "Arrow keys", behavior: "Adjust the split by a percentage point." },
+      { key: "Home / End", behavior: "Show the complete after or before layer." },
+    ],
+  },
+  "orbit-map": {
+    props: [
+      { name: "label", type: "string", description: "Short central service name." },
+      {
+        name: "nodes",
+        type: "string[]",
+        description: "Peer labels, ordered clockwise from the top.",
+      },
+    ],
+    guidance:
+      "Use up to eight short identifiers in the visual. The image name includes all node labels. Supply a separate list for detailed descriptions.",
+    states: ["hub only", "connected"],
+  },
+  "activity-heatmap": {
+    props: [
+      { name: "label", type: "string", description: "Name of the measured activity." },
+      {
+        name: "data",
+        type: "{ label: string; value: number }[]",
+        description: "Chronological, finite nonnegative samples.",
+      },
+      { name: "rows", type: "number", description: "Entries per column. Defaults to seven." },
+      {
+        name: "onSelect",
+        type: "(index: number) => void",
+        description: "Called when a cell is activated.",
+      },
+    ],
+    guidance:
+      "Order entries chronologically from the top of the first column. Use descriptive date labels. Columns progress left to right across locales. The readout shows the selected value independently of color.",
+    states: ["empty", "quiet", "active", "selected", "focused"],
+    keyboard: [
+      { key: "Tab", behavior: "Enter the heatmap at the selected reading." },
+      { key: "Arrow keys", behavior: "Move focus to another cell." },
+      { key: "Home / End", behavior: "Focus the first or last cell." },
+      { key: "Enter / Space", behavior: "Select a reading." },
+    ],
+  },
+  "radial-breakdown": {
+    props: [
+      { name: "label", type: "string", description: "Name of the total." },
+      {
+        name: "data",
+        type: "{ label: string; value: number; color?: string }[]",
+        description:
+          "Named segments with optional CSS colors. Negative and invalid amounts count as zero.",
+      },
+    ],
+    guidance:
+      "Give categories unique labels. Buttons include the exact counts and percentages. Activate a selection again to return to the total.",
+    states: ["empty", "total", "selected", "focused"],
+    keyboard: [
+      { key: "Tab / Shift+Tab", behavior: "Focus a category in the legend." },
+      { key: "Enter / Space", behavior: "Show a category or restore the total." },
+    ],
+  },
   slider: {
     props: [
       {
@@ -611,8 +826,10 @@ export function getComponentDocs(item: RegistryItem): ComponentDocs {
 
   return {
     props,
-    states: stateByCategory[item.category],
-    keyboard: interactive ? (radixBacked ? radixKeys : interactiveKeys) : [],
+    states: reference[item.slug]?.states ?? stateByCategory[item.category],
+    keyboard:
+      reference[item.slug]?.keyboard ??
+      (interactive ? (radixBacked ? radixKeys : interactiveKeys) : []),
     accessibility,
     composition: [
       `Install with \`npx neoncite add ${item.slug}\`; registry dependencies are resolved recursively.`,

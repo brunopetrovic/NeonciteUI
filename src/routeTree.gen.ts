@@ -24,6 +24,7 @@ import { Route as DocsCliRouteImport } from './routes/docs.cli'
 import { Route as DocsInstallationRouteImport } from './routes/docs.installation'
 import { Route as DocsMotionRouteImport } from './routes/docs.motion'
 import { Route as DocsThemingRouteImport } from './routes/docs.theming'
+import { Route as PreviewSlugRouteImport } from './routes/preview.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -100,6 +101,11 @@ const DocsThemingRoute = DocsThemingRouteImport.update({
   path: '/theming',
   getParentRoute: () => DocsRoute,
 } as any)
+const PreviewSlugRoute = PreviewSlugRouteImport.update({
+  id: '/preview/$slug',
+  path: '/preview/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -114,6 +120,7 @@ export interface FileRoutesByFullPath {
   '/docs/installation': typeof DocsInstallationRoute
   '/docs/motion': typeof DocsMotionRoute
   '/docs/theming': typeof DocsThemingRoute
+  '/preview/$slug': typeof PreviewSlugRoute
   '/blocks/': typeof BlocksIndexRoute
   '/components/': typeof ComponentsIndexRoute
   '/docs/': typeof DocsIndexRoute
@@ -130,6 +137,7 @@ export interface FileRoutesByTo {
   '/docs/installation': typeof DocsInstallationRoute
   '/docs/motion': typeof DocsMotionRoute
   '/docs/theming': typeof DocsThemingRoute
+  '/preview/$slug': typeof PreviewSlugRoute
   '/blocks': typeof BlocksIndexRoute
   '/components': typeof ComponentsIndexRoute
   '/docs': typeof DocsIndexRoute
@@ -148,6 +156,7 @@ export interface FileRoutesById {
   '/docs/installation': typeof DocsInstallationRoute
   '/docs/motion': typeof DocsMotionRoute
   '/docs/theming': typeof DocsThemingRoute
+  '/preview/$slug': typeof PreviewSlugRoute
   '/blocks/': typeof BlocksIndexRoute
   '/components/': typeof ComponentsIndexRoute
   '/docs/': typeof DocsIndexRoute
@@ -167,6 +176,7 @@ export interface FileRouteTypes {
     | '/docs/installation'
     | '/docs/motion'
     | '/docs/theming'
+    | '/preview/$slug'
     | '/blocks/'
     | '/components/'
     | '/docs/'
@@ -183,6 +193,7 @@ export interface FileRouteTypes {
     | '/docs/installation'
     | '/docs/motion'
     | '/docs/theming'
+    | '/preview/$slug'
     | '/blocks'
     | '/components'
     | '/docs'
@@ -200,6 +211,7 @@ export interface FileRouteTypes {
     | '/docs/installation'
     | '/docs/motion'
     | '/docs/theming'
+    | '/preview/$slug'
     | '/blocks/'
     | '/components/'
     | '/docs/'
@@ -213,6 +225,7 @@ export interface RootRouteChildren {
   ThemesRoute: typeof ThemesRoute
   BlocksSlugRoute: typeof BlocksSlugRoute
   ComponentsSlugRoute: typeof ComponentsSlugRoute
+  PreviewSlugRoute: typeof PreviewSlugRoute
   BlocksIndexRoute: typeof BlocksIndexRoute
   ComponentsIndexRoute: typeof ComponentsIndexRoute
 }
@@ -324,6 +337,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsThemingRouteImport
       parentRoute: typeof DocsRoute
     }
+    '/preview/$slug': {
+      id: '/preview/$slug'
+      path: '/preview/$slug'
+      fullPath: '/preview/$slug'
+      preLoaderRoute: typeof PreviewSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -355,6 +375,7 @@ const rootRouteChildren: RootRouteChildren = {
   ThemesRoute: ThemesRoute,
   BlocksSlugRoute: BlocksSlugRoute,
   ComponentsSlugRoute: ComponentsSlugRoute,
+  PreviewSlugRoute: PreviewSlugRoute,
   BlocksIndexRoute: BlocksIndexRoute,
   ComponentsIndexRoute: ComponentsIndexRoute,
 }

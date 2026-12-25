@@ -1,3 +1,5 @@
+import { SegmentedControl } from "@/registry/ui/segmented-control";
+import { RadialBreakdown } from "@/registry/ui/radial-breakdown";
 import { createFileRoute, useHydrated } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
@@ -54,6 +56,9 @@ function ThemesPage() {
   const theme = useThemeBuilder();
   const fileInput = useRef<HTMLInputElement>(null);
   const [themeName, setThemeName] = useState("");
+  const [demo, setDemo] = useState("controls");
+  const [connected, setConnected] = useState(false);
+  const [deployed, setDeployed] = useState(false);
   const [notice, setNotice] = useState("");
   const hydrated = useHydrated();
   const timer = useRef<number | undefined>(undefined);
@@ -389,61 +394,95 @@ function ThemesPage() {
                 </span>
               </div>
               <div className="p-5 space-y-5 bg-[color:var(--surface-0)]">
-                <div className="flex flex-wrap gap-2">
-                  <Button variant="primary" size="sm">
-                    Deploy
-                  </Button>
-                  <Button variant="neon" size="sm">
-                    Connect
-                  </Button>
-                  <Button variant="default" size="sm">
-                    Settings
-                  </Button>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  <Badge variant="green">Online</Badge>
-                  <Badge variant="yellow">Degraded</Badge>
-                  <Badge variant="red">Down</Badge>
-                </div>
-                <Card>
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-[14px]">Cluster Status</CardTitle>
-                    <CardDescription>Demo telemetry preview</CardDescription>
-                  </CardHeader>
-                  <CardContent className="space-y-3">
-                    <Progress value={64} />
-                    <div className="grid grid-cols-2 gap-3">
-                      <KpiCard
-                        label="Requests"
-                        value="14.2K"
-                        delta="+12.3%"
-                        trend="up"
-                        accent="green"
-                      />
-                      <KpiCard
-                        label="Latency"
-                        value="84ms"
-                        delta="-4ms"
-                        trend="down"
-                        accent="cyan"
-                      />
+                <SegmentedControl
+                  label="Theme preview"
+                  value={demo}
+                  onValueChange={setDemo}
+                  options={[
+                    { label: "Controls", value: "controls" },
+                    { label: "Data", value: "data" },
+                  ]}
+                />
+                {demo === "data" ? (
+                  <RadialBreakdown
+                    label="Samples"
+                    className="rounded-[var(--radius)]"
+                    data={[
+                      { label: "Primary", value: 104, color: "var(--primary)" },
+                      { label: "Accent", value: 61, color: "var(--accent)" },
+                      { label: "Neutral", value: 35, color: "var(--muted-foreground)" },
+                    ]}
+                  />
+                ) : (
+                  <>
+                    <div className="flex flex-wrap gap-2">
+                      <Button
+                        variant="primary"
+                        size="sm"
+                        className="rounded-[var(--radius)] border-primary bg-primary text-black shadow-none hover:shadow-none"
+                        onClick={() => setDeployed(!deployed)}
+                      >
+                        {deployed ? "Roll back" : "Deploy"}
+                      </Button>
+                      <Button
+                        variant="neon"
+                        size="sm"
+                        className="rounded-[var(--radius)] border-accent text-accent"
+                        aria-pressed={connected}
+                        onClick={() => setConnected(!connected)}
+                      >
+                        {connected ? "Disconnect" : "Connect"}
+                      </Button>
                     </div>
-                  </CardContent>
-                </Card>
-                <div className="space-y-3">
-                  <div className="space-y-1.5">
-                    <Label htmlFor="theme-host">Hostname</Label>
-                    <Input id="theme-host" placeholder="cluster-01.local" />
-                  </div>
-                  <div className="flex items-center gap-5 text-[12px]">
-                    <label className="flex items-center gap-2">
-                      <Checkbox defaultChecked /> Telemetry
-                    </label>
-                    <label className="flex items-center gap-2">
-                      <Switch defaultChecked /> Restart
-                    </label>
-                  </div>
-                </div>
+                    <div className="flex flex-wrap gap-2">
+                      <Badge variant="green">Online</Badge>
+                      <Badge variant="yellow">Degraded</Badge>
+                      <Badge variant="red">Down</Badge>
+                    </div>
+                    <Card>
+                      <CardHeader className="pb-2">
+                        <CardTitle className="text-[14px]">Cluster Status</CardTitle>
+                        <CardDescription>
+                          {deployed ? "Demo deployment ready" : "Demo telemetry preview"}
+                          {connected ? " · Connected" : ""}
+                        </CardDescription>
+                      </CardHeader>
+                      <CardContent className="space-y-3">
+                        <Progress value={64} />
+                        <div className="grid grid-cols-2 gap-3">
+                          <KpiCard
+                            label="Requests"
+                            value="14.2K"
+                            delta="+12.3%"
+                            trend="up"
+                            accent="green"
+                          />
+                          <KpiCard
+                            label="Latency"
+                            value="84ms"
+                            delta="-4ms"
+                            trend="down"
+                            accent="cyan"
+                          />
+                        </div>
+                      </CardContent>
+                    </Card>
+                    <div className="space-y-3">
+                      <div className="space-y-1.5">
+                        <Label htmlFor="theme-host">Hostname</Label>
+                        <Input id="theme-host" placeholder="cluster-01.local" />
+                      </div>
+                      <div className="flex items-center gap-5 text-[12px]">
+                        <label className="flex items-center gap-2">
+                          <Checkbox defaultChecked /> Telemetry
+                        </label>
+                        <label className="flex items-center gap-2">
+                          <Switch defaultChecked /> Restart
+                        </label>
+                      </div>
+                    </div>
+                  </>
+                )}
               </div>
             </div>
 

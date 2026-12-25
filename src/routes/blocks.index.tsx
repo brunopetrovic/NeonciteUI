@@ -1,25 +1,12 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useRouterState, useHydrated } from "@tanstack/react-router";
+import { useState } from "react";
+import { Search } from "lucide-react";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { BlockFrame } from "@/components/blocks/BlockFrame";
-import { HeroBrutal } from "@/components/blocks/HeroBrutal";
-import { StatsStrip } from "@/components/blocks/StatsStrip";
-import { PricingThreeTiers } from "@/components/blocks/PricingThreeTiers";
-import { StatusHealth } from "@/components/blocks/StatusHealth";
-import { AuthSignin } from "@/components/blocks/AuthSignin";
-import { FeaturesGrid } from "@/components/blocks/FeaturesGrid";
-import { TestimonialsNotes } from "@/components/blocks/TestimonialsNotes";
-import { FaqFolded } from "@/components/blocks/FaqFolded";
-import { PricingTiersAlternative } from "@/components/blocks/PricingTiersAlternative";
-import { CtaBanner } from "@/components/blocks/CtaBanner";
-import { DashboardActivity } from "@/components/blocks/DashboardActivity";
-import { DashboardShell } from "@/components/blocks/DashboardShell";
-import { TelemetryDashboard } from "@/components/blocks/TelemetryDashboard";
-import { DeploymentDashboard } from "@/components/blocks/DeploymentDashboard";
-import { AiAgentConsole } from "@/components/blocks/AiAgentConsole";
-import { SettingsPanel } from "@/components/blocks/SettingsPanel";
-import { OnboardingPanel } from "@/components/blocks/OnboardingPanel";
-import { ErrorStatePage } from "@/components/blocks/ErrorStatePage";
+import { BlockPreview } from "@/components/blocks/BlockPreview";
+import { BLOCKS } from "@/registry/block-loader";
+import { PreviewRegistry } from "@/components/docs/PreviewRegistry";
 
 export const Route = createFileRoute("/blocks/")({
   head: () => ({
@@ -28,97 +15,117 @@ export const Route = createFileRoute("/blocks/")({
       {
         name: "description",
         content:
-          "Installable Neoncite application and marketing sections composed from canonical primitives.",
-      },
-      { property: "og:title", content: "Blocks — Neoncite/UI" },
-      {
-        property: "og:description",
-        content:
-          "Installable Neoncite sections for dashboards, AI, deployment, auth, status and product surfaces.",
+          "Explore interactive dashboards, AI consoles and landing sections. Inspect their source and install individual React blocks.",
       },
     ],
   }),
   component: BlocksPage,
 });
-
-const blocks = [
-  { slug: "hero-console", label: "01 · Hero — Console", component: HeroBrutal },
-  { slug: "stats-strip", label: "02 · Stats — Dashboard Strip", component: StatsStrip },
-  {
-    slug: "pricing-three-tiers",
-    label: "03 · Pricing — Three Tiers",
-    component: PricingThreeTiers,
-  },
-  { slug: "status-health", label: "04 · Status — Service Health", component: StatusHealth },
-  { slug: "auth-console", label: "05 · Auth — Sign-in Console", component: AuthSignin },
-  { slug: "features-grid", label: "06 · Features — Iconic Grid", component: FeaturesGrid },
-  { slug: "testimonials", label: "07 · Testimonials — Demo Notes", component: TestimonialsNotes },
-  { slug: "faq-folded", label: "08 · FAQ — Folded", component: FaqFolded },
-  {
-    slug: "pricing-tiers-alternative",
-    label: "09 · Pricing — Alternative",
-    component: PricingTiersAlternative,
-  },
-  { slug: "cta-banner", label: "10 · CTA — Closing Banner", component: CtaBanner },
-  {
-    slug: "dashboard-activity",
-    label: "11 · Dashboard — Activity Overview",
-    component: DashboardActivity,
-  },
-  { slug: "dashboard-shell", label: "12 · App — Dashboard Shell", component: DashboardShell },
-  {
-    slug: "telemetry-dashboard",
-    label: "13 · Observability — Telemetry Dashboard",
-    component: TelemetryDashboard,
-  },
-  {
-    slug: "deployment-dashboard",
-    label: "14 · DevOps — Deployment Dashboard",
-    component: DeploymentDashboard,
-  },
-  { slug: "ai-agent-console", label: "15 · AI — Agent Console", component: AiAgentConsole },
-  { slug: "settings-panel", label: "16 · App — Settings", component: SettingsPanel },
-  { slug: "onboarding-panel", label: "17 · App — Onboarding", component: OnboardingPanel },
-  { slug: "error-state-page", label: "18 · State — Runtime Error", component: ErrorStatePage },
-];
-
+const categories = ["All", ...new Set(BLOCKS.map((block) => block.category))];
+const batch = 4;
 function BlocksPage() {
+  const hydrated = useHydrated();
+  const hash = useRouterState({ select: (state) => state.location.hash });
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState("All");
+  const [limit, setLimit] = useState(batch);
+  const results = BLOCKS.filter(
+    (block) =>
+      (category === "All" || category === block.category) &&
+      query
+        .toLowerCase()
+        .trim()
+        .split(/\s+/)
+        .every((term) =>
+          [block.slug, block.name, block.category].join(" ").toLowerCase().includes(term),
+        ),
+  );
+  const target = hydrated && results.find((b) => b.slug === hash);
+  const visible = target ? [target, ...results.filter((b) => b !== target)] : results;
+  function filter(next: string, group: string) {
+    setQuery(next);
+    setCategory(group);
+    setLimit(batch);
+  }
   return (
-    <div className="min-h-screen flex flex-col bg-[color:var(--surface-0)]">
+    <div className="min-h-screen bg-black">
       <SiteHeader />
-      <main className="flex-1 mx-auto w-full max-w-[1200px] px-4 md:px-8 py-12 md:py-16 space-y-16">
-        <header>
-          <p className="font-mono text-[11px] uppercase tracking-widest neon-cyan mb-3">Blocks</p>
-          <h1 className="text-[36px] md:text-[56px] font-mono font-bold tracking-tighter neon-white mb-3">
-            Installable composed sections
-          </h1>
-          <p className="text-[15px] text-muted-foreground max-w-2xl leading-relaxed">
-            Every Block below is a real{" "}
-            <code className="font-mono text-foreground">registry:block</code> item. Copy the install
-            command, inspect its registry JSON, then replace the clearly labeled demo data with your
-            product content.
-          </p>
-          <div className="mt-5 flex flex-wrap gap-2">
-            {blocks.map((block) => (
-              <a
-                key={block.slug}
-                href={`#${block.slug}`}
-                className="rounded-[8px] border border-[color:var(--hairline)] px-2.5 py-1 font-mono text-[10px] text-muted-foreground hover:bg-white/5 hover:text-foreground"
-              >
-                {block.slug}
-              </a>
-            ))}
+      <main className="mx-auto max-w-[1280px] px-5 pt-12 sm:px-10 sm:pt-16">
+        <header className="mb-9 flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <h1 className="flex items-start gap-3 text-5xl font-semibold tracking-[-.055em] sm:text-6xl">
+              Blocks{" "}
+              <span className="mt-1 rounded-lg border border-neon-cyan/25 bg-neon-cyan/10 px-2 py-1 font-mono text-xs tracking-normal text-neon-cyan">
+                {BLOCKS.length}
+              </span>
+            </h1>
+            <p className="mt-4 text-zinc-400">
+              Try a demo with sample data, inspect its source and bring it into your project.
+            </p>
           </div>
+          <label className="flex h-11 w-full items-center gap-3 rounded-xl border border-hairline bg-surface-1 px-4 text-zinc-400 focus-within:border-primary sm:w-72">
+            <Search size={16} />
+            <input
+              aria-label="Filter blocks"
+              disabled={!hydrated}
+              className="min-w-0 flex-1 text-sm text-foreground focus-visible:outline-none"
+              type="search"
+              placeholder="Search blocks…"
+              value={query}
+              onChange={(e) => filter(e.target.value, category)}
+            />
+          </label>
         </header>
-
-        {blocks.map((block) => {
-          const Preview = block.component;
-          return (
-            <BlockFrame key={block.slug} slug={block.slug} label={block.label}>
-              <Preview />
+        <div role="group" aria-label="Block categories" className="mb-8 flex flex-wrap gap-2">
+          {categories.map((group) => (
+            <button
+              type="button"
+              className="rounded-lg border border-hairline px-3 py-2 text-[13px] text-zinc-400 hover:text-white aria-pressed:border-white aria-pressed:bg-white aria-pressed:text-black"
+              key={group}
+              aria-pressed={group === category}
+              onClick={() => filter(query, group)}
+            >
+              {group}
+            </button>
+          ))}
+        </div>
+        <PreviewRegistry />
+        <div className="space-y-12">
+          {visible.slice(0, limit).map((block) => (
+            <BlockFrame key={block.slug} slug={block.slug} label={block.name}>
+              <BlockPreview slug={block.slug} />
             </BlockFrame>
-          );
-        })}
+          ))}
+          {!visible.length && (
+            <div
+              role="status"
+              className="rounded-2xl border border-dashed border-hairline p-12 text-center"
+            >
+              No matching blocks{" "}
+              <button
+                type="button"
+                onClick={() => filter("", "All")}
+                className="ml-3 text-neon-pink"
+              >
+                Clear filters
+              </button>
+            </div>
+          )}
+        </div>
+        <div className="mt-10 flex flex-col items-center gap-3">
+          <span role="status" className="text-sm text-zinc-400">
+            {Math.min(limit, visible.length)} of {visible.length} blocks
+          </span>
+          {visible.length > limit && (
+            <button
+              type="button"
+              className="rounded-lg border border-hairline bg-surface-2 px-5 py-3 text-sm hover:bg-surface-3"
+              onClick={() => setLimit((n) => n + batch)}
+            >
+              Show more blocks
+            </button>
+          )}
+        </div>
       </main>
       <SiteFooter />
     </div>

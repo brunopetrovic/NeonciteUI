@@ -423,17 +423,42 @@ program
   });
 
 program
-  .command("list")
-  .description("List every item available in the registry")
-  .option("--registry <url>", "Registry URL", DEFAULT_REGISTRY)
-  .action(async (opts: { registry: string }) => {
-    const res = await fetch(`${opts.registry.replace(/\/$/, "")}/index.json`);
-    if (!res.ok) throw new Error(`Failed to fetch registry index: ${res.status}`);
-    const json = (await res.json()) as { items: { name: string; type?: string }[] };
-    for (const it of json.items) {
-      console.log("  " + kleur.cyan(it.name) + kleur.dim(`  ${it.type ?? "registry:item"}`));
-    }
-  });
+  .command("list [query]")
+  .description("Search registry names and descriptions")
+  .option("--registry <url>", "Override the project registry")
+  .option("--type <kind>", "Filter by ui, block or theme")
+  .option("--json", "Write matching entries as a JSON array")
+  .action(
+    async (
+      query: string | undefined,
+      opts: { registry?: string; type?: string; json?: boolean },
+    ) => {
+      if (opts.type && !["ui", "block", "theme"].includes(opts.type)) {
+        throw new Error("Choose --type ui, block or theme.");
+      }
+      const registry =
+        opts.registry ?? (await readConfig(process.cwd()))?.registry ?? DEFAULT_REGISTRY;
+      const res = await fetch(`${registry.replace(/\/$/, "")}/index.json`);
+      if (!res.ok) throw new Error(`Failed to fetch registry index: ${res.status}`);
+      const json = (await res.json()) as {
+        items: { name: string; type?: string; description?: string }[];
+      };
+      const words = query?.trim().toLowerCase().split(/\s+/) ?? [];
+      const matches = json.items.filter((item) => {
+        if (opts.type && item.type !== `registry:${opts.type}`) return false;
+        const text = [item.name, item.description].join(" ").toLowerCase();
+        return words.every((word) => text.includes(word));
+      });
+      if (opts.json) {
+        console.log(JSON.stringify(matches, null, 2));
+        return;
+      }
+      if (!matches.length) console.log("No matching registry items.");
+      for (const it of matches) {
+        console.log("  " + kleur.cyan(it.name) + kleur.dim(`  ${it.type ?? "registry:item"}`));
+      }
+    },
+  );
 
 program
   .command("diff <item>")

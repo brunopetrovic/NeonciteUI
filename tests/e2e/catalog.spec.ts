@@ -34,4 +34,31 @@ test("open a standalone block preview from the command palette", async ({ page }
   const mobile = page.getByRole("button", { name: "Mobile", exact: true });
   await mobile.click();
   await expect(mobile).toHaveAttribute("aria-pressed", "true");
+  await expect(page.frameLocator("iframe").getByText("Runtime overview")).toBeVisible({
+    timeout: 30000,
+  });
+  await page.getByText("Canonical source").click();
+  await expect(
+    page.locator("details").getByRole("link", { name: /Registry JSON/ }),
+  ).toHaveAttribute("href", "/r/telemetry-dashboard.json");
+});
+
+test("share a Studio component install selection", async ({ page }) => {
+  test.setTimeout(60_000);
+  await page.goto("/components?collection=studio");
+  await page.waitForLoadState("networkidle");
+  for (const name of ["Action Dock", "Glow Field"]) {
+    await page.getByRole("button", { name: "Select " + name + " for installation" }).click();
+  }
+  await expect(page.getByLabel("Install selection")).toContainText("2 selected");
+  await page.reload();
+  const bar = page.getByLabel("Install selection");
+  await expect(page.getByLabel("Filter components")).toBeEnabled({ timeout: 30000 });
+  await expect(bar).toContainText("2 selected");
+  await expect(bar).toContainText("action-dock");
+  await expect(bar).toContainText("glow-field");
+  await page.waitForLoadState("networkidle");
+  await page.getByLabel("Clear selection").click();
+  await expect(bar).toHaveCount(0);
+  await expect(page).toHaveURL(/collection=studio$/);
 });

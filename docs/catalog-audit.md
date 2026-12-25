@@ -1,6 +1,6 @@
 # Neoncite/UI catalog and delivery audit
 
-This comparison covers the component names documented by [shadcn/ui at b37b8de](https://github.com/shadcn-ui/ui/tree/b37b8de86abf8da35698ac8a0249118959330ed6/apps/v4/content/docs/components). The union across Radix, Base UI and React Aria has 67 distinct names. The starting Neoncite catalog at 5cd1288 contained 84 items, 50 with matching names. The 17 additions bring the inventory to 101 items. The comparison measures documented component families, not identical props, styling, variants or interchangeable imports. The source registry and npm package are separate from the public release.
+This comparison covers the component names documented by [shadcn/ui at b37b8de](https://github.com/shadcn-ui/ui/tree/b37b8de86abf8da35698ac8a0249118959330ed6/apps/v4/content/docs/components). The union across Radix, Base UI and React Aria has 67 distinct names. The starting Neoncite catalog at 5cd1288 contained 84 items, 50 with matching names. The first expansion at `3cf5c3a` brought the inventory to 101 items. The [Studio collection and design research](ui-landscape.md) followed that expansion. The comparison measures documented component families, not identical props, styling, variants or interchangeable imports. The source registry and npm package are separate from the public release.
 
 ## Design decisions
 
@@ -24,7 +24,7 @@ Large transcripts still need application-level virtualization. Questionnaire sup
 
 ## Measurements
 
-These figures compare the checkout at `5cd1288` with the expanded catalog on the same cloud machine. Vite 7.3.6 reports gzip sizes in decimal kB. The core budget uses esbuild and binary KiB, with external libraries excluded.
+These figures compare the checkout at `5cd1288` with the expanded catalog at `3cf5c3a` on the same cloud machine. Vite 7.3.6 reports gzip sizes in decimal kB. The core budget uses esbuild and binary KiB, with external libraries excluded.
 
 | Build output                      |    Before |     After |
 | --------------------------------- | --------: | --------: |
@@ -32,7 +32,9 @@ These figures compare the checkout at `5cd1288` with the expanded catalog on the
 | Site stylesheet                   |  18.90 kB |  21.23 kB |
 | Button, Input and class utilities |  1.20 KiB |  1.12 KiB |
 
-The main entry shrank by 7.7%. Styles grew by 2.33 kB. Local font files, the illustration, route modules and optional charting code are separate requests. These numbers measure artifact sizes. They cannot establish a page-load speedup.
+With Studio and the expanded block gallery, the main entry measured 151.39 kB, the stylesheet 23.64 kB and the core utilities 1.12 KiB. Compared with the initial checkout, this is a 6.7% smaller main entry and 4.74 kB more CSS. The block gallery starts with four demos and loads additional batches on request.
+
+Local font files, the illustration, route modules and optional charting code are separate requests. These numbers measure artifact sizes. They cannot establish a page-load speedup.
 
 The old shared preview module weighed 57.40 kB gzipped. The gallery now renders the first row with the route and requests other demos close to the viewport. In a Chromium development session with an empty browser cache, the initial gallery requested 12 showcase modules at 1280 × 1000 and three at 390 × 920. The questionnaire detail view requested one. Production chunk boundaries may differ.
 

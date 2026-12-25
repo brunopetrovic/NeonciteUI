@@ -337,6 +337,63 @@
     <loc>https://neoncite-ui.thorus.workers.dev/components/toast</loc>
   </url>
   <url>
+    <loc>https://neoncite-ui.thorus.workers.dev/components/glow-field</loc>
+  </url>
+  <url>
+    <loc>https://neoncite-ui.thorus.workers.dev/components/border-beam</loc>
+  </url>
+  <url>
+    <loc>https://neoncite-ui.thorus.workers.dev/components/spotlight-card</loc>
+  </url>
+  <url>
+    <loc>https://neoncite-ui.thorus.workers.dev/components/gradient-text</loc>
+  </url>
+  <url>
+    <loc>https://neoncite-ui.thorus.workers.dev/components/text-reveal</loc>
+  </url>
+  <url>
+    <loc>https://neoncite-ui.thorus.workers.dev/components/number-roll</loc>
+  </url>
+  <url>
+    <loc>https://neoncite-ui.thorus.workers.dev/components/segmented-control</loc>
+  </url>
+  <url>
+    <loc>https://neoncite-ui.thorus.workers.dev/components/action-dock</loc>
+  </url>
+  <url>
+    <loc>https://neoncite-ui.thorus.workers.dev/components/compare-slider</loc>
+  </url>
+  <url>
+    <loc>https://neoncite-ui.thorus.workers.dev/components/orbit-map</loc>
+  </url>
+  <url>
+    <loc>https://neoncite-ui.thorus.workers.dev/components/activity-heatmap</loc>
+  </url>
+  <url>
+    <loc>https://neoncite-ui.thorus.workers.dev/components/radial-breakdown</loc>
+  </url>
+  <url>
+    <loc>https://neoncite-ui.thorus.workers.dev/blocks/orbital-hero</loc>
+  </url>
+  <url>
+    <loc>https://neoncite-ui.thorus.workers.dev/blocks/analytics-workspace</loc>
+  </url>
+  <url>
+    <loc>https://neoncite-ui.thorus.workers.dev/blocks/incident-copilot</loc>
+  </url>
+  <url>
+    <loc>https://neoncite-ui.thorus.workers.dev/blocks/feature-bento</loc>
+  </url>
+  <url>
+    <loc>https://neoncite-ui.thorus.workers.dev/blocks/usage-pricing</loc>
+  </url>
+  <url>
+    <loc>https://neoncite-ui.thorus.workers.dev/blocks/device-pairing</loc>
+  </url>
+  <url>
+    <loc>https://neoncite-ui.thorus.workers.dev/blocks/feedback-carousel</loc>
+  </url>
+  <url>
     <loc>https://neoncite-ui.thorus.workers.dev/blocks/hero-console</loc>
   </url>
   <url>

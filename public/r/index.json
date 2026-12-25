@@ -1013,6 +1013,193 @@
       "integrity": "sha256-Fsq/nV3lqWmFpy+tM36s5guHCUyjViywV53cYdTtIoU="
     },
     {
+      "name": "glow-field",
+      "type": "registry:ui",
+      "description": "Layered spectral waves and soft light for headers and panels.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-Du/yskmarkZF90tJsoBqYQGZ88dNIX99mo23Kb0Dbqk="
+    },
+    {
+      "name": "border-beam",
+      "type": "registry:ui",
+      "description": "A travelling rim light that settles after one pass.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-u+ToLcq4sB4KLGLFwXWWAdJukW6WZp2bhpWx0CneuKc="
+    },
+    {
+      "name": "spotlight-card",
+      "type": "registry:ui",
+      "description": "Pointer-tracking illumination with a keyboard focus treatment.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-5/pZ5FmKFWTtYiMgHk5AFV6tIM4Lk+vBHmBA/EFAzQ4="
+    },
+    {
+      "name": "gradient-text",
+      "type": "registry:ui",
+      "description": "Token-based display type with a subtle hover shift.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-mrA9+npyuU/oyXK0yvWTeto6eLMK+DFZ8on35UZWYws="
+    },
+    {
+      "name": "text-reveal",
+      "type": "registry:ui",
+      "description": "A word-by-word entrance with a bounded delay.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-YPtLPboPGHit1jfG9w9kr5ztHV8MSH3QeSGF3K97l6U="
+    },
+    {
+      "name": "number-roll",
+      "type": "registry:ui",
+      "description": "Localized counters with independently rolling numerals.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-mh+ludWKvZ+5Qo2Xf34C71tIuw+cgVnEYzWm8+mJLAM="
+    },
+    {
+      "name": "segmented-control",
+      "type": "registry:ui",
+      "description": "Mutually exclusive form options with a luminous selected edge.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-rbb7pXEUqP08csomtLySEfPbh8rcDjfxCq7jvjVaLlA="
+    },
+    {
+      "name": "action-dock",
+      "type": "registry:ui",
+      "description": "Compact tool strip with hints, press feedback and optional toggle states.",
+      "dependencies": [],
+      "registryDependencies": [
+        "tooltip"
+      ],
+      "integrity": "sha256-cNkC3UgL3vbhAZZuswnT2x8CAHgHV7RCjDgcekrkBBw="
+    },
+    {
+      "name": "compare-slider",
+      "type": "registry:ui",
+      "description": "Drag or use the keyboard to compare two aligned visual layers.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "integrity": "sha256-Yofg4PTlVRIFyLXJdTwEAvoldHG6YD3drQHtIiFbrSA="
+    },
+    {
+      "name": "orbit-map",
+      "type": "registry:ui",
+      "description": "A scalable radial map for a central service and its peers.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-KQtrknYjELlpoB5uvdx6hB6AG4mGdmGNCfLAFb0JYoA="
+    },
+    {
+      "name": "activity-heatmap",
+      "type": "registry:ui",
+      "description": "Compact activity history with keyboard navigation and a selected reading.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-9M6CUa2tQoD8IAiJNGuF4yGlzbAb3OuyMBUEpp524uM="
+    },
+    {
+      "name": "radial-breakdown",
+      "type": "registry:ui",
+      "description": "Segmented ring chart with a selectable legend and exact values.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-OqltZkCZyHHx+qU4c1n9G6DuhPSW2yNE3lnBGh+lWDs="
+    },
+    {
+      "name": "orbital-hero",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "integrity": "sha256-NQKRp+PWAgw4wSnlAQ3XFA7ENVyMRiSVMRdKF20gJGk="
+    },
+    {
+      "name": "analytics-workspace",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "badge"
+      ],
+      "integrity": "sha256-ksJWqv0MRZKZsf11uGIdJh89ouZEQWsc6mzqtjQGhAA="
+    },
+    {
+      "name": "incident-copilot",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "bubble",
+        "button",
+        "message",
+        "message-scroller",
+        "trace"
+      ],
+      "integrity": "sha256-qRNSHktr0/cqoj6pek+Lwr/VwLK0JWJcdSDgGRSxCBQ="
+    },
+    {
+      "name": "feature-bento",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "slider",
+        "switch"
+      ],
+      "integrity": "sha256-Y5Vq0srgseO6ZAiRoqOzB//xCIQJjFjiPDpM7NG0sIM="
+    },
+    {
+      "name": "usage-pricing",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "slider"
+      ],
+      "integrity": "sha256-9tspF/q2fAH5qsyGbbHmSo1rF5fy8z3o2fFY234hJ0Q="
+    },
+    {
+      "name": "device-pairing",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "field",
+        "input-otp"
+      ],
+      "integrity": "sha256-nFXIaR4cnyL2VpXd820/Sl3IB1jUTNVSMTFybpiR3Aw="
+    },
+    {
+      "name": "feedback-carousel",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "integrity": "sha256-eHVByYuJizycz2f3V5o+SfrCvG/wIm7kggBU9M6h/d4="
+    },
+    {
       "name": "hero-console",
       "type": "registry:block",
       "dependencies": [],

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "text-reveal",
+  "type": "registry:ui",
+  "description": "A word-by-word entrance with a bounded delay.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "integrity": "sha256-YPtLPboPGHit1jfG9w9kr5ztHV8MSH3QeSGF3K97l6U=",
+  "files": [
+    {
+      "path": "components/neoncite/text-reveal.tsx",
+      "content": "import type * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport function TextReveal({\n  text,\n  stagger = 55,\n  className,\n  ...props\n}: Omit<React.ComponentPropsWithoutRef<\"span\">, \"children\"> & { text: string; stagger?: number }) {\n  // Preserve a single readable phrase and bound the stagger on longer text.\n  const parts = text.split(/(\\s+)/u);\n  return (\n    <span {...props} className={cn(\"inline\", className)}>\n      <span className=\"sr-only\">{text}</span>\n      <span aria-hidden className=\"select-text\">\n        {parts.map((word, i) =>\n          i % 2 === 1 ? (\n            word\n          ) : (\n            <span\n              key={i}\n              className=\"inline-block max-w-full [overflow-wrap:anywhere] motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:fill-mode-backwards motion-safe:duration-500\"\n              style={{ animationDelay: `${Math.min(900, (Math.max(0, stagger) * i) / 2)}ms` }}\n            >\n              {word}\n            </span>\n          ),\n        )}\n      </span>\n    </span>\n  );\n}\n",
+      "integrity": "sha256-YPtLPboPGHit1jfG9w9kr5ztHV8MSH3QeSGF3K97l6U=",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ]
+}

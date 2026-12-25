@@ -1,0 +1,18 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "segmented-control",
+  "type": "registry:ui",
+  "description": "Mutually exclusive form options with a luminous selected edge.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "integrity": "sha256-rbb7pXEUqP08csomtLySEfPbh8rcDjfxCq7jvjVaLlA=",
+  "files": [
+    {
+      "path": "components/neoncite/segmented-control.tsx",
+      "content": "\"use client\";\nimport { useId } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport function SegmentedControl({\n  label,\n  options,\n  value,\n  defaultValue,\n  onValueChange,\n  disabled,\n  className,\n  name,\n}: {\n  label: string;\n  options: ReadonlyArray<{ value: string; label: string; disabled?: boolean }>;\n  value?: string;\n  defaultValue?: string;\n  onValueChange?: (value: string) => void;\n  disabled?: boolean;\n  className?: string;\n  name?: string;\n}) {\n  const groupId = useId();\n  return (\n    <fieldset\n      disabled={disabled}\n      className={cn(\n        \"inline-flex min-w-0 flex-wrap gap-1 rounded-xl border border-hairline bg-surface-1 p-1 shadow-[var(--shadow-recessed-compact)]\",\n        className,\n      )}\n    >\n      <legend className=\"sr-only\">{label}</legend>\n      {options.map((option) => (\n        <label key={option.value} className=\"flex-1\">\n          <input\n            type=\"radio\"\n            name={name ?? groupId}\n            value={option.value}\n            disabled={option.disabled}\n            checked={value === undefined ? undefined : value === option.value}\n            defaultChecked={value === undefined ? option.value === defaultValue : undefined}\n            onChange={() => onValueChange?.(option.value)}\n            className=\"peer sr-only\"\n          />\n          <span className=\"flex h-9 cursor-pointer items-center justify-center whitespace-nowrap rounded-lg border border-transparent px-3 text-xs font-medium text-muted-foreground peer-checked:border-primary/40 peer-checked:bg-primary/10 peer-checked:text-foreground peer-checked:shadow-[inset_0_-2px_var(--primary)] peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-disabled:cursor-not-allowed peer-disabled:opacity-50 hover:text-foreground motion-safe:transition-colors\">\n            {option.label}\n          </span>\n        </label>\n      ))}\n    </fieldset>\n  );\n}\n",
+      "integrity": "sha256-rbb7pXEUqP08csomtLySEfPbh8rcDjfxCq7jvjVaLlA=",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ]
+}

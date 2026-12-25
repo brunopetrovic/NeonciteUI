@@ -23,14 +23,14 @@ const sections = [
     items: [
       { to: "/docs/theming", label: "Theming" },
       { to: "/docs/motion", label: "Motion Lab" },
-      { to: "/docs/dark-mode", label: "Dark-only design" },
+      { to: "/themes", label: "Theme Builder" },
       { to: "/docs/accessibility", label: "Accessibility" },
     ],
   },
   {
     label: "Project",
     items: [
-      { to: "/docs/roadmap", label: "Roadmap" },
+      { to: "/blocks", label: "Blocks" },
       { to: "/changelog", label: "Changelog" },
     ],
   },

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "number-roll",
+  "type": "registry:ui",
+  "description": "Localized counters with independently rolling numerals.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "integrity": "sha256-mh+ludWKvZ+5Qo2Xf34C71tIuw+cgVnEYzWm8+mJLAM=",
+  "files": [
+    {
+      "path": "components/neoncite/number-roll.tsx",
+      "content": "import type * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nconst digits = \"0123456789\".split(\"\");\nexport function NumberRoll({\n  value,\n  locale = \"en-US\",\n  options,\n  className,\n  ...props\n}: Omit<React.ComponentPropsWithoutRef<\"span\">, \"children\"> & {\n  value: number;\n  locale?: string;\n  options?: Intl.NumberFormatOptions;\n}) {\n  const formatted = new Intl.NumberFormat(locale, options).format(value);\n  const characters = Array.from(formatted);\n  return (\n    <span {...props} className={cn(\"inline-grid align-baseline tabular-nums\", className)}>\n      <span className=\"sr-only\">{formatted}</span>\n      <span aria-hidden dir=\"auto\" className=\"whitespace-pre\">\n        {characters.map((symbol, i) =>\n          !digits.includes(symbol) ? (\n            symbol\n          ) : (\n            <span\n              key={characters.length - i}\n              className=\"relative inline-block h-[1em] w-[1ch] overflow-hidden align-[-.12em] leading-none\"\n            >\n              <span\n                className=\"absolute inset-x-0 top-0 grid text-center motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out\"\n                style={{ transform: `translateY(-${Number(symbol) * 10}%)` }}\n              >\n                {digits.map((digit) => (\n                  <span key={digit} className=\"h-[1em]\">\n                    {digit}\n                  </span>\n                ))}\n              </span>\n            </span>\n          ),\n        )}\n      </span>\n    </span>\n  );\n}\n",
+      "integrity": "sha256-mh+ludWKvZ+5Qo2Xf34C71tIuw+cgVnEYzWm8+mJLAM=",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ]
+}

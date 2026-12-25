@@ -1,3 +1,4 @@
+import { PreviewRegistry } from "./PreviewRegistry";
 import * as React from "react";
 import { CodeBlock } from "./CodeBlock";
 import { cn } from "@/lib/utils";
@@ -14,6 +15,7 @@ export function InstallTabs({ slug, className }: { slug: string; className?: str
   const current = tabs.find((t) => t.id === active)!;
   return (
     <div className={cn("space-y-3", className)}>
+      <PreviewRegistry />
       <div className="flex items-center gap-1 p-1 rounded-[10px] border border-[color:var(--hairline)] bg-[color:var(--surface-2)] w-fit">
         {tabs.map((t) => (
           <button

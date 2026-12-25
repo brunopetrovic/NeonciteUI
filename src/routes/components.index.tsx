@@ -1,6 +1,8 @@
 import { createFileRoute, Link, useHydrated } from "@tanstack/react-router";
-import { memo, useEffect, useRef, useState, useDeferredValue } from "react";
-import { ArrowUpRight, LayoutGrid, List, Search, X } from "lucide-react";
+import { memo, useCallback, useEffect, useRef, useState, useDeferredValue } from "react";
+import { Check, Plus, ArrowUpRight, LayoutGrid, List, Search, X } from "lucide-react";
+import { CopyButton } from "@/registry/ui/copy-button";
+import { PreviewRegistry } from "@/components/docs/PreviewRegistry";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { REGISTRY, CATEGORIES, type RegistryItem } from "@/registry";
@@ -13,6 +15,10 @@ const initialPreviews = import.meta.glob<import("react").ComponentType>(
 );
 
 export const Route = createFileRoute("/components/")({
+  validateSearch: (search: Record<string, unknown>): { pick?: string; collection?: string } => ({
+    pick: typeof search.pick === "string" ? search.pick : undefined,
+    collection: search.collection === "studio" ? "studio" : undefined,
+  }),
   head: () => ({
     meta: [
       { title: "Components — Neoncite/UI" },
@@ -26,7 +32,31 @@ export const Route = createFileRoute("/components/")({
   component: ComponentsIndex,
 });
 
-const Tile = memo(function Tile({ item, compact }: { item: RegistryItem; compact: boolean }) {
+const studio = new Set([
+  "glow-field",
+  "orbit-map",
+  "spotlight-card",
+  "border-beam",
+  "gradient-text",
+  "number-roll",
+  "text-reveal",
+  "segmented-control",
+  "compare-slider",
+  "action-dock",
+  "activity-heatmap",
+  "radial-breakdown",
+]);
+const Tile = memo(function Tile({
+  item,
+  compact,
+  selected,
+  toggle,
+}: {
+  item: RegistryItem;
+  compact: boolean;
+  selected: boolean;
+  toggle: (slug: string) => void;
+}) {
   const initial = initialPreviews[`../registry/showcases/${item.slug}.tsx`];
   const ref = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
@@ -50,6 +80,15 @@ const Tile = memo(function Tile({ item, compact }: { item: RegistryItem; compact
       ref={ref}
       className="group relative min-w-0 overflow-hidden rounded-2xl border border-hairline bg-surface-1 transition-colors hover:border-zinc-600 focus-within:border-primary"
     >
+      <button
+        type="button"
+        onClick={() => toggle(item.slug)}
+        aria-pressed={selected}
+        aria-label={`Select ${item.name} for installation`}
+        className={`absolute z-10 grid size-8 place-items-center rounded-lg border border-hairline bg-black/80 text-zinc-400 hover:text-white aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-black ${compact ? "end-4 top-1/2 -translate-y-1/2" : "top-3 end-3"}`}
+      >
+        {selected ? <Check size={16} /> : <Plus size={16} />}
+      </button>
       {!compact && (
         <div
           data-preview-container
@@ -63,7 +102,9 @@ const Tile = memo(function Tile({ item, compact }: { item: RegistryItem; compact
         </div>
       )}
       <div
-        className={compact ? "flex items-center gap-4 px-5 py-4" : "border-t border-hairline p-5"}
+        className={
+          compact ? "flex items-center gap-4 ps-5 pe-16 py-4" : "border-t border-hairline p-5"
+        }
       >
         <h2 className="flex items-center gap-2 font-semibold text-[15px]">
           <item.icon size={16} className={item.accent} />
@@ -97,6 +138,33 @@ const Tile = memo(function Tile({ item, compact }: { item: RegistryItem; compact
 
 function ComponentsIndex() {
   const hydrated = useHydrated();
+  const { pick, collection } = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const selected = new Set(pick?.split(","));
+  const picks = REGISTRY.filter((item) => selected.has(item.slug));
+  const toggle = useCallback(
+    (slug: string) => {
+      void navigate({
+        replace: true,
+        resetScroll: false,
+        search: (prev) => {
+          const slugs = new Set(prev.pick?.split(","));
+          if (slugs.has(slug)) slugs.delete(slug);
+          else slugs.add(slug);
+          return { ...prev, pick: [...slugs].join(",") || undefined };
+        },
+      });
+    },
+    [navigate],
+  );
+  function chooseCategory(id: string) {
+    setCategory(id === "studio" ? "all" : id);
+    void navigate({
+      replace: true,
+      resetScroll: false,
+      search: (prev) => ({ ...prev, collection: id === "studio" ? "studio" : undefined }),
+    });
+  }
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
   const [compact, setCompact] = useState(false);
@@ -110,9 +178,12 @@ function ComponentsIndex() {
         .includes(term),
     ),
   );
-  const items = matches.filter((item) => category === "all" || item.category === category);
+  const current = collection ?? category;
+  const items = matches.filter((item) =>
+    current === "studio" ? studio.has(item.slug) : current === "all" || item.category === current,
+  );
   function reset() {
-    setCategory("all");
+    chooseCategory("all");
     setQuery("");
     search.current?.focus();
   }
@@ -128,9 +199,10 @@ function ComponentsIndex() {
             </span>
           </h1>
           <p className="mt-4 max-w-xl text-zinc-400">
-            Explore live examples, inspect the source and install what you need.
+            Open a preview or use + to build a single install command.
           </p>
         </header>
+        <PreviewRegistry />
         <div className="flex items-center gap-3">
           <div className="flex h-12 flex-1 min-w-0 items-center gap-3 rounded-xl border border-hairline bg-surface-1 px-4 focus-within:border-primary">
             <Search size={18} className="shrink-0 text-muted-foreground" />
@@ -179,20 +251,26 @@ function ComponentsIndex() {
           role="group"
           aria-label="Component categories"
         >
-          {[{ id: "all", label: "All" }, ...CATEGORIES].map(({ id, label }) => (
-            <button
-              type="button"
-              aria-pressed={category === id}
-              key={id}
-              onClick={() => setCategory(id)}
-              className="flex items-center gap-2 rounded-lg border border-hairline px-3 py-2 text-[13px] text-zinc-400 hover:text-white aria-pressed:border-white aria-pressed:bg-white aria-pressed:text-black"
-            >
-              {label}
-              <span className="font-mono text-[11px] opacity-80">
-                {id === "all" ? matches.length : matches.filter((i) => i.category === id).length}
-              </span>
-            </button>
-          ))}
+          {[{ id: "all", label: "All" }, { id: "studio", label: "Studio" }, ...CATEGORIES].map(
+            ({ id, label }) => (
+              <button
+                type="button"
+                aria-pressed={current === id}
+                key={id}
+                onClick={() => chooseCategory(id)}
+                className="flex items-center gap-2 rounded-lg border border-hairline px-3 py-2 text-[13px] text-zinc-400 hover:text-white aria-pressed:border-white aria-pressed:bg-white aria-pressed:text-black"
+              >
+                {label}
+                <span className="font-mono text-[11px] opacity-80">
+                  {id === "all"
+                    ? matches.length
+                    : id === "studio"
+                      ? matches.filter((i) => studio.has(i.slug)).length
+                      : matches.filter((i) => i.category === id).length}
+                </span>
+              </button>
+            ),
+          )}
         </div>
         <p className="sr-only" role="status">
           {items.length} {items.length === 1 ? "component" : "components"}
@@ -200,7 +278,13 @@ function ComponentsIndex() {
         {items.length ? (
           <div className={compact ? "grid gap-2" : "grid gap-4 sm:grid-cols-2 lg:grid-cols-3"}>
             {items.map((item) => (
-              <Tile key={item.slug} item={item} compact={compact} />
+              <Tile
+                key={item.slug}
+                item={item}
+                compact={compact}
+                selected={selected.has(item.slug)}
+                toggle={toggle}
+              />
             ))}
           </div>
         ) : (
@@ -210,6 +294,38 @@ function ComponentsIndex() {
               Clear filters
             </button>
           </div>
+        )}
+        {picks.length > 0 && (
+          <aside
+            aria-label="Install selection"
+            className="sticky bottom-4 z-20 mx-auto mt-6 flex max-w-3xl flex-wrap items-center gap-3 rounded-2xl border border-white/15 bg-surface-2/95 p-3 shadow-2xl backdrop-blur-md"
+          >
+            <span className="px-1 text-sm font-medium">{picks.length} selected</span>
+            <code className="order-last w-full overflow-x-auto whitespace-nowrap rounded-lg bg-black px-3 py-2 font-mono text-xs text-zinc-300 md:order-none md:w-auto md:flex-1">
+              npx neoncite add {picks.map((i) => i.slug).join(" ")}
+            </code>
+            <CopyButton
+              className="ms-auto"
+              variant="primary"
+              idleLabel="Copy CLI"
+              value={`npx neoncite add ${picks.map((i) => i.slug).join(" ")}`}
+            />
+            <button
+              type="button"
+              className="p-2 text-zinc-400 hover:text-white"
+              aria-label="Clear selection"
+              disabled={!hydrated}
+              onClick={() =>
+                void navigate({
+                  replace: true,
+                  resetScroll: false,
+                  search: (prev) => ({ ...prev, pick: undefined }),
+                })
+              }
+            >
+              <X size={16} />
+            </button>
+          </aside>
         )}
       </main>
       <SiteFooter />

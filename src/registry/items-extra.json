@@ -746,5 +746,137 @@
     "registryDeps": ["sonner"],
     "accent": "text-neon-yellow",
     "icon": "Bell"
+  },
+  {
+    "slug": "glow-field",
+    "name": "Glow Field",
+    "description": "Layered spectral waves and soft light for headers and panels.",
+    "category": "neoncite",
+    "targetPath": "components/neoncite/glow-field.tsx",
+    "dependencies": [],
+    "registryDeps": [],
+    "accent": "text-neon-cyan",
+    "icon": "Activity"
+  },
+  {
+    "slug": "border-beam",
+    "name": "Border Beam",
+    "description": "A travelling rim light that settles after one pass.",
+    "category": "neoncite",
+    "targetPath": "components/neoncite/border-beam.tsx",
+    "dependencies": [],
+    "registryDeps": [],
+    "accent": "text-neon-pink",
+    "icon": "Square"
+  },
+  {
+    "slug": "spotlight-card",
+    "name": "Spotlight Card",
+    "description": "Pointer-tracking illumination with a keyboard focus treatment.",
+    "category": "neoncite",
+    "targetPath": "components/neoncite/spotlight-card.tsx",
+    "dependencies": [],
+    "registryDeps": [],
+    "accent": "text-neon-pink",
+    "icon": "MousePointer2"
+  },
+  {
+    "slug": "gradient-text",
+    "name": "Gradient Text",
+    "description": "Token-based display type with a subtle hover shift.",
+    "category": "primitives",
+    "targetPath": "components/neoncite/gradient-text.tsx",
+    "dependencies": [],
+    "registryDeps": [],
+    "accent": "text-neon-cyan",
+    "icon": "Type"
+  },
+  {
+    "slug": "text-reveal",
+    "name": "Text Reveal",
+    "description": "A word-by-word entrance with a bounded delay.",
+    "category": "primitives",
+    "targetPath": "components/neoncite/text-reveal.tsx",
+    "dependencies": [],
+    "registryDeps": [],
+    "accent": "text-neon-green",
+    "icon": "Type"
+  },
+  {
+    "slug": "number-roll",
+    "name": "Number Roll",
+    "description": "Localized counters with independently rolling numerals.",
+    "category": "data",
+    "targetPath": "components/neoncite/number-roll.tsx",
+    "dependencies": [],
+    "registryDeps": [],
+    "accent": "text-neon-yellow",
+    "icon": "Activity"
+  },
+  {
+    "slug": "segmented-control",
+    "name": "Segmented Control",
+    "description": "Mutually exclusive form options with a luminous selected edge.",
+    "category": "form",
+    "targetPath": "components/neoncite/segmented-control.tsx",
+    "dependencies": [],
+    "registryDeps": [],
+    "accent": "text-neon-pink",
+    "icon": "ToggleLeft"
+  },
+  {
+    "slug": "action-dock",
+    "name": "Action Dock",
+    "description": "Compact tool strip with hints, press feedback and optional toggle states.",
+    "category": "neoncite",
+    "targetPath": "components/neoncite/action-dock.tsx",
+    "dependencies": [],
+    "registryDeps": ["tooltip"],
+    "accent": "text-neon-cyan",
+    "icon": "LayoutPanelTop"
+  },
+  {
+    "slug": "compare-slider",
+    "name": "Compare Slider",
+    "description": "Drag or use the keyboard to compare two aligned visual layers.",
+    "category": "form",
+    "targetPath": "components/neoncite/compare-slider.tsx",
+    "dependencies": ["lucide-react"],
+    "registryDeps": [],
+    "accent": "text-neon-yellow",
+    "icon": "Sliders"
+  },
+  {
+    "slug": "orbit-map",
+    "name": "Orbit Map",
+    "description": "A scalable radial map for a central service and its peers.",
+    "category": "data",
+    "targetPath": "components/neoncite/orbit-map.tsx",
+    "dependencies": [],
+    "registryDeps": [],
+    "accent": "text-neon-cyan",
+    "icon": "Radio"
+  },
+  {
+    "slug": "activity-heatmap",
+    "name": "Activity Heatmap",
+    "description": "Compact activity history with keyboard navigation and a selected reading.",
+    "category": "data",
+    "targetPath": "components/neoncite/activity-heatmap.tsx",
+    "dependencies": [],
+    "registryDeps": [],
+    "accent": "text-neon-green",
+    "icon": "Table2"
+  },
+  {
+    "slug": "radial-breakdown",
+    "name": "Radial Breakdown",
+    "description": "Segmented ring chart with a selectable legend and exact values.",
+    "category": "data",
+    "targetPath": "components/neoncite/radial-breakdown.tsx",
+    "dependencies": [],
+    "registryDeps": [],
+    "accent": "text-neon-pink",
+    "icon": "BarChart3"
   }
 ]

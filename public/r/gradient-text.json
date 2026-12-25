@@ -1,0 +1,18 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "gradient-text",
+  "type": "registry:ui",
+  "description": "Token-based display type with a subtle hover shift.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "integrity": "sha256-mrA9+npyuU/oyXK0yvWTeto6eLMK+DFZ8on35UZWYws=",
+  "files": [
+    {
+      "path": "components/neoncite/gradient-text.tsx",
+      "content": "import type * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport function GradientText({\n  className,\n  variant = \"prism\",\n  ...props\n}: React.ComponentPropsWithoutRef<\"span\"> & { variant?: \"prism\" | \"solar\" | \"polar\" }) {\n  return (\n    <span\n      {...props}\n      className={cn(\n        \"bg-linear-to-r bg-size-[150%_100%] bg-clip-text bg-left text-transparent hover:bg-right motion-safe:transition-[background-position] motion-safe:duration-500 forced-colors:text-[CanvasText] print:text-foreground\",\n        {\n          prism: \"from-neon-pink via-foreground to-neon-cyan\",\n          solar: \"from-neon-yellow via-neon-orange to-neon-pink\",\n          polar: \"from-neon-green via-neon-cyan to-neon-blue\",\n        }[variant],\n        className,\n      )}\n    />\n  );\n}\n",
+      "integrity": "sha256-mrA9+npyuU/oyXK0yvWTeto6eLMK+DFZ8on35UZWYws=",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ]
+}

@@ -104,5 +104,17 @@ export * from "./components/trace";
 export * from "./components/questionnaire";
 export * from "./components/sidebar";
 export * from "./components/toast";
+export * from "./components/glow-field";
+export * from "./components/border-beam";
+export * from "./components/spotlight-card";
+export * from "./components/gradient-text";
+export * from "./components/text-reveal";
+export * from "./components/number-roll";
+export * from "./components/segmented-control";
+export * from "./components/action-dock";
+export * from "./components/compare-slider";
+export * from "./components/orbit-map";
+export * from "./components/activity-heatmap";
+export * from "./components/radial-breakdown";
 
 export { cn } from "./lib/utils";

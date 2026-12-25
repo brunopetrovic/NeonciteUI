@@ -1,36 +1,152 @@
 [
-  { "slug": "hero-console", "source": "HeroBrutal.tsx", "name": "Hero Console" },
-  { "slug": "stats-strip", "source": "StatsStrip.tsx", "name": "Stats Strip" },
+  {
+    "slug": "orbital-hero",
+    "name": "Orbital Hero",
+    "source": "OrbitalHero.tsx",
+    "category": "Marketing"
+  },
+  {
+    "slug": "analytics-workspace",
+    "name": "Analytics Workspace",
+    "source": "AnalyticsWorkspace.tsx",
+    "category": "Dashboard"
+  },
+  {
+    "slug": "incident-copilot",
+    "name": "Incident Copilot",
+    "source": "IncidentCopilot.tsx",
+    "category": "AI"
+  },
+  {
+    "slug": "feature-bento",
+    "name": "Feature Bento",
+    "source": "FeatureBento.tsx",
+    "category": "Marketing"
+  },
+  {
+    "slug": "usage-pricing",
+    "name": "Usage Pricing",
+    "source": "UsagePricing.tsx",
+    "category": "Pricing"
+  },
+  {
+    "slug": "device-pairing",
+    "name": "Device Pairing",
+    "source": "DevicePairing.tsx",
+    "category": "Account"
+  },
+  {
+    "slug": "feedback-carousel",
+    "name": "Feedback Carousel",
+    "source": "FeedbackCarousel.tsx",
+    "category": "Marketing"
+  },
+  {
+    "slug": "hero-console",
+    "source": "HeroBrutal.tsx",
+    "name": "Hero Console",
+    "category": "Marketing"
+  },
+  {
+    "slug": "stats-strip",
+    "source": "StatsStrip.tsx",
+    "name": "Stats Strip",
+    "category": "Dashboard"
+  },
   {
     "slug": "pricing-three-tiers",
     "source": "PricingThreeTiers.tsx",
-    "name": "Pricing Three Tiers"
+    "name": "Pricing Three Tiers",
+    "category": "Pricing"
   },
-  { "slug": "status-health", "source": "StatusHealth.tsx", "name": "Status Health" },
-  { "slug": "auth-console", "source": "AuthSignin.tsx", "name": "Auth Console" },
-  { "slug": "features-grid", "source": "FeaturesGrid.tsx", "name": "Features Grid" },
-  { "slug": "testimonials", "source": "TestimonialsNotes.tsx", "name": "Testimonials" },
-  { "slug": "faq-folded", "source": "FaqFolded.tsx", "name": "FAQ Folded" },
+  {
+    "slug": "status-health",
+    "source": "StatusHealth.tsx",
+    "name": "Status Health",
+    "category": "Dashboard"
+  },
+  {
+    "slug": "auth-console",
+    "source": "AuthSignin.tsx",
+    "name": "Auth Console",
+    "category": "Account"
+  },
+  {
+    "slug": "features-grid",
+    "source": "FeaturesGrid.tsx",
+    "name": "Features Grid",
+    "category": "Marketing"
+  },
+  {
+    "slug": "testimonials",
+    "source": "TestimonialsNotes.tsx",
+    "name": "Testimonials",
+    "category": "Marketing"
+  },
+  {
+    "slug": "faq-folded",
+    "source": "FaqFolded.tsx",
+    "name": "FAQ Folded",
+    "category": "Marketing"
+  },
   {
     "slug": "pricing-tiers-alternative",
     "source": "PricingTiersAlternative.tsx",
-    "name": "Pricing Tiers Alternative"
+    "name": "Pricing Tiers Alternative",
+    "category": "Pricing"
   },
-  { "slug": "cta-banner", "source": "CtaBanner.tsx", "name": "CTA Banner" },
-  { "slug": "dashboard-activity", "source": "DashboardActivity.tsx", "name": "Dashboard Activity" },
-  { "slug": "dashboard-shell", "source": "DashboardShell.tsx", "name": "Dashboard Shell" },
+  {
+    "slug": "cta-banner",
+    "source": "CtaBanner.tsx",
+    "name": "CTA Banner",
+    "category": "Marketing"
+  },
+  {
+    "slug": "dashboard-activity",
+    "source": "DashboardActivity.tsx",
+    "name": "Dashboard Activity",
+    "category": "Dashboard"
+  },
+  {
+    "slug": "dashboard-shell",
+    "source": "DashboardShell.tsx",
+    "name": "Dashboard Shell",
+    "category": "Dashboard"
+  },
   {
     "slug": "telemetry-dashboard",
     "source": "TelemetryDashboard.tsx",
-    "name": "Telemetry Dashboard"
+    "name": "Telemetry Dashboard",
+    "category": "Dashboard"
   },
   {
     "slug": "deployment-dashboard",
     "source": "DeploymentDashboard.tsx",
-    "name": "Deployment Dashboard"
+    "name": "Deployment Dashboard",
+    "category": "Dashboard"
   },
-  { "slug": "ai-agent-console", "source": "AiAgentConsole.tsx", "name": "AI Agent Console" },
-  { "slug": "settings-panel", "source": "SettingsPanel.tsx", "name": "Settings Panel" },
-  { "slug": "onboarding-panel", "source": "OnboardingPanel.tsx", "name": "Onboarding Panel" },
-  { "slug": "error-state-page", "source": "ErrorStatePage.tsx", "name": "Error State Page" }
+  {
+    "slug": "ai-agent-console",
+    "source": "AiAgentConsole.tsx",
+    "name": "AI Agent Console",
+    "category": "AI"
+  },
+  {
+    "slug": "settings-panel",
+    "source": "SettingsPanel.tsx",
+    "name": "Settings Panel",
+    "category": "Account"
+  },
+  {
+    "slug": "onboarding-panel",
+    "source": "OnboardingPanel.tsx",
+    "name": "Onboarding Panel",
+    "category": "Account"
+  },
+  {
+    "slug": "error-state-page",
+    "source": "ErrorStatePage.tsx",
+    "name": "Error State Page",
+    "category": "Dashboard"
+  }
 ]

@@ -3,11 +3,12 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { ComponentPreview } from "@/components/docs/ComponentPreview";
 import { CodeBlock } from "@/components/docs/CodeBlock";
+import { SourceDisclosure } from "@/components/docs/SourceDisclosure";
 import { InstallTabs } from "@/components/docs/InstallTabs";
 import { getRegistryItem, REGISTRY } from "@/registry";
 import { getComponentDocs } from "@/registry/component-docs";
 import { useComponentShowcase } from "@/registry/showcase-loader";
-import { ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 export const Route = createFileRoute("/components/$slug")({
   head: ({ params }) => {
@@ -99,14 +100,7 @@ function ComponentPage() {
           <p className="text-[15px] text-muted-foreground max-w-2xl leading-relaxed">
             {item.description}
           </p>
-          <a
-            href={`https://github.com/brunopetrovic/NeonciteUI/blob/main/src/registry/ui/${item.slug}.tsx`}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-4 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-muted-foreground hover:text-foreground"
-          >
-            Canonical source <ExternalLink className="h-3 w-3" />
-          </a>
+          <SourceDisclosure key={item.slug} slug={item.slug} />
         </header>
 
         {showcase ? (

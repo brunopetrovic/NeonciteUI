@@ -4,6 +4,8 @@
 
 ### Component catalog and documentation
 
+- Added the Studio collection, interactive landing and application blocks, in-page source browsing and viewport previews. See the [design research](docs/ui-landscape.md).
+- Added shareable install selections, CLI registry search, theme token import and live chart previews.
 - Added Attachment, Bubble, Code Block, Direction, Empty, Field, Item, Marker, Message, Message Scroller, Native Select, Questionnaire, Sidebar, Table, Toast, Trace and Typography. See the [catalog audit](docs/catalog-audit.md) for the comparison and scope.
 - Added range sliders, keyboard controls for each thumb and new group components for fields, buttons and inputs.
 - Added searchable grid and list views, individual demo modules, a homepage playground and block navigation from the command palette.

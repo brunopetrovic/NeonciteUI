@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { spawn, spawnSync } from "node:child_process";
+import { execFileSync, spawn, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -57,6 +57,19 @@ export default defineConfig({plugins:[react(),tailwind()]})
 
   const cli = path.join(root, "packages/cli/dist/index.js");
   run(process.execPath, [cli, "init", "-y", "--registry", registryUrl], { cwd: appDir });
+  const matches = JSON.parse(
+    execFileSync(
+      process.execPath,
+      [cli, "list", "analytics-workspace", "--type", "block", "--json"],
+      {
+        cwd: appDir,
+        encoding: "utf8",
+      },
+    ),
+  );
+  if (matches.length !== 1 || matches[0].name !== "analytics-workspace") {
+    throw new Error("CLI search did not return the expected block from the configured registry.");
+  }
   run(
     process.execPath,
     [
