@@ -12,7 +12,7 @@ export function Preview() {
     <Pagination>
       <PaginationContent>
         <PaginationItem>
-          <PaginationPrevious href="#" />
+          <PaginationPrevious href="#" className="max-sm:[&>span]:hidden" />
         </PaginationItem>
         <PaginationItem>
           <PaginationLink href="#" isActive>
@@ -26,7 +26,7 @@ export function Preview() {
           <PaginationEllipsis />
         </PaginationItem>
         <PaginationItem>
-          <PaginationNext href="#" />
+          <PaginationNext href="#" className="max-sm:[&>span]:hidden" />
         </PaginationItem>
       </PaginationContent>
     </Pagination>
@@ -47,7 +47,7 @@ export function Demo() {
     <Pagination>
       <PaginationContent>
         <PaginationItem>
-          <PaginationPrevious href="#" />
+          <PaginationPrevious href="#" className="max-sm:[&>span]:hidden" />
         </PaginationItem>
         <PaginationItem>
           <PaginationLink href="#" isActive>
@@ -61,7 +61,7 @@ export function Demo() {
           <PaginationEllipsis />
         </PaginationItem>
         <PaginationItem>
-          <PaginationNext href="#" />
+          <PaginationNext href="#" className="max-sm:[&>span]:hidden" />
         </PaginationItem>
       </PaginationContent>
     </Pagination>

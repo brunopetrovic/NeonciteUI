@@ -7,7 +7,7 @@ import {
 } from "@/registry/ui/carousel";
 export function Preview() {
   return (
-    <Carousel className="w-64">
+    <Carousel aria-label="Resource metrics" className="w-[22rem] max-w-full px-12">
       <CarouselContent>
         {["CPU", "Memory", "Storage"].map((label) => (
           <CarouselItem key={label}>
@@ -17,8 +17,8 @@ export function Preview() {
           </CarouselItem>
         ))}
       </CarouselContent>
-      <CarouselPrevious />
-      <CarouselNext />
+      <CarouselPrevious className="left-0" />
+      <CarouselNext className="right-0" />
     </Carousel>
   );
 }
@@ -32,7 +32,7 @@ export const usage = `import {
 
 export function Demo() {
   return (
-    <Carousel className="w-64">
+    <Carousel aria-label="Resource metrics" className="w-[22rem] max-w-full px-12">
       <CarouselContent>
         {["CPU", "Memory", "Storage"].map((label) => (
           <CarouselItem key={label}>
@@ -42,8 +42,8 @@ export function Demo() {
           </CarouselItem>
         ))}
       </CarouselContent>
-      <CarouselPrevious />
-      <CarouselNext />
+      <CarouselPrevious className="left-0" />
+      <CarouselNext className="right-0" />
     </Carousel>
   );
 }

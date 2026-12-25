@@ -2,7 +2,7 @@ import { MetricGrid } from "@/registry/ui/metric-grid";
 import { SparklineMetric } from "@/registry/ui/sparkline-metric";
 export function Preview() {
   return (
-    <MetricGrid className="w-[520px] max-w-full grid-cols-2">
+    <MetricGrid className="w-[520px] max-w-full grid-cols-1 lg:grid-cols-2">
       <SparklineMetric label="RPS" value="14k" data={[4, 6, 5, 8, 10]} />
       <SparklineMetric
         label="Errors"
@@ -18,7 +18,7 @@ import { SparklineMetric } from "@/components/neoncite/sparkline-metric";
 
 export function Demo() {
   return (
-    <MetricGrid className="w-[520px] max-w-full grid-cols-2">
+    <MetricGrid className="w-[520px] max-w-full grid-cols-1 lg:grid-cols-2">
       <SparklineMetric label="RPS" value="14k" data={[4, 6, 5, 8, 10]} />
       <SparklineMetric
         label="Errors"

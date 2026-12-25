@@ -19,6 +19,16 @@ test("offscreen spring edits and preference changes respect playback intent", as
   await expect(loop).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("button", { name: "Replay", exact: true }).click();
   await expect.poll(isPlaying).toBe(true);
+  // Hide/pause can land on the very frame that wraps. The ruler and the
+  // animation must already agree on that frame or resuming will stay at 100%.
+  const wrapped = await ruler.evaluate(async (input: HTMLInputElement) => {
+    const clip = document.querySelector(".lab-stage")!.getAnimations({ subtree: true })[0];
+    clip.finish();
+    return new Promise<number>((resolve) =>
+      requestAnimationFrame(() => resolve(input.valueAsNumber)),
+    );
+  });
+  expect(wrapped).toBe(0);
   await controls.evaluate((node) => node.scrollIntoView({ block: "start" }));
   await expect(stage).not.toBeInViewport();
   await expect(play).toBeVisible();
@@ -118,4 +128,28 @@ test("theme saving, deleting and reset keep state on storage failures", async ({
   await css.focus();
   await css.press("End");
   await expect.poll(() => css.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
+});
+
+test("narrow showcase panels keep their controls inside the preview", async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.setViewportSize({ width: 320, height: 780 });
+  for (const slug of ["button", "carousel", "pagination", "metric-grid", "currency-input"]) {
+    await page.goto("/components/" + slug, { waitUntil: "domcontentloaded" });
+    const panels = page.locator("[data-preview-container]");
+    await expect(panels.first()).toBeVisible({ timeout: 30_000 });
+    await page.evaluate(() => document.fonts.ready);
+    const clipped = await panels.evaluateAll((elements) =>
+      elements
+        .filter((panel) => {
+          if (panel.scrollWidth > panel.clientWidth) return true;
+          const { left, right } = panel.getBoundingClientRect();
+          return Array.from(panel.querySelectorAll("button, a, input")).some((control) => {
+            const rect = control.getBoundingClientRect();
+            return rect.width > 0 && (rect.left < left - 1 || rect.right > right + 1);
+          });
+        })
+        .map((panel) => panel.textContent?.trim()),
+    );
+    expect(clipped, slug).toEqual([]);
+  }
 });

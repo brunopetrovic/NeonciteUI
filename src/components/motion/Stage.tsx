@@ -95,7 +95,9 @@ export function Stage({
     function tick() {
       const ms =
         last.playState === "finished" ? duration : Math.min(duration, Number(last.currentTime));
-      seek(ms);
+      // The playhead also supplies the resume point if the stage leaves the
+      // viewport before the next animation frame.
+      seek(loop && ms >= duration ? 0 : ms);
       if (ms >= duration) {
         if (!loop) {
           setPlaying(false);
