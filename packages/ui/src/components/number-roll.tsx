@@ -28,7 +28,7 @@ export function NumberRoll({
               className="relative inline-block h-[1em] w-[1ch] overflow-hidden align-[-.12em] leading-none"
             >
               <span
-                className="absolute inset-x-0 top-0 grid text-center motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out"
+                className="absolute inset-x-0 top-0 grid text-center motion-safe:transition-transform motion-safe:duration-(--motion-slow) motion-safe:ease-(--motion-ease)"
                 style={{ transform: `translateY(-${Number(symbol) * 10}%)` }}
               >
                 {digits.map((digit) => (

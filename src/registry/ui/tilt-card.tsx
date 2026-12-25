@@ -35,7 +35,7 @@ export function TiltCard({
     >
       <div
         className={cn(
-          "relative overflow-hidden rounded-2xl border border-hairline bg-surface-1 p-6 duration-200 motion-safe:transition-transform motion-safe:transform-(--tilt) group-focus-within/tilt:transform-none",
+          "relative overflow-hidden rounded-2xl border border-hairline bg-surface-1 p-6 motion-safe:duration-(--motion-base) motion-safe:transition-transform motion-safe:transform-(--tilt) group-focus-within/tilt:transform-none",
           className,
         )}
       >

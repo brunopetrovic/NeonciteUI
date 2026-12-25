@@ -15,6 +15,7 @@ function checkBudget(label, pattern, limit) {
   assert(bytes <= limit, label + " exceeds gzip budget");
 }
 checkBudget("largest index script", /^index-.*\.js$/, 155000);
+checkBudget("Motion Lab route", /^docs\.motion-.*\.js$/, 22000);
 checkBudget("main stylesheet", /^styles-.*\.css$/, 32000);
 
 const { items } = JSON.parse(read("r/index.json"));

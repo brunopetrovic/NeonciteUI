@@ -8,6 +8,157 @@ const variant = ["primary", "neon", "default", "outline", "ghost", "destructive"
 const trigger = { variant, disabled: false };
 const switchProps = { defaultChecked: true, disabled: false };
 export const controls = {
+  "fluid-gradient": {
+    FluidGradient: {
+      variant: ["sunset", "polar", "mint"],
+      speed: {
+        initial: 1,
+        min: 0.25,
+        max: 3,
+        step: 0.25,
+      },
+      intensity: {
+        initial: 1,
+        min: 0.1,
+        max: 1,
+        step: 0.05,
+      },
+    },
+  },
+  "light-rays": {
+    LightRays: {
+      variant: ["polar", "sunset", "mint"],
+      speed: {
+        initial: 1,
+        min: 0.25,
+        max: 3,
+        step: 0.25,
+      },
+      intensity: {
+        initial: 1,
+        min: 0.1,
+        max: 1,
+        step: 0.05,
+      },
+      origin: ["center", "left", "right"],
+    },
+  },
+  "particle-field": {
+    ParticleField: {
+      variant: ["polar", "sunset", "mint"],
+      speed: {
+        initial: 1,
+        min: 0.25,
+        max: 3,
+        step: 0.25,
+      },
+      count: {
+        initial: 140,
+        min: 12,
+        max: 360,
+        step: 4,
+      },
+      interactive: true,
+    },
+  },
+  "distortion-grid": {
+    DistortionGrid: {
+      variant: ["mint", "polar", "sunset"],
+      speed: {
+        initial: 1,
+        min: 0.25,
+        max: 3,
+        step: 0.25,
+      },
+      spacing: {
+        initial: 28,
+        min: 12,
+        max: 64,
+        step: 2,
+      },
+      strength: {
+        initial: 0.8,
+        min: 0,
+        max: 1.5,
+        step: 0.1,
+      },
+      interactive: true,
+    },
+  },
+  "magnetic-button": {
+    MagneticButton: {
+      variant: ["pink", "cyan", "lime"],
+      strength: {
+        initial: 12,
+        min: 0,
+        max: 24,
+        step: 1,
+      },
+      disabled: false,
+    },
+  },
+  "sliding-tabs": {
+    SlidingTabs: {
+      variant: ["pill", "underline"],
+      accent: ["cyan", "pink"],
+      dir: ["ltr", "rtl"],
+      defaultValue: ["build", "ship", "watch"],
+    },
+  },
+  "split-text": {
+    SplitText: {
+      text: "Take the leap.",
+      by: ["character", "word"],
+      effect: ["hinge", "rise", "drop"],
+      stagger: {
+        initial: 42,
+        min: 0,
+        max: 120,
+        step: 2,
+      },
+      duration: {
+        initial: 620,
+        min: 100,
+        max: 1600,
+        step: 20,
+      },
+    },
+  },
+  "rolling-number": {
+    RollingNumber: {
+      from: {
+        initial: 0,
+        min: 0,
+        max: 10000,
+        step: 250,
+      },
+      duration: {
+        initial: 1100,
+        min: 0,
+        max: 3000,
+        step: 50,
+      },
+      locale: ["en-US", "fr-FR", "de-DE", "ja-JP"],
+    },
+  },
+  "kinetic-text": {
+    KineticText: {
+      text: "Frequency",
+      effect: ["wave", "pulse", "tilt"],
+      duration: {
+        initial: 1800,
+        min: 600,
+        max: 4500,
+        step: 100,
+      },
+      amplitude: {
+        initial: 10,
+        min: 0,
+        max: 18,
+        step: 1,
+      },
+    },
+  },
   accordion: {
     Accordion: { collapsible: true, disabled: false },
     AccordionTrigger: { $text: "Is it accessible?" },

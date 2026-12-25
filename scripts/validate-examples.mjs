@@ -1,3 +1,4 @@
+import { MOTION_RECIPES, compileMotion } from "./motion-catalog.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import ts from "typescript";
@@ -22,6 +23,10 @@ for (const name of ["items", "items-extra"]) {
       runtime.replace("Demo({__live})", `Demo({__live}:{__live:[${settings.join(",")}]})`),
     );
   }
+}
+for (const recipe of MOTION_RECIPES) {
+  const { react } = compileMotion(recipe, recipe.settings);
+  files.set(path.resolve(root, `examples/motion-${recipe.id}.tsx`), react);
 }
 const { config } = ts.readConfigFile("tsconfig.json", ts.sys.readFile);
 const { options } = ts.parseJsonConfigFileContent(config, ts.sys, root);

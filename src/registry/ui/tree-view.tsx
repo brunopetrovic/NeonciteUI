@@ -49,14 +49,14 @@ export function TreeView({
             onSelect?.(node);
           }}
           className={cn(
-            "flex h-8 w-full items-center gap-1.5 rounded-[8px] pr-2 text-left text-[12px] text-muted-foreground transition-colors hover:bg-white/5 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ring)] disabled:opacity-40",
+            "flex h-8 w-full items-center gap-1.5 rounded-[8px] pr-2 text-left text-[12px] text-muted-foreground motion-safe:transition-colors hover:bg-white/5 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ring)] disabled:opacity-40",
             selectedId === node.id && "bg-[color:var(--primary)]/10 text-[color:var(--primary)]",
           )}
           style={{ paddingLeft: `${8 + depth * 16}px` }}
         >
           <ChevronRight
             className={cn(
-              "h-3.5 w-3.5 shrink-0 transition-transform",
+              "h-3.5 w-3.5 shrink-0 motion-safe:transition-transform",
               open && "rotate-90",
               !hasChildren && "opacity-0",
             )}

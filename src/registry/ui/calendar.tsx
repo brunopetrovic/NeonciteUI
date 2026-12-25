@@ -19,7 +19,7 @@ function Calendar({ className, classNames, showOutsideDays = true, ...props }: C
         caption_label: "text-[13px] font-mono font-semibold text-foreground",
         nav: "space-x-1 flex items-center",
         nav_button:
-          "h-7 w-7 inline-flex items-center justify-center rounded-[8px] border border-[color:var(--hairline)] bg-transparent text-muted-foreground hover:text-foreground hover:bg-white/5 transition-colors",
+          "h-7 w-7 inline-flex items-center justify-center rounded-[8px] border border-[color:var(--hairline)] bg-transparent text-muted-foreground hover:text-foreground hover:bg-white/5 motion-safe:transition-colors",
         nav_button_previous: "absolute left-1",
         nav_button_next: "absolute right-1",
         table: "w-full border-collapse space-y-1",
@@ -32,7 +32,7 @@ function Calendar({ className, classNames, showOutsideDays = true, ...props }: C
           "[&:has([aria-selected])]:bg-[color:var(--primary)]/10 [&:has([aria-selected])]:rounded-[8px]",
         ),
         day: cn(
-          "h-9 w-9 p-0 font-normal inline-flex items-center justify-center rounded-[8px] transition-all",
+          "h-9 w-9 p-0 font-normal inline-flex items-center justify-center rounded-[8px] motion-safe:transition-all",
           "text-foreground hover:bg-white/[0.06] hover:text-foreground",
           "focus:outline-none focus:ring-2 focus:ring-[color:var(--ring)] focus:ring-offset-0",
           "aria-selected:bg-[color:var(--primary)] aria-selected:text-[color:var(--surface-0)] aria-selected:shadow-[var(--glow-pink)] aria-selected:hover:bg-[color:var(--primary)]",

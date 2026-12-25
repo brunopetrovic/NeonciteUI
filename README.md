@@ -58,6 +58,18 @@ Several components use `backdrop-filter`. Firefox support landed well before the
 
 Open a component and choose **Customize** to change its example, copy the resulting TSX, or download a starter with your settings. To try a complete workflow, open **Blocks → Template**, choose a design and select **Download starter**. Each archive contains a Vite app, local React source, styles and a package manifest. Extract it and run `npm install` and `npm run dev` from its root using Node 22.13 or later. Run `npm run build` for a type check and production build. Templates use sample data and local interactions. Connect your own persistence, authentication and service integrations.
 
+## Neoncite Motion
+
+Open **Motion** in the top navigation or visit `/docs/motion`. Select a recipe, tune stiffness, damping, mass and duration, then press Play. Scrub the timeline with the arrow keys. Use **Copy link** to share the selected recipe and spring settings. Speed and loop affect playback only.
+
+- **React** exports a self-contained TSX example with inline CSS. The spring is sampled when you edit it. The exported example needs no runtime motion library.
+- **CSS** exports the keyframes, timing curve and class. For staggered children, set the zero-based `--index` custom property on each child.
+- **AI prompt** describes the motion with the current physics settings.
+
+The timeline follows the system motion preference immediately. With reduced motion enabled, you can still edit and export a recipe. The output follows the recipient's system setting. Browsers without CSS `linear()` use an ease-out fallback. Supported browsers animate page changes and carry catalog titles into detail views using native view transitions. Filtering and in-page links stay instant.
+
+Use the gallery below the editor to test and install individual components. Continuous background effects start paused. Particle Field and Distortion Grid listen to the pointer on their parent while playing. Place decorative layers inside a positioned container and keep text and controls on top.
+
 ## Installation
 
 Initialize Neoncite with non-interactive defaults:

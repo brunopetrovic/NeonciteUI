@@ -31,7 +31,14 @@ export function BlockTile({
           <p className="mb-1 font-mono text-[10px] uppercase tracking-[.14em] text-neon-cyan">
             {block.category}
           </p>
-          <h3 className="text-[17px] font-medium tracking-tight">{block.name}</h3>
+          <h3 className="text-[17px] font-medium tracking-tight">
+            <span
+              className="inline-block"
+              style={{ viewTransitionName: "var(--vt-block-" + block.slug + ", none)" }}
+            >
+              {block.name}
+            </span>
+          </h3>
         </div>
         <ArrowUpRight size={18} className="text-zinc-400 group-hover:text-white" />
       </div>

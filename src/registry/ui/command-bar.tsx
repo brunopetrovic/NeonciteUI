@@ -25,7 +25,7 @@ export const CommandBar = React.forwardRef<HTMLButtonElement, CommandBarProps>(
       ref={ref}
       type="button"
       className={cn(
-        "flex h-10 w-full items-center gap-2 rounded-[10px] border border-[color:var(--hairline)] bg-[color:var(--recessed-bg)] px-3 text-left text-sm text-muted-foreground shadow-[var(--recessed-shadow)] transition-all hover:border-white/15 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ring)]",
+        "flex h-10 w-full items-center gap-2 rounded-[10px] border border-[color:var(--hairline)] bg-[color:var(--recessed-bg)] px-3 text-left text-sm text-muted-foreground shadow-[var(--recessed-shadow)] motion-safe:transition-all hover:border-white/15 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ring)]",
         className,
       )}
       {...props}

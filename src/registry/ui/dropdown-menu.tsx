@@ -14,7 +14,7 @@ export const DropdownMenuRadioGroup = DropdownMenuPrimitive.RadioGroup;
 const contentClass = cn(
   "z-50 min-w-[10rem] overflow-hidden rounded-[12px] border border-[color:var(--hairline)] bg-[color:var(--surface-2)] p-1 text-foreground",
   "shadow-[var(--shadow-floating)]",
-  "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
+  "motion-safe:data-[state=open]:animate-in motion-safe:data-[state=closed]:animate-out motion-safe:data-[state=closed]:fade-out-0 motion-safe:data-[state=open]:fade-in-0",
 );
 
 export const DropdownMenuContent = React.forwardRef<
@@ -39,7 +39,7 @@ export const DropdownMenuItem = React.forwardRef<
   <DropdownMenuPrimitive.Item
     ref={ref}
     className={cn(
-      "relative flex cursor-default select-none items-center gap-2 rounded-[8px] px-2.5 py-1.5 font-mono text-[12px] outline-none transition-colors",
+      "relative flex cursor-default select-none items-center gap-2 rounded-[8px] px-2.5 py-1.5 font-mono text-[12px] outline-none motion-safe:transition-colors",
       "focus:bg-white/[0.06] focus:text-foreground",
       "data-[disabled]:pointer-events-none data-[disabled]:opacity-40",
       inset && "pl-8",

@@ -33,6 +33,10 @@ test("Motion Lab switches recipes, exposes source formats, and preserves keyboar
   await stiffness.focus();
   await stiffness.press("ArrowRight");
   await expect(stiffness).toHaveValue("330");
+  await expect(page.locator("pre")).toContainText("stiffness: 330");
+  await page.getByRole("tab", { name: "CSS", exact: true }).click();
+  await expect(page.locator("pre")).toContainText("stiffness: 330");
+  await page.getByRole("tab", { name: "React", exact: true }).click();
 
   // Switch to the State morph recipe.
   await page.getByTestId("motion-recipe-state-morph").click();
@@ -76,14 +80,57 @@ test("Motion Lab switches recipes, exposes source formats, and preserves keyboar
 
 test("Motion Lab reports reduced motion when the user requests it", async ({ page }) => {
   test.setTimeout(60_000);
-  // Navigate first, then emulate reduced motion and reload so framer-motion's
-  // useReducedMotion hook reads the media query on mount.
-  await page.goto("/docs/motion");
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.reload();
-  await expect(page.getByRole("heading", { level: 1, name: "Motion Lab" })).toBeVisible();
-  await expect(page.getByRole("status")).toContainText("Reduced motion active", {
-    timeout: 10_000,
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("console", (message) => {
+    if (message.type() === "error" && /hydration|hydrate|#418/i.test(message.text()))
+      errors.push(message.text());
   });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/docs/motion");
+  const status = page.getByRole("status");
+  await expect(status).toContainText("Reduced motion active", { timeout: 20000 });
   await expect(page.getByText(/Reduced motion:/).first()).toBeVisible();
+  const timeline = page.getByLabel("Timeline in milliseconds");
+  await expect(timeline).toBeDisabled();
+  await expect(page.getByTestId("motion-pressed-demo")).toHaveCSS("animation-name", "none");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect(status).toContainText("Full motion preview");
+  await expect(timeline).toBeEnabled();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(status).toContainText("Reduced motion active");
+  await expect(timeline).toBeDisabled();
+  expect(errors).toEqual([]);
+});
+
+test("shared spring settings, scrubbing and playback work without layout overflow", async ({
+  page,
+}) => {
+  test.setTimeout(60_000);
+  await page.goto("/docs/motion?recipe=glyph-rise&stiffness=410&damping=15&duration=1260&mass=1.5");
+  await expect(page.getByRole("status")).toContainText("Full motion preview", { timeout: 25000 });
+  await expect(page.getByTestId("motion-recipe-title")).toHaveText("Glyph rise");
+  const source = page.locator("pre");
+  await expect(source).toContainText("stiffness: 410, damping: 15, mass: 1.5");
+  await expect(page.getByLabel("Duration", { exact: true })).toHaveValue("1260");
+  const timeline = page.getByLabel("Timeline in milliseconds");
+  await timeline.press("Home");
+  await timeline.press("ArrowRight");
+  await expect(timeline).toHaveValue("1");
+  const clips = () =>
+    page
+      .locator(".lab-stage")
+      .evaluate((el) => el.getAnimations({ subtree: true }).map((a) => a.playState));
+  await expect.poll(clips).toEqual(Array(6).fill("paused"));
+  await page.getByRole("button", { name: "Loop", exact: true }).click();
+  await page.getByRole("button", { name: "Play motion" }).click();
+  await expect.poll(clips).toEqual(Array(6).fill("running"));
+  await page.getByRole("button", { name: "Pause motion" }).click();
+  await expect.poll(clips).toEqual(Array(6).fill("paused"));
+  await page.getByRole("button", { name: "Reset", exact: true }).click();
+  await expect(page.getByLabel("Duration", { exact: true })).toHaveValue("820");
+  await page.getByRole("searchbox", { name: "Find a recipe" }).fill("menu unfold");
+  await page.getByTestId("motion-recipe-menu-unfold").click();
+  await expect(page.getByTestId("motion-recipe-title")).toHaveText("Menu unfold");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

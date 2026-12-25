@@ -35,7 +35,7 @@ export const Toggle = React.forwardRef<React.ElementRef<typeof TogglePrimitive.R
         onCheckedChange?.(nextPressed);
       }}
       className={cn(
-        "inline-flex h-9 items-center justify-center gap-2 rounded-[10px] border px-3 font-mono text-[11px] font-semibold uppercase tracking-wider transition-all",
+        "inline-flex h-9 items-center justify-center gap-2 rounded-[10px] border px-3 font-mono text-[11px] font-semibold uppercase tracking-wider motion-safe:transition-all",
         "border-[color:var(--hairline)] bg-[color:var(--surface-1)] text-muted-foreground shadow-[var(--rim-light-shadow)]",
         "hover:border-white/15 hover:bg-[color:var(--surface-2)] hover:text-foreground",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--surface-1)]",

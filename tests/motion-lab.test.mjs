@@ -1,37 +1,37 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import path from "node:path";
 import test from "node:test";
+import { MOTION_RECIPES, compileMotion } from "../scripts/motion-catalog.mjs";
 
-const root = process.cwd();
-const recipesSource = fs.readFileSync(path.join(root, "src/lib/motion-recipes.ts"), "utf8");
-const labSource = fs.readFileSync(path.join(root, "src/components/docs/MotionLab.tsx"), "utf8");
-const routeSource = fs.readFileSync(path.join(root, "src/routes/docs.motion.tsx"), "utf8");
-
-const recipeIds = ["pressed-surface", "state-morph", "focus-relay"];
-
-test("motion recipes expose the three source formats and reduced-motion contract", () => {
-  assert.match(recipesSource, /export const MOTION_RECIPES/);
-  for (const id of recipeIds) {
-    assert.match(
-      recipesSource,
-      new RegExp(`id: "${id}"`),
-      `${id} is missing from the recipe catalog`,
-    );
-  }
-  for (const field of ["css", "react", "prompt", "reducedMotion"]) {
-    assert.ok(
-      (recipesSource.match(new RegExp(`\\n    ${field}:`, "g")) ?? []).length >= recipeIds.length,
-      `${field} should be defined for every recipe`,
-    );
+test("each motion recipe produces live, reduced-motion-aware React, CSS and prompt output", () => {
+  const ids = new Set(MOTION_RECIPES.map((recipe) => recipe.id));
+  assert.equal(ids.size, MOTION_RECIPES.length);
+  assert.ok(ids.size >= 30);
+  for (const id of ["pressed-surface", "state-morph", "focus-relay"]) assert.ok(ids.has(id));
+  for (const recipe of MOTION_RECIPES) {
+    const settings = { stiffness: 330, damping: 19, mass: 1.4, duration: 920 };
+    const source = compileMotion(recipe, settings);
+    assert.ok(source.react.includes(source.css));
+    assert.match(source.css, /prefers-reduced-motion: no-preference/);
+    assert.ok(source.css.includes("linear(" + source.points.join(", ") + ")"));
+    assert.ok(source.react.includes(source.name));
+    for (const view of ["css", "react", "prompt"]) {
+      assert.match(source[view], /stiffness: 330, damping: 19, mass: 1.4/);
+      assert.notEqual(source[view], compileMotion(recipe, recipe.settings)[view]);
+    }
+    assert.equal(source.points.at(0), 0);
+    assert.equal(source.points.at(-1), 1);
+    assert.ok(source.points.every(Number.isFinite));
+    assert.ok(source.parts.length === 1 || source.stagger > 0);
   }
 });
 
-test("motion lab is a documented route with keyboard and reduced-motion affordances", () => {
-  assert.match(routeSource, /createFileRoute\("\/docs\/motion"\)/);
-  assert.match(labSource, /reducedMotion="user"/);
-  assert.match(labSource, /role="tablist"/);
-  assert.match(labSource, /motion-reduce:animate-none/);
-  assert.match(recipesSource, /prefers-reduced-motion/);
-  assert.match(labSource, /Copy-ready source/);
+test("motion lab exposes the documented route and keyboard controls", () => {
+  const read = (file) => fs.readFileSync(file, "utf8");
+  assert.match(read("src/routes/docs.motion.tsx"), /createFileRoute\("\/docs\/motion"\)/);
+  const lab = read("src/components/docs/MotionLab.tsx");
+  assert.match(lab, /useMotionPreference/);
+  assert.match(lab, /TabsList aria-label="Source format"/);
+  assert.match(lab, /Copy-ready source/);
+  assert.match(read("src/hooks/use-motion-preference.ts"), /useSyncExternalStore/);
 });

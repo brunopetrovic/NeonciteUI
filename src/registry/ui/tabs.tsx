@@ -27,7 +27,7 @@ export const TabsTrigger = React.forwardRef<
   <TabsPrimitive.Trigger
     ref={ref}
     className={cn(
-      "inline-flex h-8 items-center justify-center rounded-[7px] px-3 font-mono text-[11px] uppercase tracking-wider text-muted-foreground transition-all",
+      "inline-flex h-8 items-center justify-center rounded-[7px] px-3 font-mono text-[11px] uppercase tracking-wider text-muted-foreground motion-safe:transition-all",
       "hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ring)]",
       "data-[state=active]:bg-[var(--neon-pink)] data-[state=active]:text-[color:var(--surface-0)] data-[state=active]:shadow-[var(--glow-pink)]",
       className,

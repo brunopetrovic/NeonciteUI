@@ -153,5 +153,14 @@ export * from "./components/scroll-progress";
 export * from "./components/back-to-top";
 export * from "./components/expandable-text";
 export * from "./components/highlight";
+export * from "./components/fluid-gradient";
+export * from "./components/light-rays";
+export * from "./components/particle-field";
+export * from "./components/distortion-grid";
+export * from "./components/magnetic-button";
+export * from "./components/sliding-tabs";
+export * from "./components/split-text";
+export * from "./components/rolling-number";
+export * from "./components/kinetic-text";
 
 export { cn } from "./lib/utils";

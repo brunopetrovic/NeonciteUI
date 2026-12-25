@@ -33,7 +33,7 @@ export function SpotlightCard({
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 opacity-45 group-hover/spot:opacity-100 group-focus-within/spot:opacity-100 motion-safe:transition-opacity"
+        className="pointer-events-none absolute inset-0 -z-10 opacity-45 motion-reduce:[--spot-x:30%] motion-reduce:[--spot-y:0%] group-hover/spot:opacity-100 group-focus-within/spot:opacity-100 motion-safe:transition-opacity"
         style={{
           background: `radial-gradient(${Math.max(1, radius)}px circle at var(--spot-x,30%) var(--spot-y,0%), color-mix(in srgb,var(--primary) 25%, transparent), transparent)`,
         }}

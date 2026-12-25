@@ -15,21 +15,22 @@ export function ScrambleText({
   const ref = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     const node = ref.current;
-    if (
-      !node ||
-      !alphabet ||
-      duration <= 0 ||
-      window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches
-    )
-      return;
+    if (!node) return;
+    node.textContent = text;
+    const motion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    if (!text || !alphabet || duration <= 0 || motion?.matches) return;
+    function finish() {
+      clearInterval(id);
+      motion?.removeEventListener("change", finish);
+      node!.textContent = text;
+    }
     const letters = Array.from(text),
       glyphs = Array.from(alphabet);
     const start = performance.now();
     function tick() {
       const progress = (performance.now() - start) / Math.min(duration, 4000);
       if (progress >= 1) {
-        clearInterval(id);
-        node!.textContent = text;
+        finish();
         return;
       }
       node!.textContent = letters
@@ -41,11 +42,9 @@ export function ScrambleText({
         .join("");
     }
     const id = setInterval(tick, 55);
+    motion?.addEventListener("change", finish);
     tick();
-    return () => {
-      clearInterval(id);
-      node.textContent = text;
-    };
+    return finish;
   }, [text, duration, alphabet]);
   return (
     <span className={cn("font-mono", className)}>

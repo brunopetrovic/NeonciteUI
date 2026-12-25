@@ -68,7 +68,9 @@ function BlockDetailPage() {
               {block.category} · Sample data
             </p>
             <h1 className="mt-2 font-mono text-[36px] font-semibold leading-tight tracking-[-.05em] text-white md:text-[48px]">
-              {block.name}
+              <span className="inline-block" style={{ viewTransitionName: "block-" + block.slug }}>
+                {block.name}
+              </span>
             </h1>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
               Try the demo or download the React project. Replace sample data with your own

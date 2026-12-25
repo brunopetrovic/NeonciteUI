@@ -1,6 +1,6 @@
 "use client";
 import { cn } from "@/lib/utils";
-import { forwardRef, useRef, type ComponentPropsWithoutRef } from "react";
+import { forwardRef, useEffect, useRef, type ComponentPropsWithoutRef } from "react";
 export const RippleButton = forwardRef<
   HTMLButtonElement,
   ComponentPropsWithoutRef<"button"> & { variant?: "solid" | "outline" }
@@ -9,6 +9,16 @@ export const RippleButton = forwardRef<
   ref,
 ) {
   const pulse = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const motion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    const node = pulse.current;
+    const stop = () => node?.getAnimations?.().forEach((animation) => animation.cancel());
+    motion?.addEventListener("change", stop);
+    return () => {
+      motion?.removeEventListener("change", stop);
+      stop();
+    };
+  }, []);
   return (
     <button
       ref={ref}
@@ -28,7 +38,7 @@ export const RippleButton = forwardRef<
           node.style.left = (e.detail ? e.clientX - x : width / 2) - radius + "px";
           node.style.top = (e.detail ? e.clientY - y : height / 2) - radius + "px";
           node.style.width = 2 * radius + "px";
-          node.getAnimations().forEach((a) => a.cancel());
+          node.getAnimations?.().forEach((a) => a.cancel());
           node.animate(
             [
               { transform: "scale(0)", opacity: 0.4 },

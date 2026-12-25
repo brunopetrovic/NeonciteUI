@@ -1285,5 +1285,104 @@
     "registryDeps": [],
     "accent": "text-neon-yellow",
     "icon": "Search"
+  },
+  {
+    "slug": "fluid-gradient",
+    "name": "Fluid Gradient",
+    "description": "Layered pools of light that drift into iridescent folds.",
+    "category": "neoncite",
+    "targetPath": "components/neoncite/fluid-gradient.tsx",
+    "dependencies": [],
+    "registryDeps": [],
+    "accent": "text-neon-pink",
+    "icon": "Activity"
+  },
+  {
+    "slug": "light-rays",
+    "name": "Light Rays",
+    "description": "Directional shafts of light from a movable source.",
+    "category": "neoncite",
+    "targetPath": "components/neoncite/light-rays.tsx",
+    "dependencies": [],
+    "registryDeps": [],
+    "accent": "text-neon-cyan",
+    "icon": "Radio"
+  },
+  {
+    "slug": "particle-field",
+    "name": "Particle Field",
+    "description": "A luminous spiral of dust that bends around the pointer.",
+    "category": "neoncite",
+    "targetPath": "components/neoncite/particle-field.tsx",
+    "dependencies": [],
+    "registryDeps": [],
+    "accent": "text-neon-cyan",
+    "icon": "MousePointer2"
+  },
+  {
+    "slug": "distortion-grid",
+    "name": "Distortion Grid",
+    "description": "A luminous wire mesh with a moving gravity well and pointer warp.",
+    "category": "neoncite",
+    "targetPath": "components/neoncite/distortion-grid.tsx",
+    "dependencies": [],
+    "registryDeps": [],
+    "accent": "text-neon-green",
+    "icon": "Table2"
+  },
+  {
+    "slug": "magnetic-button",
+    "name": "Magnetic Button",
+    "description": "A pointer-responsive button with a stable hit area, spring return and tactile press.",
+    "category": "neoncite",
+    "targetPath": "components/neoncite/magnetic-button.tsx",
+    "dependencies": [],
+    "registryDeps": [],
+    "accent": "text-neon-pink",
+    "icon": "MousePointerClick"
+  },
+  {
+    "slug": "sliding-tabs",
+    "name": "Sliding Tabs",
+    "description": "Keyboard-accessible tab panels with a sliding pill or underline and bidirectional layout.",
+    "category": "neoncite",
+    "targetPath": "components/neoncite/sliding-tabs.tsx",
+    "dependencies": ["@radix-ui/react-tabs"],
+    "registryDeps": [],
+    "accent": "text-neon-cyan",
+    "icon": "LayoutPanelTop"
+  },
+  {
+    "slug": "split-text",
+    "name": "Split Text",
+    "description": "Reveal a phrase by grapheme or word with a staggered rise, drop or hinge.",
+    "category": "neoncite",
+    "targetPath": "components/neoncite/split-text.tsx",
+    "dependencies": [],
+    "registryDeps": [],
+    "accent": "text-neon-pink",
+    "icon": "Type"
+  },
+  {
+    "slug": "rolling-number",
+    "name": "Rolling Number",
+    "description": "Interpolate between numeric values with localized formatting and a stable screen reader label.",
+    "category": "neoncite",
+    "targetPath": "components/neoncite/rolling-number.tsx",
+    "dependencies": [],
+    "registryDeps": [],
+    "accent": "text-neon-green",
+    "icon": "Activity"
+  },
+  {
+    "slug": "kinetic-text",
+    "name": "Kinetic Text",
+    "description": "A pausable wave, pulse or tilt across lettering that rests outside the viewport.",
+    "category": "neoncite",
+    "targetPath": "components/neoncite/kinetic-text.tsx",
+    "dependencies": [],
+    "registryDeps": [],
+    "accent": "text-neon-cyan",
+    "icon": "Type"
   }
 ]

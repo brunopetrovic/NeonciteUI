@@ -100,7 +100,9 @@ function ComponentPage() {
             </span>
           </div>
           <h1 className="text-[36px] md:text-[52px] font-semibold leading-tight tracking-[-.05em] text-white mb-3">
-            {item.name}
+            <span style={{ viewTransitionName: "component-" + item.slug }} className="inline-block">
+              {item.name}
+            </span>
           </h1>
           <p className="text-[15px] text-muted-foreground max-w-2xl leading-relaxed">
             {item.description}

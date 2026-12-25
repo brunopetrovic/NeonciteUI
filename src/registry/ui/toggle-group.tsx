@@ -5,7 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const toggleGroupItemVariants = cva(
-  "inline-flex h-9 min-w-9 items-center justify-center rounded-[9px] border border-transparent px-3 text-[12px] font-medium text-muted-foreground transition-all hover:bg-white/5 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ring)] disabled:pointer-events-none disabled:opacity-40 data-[state=on]:border-[color:var(--primary)]/50 data-[state=on]:bg-[color:var(--primary)]/10 data-[state=on]:text-[color:var(--primary)] data-[state=on]:shadow-[0_0_16px_color-mix(in_srgb,var(--primary)_24%,transparent)]",
+  "inline-flex h-9 min-w-9 items-center justify-center rounded-[9px] border border-transparent px-3 text-[12px] font-medium text-muted-foreground motion-safe:transition-all hover:bg-white/5 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ring)] disabled:pointer-events-none disabled:opacity-40 data-[state=on]:border-[color:var(--primary)]/50 data-[state=on]:bg-[color:var(--primary)]/10 data-[state=on]:text-[color:var(--primary)] data-[state=on]:shadow-[0_0_16px_color-mix(in_srgb,var(--primary)_24%,transparent)]",
   {
     variants: {
       variant: {

@@ -1,0 +1,86 @@
+.lab-card {
+  background: var(--surface-1);
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+}
+.lab-stage {
+  background:
+    radial-gradient(ellipse at 2% 55%, #ff008228, transparent 39%),
+    radial-gradient(ellipse at 100% 58%, #4900ff32, transparent 43%),
+    radial-gradient(#ffffff20 0.7px, transparent 0.9px) center / 18px 18px,
+    #060608;
+}
+.lab-action {
+  min-width: 184px;
+  padding: 18px 26px;
+  border-radius: 17px;
+  color: #1c0010;
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  background: linear-gradient(175deg, #ff86cc, var(--neon-pink) 70%);
+  box-shadow:
+    inset 0 1px 1px #fff9,
+    inset 0 -2px 1px #ffffff38,
+    0 2px 0 #96094d,
+    0 5px 0 #720941,
+    0 10px 24px #000b,
+    0 0 74px #ff19954a;
+}
+.lab-action > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.lab-action:hover {
+  filter: brightness(1.12);
+}
+.lab-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  color: #c7c7ce;
+}
+.lab-icon:disabled {
+  opacity: 0.45;
+}
+.lab-icon:enabled:hover,
+.lab-icon[aria-pressed="true"] {
+  background: var(--surface-3);
+  color: white;
+}
+.lab-icon[aria-pressed="true"] {
+  color: var(--neon-pink);
+}
+.lab-range {
+  width: 100%;
+  height: 20px;
+  cursor: pointer;
+  appearance: none;
+  background: linear-gradient(to right, var(--neon-pink) var(--progress), #36363a var(--progress))
+    center / 100% 3px no-repeat;
+  accent-color: var(--neon-pink);
+}
+.lab-range:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.lab-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 0 3px #ffffff20;
+}
+.lab-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 0;
+  border-radius: 50%;
+  background: white;
+}

@@ -111,7 +111,7 @@ function DataTable<TData, TValue>({
               placeholder={searchPlaceholder}
               value={(table.getColumn(searchKey)?.getFilterValue() as string) ?? ""}
               onChange={(e) => table.getColumn(searchKey)?.setFilterValue(e.target.value)}
-              className="h-9 w-full max-w-[260px] rounded-[10px] border border-[color:var(--hairline)] bg-[color:var(--surface-1)] px-3 text-[13px] text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[color:var(--ring)] focus:ring-offset-0 transition-shadow"
+              className="h-9 w-full max-w-[260px] rounded-[10px] border border-[color:var(--hairline)] bg-[color:var(--surface-1)] px-3 text-[13px] text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[color:var(--ring)] focus:ring-offset-0 motion-safe:transition-shadow"
             />
           )}
           {columnPicker && (
@@ -217,7 +217,7 @@ function DataTable<TData, TValue>({
               aria-label="Previous page"
               onClick={() => table.previousPage()}
               disabled={!table.getCanPreviousPage()}
-              className="h-7 w-7 flex items-center justify-center rounded-[8px] border border-[color:var(--hairline)] text-muted-foreground hover:text-foreground hover:bg-white/5 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+              className="h-7 w-7 flex items-center justify-center rounded-[8px] border border-[color:var(--hairline)] text-muted-foreground hover:text-foreground hover:bg-white/5 motion-safe:transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
             >
               <ChevronLeft size={14} aria-hidden="true" />
             </button>
@@ -226,7 +226,7 @@ function DataTable<TData, TValue>({
               aria-label="Next page"
               onClick={() => table.nextPage()}
               disabled={!table.getCanNextPage()}
-              className="h-7 w-7 flex items-center justify-center rounded-[8px] border border-[color:var(--hairline)] text-muted-foreground hover:text-foreground hover:bg-white/5 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+              className="h-7 w-7 flex items-center justify-center rounded-[8px] border border-[color:var(--hairline)] text-muted-foreground hover:text-foreground hover:bg-white/5 motion-safe:transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
             >
               <ChevronRight size={14} aria-hidden="true" />
             </button>
@@ -248,7 +248,7 @@ function SortableHeader<TData, TValue>({
   return (
     <button
       type="button"
-      className="flex items-center gap-1 hover:text-foreground transition-colors"
+      className="flex items-center gap-1 hover:text-foreground motion-safe:transition-colors"
       onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
     >
       {children}

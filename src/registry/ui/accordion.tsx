@@ -27,13 +27,13 @@ export const AccordionTrigger = React.forwardRef<
       ref={ref}
       className={cn(
         "flex flex-1 items-center justify-between py-4 text-[14px] font-medium text-foreground",
-        "transition-all hover:text-[color:var(--neon-pink)] [&[data-state=open]>svg]:rotate-180 [&[data-state=open]]:text-[color:var(--neon-pink)]",
+        "motion-safe:transition-all hover:text-[color:var(--neon-pink)] [&[data-state=open]>svg]:rotate-180 [&[data-state=open]]:text-[color:var(--neon-pink)]",
         className,
       )}
       {...props}
     >
       {children}
-      <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200" />
+      <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground motion-safe:transition-transform motion-safe:duration-(--motion-base)" />
     </AccordionPrimitive.Trigger>
   </AccordionPrimitive.Header>
 ));
@@ -45,7 +45,7 @@ export const AccordionContent = React.forwardRef<
 >(({ className, children, ...props }, ref) => (
   <AccordionPrimitive.Content
     ref={ref}
-    className="overflow-hidden text-[13px] text-muted-foreground data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down"
+    className="overflow-hidden text-[13px] text-muted-foreground motion-safe:data-[state=closed]:animate-accordion-up motion-safe:data-[state=open]:animate-accordion-down"
     {...props}
   >
     <div className={cn("pb-4 pt-0", className)}>{children}</div>

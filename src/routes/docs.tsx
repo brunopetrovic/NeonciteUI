@@ -74,6 +74,16 @@ function SidebarContent({ path, onNavigate }: { path: string; onNavigate?: () =>
 function DocsLayout() {
   const path = useRouterState({ select: (state) => state.location.pathname });
   const [sidebarOpen, setSidebarOpen] = React.useState(false);
+  if (path.replace(/\/$/, "") === "/docs/motion")
+    return (
+      <>
+        <SiteHeader />
+        <main>
+          <Outlet />
+        </main>
+        <SiteFooter />
+      </>
+    );
 
   return (
     <div className="min-h-screen flex flex-col bg-[color:var(--surface-0)]">

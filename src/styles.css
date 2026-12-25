@@ -72,3 +72,38 @@
     transition: transform 480ms cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 }
+
+/* Keep chrome stationary and carry named catalog titles into their detail pages. */
+@media (prefers-reduced-motion: no-preference) {
+  .site-bar {
+    view-transition-name: site-bar;
+  }
+  ::view-transition-group(*) {
+    animation-duration: var(--motion-base, 220ms);
+    animation-timing-function: var(--motion-ease, ease-out);
+  }
+  ::view-transition-old(root) {
+    animation: depart var(--motion-fast, 140ms) ease-in both;
+  }
+  ::view-transition-new(root) {
+    animation: arrive var(--motion-base, 220ms) var(--motion-ease, ease-out) both;
+  }
+}
+@keyframes depart {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

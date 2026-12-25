@@ -42,7 +42,7 @@ export function FeatureBento() {
                     height: Math.round(8 + wave * (boost ? 89 : 56)) + "%",
                     transitionDelay: i * 4 + "ms",
                   }}
-                  className="flex-1 rounded-full bg-gradient-to-t from-neon-purple via-neon-pink to-neon-orange motion-safe:transition-[height] motion-safe:duration-300"
+                  className="flex-1 rounded-full bg-gradient-to-t from-neon-purple via-neon-pink to-neon-orange motion-safe:transition-[height] motion-safe:duration-300 motion-reduce:transition-none"
                 />
               );
             })}

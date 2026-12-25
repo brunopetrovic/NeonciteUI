@@ -7,12 +7,12 @@
     "@radix-ui/react-hover-card"
   ],
   "registryDependencies": [],
-  "integrity": "sha256-yCbVN76D9Dia8CKv0aOQ4ePkAqv6mtPJqiFpp1iIiYA=",
+  "integrity": "sha256-EWdL2Q9SadlEDLJEeT5p1SNJ3u5T8f3kCp4lQ1vfCw0=",
   "files": [
     {
       "path": "components/neoncite/hover-card.tsx",
-      "content": "\"use client\";\nimport * as React from \"react\";\nimport * as HoverCardPrimitive from \"@radix-ui/react-hover-card\";\nimport { cn } from \"@/lib/utils\";\n\nexport const HoverCard = HoverCardPrimitive.Root;\nexport const HoverCardTrigger = HoverCardPrimitive.Trigger;\n\nexport const HoverCardContent = React.forwardRef<\n  React.ElementRef<typeof HoverCardPrimitive.Content>,\n  React.ComponentPropsWithoutRef<typeof HoverCardPrimitive.Content>\n>(({ className, align = \"center\", sideOffset = 8, ...props }, ref) => (\n  <HoverCardPrimitive.Content\n    ref={ref}\n    align={align}\n    sideOffset={sideOffset}\n    className={cn(\n      \"z-50 w-64 rounded-[12px] border border-[color:var(--hairline)] bg-[color:var(--surface-2)] p-4 text-[13px] text-foreground\",\n      \"shadow-[var(--shadow-floating)]\",\n      \"data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0\",\n      \"data-[side=bottom]:slide-in-from-top-2 data-[side=top]:slide-in-from-bottom-2\",\n      className,\n    )}\n    {...props}\n  />\n));\nHoverCardContent.displayName = \"HoverCardContent\";\n",
-      "integrity": "sha256-yCbVN76D9Dia8CKv0aOQ4ePkAqv6mtPJqiFpp1iIiYA=",
+      "content": "\"use client\";\nimport * as React from \"react\";\nimport * as HoverCardPrimitive from \"@radix-ui/react-hover-card\";\nimport { cn } from \"@/lib/utils\";\n\nexport const HoverCard = HoverCardPrimitive.Root;\nexport const HoverCardTrigger = HoverCardPrimitive.Trigger;\n\nexport const HoverCardContent = React.forwardRef<\n  React.ElementRef<typeof HoverCardPrimitive.Content>,\n  React.ComponentPropsWithoutRef<typeof HoverCardPrimitive.Content>\n>(({ className, align = \"center\", sideOffset = 8, ...props }, ref) => (\n  <HoverCardPrimitive.Content\n    ref={ref}\n    align={align}\n    sideOffset={sideOffset}\n    className={cn(\n      \"z-50 w-64 rounded-[12px] border border-[color:var(--hairline)] bg-[color:var(--surface-2)] p-4 text-[13px] text-foreground\",\n      \"shadow-[var(--shadow-floating)]\",\n      \"motion-safe:data-[state=open]:animate-in motion-safe:data-[state=closed]:animate-out motion-safe:data-[state=closed]:fade-out-0 motion-safe:data-[state=open]:fade-in-0\",\n      \"motion-safe:data-[side=bottom]:slide-in-from-top-2 motion-safe:data-[side=top]:slide-in-from-bottom-2\",\n      className,\n    )}\n    {...props}\n  />\n));\nHoverCardContent.displayName = \"HoverCardContent\";\n",
+      "integrity": "sha256-EWdL2Q9SadlEDLJEeT5p1SNJ3u5T8f3kCp4lQ1vfCw0=",
       "type": "registry:ui",
       "target": ""
     }

@@ -16,15 +16,13 @@ export function RevealOnScroll({
   useEffect(() => {
     const el = ref.current;
     if (!el?.animate || typeof IntersectionObserver === "undefined") return;
+    const motion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    if (motion?.matches) return;
     let animation: Animation | undefined;
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       observer.disconnect();
-      if (
-        window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ||
-        el.matches(":focus-within")
-      )
-        return;
+      if (motion?.matches || el.matches(":focus-within")) return;
       const transform = { rise: "translateY(18px)", zoom: "scale(.92)", fade: "none" }[variant];
       animation = el.animate(
         [
@@ -34,11 +32,16 @@ export function RevealOnScroll({
         { duration: Math.min(1500, Math.max(0, duration)), easing: "cubic-bezier(.2,.8,.2,1)" },
       );
     });
-    observer.observe(el);
-    return () => {
+    const stop = () => {
       observer.disconnect();
       animation?.cancel();
+      motion?.removeEventListener("change", stop);
+      el.removeEventListener("focusin", stop);
     };
+    motion?.addEventListener("change", stop);
+    el.addEventListener("focusin", stop);
+    observer.observe(el);
+    return stop;
   }, [variant, duration]);
   return (
     <div ref={ref} className={cn("relative", className)}>

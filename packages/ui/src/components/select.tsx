@@ -17,7 +17,7 @@ export const SelectTrigger = React.forwardRef<
     className={cn(
       "flex h-10 w-full items-center justify-between rounded-[10px] bg-[color:var(--recessed-bg)] px-3.5 py-2 text-[13px] text-foreground",
       "border border-[color:var(--hairline)] shadow-[var(--recessed-shadow)]",
-      "placeholder:text-muted-foreground/60 transition-all",
+      "placeholder:text-muted-foreground/60 motion-safe:transition-all",
       "focus:outline-none focus:border-[color:var(--ring)]/60 focus:shadow-[var(--recessed-shadow)] focus:ring-[3px] focus:ring-[color:var(--ring)]/15",
       "disabled:cursor-not-allowed disabled:opacity-40 [&>span]:line-clamp-1",
       className,
@@ -43,7 +43,7 @@ export const SelectContent = React.forwardRef<
       className={cn(
         "relative z-50 max-h-96 min-w-[8rem] overflow-hidden rounded-[12px] border border-[color:var(--hairline)] bg-[color:var(--surface-2)] text-foreground",
         "shadow-[var(--shadow-floating)]",
-        "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
+        "motion-safe:data-[state=open]:animate-in motion-safe:data-[state=closed]:animate-out motion-safe:data-[state=closed]:fade-out-0 motion-safe:data-[state=open]:fade-in-0",
         position === "popper" && "data-[side=bottom]:translate-y-1 data-[side=top]:-translate-y-1",
         className,
       )}

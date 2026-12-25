@@ -11,7 +11,7 @@
         "class-variance-authority"
       ],
       "registryDependencies": [],
-      "integrity": "sha256-hbFeG2W9bJhF1CNdAAeOnFS9TV/yrzUeVdoNNtSapRU="
+      "integrity": "sha256-Ff9agNtUMZJ55ys8Ihq4Y5zP6kliFgZVUeEK2n5xNH4="
     },
     {
       "name": "input",
@@ -19,7 +19,7 @@
       "description": "Recessed input with rim lighting and neon focus ring.",
       "dependencies": [],
       "registryDependencies": [],
-      "integrity": "sha256-CjRtX8sufFooF0Hg/Bw/fuvRmHno0Th2IWsbWDs5++M="
+      "integrity": "sha256-MjKUOOGTg0Wms+i50Jw3cP+66IP41WeUSs1xxIkjdg4="
     },
     {
       "name": "textarea",
@@ -27,7 +27,7 @@
       "description": "Recessed multi-line input with neon focus state.",
       "dependencies": [],
       "registryDependencies": [],
-      "integrity": "sha256-rz8Jy0FOJ5PtFsN9sfjHNsBiYcFP8iMfX8sk/NQwyag="
+      "integrity": "sha256-Hoku5A54F/vho1JuJiAd8JBulz+bCKUrsncIhn4IuZQ="
     },
     {
       "name": "card",
@@ -45,7 +45,7 @@
         "class-variance-authority"
       ],
       "registryDependencies": [],
-      "integrity": "sha256-0Sf+PXfSvzTUMsUgc2pl4FMX5gC8YObGstWQQN08/SU="
+      "integrity": "sha256-V5GB7zDApS8WboPtBPj0ku4q2xXgnvpGgPt3MLwRmkw="
     },
     {
       "name": "separator",
@@ -78,7 +78,7 @@
       "registryDependencies": [
         "button"
       ],
-      "integrity": "sha256-5WZw+2XY/amUj6Ez7dkURevLHoMA8G+n6oz5LbNkrKE="
+      "integrity": "sha256-+LNYX78Ke130kEmn3iKsuZGiMlxgD/GMpUfTKwn/psI="
     },
     {
       "name": "tooltip",
@@ -88,7 +88,7 @@
         "@radix-ui/react-tooltip"
       ],
       "registryDependencies": [],
-      "integrity": "sha256-EHvNLYkG94JddeRJ0C2xrfmHew7YZ2sKfFZkRb2XvyI="
+      "integrity": "sha256-ulw6ja8/0lzW4atNp0xofVUPUaubVuCTZgUD7kr0HvE="
     },
     {
       "name": "tabs",
@@ -98,7 +98,7 @@
         "@radix-ui/react-tabs"
       ],
       "registryDependencies": [],
-      "integrity": "sha256-KlONftWmoMC86RWCnUinvEaxzi/pGBnjDW9qg4AWbjw="
+      "integrity": "sha256-c8Fbx3fJ5Sf4Jrj2G1JaaivQbocPwu/mOrX0aoEieZQ="
     },
     {
       "name": "toggle",
@@ -108,7 +108,7 @@
         "@radix-ui/react-toggle"
       ],
       "registryDependencies": [],
-      "integrity": "sha256-y6uUJNIkIUezZerHP+ZTX3WXEVEKToMfYJajNJpQptQ="
+      "integrity": "sha256-hFratttT98ah+d9MgCwBFSORBEprtXLP6eWK9O6NOnQ="
     },
     {
       "name": "checkbox",
@@ -119,7 +119,7 @@
         "lucide-react"
       ],
       "registryDependencies": [],
-      "integrity": "sha256-haJNSLeGTwDxZt3wowBbl4s6xAb+1fm+ZpKiEnc+Rfc="
+      "integrity": "sha256-eva4R3H26DQMjAsJV421UWMgV3PIvif7Zq6xO3vdt8k="
     },
     {
       "name": "slider",
@@ -165,7 +165,7 @@
       "description": "Shimmering placeholder for loading states.",
       "dependencies": [],
       "registryDependencies": [],
-      "integrity": "sha256-m7c7CXqhAjefAhFv/VKdg1y+TNTFlVGlTwII9Qa4Ay0="
+      "integrity": "sha256-c4d7F2Li7sTdHxuOLQrpVuIwUx8Vm8VI1E/kwu60s1I="
     },
     {
       "name": "alert",
@@ -185,7 +185,7 @@
         "@radix-ui/react-popover"
       ],
       "registryDependencies": [],
-      "integrity": "sha256-mlOGbabE446uhGiBQ6Yehvk7vZJiP1kPLsI9KJQnrdo="
+      "integrity": "sha256-Jzpq8TGIhLuJQfnubzre8w7oBhHq/wpiACQJLZUKMpA="
     },
     {
       "name": "radio-group",
@@ -196,7 +196,7 @@
         "lucide-react"
       ],
       "registryDependencies": [],
-      "integrity": "sha256-7FHW9c8W9ngdCKpRMD6vqJTp/TUjvzLgAP3YxDGDgYU="
+      "integrity": "sha256-alVEKLnijmA6y/4MDhR83umxt3cwRTDCgen/NJ6Jzns="
     },
     {
       "name": "select",
@@ -207,7 +207,7 @@
         "lucide-react"
       ],
       "registryDependencies": [],
-      "integrity": "sha256-z+tzOUUEZE/oyYbPHZQonei2/awgaJ/vSaVF1/4Xx/U="
+      "integrity": "sha256-pcUJdeja5aZtonLseRzLYIIGLiI08NIXsabBMaEdFnA="
     },
     {
       "name": "sheet",
@@ -219,7 +219,7 @@
         "lucide-react"
       ],
       "registryDependencies": [],
-      "integrity": "sha256-3w/JKsAVoXvhejWxEO9mQcJ6os/b+RgnPKtgCaWMi/M="
+      "integrity": "sha256-8/ATqDKkPK/vbZpTYfU5UKorb+AcWwI4ovMnLswIG3E="
     },
     {
       "name": "dropdown-menu",
@@ -230,7 +230,7 @@
         "lucide-react"
       ],
       "registryDependencies": [],
-      "integrity": "sha256-m+oGNmODZQxCq4Yi3n3vemI965BmI7xgjMu8jrfvLhQ="
+      "integrity": "sha256-ULms7pRx7yX6OUsynbW+uwOX7MQn+JxBFINBAqeS4mU="
     },
     {
       "name": "switch",
@@ -240,7 +240,7 @@
         "@radix-ui/react-switch"
       ],
       "registryDependencies": [],
-      "integrity": "sha256-Kwkc3+BefQzTVNxol8B+Bg4l7w0PbbVV6Ao+E+W4KCI="
+      "integrity": "sha256-Isq9SielTgHVOoNkeiDMzS2aN2XACufg6H0MSrDiiW8="
     },
     {
       "name": "accordion",
@@ -251,7 +251,7 @@
         "lucide-react"
       ],
       "registryDependencies": [],
-      "integrity": "sha256-g3PJak8vSncScvjl2A2d2XojVRg6yI62mt2PYuz1VY0="
+      "integrity": "sha256-mMcibIvnrcoHXl9j6PANZSLoSwz+Ee8tgI/La3hF1HA="
     },
     {
       "name": "hover-card",
@@ -261,7 +261,7 @@
         "@radix-ui/react-hover-card"
       ],
       "registryDependencies": [],
-      "integrity": "sha256-yCbVN76D9Dia8CKv0aOQ4ePkAqv6mtPJqiFpp1iIiYA="
+      "integrity": "sha256-EWdL2Q9SadlEDLJEeT5p1SNJ3u5T8f3kCp4lQ1vfCw0="
     },
     {
       "name": "breadcrumb",
@@ -271,7 +271,7 @@
         "lucide-react"
       ],
       "registryDependencies": [],
-      "integrity": "sha256-utzYSnuEKAbtPPF5mWzQNt7AkSPlYC0lOdzJ28VGtH8="
+      "integrity": "sha256-MrAro/gU5O+NWMh6IDZF3LYWGvmWNX3UPTdv/r/LkZI="
     },
     {
       "name": "sonner",
@@ -315,7 +315,7 @@
       "registryDependencies": [
         "table"
       ],
-      "integrity": "sha256-5NGLLnMkWYZmn4p9f6ztuHrM0DNpfEoBIKZJVYwZydI="
+      "integrity": "sha256-F+Ve64XvrsWX128Ss1T6fJizbk+mOFrJWKoD+ytXwi0="
     },
     {
       "name": "calendar",
@@ -327,7 +327,7 @@
         "lucide-react"
       ],
       "registryDependencies": [],
-      "integrity": "sha256-mF3NMeZVAMRiQge5cI0LkuTx0LXOBGaCn5L1/DUoo7o="
+      "integrity": "sha256-FI9SykoRaMYBOo0/7fjDW9w9TYIxNliTws/pCCoZC6I="
     },
     {
       "name": "form",
@@ -354,7 +354,7 @@
       "registryDependencies": [
         "button"
       ],
-      "integrity": "sha256-JvkKFxg2g/biZkRfbKydzVSFwwjuLlztwkiUbDUT+UE="
+      "integrity": "sha256-5JFbzXE+ZIk0QXO7QSz7+GAwXVPB2PfR5tgyPT4dmdI="
     },
     {
       "name": "aspect-ratio",
@@ -384,7 +384,7 @@
         "@radix-ui/react-scroll-area"
       ],
       "registryDependencies": [],
-      "integrity": "sha256-RtRVUaXAQp7gk5iZ2T92SsFtnvuV06+7H/gw/OgFH8Y="
+      "integrity": "sha256-ykcY/ZmJgP7OkDy2646sSGYnhuXmpw0BxbZFEyt+BWc="
     },
     {
       "name": "toggle-group",
@@ -395,7 +395,7 @@
         "class-variance-authority"
       ],
       "registryDependencies": [],
-      "integrity": "sha256-cYmuscurPe5OXPOr6PHv3jnuwLB7CpwzH8nVADhezYs="
+      "integrity": "sha256-kkXs87Xdrzqv7FYkBEkxOUe4EVsKNe/5R5qjgUMsCHI="
     },
     {
       "name": "context-menu",
@@ -406,7 +406,7 @@
         "lucide-react"
       ],
       "registryDependencies": [],
-      "integrity": "sha256-vmjuZIzm2s2xjoR6TINvwLX8SQlUE3F8irFuGS3ZAF8="
+      "integrity": "sha256-xcmlm2Lll5XTu+t+XDcnyPdqwizA8YpwLJo8T/8sxbw="
     },
     {
       "name": "menubar",
@@ -417,7 +417,7 @@
         "lucide-react"
       ],
       "registryDependencies": [],
-      "integrity": "sha256-/OyWf/j9gjLRebAGVC2LfJC4P94l/vG8M+KP2mv0KAY="
+      "integrity": "sha256-3eYxOeXXYWbyyQx2zf0GGCNYatvM81rWS/9LIs2W/rM="
     },
     {
       "name": "navigation-menu",
@@ -429,7 +429,7 @@
         "lucide-react"
       ],
       "registryDependencies": [],
-      "integrity": "sha256-1VOG2yZFeN8uXWU+nSFJHwKHlUijGPLviJSgESNs4eQ="
+      "integrity": "sha256-v3rAhXKlYuS8+FgCbSB8NHNKPYt/zAzQ7BgdrQa+tVY="
     },
     {
       "name": "resizable",
@@ -440,7 +440,7 @@
         "lucide-react"
       ],
       "registryDependencies": [],
-      "integrity": "sha256-nFTUq22wov5ieR9RU67qG+q/C0CfAAmGwdUCX8AAI8I="
+      "integrity": "sha256-kQbowLli5cDIDP/ide+Wtlzk11b3VBOl1hYtzxr8T4E="
     },
     {
       "name": "input-otp",
@@ -451,7 +451,7 @@
         "lucide-react"
       ],
       "registryDependencies": [],
-      "integrity": "sha256-CW2fJNafqzww6SPzdU7AoZHd4G5K3C8vt3a47y9Z1Zw="
+      "integrity": "sha256-APEwTxO1I5pwU3b3StZMIRxDagkYJOfnvfB5qM+sl94="
     },
     {
       "name": "drawer",
@@ -474,7 +474,7 @@
       "registryDependencies": [
         "button"
       ],
-      "integrity": "sha256-QJrdUD2Kpv1H6RotgwFLt5gPCMnFFLLjk3Ai8gi66xk="
+      "integrity": "sha256-l8Tkivvr9ax7deMfDHhhkicZZ0wP+Qr9I7glF11Dq7c="
     },
     {
       "name": "pagination",
@@ -601,7 +601,7 @@
       "description": "Composed input shell with leading and trailing addons.",
       "dependencies": [],
       "registryDependencies": [],
-      "integrity": "sha256-grh9dgDO6fwm7Rte2cNq0+0oxK/Garz/YWJ32EzmvKI="
+      "integrity": "sha256-bIlPgEkPRS2SsbrLEpX/ta1+l/v4BEBrCs/DmY8nl0o="
     },
     {
       "name": "button-group",
@@ -659,7 +659,7 @@
         "lucide-react"
       ],
       "registryDependencies": [],
-      "integrity": "sha256-yWoVJtwFZGFjiqoIhwoPa0/52iuULo5OPNHqkuVyzWM="
+      "integrity": "sha256-Ke1BH6CWDfjXaQZwYlaaeLUNr8vPGmgCJoE8l/gOZKk="
     },
     {
       "name": "stepper",
@@ -695,7 +695,7 @@
         "lucide-react"
       ],
       "registryDependencies": [],
-      "integrity": "sha256-ksj5SWPtmfT/AAmhEWAbv5m09BvD7dGFaD/k+4Y/GPU="
+      "integrity": "sha256-SSA3y1L86s7HQPbk0TJsMx5esjTJ0C20e4CoA51VjL4="
     },
     {
       "name": "terminal",
@@ -846,7 +846,7 @@
       "registryDependencies": [
         "kbd"
       ],
-      "integrity": "sha256-5bCWIr4G9OIVOGwqEnVf3EJC6mwrLVzaoE5VxE8fdxc="
+      "integrity": "sha256-rqQ9gDIt8SH8ZZ7hKI4DU+Ag8CVBHPXnPDa754isQ3A="
     },
     {
       "name": "metric-grid",
@@ -908,7 +908,7 @@
       "description": "Responsive semantic tables with captions, headers and totals.",
       "dependencies": [],
       "registryDependencies": [],
-      "integrity": "sha256-/PKm1fMQtisqY8R6Qd3d1oqvYu2iiZrO4hs/uqEREDE="
+      "integrity": "sha256-LUsibwf7N7ja5+tgRo7wsr+C9GSw4EDXplqrfoslwHI="
     },
     {
       "name": "typography",
@@ -1034,7 +1034,7 @@
       "description": "Pointer-tracking illumination with a keyboard focus treatment.",
       "dependencies": [],
       "registryDependencies": [],
-      "integrity": "sha256-5/pZ5FmKFWTtYiMgHk5AFV6tIM4Lk+vBHmBA/EFAzQ4="
+      "integrity": "sha256-nFdhKERHxAdO3UzTAlWI/+IMQBuy0Didjv5SQIKaj/4="
     },
     {
       "name": "gradient-text",
@@ -1058,7 +1058,7 @@
       "description": "Localized counters with independently rolling numerals.",
       "dependencies": [],
       "registryDependencies": [],
-      "integrity": "sha256-mh+ludWKvZ+5Qo2Xf34C71tIuw+cgVnEYzWm8+mJLAM="
+      "integrity": "sha256-8a2W1Mg8elRTC7vv5CeRmFbs6CpoillqrHlKAW7aDFw="
     },
     {
       "name": "segmented-control",
@@ -1126,7 +1126,7 @@
       "description": "Perspective grid and striped sun with optional forward travel.",
       "dependencies": [],
       "registryDependencies": [],
-      "integrity": "sha256-nH5UaGNYq6DVEHxv0hiVIKOMwiy8fokOE5nZwnRG4y8="
+      "integrity": "sha256-P+jZEwVPwRJVLCINxroOlzz4CaBjJ4Wjz38YqFa04Oo="
     },
     {
       "name": "dot-matrix",
@@ -1150,7 +1150,7 @@
       "description": "A native button with radial feedback at the activation point.",
       "dependencies": [],
       "registryDependencies": [],
-      "integrity": "sha256-cIVsYIk/e1xldaSvtXqMOnlpm6jhucycTTZowCBbEFk="
+      "integrity": "sha256-OXzk0rGL5abpqW8FUTb2BHvimcsK3E9kmWZmZjllCaE="
     },
     {
       "name": "tilt-card",
@@ -1158,7 +1158,7 @@
       "description": "A perspective surface with pointer tilt and foil reflections.",
       "dependencies": [],
       "registryDependencies": [],
-      "integrity": "sha256-lxVyOCxP1uVjy5BxtydfbQar6xQ6Yw/mtLe+P4Sl+yk="
+      "integrity": "sha256-VpHvsfl+Vrphft2secAzqgz0vf1AB9C7N03zNxALCNU="
     },
     {
       "name": "scramble-text",
@@ -1166,7 +1166,7 @@
       "description": "Reveal a phrase through staggered glyph substitutions.",
       "dependencies": [],
       "registryDependencies": [],
-      "integrity": "sha256-zMTolZBmjY0glpdh4sANYYck7qxWccLPDaIy51xqKDg="
+      "integrity": "sha256-IFS7u4DuEmCuHFrWB/Z+bW2bMjPwwJs3ioSoby56aEc="
     },
     {
       "name": "marquee",
@@ -1184,7 +1184,7 @@
       "description": "A single entrance as content reaches the viewport.",
       "dependencies": [],
       "registryDependencies": [],
-      "integrity": "sha256-3rUCaoHVhwgLJEkcJq76AxcxFDyLjkO/TxB+83GWu6A="
+      "integrity": "sha256-agaIZpntziE3Sn6DiFJVJnqJtEdj07woNeMMrIuuTi8="
     },
     {
       "name": "typewriter",
@@ -1192,7 +1192,7 @@
       "description": "A grapheme-aware typing pass that reserves the final line height.",
       "dependencies": [],
       "registryDependencies": [],
-      "integrity": "sha256-Qud/fYdxth6Ik11STCfSzJIajMd/J4DwqGxy7C2+mHY="
+      "integrity": "sha256-29oyByUnajxSnEV33KcHW8Li1YiFNrAHQjLj5fzf1D0="
     },
     {
       "name": "tags-input",
@@ -1423,6 +1423,80 @@
       "dependencies": [],
       "registryDependencies": [],
       "integrity": "sha256-BLGWMd4WC9tImDmqf2e8nQg36dYhPTvzNvHli2RBPbg="
+    },
+    {
+      "name": "fluid-gradient",
+      "type": "registry:ui",
+      "description": "Layered pools of light that drift into iridescent folds.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-lotHBM3H9VYNXorh5sYlgyymP2/LyHaKYzjv6aoestM="
+    },
+    {
+      "name": "light-rays",
+      "type": "registry:ui",
+      "description": "Directional shafts of light from a movable source.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-sX5zy8jcbXYjOjtwVzpnOTGxy7pFTGjV/8Xl6Vps9uY="
+    },
+    {
+      "name": "particle-field",
+      "type": "registry:ui",
+      "description": "A luminous spiral of dust that bends around the pointer.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-g5ndgpCQWIJiIrG6X3omfad2k9CobhPC90ANKKhMbbY="
+    },
+    {
+      "name": "distortion-grid",
+      "type": "registry:ui",
+      "description": "A luminous wire mesh with a moving gravity well and pointer warp.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-iOzcdItElL3bSNwsnVYa+NICQdQqsUfar3p1MBYfssg="
+    },
+    {
+      "name": "magnetic-button",
+      "type": "registry:ui",
+      "description": "A pointer-responsive button with a stable hit area, spring return and tactile press.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-jIt2DY1o9VMgeJannWKbCP6H3zhi64nJaqoKJUwoYb0="
+    },
+    {
+      "name": "sliding-tabs",
+      "type": "registry:ui",
+      "description": "Keyboard-accessible tab panels with a sliding pill or underline and bidirectional layout.",
+      "dependencies": [
+        "@radix-ui/react-tabs"
+      ],
+      "registryDependencies": [],
+      "integrity": "sha256-m0t6qFJXq3JnDzANSnO3qvyiQRtFAHrop8v5OkAe9uQ="
+    },
+    {
+      "name": "split-text",
+      "type": "registry:ui",
+      "description": "Reveal a phrase by grapheme or word with a staggered rise, drop or hinge.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-7q6TU6BVHaQQDoM6IOt/w5JS7jRQ1QHgYGWCicnvPSU="
+    },
+    {
+      "name": "rolling-number",
+      "type": "registry:ui",
+      "description": "Interpolate between numeric values with localized formatting and a stable screen reader label.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-rTltxbJ9+8AKZR1Rib0njmg/f05vrkUNy4BdBNIJF9Y="
+    },
+    {
+      "name": "kinetic-text",
+      "type": "registry:ui",
+      "description": "A pausable wave, pulse or tilt across lettering that rests outside the viewport.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-F6vgWiAxkunpDXj/4T/U04atWeeetmxS51y3mUmVaI0="
     },
     {
       "name": "sprint-studio",
@@ -2362,7 +2436,7 @@
         "slider",
         "switch"
       ],
-      "integrity": "sha256-Y5Vq0srgseO6ZAiRoqOzB//xCIQJjFjiPDpM7NG0sIM="
+      "integrity": "sha256-vAIDLzazhFYto3HPZ2jGK8mh2Tfh9lr8uNipDK/LjJQ="
     },
     {
       "name": "usage-pricing",

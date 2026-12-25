@@ -14,6 +14,7 @@ const nav = [
   { to: "/docs", label: "Docs" },
   { to: "/components", label: "Components" },
   { to: "/blocks", label: "Blocks" },
+  { to: "/docs/motion", label: "Motion" },
   { to: "/themes", label: "Themes" },
   { to: "/changelog", label: "Changelog" },
 ] as const;
@@ -21,7 +22,7 @@ const nav = [
 export function SiteHeader() {
   const hydrated = useHydrated();
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-[color:var(--hairline)] bg-[color:var(--surface-0)]/80 backdrop-blur-xl">
+    <header className="site-bar sticky top-0 z-40 w-full border-b border-[color:var(--hairline)] bg-[color:var(--surface-0)]/80 backdrop-blur-xl">
       <div className="mx-auto flex h-[68px] max-w-[1280px] items-center justify-between gap-6 px-6 sm:px-10">
         <Link to="/" className="group flex items-center gap-2.5">
           <img src="/neoncite.svg" alt="" width="31" height="27" />
@@ -38,6 +39,7 @@ export function SiteHeader() {
             <Link
               key={item.to}
               to={item.to}
+              activeOptions={{ exact: item.to === "/docs" }}
               className="rounded-[10px] px-3 py-1.5 text-sm font-medium text-zinc-400 transition-colors hover:bg-white/5 hover:text-foreground"
               activeProps={{
                 className:

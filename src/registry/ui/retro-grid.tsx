@@ -18,17 +18,23 @@ export function RetroGrid({
   const plane = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!animated || !plane.current?.animate) return;
-    const animation = plane.current.animate(
-      [{ transform: "translateY(0)" }, { transform: "translateY(" + size + "px)" }],
-      { duration: 1600, iterations: Infinity },
-    );
-    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => (query.matches ? animation.pause() : animation.play());
+    const node = plane.current;
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    let animation: Animation | undefined;
+    function sync() {
+      animation?.cancel();
+      animation = query?.matches
+        ? undefined
+        : node.animate(
+            [{ transform: "translateY(0)" }, { transform: "translateY(" + size + "px)" }],
+            { duration: 1600, iterations: Infinity },
+          );
+    }
     sync();
-    query.addEventListener("change", sync);
+    query?.addEventListener("change", sync);
     return () => {
-      query.removeEventListener("change", sync);
-      animation.cancel();
+      query?.removeEventListener("change", sync);
+      animation?.cancel();
     };
   }, [size, animated]);
   return (

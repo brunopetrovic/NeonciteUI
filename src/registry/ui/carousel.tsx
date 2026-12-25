@@ -25,6 +25,8 @@ type CarouselContextValue = CarouselProps & {
   canScrollNext: boolean;
 };
 
+const reducedMotion = "(prefers-reduced-motion: reduce)";
+
 const CarouselContext = React.createContext<CarouselContextValue | null>(null);
 
 function useCarousel() {
@@ -38,7 +40,15 @@ export const Carousel = React.forwardRef<
   React.HTMLAttributes<HTMLDivElement> & CarouselProps
 >(({ orientation = "horizontal", opts, setApi, plugins, className, children, ...props }, ref) => {
   const [carouselRef, api] = useEmblaCarousel(
-    { ...opts, axis: orientation === "horizontal" ? "x" : "y" },
+    {
+      ...opts,
+      axis: orientation === "horizontal" ? "x" : "y",
+      // Embla observes these queries and reinitializes in place on live changes.
+      breakpoints: {
+        ...opts?.breakpoints,
+        [reducedMotion]: { ...opts?.breakpoints?.[reducedMotion], duration: 0 },
+      },
+    },
     plugins,
   );
   const [canScrollPrev, setCanScrollPrev] = React.useState(false);
@@ -64,6 +74,7 @@ export const Carousel = React.forwardRef<
     api.on("select", onSelect);
     return () => {
       api.off("select", onSelect);
+      api.off("reInit", onSelect);
     };
   }, [api, onSelect]);
 

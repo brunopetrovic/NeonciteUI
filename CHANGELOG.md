@@ -2,6 +2,13 @@
 
 ## 0.3.0 (unreleased)
 
+### Neoncite Motion
+
+- Added a searchable Motion Lab with shareable spring settings, a live curve, playback controls and synchronized React, CSS and prompt output.
+- Added Magnetic Button, Sliding Tabs, Split Text, Rolling Number, Kinetic Text, Fluid Gradient, Light Rays, Particle Field and Distortion Grid.
+- Added native page and shared title transitions in supporting browsers, with instant navigation for reduced motion.
+- Fixed the Motion Lab hydration mismatch and stale preference indicator. Dialog zoom, portal transitions and ongoing effects now follow changes to the system preference.
+
 ### Component catalog and documentation
 
 - Added example controls, generated TSX and downloadable Vite starters for components. Block pages also offer standalone starters.

@@ -144,6 +144,245 @@ const popupStates = ["closed", "open", "focus returned"];
 const pressStates = ["rest", "focus visible", "pressed", "disabled"];
 const editStates = ["empty", "editing", "read only", "invalid", "disabled"];
 
+const motionProps = [
+  prop(
+    "variant",
+    '"polar" | "sunset" | "mint"',
+    "Choose a three-color palette from the Neoncite neon tokens.",
+    '"polar"',
+  ),
+  prop(
+    "animated",
+    "boolean",
+    "Opt into continuous motion. The effect pauses outside the viewport, in a hidden tab or when reduced motion is enabled.",
+    "false",
+  ),
+  prop(
+    "speed",
+    "number",
+    "Playback multiplier from 0.25 to 3. Set animated to false to pause.",
+    "1",
+  ),
+];
+const interactiveLayer = prop(
+  "interactive",
+  "boolean",
+  "Follow pointer movement on the immediate parent during animation. Controls above the canvas remain clickable.",
+  "true",
+);
+const lightLevel = prop(
+  "intensity",
+  "number",
+  "Opacity of the complete light effect, bounded between 0.1 and 1.",
+  "1",
+);
+const backdropStates = ["static", "animating", "paused", "offscreen", "reduced motion"];
+const motionGuides = {
+  "particle-field": guide(
+    "Place the field inside a positioned container with an explicit height. The decorative canvas has no focus target. Provide a visible play and pause control next to foreground content. Test readability with bright particles behind the text.",
+    [
+      ...motionProps,
+      prop(
+        "count",
+        "number",
+        "Requested particle count from 1 to 360. Below 600 CSS pixels wide, each four particles beyond 100 add one visible particle to limit rendering cost.",
+        "140",
+      ),
+      interactiveLayer,
+    ],
+    [...backdropStates, "pointer repulsion"],
+  ),
+  "distortion-grid": guide(
+    "Use a relatively positioned parent and place text or buttons above the decorative grid. Pair animated mode with a pause button. Keep pointer interaction optional because touch gestures and keyboard navigation must still work without it.",
+    [
+      ...motionProps,
+      prop(
+        "spacing",
+        "number",
+        "Base grid spacing in CSS pixels from 12 to 96. Larger surfaces may use wider spacing to limit the mesh size.",
+        "28",
+      ),
+      prop(
+        "strength",
+        "number",
+        "Twist and pull near the focus, from 0 for straight lines to 1.5 for a tight vortex.",
+        "0.8",
+      ),
+      interactiveLayer,
+    ],
+    [...backdropStates, "pointer tracking"],
+  ),
+  "fluid-gradient": guide(
+    "The decorative layer fills a positioned parent. Start with a subtle intensity behind text and verify contrast as the folds move. Offer a play and pause button when enabling continuous motion.",
+    [...motionProps, lightLevel],
+    backdropStates,
+  ),
+  "light-rays": guide(
+    "Give the positioned parent a height. Aim the brightest point away from headings or navigation, and place a scrim beneath foreground text as needed. Provide a visible pause button for moving beams.",
+    [
+      ...motionProps,
+      prop(
+        "origin",
+        '"left" | "center" | "right"',
+        "Choose the physical position of the light source above the top edge.",
+        '"center"',
+      ),
+      lightLevel,
+    ],
+    backdropStates,
+  ),
+  "magnetic-button": guide(
+    "Use a visible verb or supply aria-label for an icon. Only the button face follows the pointer, keeping the hit area stable. Touch and reduced-motion users can activate the button without the magnetic displacement.",
+    [
+      prop("children", "ReactNode", "Action label and optional decorative icon."),
+      prop("variant", '"pink" | "cyan" | "lime"', "Choose the face, rim and glow color.", '"pink"'),
+      prop(
+        "strength",
+        "number",
+        "Maximum travel in pixels. Each axis is capped at 24 pixels and 18% of the corresponding button dimension.",
+        "12",
+      ),
+      prop(
+        "type",
+        '"button" | "submit" | "reset"',
+        "Select the native behavior inside a form.",
+        '"button"',
+      ),
+      prop(
+        "onClick",
+        "MouseEventHandler<HTMLButtonElement>",
+        "Handle activation by pointer or keyboard.",
+      ),
+      disabledProp,
+    ],
+    [...pressStates, "pointer tracking", "reduced motion"],
+    buttonKeys,
+  ),
+  "sliding-tabs": guide(
+    "Name the set with label. Use unique item values and short tab labels. Focus automatically activates a panel, so have its contents ready. The highlight moves instantly under reduced motion.",
+    [
+      prop("label", "string", "Accessible name for the tab list."),
+      prop(
+        "items",
+        "ReadonlyArray<{ value: string; label: ReactNode; content: ReactNode; disabled?: boolean }>",
+        "Pair each tab with its panel. An empty array renders nothing.",
+      ),
+      prop(
+        "value / defaultValue",
+        "string",
+        "Controlled or initial tab identifier. An unavailable selection falls back to the first enabled tab.",
+      ),
+      prop("onValueChange", "(value: string) => void", "Receive the selected tab identifier."),
+      prop(
+        "variant",
+        '"pill" | "underline"',
+        "Choose a filled selection or an underline.",
+        '"pill"',
+      ),
+      prop("accent", '"cyan" | "pink"', "Set the moving indicator color.", '"cyan"'),
+      prop(
+        "dir",
+        '"ltr" | "rtl"',
+        "Set reading direction, arrow navigation and the direction of indicator travel.",
+        '"ltr"',
+      ),
+    ],
+    ["active", "inactive", "disabled", "empty", "reduced motion"],
+    [
+      key("Tab / Shift+Tab", "Move between the tab list, active panel and adjacent controls."),
+      key("← / →", "Focus and activate the adjacent enabled tab in the current reading direction."),
+      key("Home / End", "Activate the first or last enabled tab."),
+      key("Enter / Space", "Select the focused tab."),
+    ],
+  ),
+  "split-text": guide(
+    "Use a short phrase inside a semantic heading. Assistive technology reads the complete string immediately. The entrance runs once when visible. Long strings above 500 UTF-16 code units or 120 animated pieces remain static.",
+    [
+      prop("text", "string", "Phrase to reveal. Change the React key to replay the same phrase."),
+      prop(
+        "by",
+        '"character" | "word"',
+        "Group by grapheme cluster or by word. Browsers without Intl.Segmenter use words.",
+        '"character"',
+      ),
+      prop(
+        "effect",
+        '"rise" | "drop" | "hinge"',
+        "Choose an upward entrance, descending entrance or pivot from the baseline.",
+        '"rise"',
+      ),
+      prop(
+        "stagger",
+        "number",
+        "Milliseconds between pieces. The last piece starts within 1800 ms.",
+        "42",
+      ),
+      prop(
+        "duration",
+        "number",
+        "Entrance time for each piece in milliseconds, capped at 2200. Set to zero for static text.",
+        "620",
+      ),
+    ],
+    ["waiting", "entering", "complete", "offscreen", "reduced motion"],
+  ),
+  "rolling-number": guide(
+    "Pair the reading with a meaningful metric name. Screen readers receive the formatted destination immediately. Keep number formatting consistent between the server and client and avoid announcing intermediate frames.",
+    [
+      prop(
+        "value",
+        "number",
+        "Destination number. New updates begin at the currently displayed reading.",
+      ),
+      prop("from", "number", "Initial value before the first transition.", "0"),
+      prop(
+        "duration",
+        "number",
+        "Milliseconds per change, capped at 5000. Use zero for an immediate update.",
+        "1100",
+      ),
+      prop("locale", "string", "Intl locale for separators and digit shapes.", '"en-US"'),
+      prop(
+        "options",
+        "Intl.NumberFormatOptions",
+        "Choose precision, compact notation, currency or units.",
+      ),
+    ],
+    ["initial", "interpolating", "paused offscreen", "complete", "reduced motion"],
+  ),
+  "kinetic-text": guide(
+    "Use for short display text with a visible play and pause button. The full phrase stays available to assistive technology. Reduced motion, missing grapheme support, more than 64 animated glyphs or more than 300 UTF-16 code units keep the phrase static.",
+    [
+      prop("text", "string", "Phrase to animate in grapheme clusters."),
+      prop(
+        "animated",
+        "boolean",
+        "Enable repeating animation while the text is visible and motion is permitted.",
+        "false",
+      ),
+      prop(
+        "effect",
+        '"wave" | "pulse" | "tilt"',
+        "Move, scale or rotate successive glyphs.",
+        '"wave"',
+      ),
+      prop(
+        "duration",
+        "number",
+        "Cycle duration in milliseconds, bounded to 500–8000. A nonpositive duration disables motion.",
+        "1800",
+      ),
+      prop(
+        "amplitude",
+        "number",
+        "Peak movement in pixels for wave, percent for pulse or degrees for tilt. Capped at 24. Zero disables motion.",
+        "10",
+      ),
+    ],
+    ["static", "looping", "paused offscreen", "reduced motion"],
+  ),
+};
+
 const fundamentals = {
   button: guide(
     "Set type to button for actions inside forms. When using asChild, the single child must accept the passed props and ref. Give icon buttons a name.",
@@ -1365,6 +1604,7 @@ const reference: Record<
   { props: PropDoc[]; guidance: string; states?: string[]; keyboard?: KeyboardDoc[] }
 > = {
   ...fundamentals,
+  ...motionGuides,
   combobox: guide(
     "Set a persistent label for the trigger. Search matches option values, labels, groups and descriptions. Use unique, nonempty values, and explain an invalid selection next to the field.",
     [

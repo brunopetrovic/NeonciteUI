@@ -33,6 +33,15 @@ export const Route = createFileRoute("/components/")({
 });
 
 const studio = new Set([
+  "magnetic-button",
+  "sliding-tabs",
+  "split-text",
+  "kinetic-text",
+  "rolling-number",
+  "particle-field",
+  "distortion-grid",
+  "fluid-gradient",
+  "light-rays",
   "aurora",
   "retro-grid",
   "dot-matrix",
@@ -125,7 +134,12 @@ const Tile = memo(function Tile({
             params={{ slug: item.slug }}
             className="after:absolute after:inset-0 focus-visible:outline-none"
           >
-            {item.name}
+            <span
+              style={{ viewTransitionName: "var(--vt-component-" + item.slug + ", none)" }}
+              className="inline-block"
+            >
+              {item.name}
+            </span>
           </Link>
           {!compact && (
             <ArrowUpRight size={16} className="ms-auto text-zinc-500 group-hover:text-white" />

@@ -36,7 +36,7 @@ export const FileUpload = React.forwardRef<HTMLInputElement, FileUploadProps>(
     return (
       <div
         className={cn(
-          "relative flex min-h-[150px] cursor-pointer flex-col items-center justify-center rounded-[14px] border border-dashed border-[color:var(--hairline)] bg-[color:var(--surface-1)] p-6 text-center transition-colors hover:border-[color:var(--primary)]/50 hover:bg-[color:var(--primary)]/[.03]",
+          "relative flex min-h-[150px] cursor-pointer flex-col items-center justify-center rounded-[14px] border border-dashed border-[color:var(--hairline)] bg-[color:var(--surface-1)] p-6 text-center motion-safe:transition-colors hover:border-[color:var(--primary)]/50 hover:bg-[color:var(--primary)]/[.03]",
           disabled && "pointer-events-none opacity-50",
           className,
         )}

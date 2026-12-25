@@ -32,11 +32,13 @@ These figures compare the checkout at `5cd1288` with the expanded catalog at `3c
 | Site stylesheet                   |  18.90 kB |  21.23 kB |
 | Button, Input and class utilities |  1.20 KiB |  1.12 KiB |
 
-The first Studio gallery at `b6d4e11` had a 151.39 kB entry, 23.64 kB of CSS and four interactive demos on first load. The expanded catalog contains 150 components, 100 blocks (including five templates) and five themes. The latest build measures 140.18 kB for the largest browser entry, 27.68 kB for CSS and 1.12 KiB for the same core utilities. The entry is 13.6% smaller than the initial checkout. The stylesheet grew by 8.78 kB.
+The first Studio gallery at `b6d4e11` had a 151.39 kB entry, 23.64 kB of CSS and four interactive demos on first load. The expanded catalog at `8617280` contained 150 components, 100 blocks (including five templates) and five themes. That build measured 140.18 kB for the largest browser entry, 27.68 kB for CSS and 1.12 KiB for the same core utilities. The entry is 13.6% smaller than the initial checkout. The stylesheet grew by 8.78 kB.
+
+With Neoncite Motion, the catalog contains 159 components. Compared with `8617280`, the Motion Lab route script decreased from 45.19 to 15.80 kB gzip. This comparison excludes shared dependencies and separately loaded showcase chunks. The main entry increased from 140.18 to 140.50 kB, the stylesheet from 27.68 to 29.55 kB and the core utilities from 1.12 to 1.13 KiB. The build checks a 22 kB budget for the Motion Lab route script.
 
 The homepage reads a small generated inventory. Full block and component catalogs load on the routes that use them. The block gallery starts with lazy images of actual builds. Live mode loads demo modules on demand. Each interactive editor loads its own example on request, and only the custom download button imports the ZIP library. Ordinary downloads are static files.
 
-`npm run build` checks the deployed asset directory for missing archives, stale registry files and missing previews. It also checks gzip budgets of 155 kB for the largest index script and 32 kB for the main stylesheet. Both limits leave room for routine updates while catching large accidental imports.
+`npm run build` checks the deployed asset directory for missing archives, stale registry files and missing previews. It also checks gzip budgets of 155 kB for the largest index script and 32 kB for the main stylesheet. These limits leave room for routine updates while catching large accidental imports.
 
 Local font files, the illustration, route modules and optional charting code are separate requests. These numbers measure artifact sizes. They cannot establish a page-load speedup.
 
