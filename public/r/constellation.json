@@ -1,0 +1,18 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "constellation",
+  "type": "registry:ui",
+  "description": "Deterministic star maps with fine links and pulsing nodes.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "integrity": "sha256-UZK4EREMLOATTEEYhEJqpgY6+57mCCQYfvQFsz3DAFs=",
+  "files": [
+    {
+      "path": "components/neoncite/constellation.tsx",
+      "content": "import { cn } from \"@/lib/utils\";\nexport function Constellation({\n  seed = 17,\n  count = 46,\n  animated = false,\n  className,\n}: {\n  seed?: number;\n  count?: number;\n  animated?: boolean;\n  className?: string;\n}) {\n  // A local integer generator keeps server and client coordinates identical.\n  let state = seed | 0;\n  function sample() {\n    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;\n    return state / 4294967296;\n  }\n  const points = Array.from({ length: Math.min(80, Math.max(4, count)) }, () => ({\n    x: Math.round(sample() * 500),\n    y: Math.round(sample() * 280),\n    r: 1 + Math.round(sample() * 2),\n  }));\n  const paths = points\n    .map(({ x, y }, i) =>\n      points\n        .slice(0, i)\n        .filter((p) => (p.x - x) ** 2 + (p.y - y) ** 2 < 72 ** 2)\n        .slice(-3)\n        .map((p) => \"M\" + x + \" \" + y + \"L\" + p.x + \" \" + p.y)\n        .join(\"\"),\n    )\n    .join(\"\");\n  return (\n    <svg\n      aria-hidden\n      viewBox=\"0 0 500 280\"\n      preserveAspectRatio=\"xMidYMid slice\"\n      className={cn(\"pointer-events-none absolute inset-0 size-full text-neon-cyan\", className)}\n    >\n      <path d={paths} fill=\"none\" stroke=\"currentColor\" opacity=\".27\" />\n      {points.map(({ x, y, r }, i) => (\n        <g\n          key={i}\n          className={cn(animated && \"motion-safe:animate-pulse\")}\n          style={{ animationDuration: 3 + r + \"s\", animationDelay: -i * 0.2 + \"s\" }}\n        >\n          {r === 3 && <circle cx={x} cy={y} r={10} fill=\"currentColor\" opacity=\".12\" />}\n          <circle cx={x} cy={y} r={r} fill=\"currentColor\" />\n        </g>\n      ))}\n    </svg>\n  );\n}\n",
+      "integrity": "sha256-UZK4EREMLOATTEEYhEJqpgY6+57mCCQYfvQFsz3DAFs=",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import ts from "typescript";
+import { readUsage, playground } from "./playground.mjs";
 
 // Compile the copied snippets, including the consumer-facing import paths,
 // without writing files or importing browser-only preview code into Node.
@@ -10,15 +11,16 @@ for (const name of ["items", "items-extra"]) {
   const items = JSON.parse(fs.readFileSync(`src/registry/${name}.json`, "utf8"));
   for (const { slug } of items) {
     const file = `src/registry/showcases/${slug}.tsx`;
-    const source = ts.createSourceFile(file, fs.readFileSync(file, "utf8"), ts.ScriptTarget.Latest);
-    const usage = source.statements
-      .filter(ts.isVariableStatement)
-      .flatMap((statement) => [...statement.declarationList.declarations])
-      .find((decl) => ts.isIdentifier(decl.name) && decl.name.text === "usage")?.initializer;
-    if (!usage || !ts.isStringLiteralLike(usage) || !usage.text.trim()) {
-      throw new Error(`${file} must export a complete usage example as a string literal`);
-    }
-    files.set(path.resolve(root, `examples/${slug}.tsx`), usage.text);
+    const usage = readUsage(file, fs.readFileSync(file, "utf8"));
+    files.set(path.resolve(root, `examples/${slug}.tsx`), usage);
+    const { fields, runtime } = playground(slug, usage);
+    const settings = fields.map(
+      (f) => f.options?.map((option) => JSON.stringify(option)).join(" | ") ?? typeof f.initial,
+    );
+    files.set(
+      path.resolve(root, `examples/${slug}-lab.tsx`),
+      runtime.replace("Demo({__live})", `Demo({__live}:{__live:[${settings.join(",")}]})`),
+    );
   }
 }
 const { config } = ts.readConfigFile("tsconfig.json", ts.sys.readFile);

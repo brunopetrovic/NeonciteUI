@@ -1,0 +1,21 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "decision-poll",
+  "type": "registry:block",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button"
+  ],
+  "integrity": "sha256-9zqE926tmBhzb4FeyH/lNEvkTn4oDxxn6W7SVl8Umq0=",
+  "files": [
+    {
+      "path": "components/neoncite/blocks/decision-poll.tsx",
+      "content": "\"use client\";\nimport { useState } from \"react\";\nimport { Vote, Check } from \"lucide-react\";\nimport { Button } from \"@/registry/ui/button\";\n\nconst proposals = [\n  { name: \"Improve search\", votes: 12 },\n  { name: \"Offline drafts\", votes: 18 },\n  { name: \"Keyboard shortcuts\", votes: 7 },\n];\nexport function DecisionPoll() {\n  const [selection, setSelection] = useState<number | null>(null);\n  const [vote, setVote] = useState<number | null>(null);\n  const total = proposals.reduce((n, p) => n + p.votes, 0) + (vote === null ? 0 : 1);\n  return (\n    <section className=\"@container overflow-hidden rounded-2xl border border-hairline bg-surface-0 text-sm text-foreground\">\n      <div className=\"space-y-5 p-4 @lg:p-7\">\n        <div className=\"flex flex-wrap items-center justify-between gap-3\">\n          <span className=\"inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[.15em] text-neon-pink\">\n            <Vote size={16} aria-hidden />\n            Planning poll · Demo\n          </span>\n          <span className=\"rounded-full border border-hairline bg-surface-2 px-2.5 py-1 font-mono text-[11px] text-muted-foreground\">\n            {total} votes\n          </span>\n        </div>\n        <h2 className=\"text-2xl font-semibold tracking-tight\">What should we build next?</h2>\n        {proposals.map(({ name, votes }, i) => {\n          const count = votes + (vote === i ? 1 : 0);\n          const percent = (100 * count) / total;\n          return (\n            <button\n              type=\"button\"\n              key={name}\n              onClick={() => setSelection(i)}\n              className=\"relative w-full overflow-hidden rounded-xl border border-hairline bg-surface-1 p-4 text-start hover:bg-surface-2 aria-pressed:border-neon-cyan\"\n              aria-pressed={selection === i}\n            >\n              <span\n                className=\"absolute inset-y-0 start-0 bg-neon-cyan/10 motion-safe:transition-[width]\"\n                style={{ width: percent + \"%\" }}\n              />\n              <span className=\"relative flex flex-wrap items-center justify-between gap-2\">\n                <span className=\"flex flex-wrap items-center gap-2\">\n                  {vote === i && <Check className=\"text-neon-cyan\" aria-label=\"Voted\" size={16} />}\n                  {name}\n                </span>\n                <span className=\"font-mono text-xs tracking-wide text-neon-cyan\">\n                  {percent.toFixed(1)}%\n                </span>\n              </span>\n            </button>\n          );\n        })}\n        <div className=\"flex flex-wrap items-center justify-between gap-3\">\n          <span role=\"status\" className=\"text-xs leading-relaxed text-muted-foreground\">\n            {vote === null ? \"One local vote\" : \"Your vote · \" + proposals[vote].name}\n          </span>\n          <Button\n            type=\"button\"\n            size=\"sm\"\n            variant=\"primary\"\n            disabled={selection === null || selection === vote}\n            onClick={() => setVote(selection)}\n          >\n            {vote === null ? \"Vote\" : \"Change vote\"}\n          </Button>\n        </div>\n      </div>\n    </section>\n  );\n}\n",
+      "integrity": "sha256-9zqE926tmBhzb4FeyH/lNEvkTn4oDxxn6W7SVl8Umq0=",
+      "type": "registry:block",
+      "target": ""
+    }
+  ]
+}

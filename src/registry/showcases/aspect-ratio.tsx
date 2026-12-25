@@ -4,7 +4,7 @@ export function Preview() {
     <div className="w-64 overflow-hidden rounded-[12px] border border-[color:var(--hairline)]">
       <AspectRatio ratio={16 / 9}>
         <div className="flex h-full items-center justify-center bg-grid bg-[color:var(--surface-2)] font-mono text-[11px] text-muted-foreground">
-          16:9 telemetry feed
+          Telemetry feed
         </div>
       </AspectRatio>
     </div>
@@ -17,7 +17,7 @@ export function Demo() {
     <div className="w-64 overflow-hidden rounded-[12px] border border-[color:var(--hairline)]">
       <AspectRatio ratio={16 / 9}>
         <div className="flex h-full items-center justify-center bg-grid bg-[color:var(--surface-2)] font-mono text-[11px] text-muted-foreground">
-          16:9 telemetry feed
+          Telemetry feed
         </div>
       </AspectRatio>
     </div>

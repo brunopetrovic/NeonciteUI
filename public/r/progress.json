@@ -7,12 +7,12 @@
     "@radix-ui/react-progress"
   ],
   "registryDependencies": [],
-  "integrity": "sha256-jF+fx1GpsD1QgCeOMYDElBsU6x+tcKY3OVRUgb9i5pc=",
+  "integrity": "sha256-8v+0Hj8aKn3v0pW/Gx9W+/EixsLwYP3okUDZrmiU2EE=",
   "files": [
     {
       "path": "components/neoncite/progress.tsx",
-      "content": "\"use client\";\nimport * as React from \"react\";\nimport * as ProgressPrimitive from \"@radix-ui/react-progress\";\nimport { cn } from \"@/lib/utils\";\n\nexport const Progress = React.forwardRef<\n  React.ElementRef<typeof ProgressPrimitive.Root>,\n  React.ComponentPropsWithoutRef<typeof ProgressPrimitive.Root>\n>(({ className, value, ...props }, ref) => (\n  <ProgressPrimitive.Root\n    ref={ref}\n    aria-label=\"progress\"\n    className={cn(\n      \"relative h-2 w-full overflow-hidden rounded-full bg-[color:var(--recessed-bg)] border border-[color:var(--hairline)] shadow-[var(--shadow-recessed-compact)]\",\n      className,\n    )}\n    {...props}\n  >\n    <ProgressPrimitive.Indicator\n      className=\"h-full w-full flex-1 bg-gradient-to-r from-[color:var(--neon-pink)] via-[var(--neon-purple)] to-[var(--neon-cyan)] shadow-[var(--glow-pink-strong)] transition-transform\"\n      style={{ transform: `translateX(-${100 - (value ?? 0)}%)` }}\n    />\n  </ProgressPrimitive.Root>\n));\nProgress.displayName = \"Progress\";\n",
-      "integrity": "sha256-jF+fx1GpsD1QgCeOMYDElBsU6x+tcKY3OVRUgb9i5pc=",
+      "content": "\"use client\";\nimport * as React from \"react\";\nimport * as ProgressPrimitive from \"@radix-ui/react-progress\";\nimport { cn } from \"@/lib/utils\";\n\nexport const Progress = React.forwardRef<\n  React.ElementRef<typeof ProgressPrimitive.Root>,\n  React.ComponentPropsWithoutRef<typeof ProgressPrimitive.Root>\n>(({ className, value, max = 100, ...props }, ref) => {\n  const upper = Number.isFinite(max) && max > 0 ? max : 100;\n  const current =\n    value != null && Number.isFinite(value) ? Math.max(0, Math.min(upper, value)) : null;\n\n  return (\n    <ProgressPrimitive.Root\n      ref={ref}\n      aria-label=\"progress\"\n      value={current}\n      max={upper}\n      className={cn(\n        \"relative h-2 w-full overflow-hidden rounded-full bg-[color:var(--recessed-bg)] border border-[color:var(--hairline)] shadow-[var(--shadow-recessed-compact)]\",\n        className,\n      )}\n      {...props}\n    >\n      <ProgressPrimitive.Indicator\n        className={cn(\n          \"h-full rounded-full bg-linear-to-r from-neon-pink via-neon-purple to-neon-cyan shadow-[var(--glow-pink-strong)] motion-safe:transition-[width]\",\n          current === null && \"w-full opacity-50 motion-safe:animate-pulse\",\n        )}\n        style={current === null ? undefined : { width: (current / upper) * 100 + \"%\" }}\n      />\n    </ProgressPrimitive.Root>\n  );\n});\nProgress.displayName = \"Progress\";\n",
+      "integrity": "sha256-8v+0Hj8aKn3v0pW/Gx9W+/EixsLwYP3okUDZrmiU2EE=",
       "type": "registry:ui",
       "target": ""
     }

@@ -10,10 +10,17 @@ const columns: ColumnDef<Node>[] = [
   { accessorKey: "status", header: "Status" },
   { accessorKey: "cpu", header: "CPU" },
 ]
-const data = [{ name: "alpha", status: "Online", cpu: "14%" }]
+const data = [
+  { name: "alpha", status: "Online", cpu: "14%" },
+  { name: "bravo", status: "Offline", cpu: "0%" },
+  { name: "charlie", status: "Online", cpu: "32%" },
+  { name: "delta", status: "Degraded", cpu: "89%" }
+]
 
 export function Demo() {
-  return <DataTable columns={columns} data={data} searchKey="name" />
+  return <DataTable columns={columns} data={data} searchKey="name" label="Nodes"
+    getRowId={row=>row.name} selectable columnPicker pageSize={3}
+    renderSelection={rows => <span>{rows.map(row => row.name).join(", ")}</span>} />
 }`;
 
 type DemoNode = {
@@ -90,13 +97,17 @@ const demoCols: ColumnDef<DemoNode>[] = [
 
 export function Preview() {
   return (
-    <div className="w-full max-w-[480px]">
+    <div className="w-full max-w-[620px]">
       <DataTable
         columns={demoCols}
         data={demoNodes}
         searchKey="name"
         searchPlaceholder="Filter nodes…"
-        pageSize={5}
+        label="Nodes"
+        getRowId={(node) => node.id}
+        selectable
+        columnPicker
+        pageSize={3}
       />
     </div>
   );

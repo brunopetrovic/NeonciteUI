@@ -1,0 +1,18 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "gantt-chart",
+  "type": "registry:ui",
+  "description": "Task intervals on a shared timeline with progress inside each bar.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "integrity": "sha256-vsaOy3dw2n0EVYrVt673Jz8OQq1dEFWtbGIOzfDyU00=",
+  "files": [
+    {
+      "path": "components/neoncite/gantt-chart.tsx",
+      "content": "import { cn } from \"@/lib/utils\";\nexport function GanttChart({\n  label,\n  tasks,\n  format = String,\n  className,\n}: {\n  label: string;\n  tasks: { label: string; start: number; end: number; progress?: number }[];\n  format?: (n: number) => string;\n  className?: string;\n}) {\n  const low = tasks.reduce((min, t) => Math.min(min, t.start), Infinity);\n  const high = tasks.reduce((max, t) => Math.max(max, t.end), -Infinity);\n  const span = Math.max(high - low, Number.EPSILON);\n  return (\n    <figure className={cn(\"grid gap-2 text-xs\", className)}>\n      <figcaption className=\"font-semibold\">{label}</figcaption>\n      {!tasks.length ? (\n        <p>No tasks</p>\n      ) : (\n        <div className=\"ms-[30%] flex justify-between font-mono text-muted-foreground\">\n          <span>{format(low)}</span>\n          <span>{format(high)}</span>\n        </div>\n      )}\n      {tasks.map(({ label, start, end, progress = 0 }, i) => {\n        const pct = Math.min(100, Math.max(progress, 0));\n        const caption = format(start) + \" – \" + format(end) + \", \" + pct + \"%\";\n        return (\n          <div key={i} title={caption} className=\"grid grid-cols-[30%_1fr] items-center\">\n            <span className=\"truncate pe-2\">\n              {label}\n              <span className=\"sr-only\"> {caption}</span>\n            </span>\n            <div\n              aria-hidden\n              className=\"relative h-6 border-e border-hairline bg-[linear-gradient(to_right,var(--hairline)_1px,transparent_1px)] bg-size-[20%_100%]\"\n            >\n              <div\n                className=\"absolute h-full overflow-hidden rounded-md border border-current bg-current/10\"\n                style={{\n                  color: \"var(--chart-\" + (1 + (i % 5)) + \")\",\n                  insetInlineStart: ((start - low) / span) * 100 + \"%\",\n                  width: (Math.max(0, end - start) / span) * 100 + \"%\",\n                }}\n              >\n                <div className=\"h-full bg-current/60\" style={{ width: pct + \"%\" }} />\n              </div>\n            </div>\n          </div>\n        );\n      })}\n    </figure>\n  );\n}\n",
+      "integrity": "sha256-vsaOy3dw2n0EVYrVt673Jz8OQq1dEFWtbGIOzfDyU00=",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ]
+}

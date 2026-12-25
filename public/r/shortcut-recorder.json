@@ -1,0 +1,18 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "shortcut-recorder",
+  "type": "registry:ui",
+  "description": "Capture a modifier chord on demand with cancel and clear actions.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "integrity": "sha256-Ru8WM3YthuMmlDJFifk0btS4g4CvTCCgDw23O3f0Mvg=",
+  "files": [
+    {
+      "path": "components/neoncite/shortcut-recorder.tsx",
+      "content": "\"use client\";\nimport { cn } from \"@/lib/utils\";\nimport { useState } from \"react\";\nexport function ShortcutRecorder({\n  label,\n  value,\n  onValueChange,\n  disabled,\n  className,\n}: {\n  label: string;\n  value: string;\n  onValueChange: (binding: string) => void;\n  disabled?: boolean;\n  className?: string;\n}) {\n  const [listening, setListening] = useState(false);\n  return (\n    <button\n      type=\"button\"\n      disabled={disabled}\n      aria-pressed={listening}\n      onClick={() => setListening(!listening)}\n      onBlur={() => setListening(false)}\n      onKeyDown={(e) => {\n        if (!listening || e.nativeEvent.isComposing) return;\n        if (e.key === \"Tab\") {\n          setListening(false);\n          return;\n        }\n        e.stopPropagation();\n        e.preventDefault();\n        if (e.repeat || [\"Control\", \"Shift\", \"Alt\", \"Meta\", \"Dead\", \"Process\"].includes(e.key))\n          return;\n        if (e.key === \"Escape\") {\n          setListening(false);\n          return;\n        }\n        if (e.key === \"Backspace\" || e.key === \"Delete\") {\n          onValueChange(\"\");\n          setListening(false);\n          return;\n        }\n        const mods = [\n          e.ctrlKey && \"Ctrl\",\n          e.altKey && \"Alt\",\n          e.shiftKey && \"Shift\",\n          e.metaKey && \"Meta\",\n        ].filter(Boolean);\n        if (!mods.length) return;\n        onValueChange(\n          [\n            ...mods,\n            e.key === \" \" ? \"Space\" : e.key.length === 1 ? e.key.toUpperCase() : e.key,\n          ].join(\" + \"),\n        );\n        setListening(false);\n      }}\n      className={cn(\n        \"flex items-center justify-between gap-5 rounded-xl border border-hairline bg-surface-1 p-4 text-sm aria-pressed:border-neon-yellow disabled:opacity-50\",\n        className,\n      )}\n    >\n      {label}\n      <kbd\n        className=\"rounded-md border border-hairline bg-surface-2 px-2 py-1 font-mono text-xs text-neon-yellow\"\n        aria-live=\"polite\"\n      >\n        {listening ? \"Press chord…\" : value || \"Unbound\"}\n      </kbd>\n    </button>\n  );\n}\n",
+      "integrity": "sha256-Ru8WM3YthuMmlDJFifk0btS4g4CvTCCgDw23O3f0Mvg=",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ]
+}

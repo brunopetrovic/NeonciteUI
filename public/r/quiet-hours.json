@@ -1,0 +1,21 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "quiet-hours",
+  "type": "registry:block",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "switch"
+  ],
+  "integrity": "sha256-Lv0QQGvsDXBd7hLRnrJRXRc+MUMs8Hvrh5OdIyHXnns=",
+  "files": [
+    {
+      "path": "components/neoncite/blocks/quiet-hours.tsx",
+      "content": "\"use client\";\nimport { useState } from \"react\";\nimport { Moon } from \"lucide-react\";\nimport { Switch } from \"@/registry/ui/switch\";\nconst hours = Array.from({ length: 24 }, (_, i) => i);\nfunction clock(h: number) {\n  return `${String(h).padStart(2, \"0\")}:00`;\n}\nexport function QuietHours() {\n  const [start, setStart] = useState(22);\n  const [end, setEnd] = useState(7);\n  const [enabled, setEnabled] = useState(true);\n  const duration = (end - start + 24) % 24 || 24;\n  return (\n    <section className=\"@container rounded-2xl border border-hairline bg-surface-1 text-sm text-foreground [overflow-wrap:anywhere]\">\n      <div className=\"p-5 @lg:p-8\">\n        <div className=\"flex flex-wrap items-center justify-between gap-3\">\n          <div>\n            <p className=\"font-mono text-[11px] uppercase tracking-[.15em] text-neon-cyan\">\n              Local schedule demo · UTC\n            </p>\n            <h2 className=\"text-2xl font-semibold tracking-tight flex items-center gap-2\">\n              <Moon size={21} />\n              Quiet hours\n            </h2>\n          </div>\n          <Switch aria-label=\"Enable quiet hours\" checked={enabled} onCheckedChange={setEnabled} />\n        </div>\n        <div className=\"rounded-xl border border-hairline bg-surface-0 p-4 my-6\">\n          <div dir=\"ltr\" aria-hidden=\"true\">\n            <div className=\"flex gap-1\">\n              {hours.map((h) => (\n                <div\n                  key={h}\n                  className={`h-16 flex-1 rounded-sm ${enabled && (h - start + 24) % 24 < duration ? \"bg-neon-cyan\" : \"bg-surface-3\"}`}\n                />\n              ))}\n            </div>\n            <div className=\"flex flex-wrap items-center justify-between gap-3 text-xs text-muted-foreground mt-3 font-mono\">\n              <span>00</span>\n              <span>06</span>\n              <span>12</span>\n              <span>18</span>\n              <span>24</span>\n            </div>\n          </div>\n        </div>\n        <fieldset disabled={!enabled} className=\"grid grid-cols-2 gap-3 disabled:opacity-50\">\n          <legend className=\"sr-only\">Daily quiet interval</legend>\n          <label className=\"grid gap-2\">\n            Start\n            <select\n              className=\"h-10 rounded-lg border border-hairline bg-surface-0 px-3 text-sm text-foreground focus-visible:outline-ring\"\n              value={start}\n              onChange={(e) => setStart(+e.target.value)}\n            >\n              {hours.map((h) => (\n                <option key={h} value={h}>\n                  {clock(h)}\n                </option>\n              ))}\n            </select>\n          </label>\n          <label className=\"grid gap-2\">\n            End\n            <select\n              className=\"h-10 rounded-lg border border-hairline bg-surface-0 px-3 text-sm text-foreground focus-visible:outline-ring\"\n              value={end}\n              onChange={(e) => setEnd(+e.target.value)}\n            >\n              {hours.map((h) => (\n                <option key={h} value={h}>\n                  {clock(h)}\n                </option>\n              ))}\n            </select>\n          </label>\n        </fieldset>\n        <p role=\"status\" className=\"mt-5\">\n          {enabled\n            ? `Quiet for ${duration} h · ${clock(start)} to ${clock(end)}${end <= start ? \" next day\" : \"\"}`\n            : \"No quiet hours scheduled\"}\n        </p>\n        <p className=\"text-xs text-muted-foreground mt-2\">\n          Matching times mute all day. This preview does not change delivery settings.\n        </p>\n      </div>\n    </section>\n  );\n}\n",
+      "integrity": "sha256-Lv0QQGvsDXBd7hLRnrJRXRc+MUMs8Hvrh5OdIyHXnns=",
+      "type": "registry:block",
+      "target": ""
+    }
+  ]
+}

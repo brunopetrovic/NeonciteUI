@@ -1,0 +1,18 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "relative-time",
+  "type": "registry:ui",
+  "description": "A localized time label with an exact UTC timestamp on hover.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "integrity": "sha256-5xpBIStAaqVttKCjebjZP6iD4xEB1oFZh9r8H6fCnvY=",
+  "files": [
+    {
+      "path": "components/neoncite/relative-time.tsx",
+      "content": "\"use client\";\nimport { cn } from \"@/lib/utils\";\nimport { useState, useEffect } from \"react\";\nexport function RelativeTime({\n  date,\n  now,\n  locale = \"en-US\",\n  style = \"long\",\n  className,\n}: {\n  date: number;\n  now?: number;\n  locale?: string;\n  style?: \"long\" | \"short\" | \"narrow\";\n  className?: string;\n}) {\n  const [clock, setClock] = useState<number>();\n  useEffect(() => {\n    if (now !== undefined) return;\n    setClock(Date.now());\n    const id = setInterval(() => setClock(Date.now()), 60000);\n    return () => clearInterval(id);\n  }, [now]);\n  const reference = now ?? clock;\n  const iso = new Date(date).toISOString();\n  const minutes = (date - (reference ?? date)) / 60000;\n  const abs = Math.abs(minutes);\n  const formatter = new Intl.RelativeTimeFormat(locale, { style, numeric: \"auto\" });\n  const text =\n    abs < 1\n      ? formatter.format(0, \"second\")\n      : abs < 60\n        ? formatter.format(Math.round(minutes), \"minute\")\n        : abs < 1440\n          ? formatter.format(Math.round(minutes / 60), \"hour\")\n          : formatter.format(Math.round(minutes / 1440), \"day\");\n  return (\n    <time\n      dateTime={iso}\n      title={iso}\n      className={cn(\"font-mono text-xs text-muted-foreground\", className)}\n    >\n      {reference === undefined ? iso.slice(0, 10) : text}\n    </time>\n  );\n}\n",
+      "integrity": "sha256-5xpBIStAaqVttKCjebjZP6iD4xEB1oFZh9r8H6fCnvY=",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ]
+}

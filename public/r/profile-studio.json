@@ -1,0 +1,24 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "profile-studio",
+  "type": "registry:block",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "input",
+    "segmented-control",
+    "switch",
+    "textarea"
+  ],
+  "integrity": "sha256-ioE5yqbW7ufd1YmgruDavdM2kaZvMhOZ6lKX9fjbkgM=",
+  "files": [
+    {
+      "path": "components/neoncite/blocks/profile-studio.tsx",
+      "content": "\"use client\";\nimport { useState } from \"react\";\nimport { UserRound } from \"lucide-react\";\nimport { Input } from \"@/registry/ui/input\";\nimport { Textarea } from \"@/registry/ui/textarea\";\nimport { SegmentedControl } from \"@/registry/ui/segmented-control\";\nimport { Switch } from \"@/registry/ui/switch\";\nconst colors = [\n  { name: \"Cyan\", value: \"var(--neon-cyan)\" },\n  { name: \"Pink\", value: \"var(--neon-pink)\" },\n  { name: \"Yellow\", value: \"var(--neon-yellow)\" },\n];\nexport function ProfileStudio() {\n  const [name, setName] = useState(\"Demo Operator\");\n  const [bio, setBio] = useState(\"Building tools for distributed teams.\");\n  const [color, setColor] = useState(colors[0]);\n  const [showBio, setShowBio] = useState(true);\n  const initials = name\n    .trim()\n    .split(/\\s+/)\n    .slice(0, 2)\n    .map((p) => Array.from(p)[0])\n    .join(\"\")\n    .toUpperCase();\n  return (\n    <section className=\"@container rounded-2xl border border-hairline bg-surface-1 text-sm text-foreground [overflow-wrap:anywhere]\">\n      <div className=\"p-5 @lg:p-8 grid items-center gap-7 @2xl:grid-cols-2\">\n        <div className=\"grid gap-4\">\n          <div>\n            <p className=\"font-mono text-[11px] uppercase tracking-[.15em] text-neon-cyan\">\n              Local preview\n            </p>\n            <h2 className=\"text-2xl font-semibold tracking-tight\">Identity card</h2>\n          </div>\n          <label className=\"grid gap-2\">\n            Display name\n            <Input value={name} maxLength={48} onChange={(e) => setName(e.target.value)} />\n          </label>\n          <label className=\"grid gap-2\">\n            Bio\n            <Textarea value={bio} maxLength={128} onChange={(e) => setBio(e.target.value)} />\n          </label>\n          <label className=\"flex flex-wrap items-center justify-between gap-3\">\n            Display bio\n            <Switch checked={showBio} onCheckedChange={setShowBio} />\n          </label>\n          <SegmentedControl\n            label=\"Accent\"\n            value={color.name}\n            onValueChange={(v) => setColor(colors.find((c) => c.name === v)!)}\n            options={colors.map((c) => ({ value: c.name, label: c.name }))}\n          />\n        </div>\n        <article className=\"overflow-hidden rounded-2xl border border-hairline bg-surface-0\">\n          <div\n            className=\"h-28 opacity-70\"\n            style={{\n              background: `repeating-linear-gradient(130deg,${color.value} 0 1px,transparent 1px 9px)`,\n            }}\n          />\n          <div className=\"relative px-6 pb-7\">\n            <div\n              className=\"-mt-10 mb-4 grid size-20 place-items-center rounded-full border-4 border-surface-0 text-2xl font-semibold text-surface-0\"\n              style={{ backgroundColor: color.value }}\n            >\n              {initials || <UserRound />}\n            </div>\n            <h3 className=\"text-xl font-medium\">{name.trim() || \"Anonymous\"}</h3>\n            {showBio && (\n              <p className=\"text-sm text-muted-foreground mt-2 whitespace-pre-wrap\">{bio}</p>\n            )}\n            <p className=\"text-xs text-muted-foreground mt-6 font-mono\">DEMO / LOCAL PROFILE</p>\n          </div>\n        </article>\n      </div>\n    </section>\n  );\n}\n",
+      "integrity": "sha256-ioE5yqbW7ufd1YmgruDavdM2kaZvMhOZ6lKX9fjbkgM=",
+      "type": "registry:block",
+      "target": ""
+    }
+  ]
+}

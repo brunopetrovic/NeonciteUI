@@ -1,3 +1,6 @@
+import { HeroStack } from "@/components/site/HeroStack";
+import { TemplateShelf } from "@/components/site/TemplateShelf";
+import { useRegistrySetup } from "@/hooks/use-registry-setup";
 import { Studio } from "@/components/site/Studio";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
@@ -14,14 +17,13 @@ import {
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { useCommandPalette } from "@/components/site/CommandPalette";
-import { REGISTRY } from "@/registry";
-import blocks from "@/registry/blocks.json";
+import summary from "@/registry/landing.json";
 import { Switch } from "@/registry/ui/switch";
 import { CopyButton } from "@/registry/ui/copy-button";
 import { Slider } from "@/registry/ui/slider";
 
 export const Route = createFileRoute("/")({ component: Landing });
-const command = "npx neoncite@latest init -y";
+
 const samples = [
   {
     range: "1H",
@@ -183,6 +185,7 @@ function Appearance() {
   );
 }
 function Landing() {
+  const { command } = useRegistrySetup();
   const { setOpen } = useCommandPalette();
   return (
     <div className="min-h-screen bg-black">
@@ -197,15 +200,15 @@ function Landing() {
                 className="inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[.13em] text-zinc-300 hover:text-white"
               >
                 <span className="size-1.5 rounded-full bg-neon-pink shadow-[0_0_10px_var(--neon-pink)]" />
-                {REGISTRY.length} components <span className="text-zinc-600">/</span>{" "}
-                {blocks.length} blocks <ArrowUpRight size={13} className="text-muted-foreground" />
+                {summary.components} components <span className="text-zinc-600">/</span>{" "}
+                {summary.blocks} blocks <ArrowUpRight size={13} className="text-muted-foreground" />
               </Link>
               <h1 className="mt-6 max-w-[610px] text-[clamp(36px,10.8vw,64px)] font-[620] leading-[1.015] tracking-[-.054em] text-white lg:text-[clamp(56px,5.55vw,78px)]">
                 <span>Machined components</span> <span>for the modern web.</span>
               </h1>
               <p className="mt-6 max-w-[485px] text-[16px] leading-[1.65] text-zinc-400 sm:text-[17px]">
-                Dark React components for developer tools and dashboards. Built with Radix and
-                Tailwind CSS.
+                Build dark interfaces for developer tools, AI products and dashboards. Customize
+                React components and copy the source.
               </p>
               <div className="mt-8 flex flex-wrap gap-3 text-sm font-semibold max-[380px]:[&>a]:w-full max-[380px]:[&>a]:justify-center">
                 <Link
@@ -221,9 +224,11 @@ function Landing() {
                   Browse components
                 </Link>
               </div>
-              <div className="mt-5 flex items-center gap-2.5 text-zinc-400">
-                <Terminal aria-hidden size={15} />
-                <code className="text-[12px] sm:text-[13px]">{command}</code>
+              <div className="mt-5 flex items-center gap-2 text-zinc-400">
+                <Terminal aria-hidden size={15} className="hidden sm:block" />
+                <code className="min-w-0 max-w-[390px] [overflow-wrap:anywhere] font-mono text-[11px] leading-5 sm:text-xs">
+                  {command}
+                </code>
                 <CopyButton
                   className="h-7 border-0 bg-transparent px-1.5 text-zinc-400 shadow-none hover:bg-surface-2 hover:text-white"
                   value={command}
@@ -233,14 +238,7 @@ function Landing() {
               </div>
             </div>
             <div className="relative -mx-4 -my-3 sm:mx-auto sm:w-[70%] lg:-mx-8 lg:my-0 lg:w-[114%]">
-              <img
-                src="/stack.svg"
-                alt=""
-                width={640}
-                height={540}
-                fetchPriority="high"
-                className="w-full"
-              />
+              <HeroStack />
             </div>
           </div>
         </section>
@@ -250,10 +248,12 @@ function Landing() {
               Component playground
             </h2>
             <Link
-              to="/components"
+              to="/components/$slug"
+              params={{ slug: "button" }}
+              search={{ customize: true }}
               className="flex shrink-0 items-center gap-2 text-sm text-zinc-400 hover:text-white"
             >
-              View all <ArrowRight size={15} />
+              Try editor <ArrowRight size={15} />
             </Link>
           </div>
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -264,6 +264,7 @@ function Landing() {
           <p className="mt-3 font-mono text-[11px] text-muted-foreground">
             Interactive demos · Sample data
           </p>
+          <TemplateShelf />
           <Studio />
           <nav aria-label="Explore" className="mt-12 grid gap-3 sm:grid-cols-3">
             <Link

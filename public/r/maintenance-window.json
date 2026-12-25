@@ -1,0 +1,23 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "maintenance-window",
+  "type": "registry:block",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "copy-button",
+    "native-select",
+    "slider"
+  ],
+  "integrity": "sha256-zs62JjOOg5oBTCD8IgLFe9I61w94VoSglbAl1ijIHZM=",
+  "files": [
+    {
+      "path": "components/neoncite/blocks/maintenance-window.tsx",
+      "content": "\"use client\";\nimport { useState } from \"react\";\nimport { CalendarRange } from \"lucide-react\";\nimport { NativeSelect } from \"@/registry/ui/native-select\";\nimport { Slider } from \"@/registry/ui/slider\";\nimport { CopyButton } from \"@/registry/ui/copy-button\";\n\nconst periods = [15, 30, 60, 90, 120];\nconst time = (minutes: number) =>\n  String(Math.floor(minutes / 60) % 24).padStart(2, \"0\") +\n  \":\" +\n  String(minutes % 60).padStart(2, \"0\");\nexport function MaintenanceWindow() {\n  const [start, setStart] = useState(180);\n  const [length, setLength] = useState(60);\n  const end = start + length;\n  const blocked = start < 1080 && end > 540;\n  const summary =\n    \"Maintenance · \" +\n    time(start) +\n    \"–\" +\n    time(end) +\n    (end >= 1440 ? \" (+1 day)\" : \"\") +\n    \" UTC · \" +\n    length +\n    \" minutes\";\n  return (\n    <section className=\"@container overflow-hidden rounded-2xl border border-hairline bg-surface-0 text-sm text-foreground\">\n      <div className=\"space-y-5 p-4 @lg:p-7\">\n        <div className=\"flex flex-wrap items-center justify-between gap-3\">\n          <h2 className=\"flex items-center gap-2 text-xl font-semibold tracking-tight\">\n            <CalendarRange className=\"text-neon-cyan\" aria-hidden />\n            Maintenance window\n          </h2>\n          <span className=\"rounded-full border border-hairline bg-surface-2 px-2.5 py-1 font-mono text-[11px] text-muted-foreground\">\n            Daily · UTC\n          </span>\n        </div>\n        <div className=\"rounded-xl border border-hairline bg-surface-1 p-4\">\n          <div className=\"flex flex-wrap items-center justify-between gap-3\">\n            <span className=\"text-xs leading-relaxed text-muted-foreground\">00:00</span>\n            <span className=\"text-xs leading-relaxed text-muted-foreground\">12:00</span>\n            <span className=\"text-xs leading-relaxed text-muted-foreground\">24:00</span>\n          </div>\n          <div className=\"relative my-4 h-10 overflow-hidden rounded-lg bg-surface-3\" aria-hidden>\n            <div\n              className=\"absolute inset-y-0 bg-neon-yellow/25\"\n              style={{ left: \"37.5%\", width: \"37.5%\" }}\n            />\n            <div\n              className=\"absolute inset-y-1 rounded bg-neon-cyan\"\n              style={{ left: start / 14.4 + \"%\", width: length / 14.4 + \"%\" }}\n            />\n            {end > 1440 && (\n              <div\n                className=\"absolute inset-y-1 left-0 rounded bg-neon-cyan\"\n                style={{ width: (end - 1440) / 14.4 + \"%\" }}\n              />\n            )}\n          </div>\n          <p className=\"text-xs leading-relaxed text-muted-foreground\">\n            Protected hours · 09:00 to 18:00 UTC\n          </p>\n        </div>\n        <div className=\"flex flex-wrap items-center justify-between gap-3\">\n          <p className=\"font-mono text-xl tabular-nums\">\n            {time(start)} → {time(end)}\n            {end >= 1440 ? \" +1d\" : \"\"}\n          </p>\n          <NativeSelect\n            aria-label=\"Duration\"\n            value={length}\n            onChange={(e) => setLength(+e.target.value)}\n          >\n            {periods.map((v) => (\n              <option key={v} value={v}>\n                {v} min\n              </option>\n            ))}\n          </NativeSelect>\n        </div>\n        <Slider\n          min={0}\n          step={15}\n          max={1425}\n          value={[start]}\n          onValueChange={([v]) => setStart(v)}\n          aria-label=\"Start in minutes after midnight UTC\"\n        />\n        <div className=\"flex flex-wrap items-center justify-between gap-3\">\n          <span role=\"status\" className={blocked ? \"text-neon-yellow\" : \"text-neon-green\"}>\n            {blocked ? \"Conflicts with protected hours\" : \"No overlap\"}\n          </span>\n          <CopyButton value={summary} idleLabel=\"Copy notice\" disabled={blocked} />\n        </div>\n      </div>\n    </section>\n  );\n}\n",
+      "integrity": "sha256-zs62JjOOg5oBTCD8IgLFe9I61w94VoSglbAl1ijIHZM=",
+      "type": "registry:block",
+      "target": ""
+    }
+  ]
+}

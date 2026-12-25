@@ -4,7 +4,7 @@ export const usage = `import { Button } from "@/components/neoncite/button"
 
 export function Demo() {
   return (
-    <div className="flex gap-3">
+    <div className="flex flex-wrap justify-center gap-3">
       <Button variant="primary">Deploy</Button>
       <Button variant="neon">Connect</Button>
       <Button variant="default">Settings</Button>

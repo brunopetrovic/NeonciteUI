@@ -102,6 +102,9 @@ export default defineConfig({plugins:[react(),tailwind()]})
       "terminal",
       "server-card",
       "telemetry-dashboard",
+      "sprint-studio",
+      "rating",
+      "aurora",
       "theme-neoncite",
       "-y",
     ],
@@ -119,6 +122,8 @@ import { DatePicker } from "./components/neoncite/date-picker";
 import { Terminal, TerminalLine } from "./components/neoncite/terminal";
 import { ServerCard } from "./components/neoncite/server-card";
 import { TelemetryDashboard } from "./components/neoncite/blocks/telemetry-dashboard";
+import { SprintStudio } from "./components/neoncite/blocks/sprint-studio";
+import { Aurora } from "./components/neoncite/aurora";
 
 export default function App() {
   return (
@@ -134,6 +139,8 @@ export default function App() {
         <Terminal><TerminalLine>neoncite doctor</TerminalLine></Terminal>
         <ServerCard name="edge-01" region="fra" cpu={34} memory={61} storage={48} />
         <TelemetryDashboard />
+        <SprintStudio />
+        <div className="relative h-40"><Aurora variant="polar" /></div>
       </div>
     </main>
   );

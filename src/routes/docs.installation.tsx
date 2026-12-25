@@ -1,3 +1,5 @@
+import { useRegistrySetup } from "@/hooks/use-registry-setup";
+import { StarterLink } from "@/components/docs/StarterLink";
 import { createFileRoute } from "@tanstack/react-router";
 import { CodeBlock } from "@/components/docs/CodeBlock";
 import { InstallTabs } from "@/components/docs/InstallTabs";
@@ -17,6 +19,7 @@ export const Route = createFileRoute("/docs/installation")({
 });
 
 function InstallationPage() {
+  const { command } = useRegistrySetup();
   return (
     <article className="prose-invert max-w-none">
       <p className="font-mono text-[11px] uppercase tracking-widest neon-pink mb-3">Get started</p>
@@ -28,6 +31,17 @@ function InstallationPage() {
         the installed component code while keeping the design tokens and local aliases predictable.
       </p>
 
+      <section className="mb-10 rounded-xl border border-hairline bg-surface-1 p-5">
+        <h2 className="mb-2 text-lg font-medium">Start from a working project</h2>
+        <p className="mb-4 text-sm leading-6 text-zinc-300">
+          Every component and block has a standalone Vite project. Try Sprint Studio below, or
+          download a starter from any detail page. Unzip it, open the folder containing{" "}
+          <code>package.json</code> and run <code>npm install</code> followed by{" "}
+          <code>npm run dev</code> with Node 22.13 or later. Edit <code>src/Demo.tsx</code> and the
+          included source. The remaining steps are for adding Neoncite to an existing app.
+        </p>
+        <StarterLink slug="sprint-studio" />
+      </section>
       <section className="mb-10">
         <h2 className="text-[20px] font-mono font-bold neon-cyan mb-3">1. Initialize</h2>
         <p className="text-[14px] text-muted-foreground mb-4">
@@ -36,7 +50,7 @@ function InstallationPage() {
           missing, and wires the Neoncite Tailwind v4 theme into the detected global stylesheet. Use{" "}
           <code className="text-foreground">-y</code> for non-interactive defaults.
         </p>
-        <CodeBlock code="npx neoncite@latest init -y" language="bash" filename="terminal" />
+        <CodeBlock code={command} language="bash" filename="terminal" />
       </section>
 
       <section className="mb-10">

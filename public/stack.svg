@@ -50,6 +50,11 @@
   </g>
   <path id="cross" d="M-4 0H4M0 -4V4" stroke="#aaa" stroke-width="1"/>
  </defs>
+ <style>
+  #plane:target ~ g:not(.plane), #base:target ~ g:not(.base), #core:target ~ g:not(.core), #cap:target ~ g:not(.cap) { display:none }
+ </style>
+ <desc id="plane"/><desc id="base"/><desc id="core"/><desc id="cap"/>
+ <g class="plane">
  <g mask="url(#vignette)"><path fill="url(#grid)" opacity=".55" d="M0 0H640V540H0Z"/></g>
  <ellipse cx="320" cy="374" rx="307" ry="164" fill="url(#cold)"/>
  <ellipse cx="320" cy="189" rx="305" ry="187" fill="url(#hot)"/>
@@ -58,9 +63,10 @@
   <use xlink:href="#face" transform="translate(320 340)scale(1.34)"/>
  </g>
  <use xlink:href="#cross" x="109" y="95"/><use xlink:href="#cross" x="531" y="95"/><use xlink:href="#cross" x="109" y="409"/><use xlink:href="#cross" x="531" y="409"/>
- <use xlink:href="#board" x="320" y="330" color="#00eaff"/>
- <use xlink:href="#board" x="320" y="251" color="#a52cff"/>
- <g transform="translate(320 172)">
+ </g>
+ <g class="base"><use xlink:href="#board" x="320" y="330" color="#00eaff"/><circle cx="320" cy="455.5" r="2" fill="#fff"/></g>
+ <g class="core"><use xlink:href="#board" x="320" y="251" color="#a52cff"/><circle cx="320" cy="376.5" r="2" fill="#fff"/></g>
+ <g class="cap" transform="translate(320 172)">
   <use xlink:href="#board" color="#ff188d"/>
   <use xlink:href="#face" fill="url(#glass)" stroke="url(#rim)"/>
   <use xlink:href="#face" fill="url(#dots)"/>
@@ -76,7 +82,7 @@
    <use xlink:href="#mark" fill="url(#neon)" stroke="#ffb5de" stroke-width=".45"/>
   </g>
  </g>
- <g fill="#fff">
-  <circle cx="320" cy="297.5" r="2"/><circle cx="320" cy="376.5" r="2"/><circle cx="320" cy="455.5" r="2"/>
+ <g class="cap" fill="#fff">
+  <circle cx="320" cy="297.5" r="2"/>
  </g>
 </svg>

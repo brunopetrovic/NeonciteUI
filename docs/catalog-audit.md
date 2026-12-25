@@ -32,7 +32,11 @@ These figures compare the checkout at `5cd1288` with the expanded catalog at `3c
 | Site stylesheet                   |  18.90 kB |  21.23 kB |
 | Button, Input and class utilities |  1.20 KiB |  1.12 KiB |
 
-With Studio and the expanded block gallery, the main entry measured 151.39 kB, the stylesheet 23.64 kB and the core utilities 1.12 KiB. Compared with the initial checkout, this is a 6.7% smaller main entry and 4.74 kB more CSS. The block gallery starts with four demos and loads additional batches on request.
+The first Studio gallery at `b6d4e11` had a 151.39 kB entry, 23.64 kB of CSS and four interactive demos on first load. The expanded catalog contains 150 components, 100 blocks (including five templates) and five themes. The latest build measures 140.18 kB for the largest browser entry, 27.68 kB for CSS and 1.12 KiB for the same core utilities. The entry is 13.6% smaller than the initial checkout. The stylesheet grew by 8.78 kB.
+
+The homepage reads a small generated inventory. Full block and component catalogs load on the routes that use them. The block gallery starts with lazy images of actual builds. Live mode loads demo modules on demand. Each interactive editor loads its own example on request, and only the custom download button imports the ZIP library. Ordinary downloads are static files.
+
+`npm run build` checks the deployed asset directory for missing archives, stale registry files and missing previews. It also checks gzip budgets of 155 kB for the largest index script and 32 kB for the main stylesheet. Both limits leave room for routine updates while catching large accidental imports.
 
 Local font files, the illustration, route modules and optional charting code are separate requests. These numbers measure artifact sizes. They cannot establish a page-load speedup.
 
@@ -43,7 +47,7 @@ Run `npm run build` and `npm run check:bundle` to repeat the size checks. Inspec
 ## What to check on upgrades
 
 - Compare the documented slugs to the reference fixture in tests/docs-coverage.test.mjs. Review each new reference page before expanding the fixture.
-- Run `npm run validate:examples` to compile the usage example for each component with the same TypeScript options as the docs. The compiler maps the CLI install paths to the canonical components. The clean-room test separately verifies the CLI path rewriting and dependency installation.
+- Run `npm run validate:examples` to compile each usage example and its editable version with the same TypeScript options as the docs. The compiler maps the CLI install paths to the canonical components. The clean-room test separately verifies the CLI path rewriting and dependency installation.
 - Use npm run build:dist and npm run build:sitemap to refresh all generated paths. Check the registry and package against the canonical source.
 - Run the fresh Vite consumer check from outside an ancestor with a node_modules directory. The old Button imported Framer Motion dynamically and caused a consumer compilation failure even when animation was disabled. Button and Badge now use CSS motion-safe variants.
 - Inspect network requests on /components. Opening the grid should load previews near the viewport. List mode should avoid mounting demos. Check the charting and table libraries on other routes separately.

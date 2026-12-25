@@ -1,0 +1,18 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "highlight",
+  "type": "registry:ui",
+  "description": "Mark literal search hits while preserving casing and punctuation.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "integrity": "sha256-BLGWMd4WC9tImDmqf2e8nQg36dYhPTvzNvHli2RBPbg=",
+  "files": [
+    {
+      "path": "components/neoncite/highlight.tsx",
+      "content": "import { cn } from \"@/lib/utils\";\nexport function Highlight({\n  text,\n  query,\n  caseSensitive = false,\n  variant = \"marker\",\n  className,\n}: {\n  text: string;\n  query: string;\n  caseSensitive?: boolean;\n  variant?: \"marker\" | \"underline\";\n  className?: string;\n}) {\n  const pattern = query.replace(/[.*+?^\\x24{}()|[\\]\\\\]/g, \"\\\\$&\");\n  const parts = query\n    ? text.split(new RegExp(\"(\" + pattern + \")\", caseSensitive ? \"u\" : \"iu\"))\n    : [text];\n  return (\n    <span className={cn(\"break-words\", className)}>\n      {parts.map((part, i) =>\n        i % 2 ? (\n          <mark\n            key={i}\n            className={\n              variant === \"marker\"\n                ? \"rounded-sm bg-neon-yellow/25 text-neon-yellow\"\n                : \"bg-transparent text-neon-cyan underline underline-offset-4\"\n            }\n          >\n            {part}\n          </mark>\n        ) : (\n          part\n        ),\n      )}\n    </span>\n  );\n}\n",
+      "integrity": "sha256-BLGWMd4WC9tImDmqf2e8nQg36dYhPTvzNvHli2RBPbg=",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ]
+}

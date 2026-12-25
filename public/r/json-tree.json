@@ -1,0 +1,18 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "json-tree",
+  "type": "registry:ui",
+  "description": "Inspect nested JSON with keyboard disclosures and lazy child rendering.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "integrity": "sha256-n7KbAaHjm0qbnIW/dwRJsfkY0SfpA3hCPLL0mpWdWDo=",
+  "files": [
+    {
+      "path": "components/neoncite/json-tree.tsx",
+      "content": "\"use client\";\nimport { cn } from \"@/lib/utils\";\nimport { useState } from \"react\";\nfunction Branch({ name, value, depth }: { name: string; value: unknown; depth: number }) {\n  const [open, setOpen] = useState(depth > 0);\n  if (value === null || typeof value !== \"object\")\n    return (\n      <div className=\"break-all\">\n        <span className=\"text-muted-foreground\">{name}: </span>\n        <span className={typeof value === \"string\" ? \"text-neon-green\" : \"text-neon-cyan\"}>\n          {typeof value === \"string\" ? JSON.stringify(value) : String(value)}\n        </span>\n      </div>\n    );\n  const keys = Object.keys(value);\n  const array = Array.isArray(value);\n  return (\n    <details open={open} onToggle={(e) => setOpen(e.currentTarget.open)}>\n      <summary className=\"cursor-pointer break-all text-foreground hover:text-neon-yellow\">\n        {name}{\" \"}\n        <span className=\"text-muted-foreground\">\n          {array ? \"[\" : \"{\"}\n          {keys.length}\n          {array ? \"]\" : \"}\"}\n        </span>\n      </summary>\n      {open && (\n        <div className=\"ms-1 border-s border-hairline ps-3\">\n          {keys.map((key) => (\n            <Branch\n              key={key}\n              name={key}\n              value={(value as Record<string, unknown>)[key]}\n              depth={depth - 1}\n            />\n          ))}\n        </div>\n      )}\n    </details>\n  );\n}\nexport function JsonTree({\n  label,\n  data,\n  depth = 1,\n  className,\n}: {\n  label: string;\n  data: unknown;\n  depth?: number;\n  className?: string;\n}) {\n  return (\n    <div\n      dir=\"ltr\"\n      className={cn(\n        \"max-h-80 overflow-auto rounded-xl border border-hairline bg-surface-1 p-4 font-mono text-xs leading-6\",\n        className,\n      )}\n    >\n      <Branch name={label} value={data} depth={Math.min(4, depth)} />\n    </div>\n  );\n}\n",
+      "integrity": "sha256-n7KbAaHjm0qbnIW/dwRJsfkY0SfpA3hCPLL0mpWdWDo=",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "notification-matrix",
+  "type": "registry:block",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button",
+    "switch"
+  ],
+  "integrity": "sha256-71W8/qjQLzflLoBBe/5COm5Gug08fLxJvIAmyCX85tE=",
+  "files": [
+    {
+      "path": "components/neoncite/blocks/notification-matrix.tsx",
+      "content": "\"use client\";\nimport { useState } from \"react\";\nimport { Bell } from \"lucide-react\";\nimport { Button } from \"@/registry/ui/button\";\nimport { Switch } from \"@/registry/ui/switch\";\nconst events = [\"Build failures\", \"Deployments\", \"New mentions\", \"Weekly digest\"];\nconst channels = [\"Inbox\", \"Email\", \"Push\"];\nconst initial = [\n  [true, true, true],\n  [true, false, false],\n  [true, true, false],\n  [false, true, false],\n];\nexport function NotificationMatrix() {\n  const [matrix, setMatrix] = useState(initial);\n  const total = matrix.flat().filter(Boolean).length;\n  return (\n    <section className=\"@container rounded-2xl border border-hairline bg-surface-1 text-sm text-foreground [overflow-wrap:anywhere]\">\n      <div className=\"p-5 @lg:p-8\">\n        <div className=\"flex flex-wrap items-center justify-between gap-3 mb-6\">\n          <div>\n            <p className=\"font-mono text-[11px] uppercase tracking-[.15em] text-neon-cyan\">\n              Delivery settings · Demo\n            </p>\n            <h2 className=\"text-2xl font-semibold tracking-tight\">Notification routes</h2>\n          </div>\n          <Bell className=\"text-neon-cyan\" />\n        </div>\n        <div className=\"overflow-x-auto\">\n          <table className=\"w-full min-w-56 text-start\">\n            <thead>\n              <tr className=\"border-b border-hairline\">\n                <th className=\"py-3 text-start font-medium\">Event</th>\n                {channels.map((channel) => (\n                  <th\n                    key={channel}\n                    className=\"px-1 text-center text-xs font-medium text-muted-foreground\"\n                  >\n                    {channel}\n                  </th>\n                ))}\n              </tr>\n            </thead>\n            <tbody>\n              {events.map((event, i) => (\n                <tr key={event} className=\"border-b border-hairline last:border-0\">\n                  <th scope=\"row\" className=\"py-5 pe-2 text-start font-normal\">\n                    {event}\n                  </th>\n                  {channels.map((channel, j) => (\n                    <td key={channel} className=\"text-center\">\n                      <Switch\n                        aria-label={`${event} via ${channel}`}\n                        checked={matrix[i][j]}\n                        onCheckedChange={(checked) =>\n                          setMatrix(\n                            matrix.map((row, r) =>\n                              r === i ? row.map((v, c) => (c === j ? checked : v)) : row,\n                            ),\n                          )\n                        }\n                      />\n                    </td>\n                  ))}\n                </tr>\n              ))}\n            </tbody>\n          </table>\n        </div>\n        <div className=\"flex flex-wrap items-center justify-between gap-3 rounded-xl border border-hairline bg-surface-0 p-4 mt-5\">\n          <p role=\"status\">{total} active routes</p>\n          <div className=\"flex flex-wrap items-center gap-3\">\n            <Button\n              type=\"button\"\n              size=\"sm\"\n              onClick={() => setMatrix(matrix.map((row) => row.map(() => false)))}\n            >\n              Mute all\n            </Button>\n            <Button type=\"button\" size=\"sm\" variant=\"neon\" onClick={() => setMatrix(initial)}>\n              Restore\n            </Button>\n          </div>\n        </div>\n      </div>\n    </section>\n  );\n}\n",
+      "integrity": "sha256-71W8/qjQLzflLoBBe/5COm5Gug08fLxJvIAmyCX85tE=",
+      "type": "registry:block",
+      "target": ""
+    }
+  ]
+}

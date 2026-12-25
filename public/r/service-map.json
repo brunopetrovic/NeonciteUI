@@ -1,0 +1,21 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "service-map",
+  "type": "registry:block",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "switch"
+  ],
+  "integrity": "sha256-mKOT0OuhCOyKQ1z17SIN0AJ8YZeiUeJP8H0/XFH5m+0=",
+  "files": [
+    {
+      "path": "components/neoncite/blocks/service-map.tsx",
+      "content": "\"use client\";\nimport { useState } from \"react\";\nimport { Network, Database, Server, Globe, HardDrive } from \"lucide-react\";\nimport { Switch } from \"@/registry/ui/switch\";\n\nconst services = [\n  { label: \"Gateway\", icon: Globe, ms: 12, info: \"Accepts and routes incoming requests.\" },\n  { label: \"API\", icon: Server, ms: 26, info: \"Validates requests and loads records.\" },\n  { label: \"Cache\", icon: HardDrive, ms: 5, info: \"Serves hot records when available.\" },\n  { label: \"Store\", icon: Database, ms: 92, info: \"Reads durable data on cache misses.\" },\n];\nexport function ServiceMap() {\n  const [hit, setHit] = useState(false);\n  const [index, setIndex] = useState(1);\n  const path = services.slice(0, hit ? 3 : 4);\n  const active = services[index];\n  return (\n    <section className=\"@container overflow-hidden rounded-2xl border border-hairline bg-surface-0 text-sm text-foreground\">\n      <div className=\"space-y-5 p-4 @lg:p-7\">\n        <div className=\"flex flex-wrap items-center justify-between gap-3\">\n          <h2 className=\"flex items-center gap-2 text-xl font-semibold tracking-tight\">\n            <Network aria-hidden className=\"text-neon-cyan\" />\n            Request path\n          </h2>\n          <label className=\"flex flex-wrap items-center gap-2\">\n            <Switch\n              checked={hit}\n              onCheckedChange={(v) => {\n                setHit(v);\n                if (v && index === 3) setIndex(2);\n              }}\n            />\n            Cache hit\n          </label>\n        </div>\n        <div className=\"rounded-xl border border-hairline bg-[radial-gradient(var(--hairline)_1px,transparent_1px)] bg-size-[16px_16px] p-5\">\n          <div className=\"mx-auto flex max-w-xl flex-col items-center @2xl:flex-row\">\n            {path.map(({ label, icon: Icon, ms }, i) => (\n              <div className=\"contents\" key={label}>\n                {!!i && (\n                  <span className=\"h-5 w-px bg-neon-cyan/60 @2xl:h-px @2xl:w-auto @2xl:flex-1\" />\n                )}\n                <button\n                  type=\"button\"\n                  className=\"grid w-32 justify-items-center gap-2 rounded-xl border border-hairline bg-surface-1 p-3 hover:border-neon-pink aria-pressed:border-neon-cyan aria-pressed:text-neon-cyan @2xl:w-24\"\n                  aria-pressed={index === i}\n                  onClick={() => setIndex(i)}\n                >\n                  <Icon aria-hidden />\n                  {label}\n                  <span className=\"text-xs leading-relaxed text-muted-foreground\">{ms} ms</span>\n                </button>\n              </div>\n            ))}\n          </div>\n        </div>\n        <div className=\"flex flex-wrap items-center justify-between gap-3\">\n          <div>\n            <p className=\"text-xs leading-relaxed text-muted-foreground\">Simulated latency</p>\n            <p role=\"status\" className=\"font-mono text-3xl tracking-tight tabular-nums\">\n              {path.reduce((n, s) => n + s.ms, 0)} ms\n            </p>\n          </div>\n          <div>\n            <h3 className=\"text-base font-medium tracking-tight\">{active.label}</h3>\n            <p className=\"text-xs leading-relaxed text-muted-foreground\">{active.info}</p>\n          </div>\n        </div>\n      </div>\n    </section>\n  );\n}\n",
+      "integrity": "sha256-mKOT0OuhCOyKQ1z17SIN0AJ8YZeiUeJP8H0/XFH5m+0=",
+      "type": "registry:block",
+      "target": ""
+    }
+  ]
+}

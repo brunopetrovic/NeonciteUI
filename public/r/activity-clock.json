@@ -1,0 +1,23 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "activity-clock",
+  "type": "registry:block",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button",
+    "native-select",
+    "slider"
+  ],
+  "integrity": "sha256-jI+xoAgtUf9PInWqCrf+lfEFn7gIRZkAvBXQ7vYve08=",
+  "files": [
+    {
+      "path": "components/neoncite/blocks/activity-clock.tsx",
+      "content": "\"use client\";\nimport { useState } from \"react\";\nimport { Clock3 } from \"lucide-react\";\nimport { Button } from \"@/registry/ui/button\";\nimport { NativeSelect } from \"@/registry/ui/native-select\";\nimport { Slider } from \"@/registry/ui/slider\";\n\nconst counts = [\n  8, 6, 4, 4, 2, 7, 9, 21, 32, 49, 61, 83, 56, 48, 60, 87, 74, 68, 55, 49, 33, 24, 16, 12,\n];\nconst hour = (n: number) => String(n).padStart(2, \"0\") + \":00\";\nexport function ActivityClock() {\n  const [offset, setOffset] = useState(0);\n  const [selected, setSelected] = useState(15);\n  const local = counts.map((_, i) => counts[(i - offset + 24) % 24]);\n  return (\n    <section className=\"@container overflow-hidden rounded-2xl border border-hairline bg-surface-0 text-sm text-foreground\">\n      <div className=\"space-y-5 p-4 @lg:p-7\">\n        <div className=\"flex flex-wrap items-center justify-between gap-3\">\n          <h2 className=\"flex items-center gap-2 text-xl font-semibold tracking-tight\">\n            <Clock3 className=\"text-neon-yellow\" aria-hidden />\n            Activity clock\n          </h2>\n          <NativeSelect\n            aria-label=\"UTC offset\"\n            value={offset}\n            onChange={(e) => setOffset(+e.target.value)}\n          >\n            {[-8, -5, 0, 1, 8, 9].map((n) => (\n              <option key={n} value={n}>\n                UTC{n > 0 ? \"+\" : \"\"}\n                {n || \"\"}\n              </option>\n            ))}\n          </NativeSelect>\n        </div>\n        <div className=\"grid items-center gap-5 @xl:grid-cols-[1fr_1.5fr]\">\n          <svg viewBox=\"-110 -110 220 220\" className=\"mx-auto w-full max-w-64\" aria-hidden>\n            {local.map((value, i) => (\n              <rect\n                key={i}\n                x=\"-4\"\n                y={-45 - value * 0.67}\n                width=\"8\"\n                height={value * 0.67}\n                rx=\"3\"\n                transform={\"rotate(\" + i * 15 + \")\"}\n                className={i === selected ? \"fill-neon-yellow\" : \"fill-neon-cyan\"}\n                opacity={i === selected ? 1 : 0.4 + value / 160}\n              />\n            ))}\n            <text x=\"0\" y=\"6\" textAnchor=\"middle\" className=\"fill-foreground font-mono text-base\">\n              {hour(selected)}\n            </text>\n          </svg>\n          <div className=\"space-y-6\">\n            <p className=\"inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[.15em] text-neon-pink\">\n              Requests · Sample day\n            </p>\n            <p role=\"status\" className=\"font-mono text-3xl tracking-tight tabular-nums\">\n              {local[selected]}k{\" \"}\n              <span className=\"text-xs leading-relaxed text-muted-foreground\">\n                at {hour(selected)}\n              </span>\n            </p>\n            <Slider\n              aria-label=\"Local hour\"\n              min={0}\n              max={23}\n              value={[selected]}\n              onValueChange={([v]) => setSelected(v)}\n            />\n            <div className=\"flex flex-wrap items-center justify-between gap-3\">\n              <span className=\"text-xs leading-relaxed text-muted-foreground\">00:00</span>\n              <span className=\"text-xs leading-relaxed text-muted-foreground\">23:00</span>\n            </div>\n            <Button\n              type=\"button\"\n              size=\"sm\"\n              variant=\"neon\"\n              onClick={() => setSelected(local.indexOf(Math.max(...local)))}\n            >\n              Find peak\n            </Button>\n          </div>\n        </div>\n      </div>\n    </section>\n  );\n}\n",
+      "integrity": "sha256-jI+xoAgtUf9PInWqCrf+lfEFn7gIRZkAvBXQ7vYve08=",
+      "type": "registry:block",
+      "target": ""
+    }
+  ]
+}

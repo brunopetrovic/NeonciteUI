@@ -4,6 +4,10 @@
 
 ### Component catalog and documentation
 
+- Added example controls, generated TSX and downloadable Vite starters for components. Block pages also offer standalone starters.
+- Added a searchable gallery with live previews and five multi-section templates for project planning, customer support, launches, events and commerce.
+- Added grouped multi-select to Combobox, row selection and column visibility to Data Table, plus form controls, motion effects and data visualizations.
+- Updated the homepage with interactive layers, color controls and template previews. Expanded keyboard and accessibility guidance for individual components.
 - Added the Studio collection, interactive landing and application blocks, in-page source browsing and viewport previews. See the [design research](docs/ui-landscape.md).
 - Added shareable install selections, CLI registry search, theme token import and live chart previews.
 - Added Attachment, Bubble, Code Block, Direction, Empty, Field, Item, Marker, Message, Message Scroller, Native Select, Questionnaire, Sidebar, Table, Toast, Trace and Typography. See the [catalog audit](docs/catalog-audit.md) for the comparison and scope.

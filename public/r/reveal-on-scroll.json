@@ -1,0 +1,18 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "reveal-on-scroll",
+  "type": "registry:ui",
+  "description": "A single entrance as content reaches the viewport.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "integrity": "sha256-3rUCaoHVhwgLJEkcJq76AxcxFDyLjkO/TxB+83GWu6A=",
+  "files": [
+    {
+      "path": "components/neoncite/reveal-on-scroll.tsx",
+      "content": "\"use client\";\nimport { cn } from \"@/lib/utils\";\nimport { useEffect, useRef, type ReactNode } from \"react\";\nexport function RevealOnScroll({\n  children,\n  variant = \"rise\",\n  duration = 520,\n  className,\n}: {\n  children: ReactNode;\n  variant?: \"rise\" | \"zoom\" | \"fade\";\n  duration?: number;\n  className?: string;\n}) {\n  const ref = useRef<HTMLDivElement>(null);\n  useEffect(() => {\n    const el = ref.current;\n    if (!el?.animate || typeof IntersectionObserver === \"undefined\") return;\n    let animation: Animation | undefined;\n    const observer = new IntersectionObserver(([entry]) => {\n      if (!entry.isIntersecting) return;\n      observer.disconnect();\n      if (\n        window.matchMedia?.(\"(prefers-reduced-motion: reduce)\")?.matches ||\n        el.matches(\":focus-within\")\n      )\n        return;\n      const transform = { rise: \"translateY(18px)\", zoom: \"scale(.92)\", fade: \"none\" }[variant];\n      animation = el.animate(\n        [\n          { opacity: 0, transform },\n          { opacity: 1, transform: \"none\" },\n        ],\n        { duration: Math.min(1500, Math.max(0, duration)), easing: \"cubic-bezier(.2,.8,.2,1)\" },\n      );\n    });\n    observer.observe(el);\n    return () => {\n      observer.disconnect();\n      animation?.cancel();\n    };\n  }, [variant, duration]);\n  return (\n    <div ref={ref} className={cn(\"relative\", className)}>\n      {children}\n    </div>\n  );\n}\n",
+      "integrity": "sha256-3rUCaoHVhwgLJEkcJq76AxcxFDyLjkO/TxB+83GWu6A=",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ]
+}

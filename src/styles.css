@@ -50,3 +50,25 @@
   min-width: 0;
   padding: 1.35rem;
 }
+
+.hero-assembly {
+  --offset: 0px;
+}
+.hero-assembly[data-open="false"] {
+  --offset: 8%;
+}
+.hero-base {
+  transform: translate3d(calc(-1 * var(--dx, 0px)), calc(-1 * var(--dy, 0px) - var(--offset)), 0);
+}
+.hero-cap {
+  transform: translate3d(var(--dx, 0px), calc(var(--dy, 0px) + var(--offset)), 0);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-assembly {
+    transition: filter 450ms ease;
+  }
+  .hero-base,
+  .hero-cap {
+    transition: transform 480ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "proposal-builder",
+  "type": "registry:block",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "integrity": "sha256-geES0wEml60xnj7F/gZjfuoaZ/hYkJgItkrDvjkUMw4=",
+  "files": [
+    {
+      "path": "components/neoncite/blocks/proposal-builder.tsx",
+      "content": "\"use client\";\nimport { useState } from \"react\";\nimport { ListChecks } from \"lucide-react\";\nconst services = [\n  { label: \"Workflow audit\", days: 2, scope: \"Inventory and friction map\" },\n  { label: \"Interactive prototype\", days: 5, scope: \"Critical flows and keyboard states\" },\n  { label: \"Handoff session\", days: 1, scope: \"Decision log and guided walkthrough\" },\n];\nexport function ProposalBuilder() {\n  const [picked, setPicked] = useState([0, 1]);\n  const [rate, setRate] = useState(600);\n  const days = services.reduce((sum, s, i) => sum + (picked.includes(i) ? s.days : 0), 0);\n  return (\n    <section className=\"@container rounded-2xl border border-hairline bg-surface-1 text-sm text-foreground [overflow-wrap:anywhere]\">\n      <div className=\"p-5 @lg:p-8\">\n        <div className=\"flex flex-wrap items-center justify-between gap-3\">\n          <div>\n            <p className=\"font-mono text-[11px] uppercase tracking-[.15em] text-neon-cyan\">\n              Illustrative proposal · USD\n            </p>\n            <h2 className=\"text-2xl font-semibold tracking-tight\">Scope of work</h2>\n          </div>\n          <ListChecks className=\"text-neon-cyan\" />\n        </div>\n        <div className=\"my-6 divide-y divide-hairline\">\n          {services.map((item, i) => (\n            <label key={item.label} className=\"flex cursor-pointer items-center gap-4 py-4\">\n              <input\n                type=\"checkbox\"\n                className=\"size-4 shrink-0 accent-neon-cyan focus-visible:outline-ring\"\n                checked={picked.includes(i)}\n                onChange={(e) =>\n                  setPicked(\n                    e.target.checked ? [...picked, i] : picked.filter((index) => index !== i),\n                  )\n                }\n              />\n              <span className=\"flex-1\">\n                <strong>{item.label}</strong>\n                <span className=\"text-xs text-muted-foreground mt-1 block\">{item.scope}</span>\n              </span>\n              <span className=\"font-mono\">{item.days}d</span>\n            </label>\n          ))}\n        </div>\n        <div className=\"rounded-xl border border-hairline bg-surface-0 p-4 grid gap-5 @lg:grid-cols-2\">\n          <label className=\"grid gap-2\">\n            Day rate · ${rate}\n            <input\n              type=\"range\"\n              aria-label=\"Day rate\"\n              aria-valuetext={`${rate} USD`}\n              min={200}\n              max={1500}\n              step={50}\n              value={rate}\n              onChange={(e) => setRate(+e.target.value)}\n              className=\"w-full cursor-pointer accent-neon-cyan focus-visible:outline-ring\"\n            />\n          </label>\n          <div role=\"status\" className=\"@lg:text-end\">\n            <p className=\"text-xs text-muted-foreground\">{days} working days · Before tax</p>\n            <p className=\"text-3xl tracking-tight text-neon-cyan tabular-nums\">\n              ${(days * rate).toLocaleString(\"en-US\")}\n            </p>\n          </div>\n        </div>\n      </div>\n    </section>\n  );\n}\n",
+      "integrity": "sha256-geES0wEml60xnj7F/gZjfuoaZ/hYkJgItkrDvjkUMw4=",
+      "type": "registry:block",
+      "target": ""
+    }
+  ]
+}

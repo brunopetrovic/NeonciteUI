@@ -1,0 +1,22 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "weekly-habits",
+  "type": "registry:block",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button",
+    "progress"
+  ],
+  "integrity": "sha256-kZSEs2TK5nmR9zs57Rbwohyaz7MJDEMSc1FwqfV81Tk=",
+  "files": [
+    {
+      "path": "components/neoncite/blocks/weekly-habits.tsx",
+      "content": "\"use client\";\nimport { useState } from \"react\";\nimport { Sprout, Undo2 } from \"lucide-react\";\nimport { Button } from \"@/registry/ui/button\";\nimport { Progress } from \"@/registry/ui/progress\";\n\nconst days = [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\", \"Sat\", \"Sun\"];\nconst habits = [\"Walk outside\", \"Read 10 pages\", \"Journal\"];\nconst initial = [\n  [true, true, false, true, false, false, false],\n  [true, false, true, true, true, false, false],\n  [false, true, true, true, false, false, false],\n];\nexport function WeeklyHabits() {\n  const [week, setWeek] = useState(initial);\n  const count = week.flat().filter(Boolean).length;\n  const target = days.length * habits.length;\n  return (\n    <section className=\"@container overflow-hidden rounded-2xl border border-hairline bg-surface-0 text-sm text-foreground\">\n      <div className=\"space-y-5 p-4 @lg:p-7\">\n        <div className=\"flex flex-wrap items-center justify-between gap-3\">\n          <h2 className=\"flex items-center gap-2 text-xl font-semibold tracking-tight\">\n            <Sprout aria-hidden className=\"text-neon-green\" />\n            Weekly habits\n          </h2>\n          <Button type=\"button\" variant=\"ghost\" size=\"sm\" onClick={() => setWeek(initial)}>\n            <Undo2 />\n            Restore demo\n          </Button>\n        </div>\n        <div className=\"rounded-xl border border-neon-cyan/20 bg-gradient-to-br from-neon-cyan/10 via-surface-1 to-surface-1 p-5\">\n          <p className=\"font-mono text-3xl tracking-tight tabular-nums\" role=\"status\">\n            {count}{\" \"}\n            <span className=\"text-xs leading-relaxed text-muted-foreground\">\n              of {target} check-ins\n            </span>\n          </p>\n          <Progress\n            className=\"mt-4\"\n            aria-label=\"Weekly completion\"\n            value={(100 * count) / target}\n          />\n        </div>\n        {habits.map((habit, i) => (\n          <div key={habit} className=\"grid items-center gap-3 @xl:grid-cols-[9rem_1fr]\">\n            <h3 className=\"text-base font-medium tracking-tight\">{habit}</h3>\n            <div className=\"grid grid-cols-7 gap-1\">\n              {days.map((day, j) => (\n                <button\n                  type=\"button\"\n                  key={day}\n                  aria-label={habit + \" \" + day}\n                  aria-pressed={week[i][j]}\n                  className=\"h-11 rounded-lg border border-hairline bg-surface-1 font-mono text-[11px] hover:border-neon-cyan aria-pressed:border-neon-green/50 aria-pressed:bg-neon-green/15 aria-pressed:text-neon-green\"\n                  onClick={() =>\n                    setWeek(\n                      week.map((row, r) => (r === i ? row.map((v, c) => (c === j ? !v : v)) : row)),\n                    )\n                  }\n                >\n                  {day}\n                </button>\n              ))}\n            </div>\n          </div>\n        ))}\n      </div>\n    </section>\n  );\n}\n",
+      "integrity": "sha256-kZSEs2TK5nmR9zs57Rbwohyaz7MJDEMSc1FwqfV81Tk=",
+      "type": "registry:block",
+      "target": ""
+    }
+  ]
+}

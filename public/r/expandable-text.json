@@ -1,0 +1,18 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "expandable-text",
+  "type": "registry:ui",
+  "description": "Collapse long passages at a word boundary with a disclosure button.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "integrity": "sha256-ptsVK6hV1m+L6qppgliwUJZprODlcpC7t4DDhkX23rA=",
+  "files": [
+    {
+      "path": "components/neoncite/expandable-text.tsx",
+      "content": "\"use client\";\nimport { cn } from \"@/lib/utils\";\nimport { useId, useState } from \"react\";\nexport function ExpandableText({\n  text,\n  words = 30,\n  defaultExpanded = false,\n  more = \"Read more\",\n  less = \"Show less\",\n  className,\n}: {\n  text: string;\n  words?: number;\n  defaultExpanded?: boolean;\n  more?: string;\n  less?: string;\n  className?: string;\n}) {\n  const id = useId();\n  const [expanded, setExpanded] = useState(defaultExpanded);\n  const end = text.matchAll(/\\S+/g);\n  let cut = text.length;\n  let n = 0;\n  for (const match of end) {\n    if (++n > Math.max(1, words)) {\n      cut = match.index!;\n      break;\n    }\n  }\n  return (\n    <div className={cn(\"text-sm leading-relaxed\", className)}>\n      <p id={id} className=\"whitespace-pre-line break-words\">\n        {expanded || cut === text.length ? text : text.slice(0, cut).trimEnd() + \"…\"}\n      </p>\n      {cut < text.length && (\n        <button\n          type=\"button\"\n          aria-controls={id}\n          aria-expanded={expanded}\n          className=\"mt-2 text-neon-cyan hover:underline\"\n          onClick={() => setExpanded(!expanded)}\n        >\n          {expanded ? less : more}\n        </button>\n      )}\n    </div>\n  );\n}\n",
+      "integrity": "sha256-ptsVK6hV1m+L6qppgliwUJZprODlcpC7t4DDhkX23rA=",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ]
+}

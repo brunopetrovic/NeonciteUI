@@ -1,0 +1,20 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "back-to-top",
+  "type": "registry:ui",
+  "description": "Return to a page or panel start and restore keyboard focus.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "integrity": "sha256-YqIitfS9iceLNQfR1u49ObQ/BwpoHcERenJ7qyay4jY=",
+  "files": [
+    {
+      "path": "components/neoncite/back-to-top.tsx",
+      "content": "\"use client\";\nimport { cn } from \"@/lib/utils\";\nimport type { RefObject, ReactNode } from \"react\";\nimport { ArrowUp } from \"lucide-react\";\nexport function BackToTop({\n  targetRef,\n  children = \"Back to top\",\n  smooth = true,\n  className,\n}: {\n  targetRef?: RefObject<HTMLElement | null>;\n  children?: ReactNode;\n  smooth?: boolean;\n  className?: string;\n}) {\n  return (\n    <button\n      type=\"button\"\n      onClick={() => {\n        const behavior =\n          smooth && !window.matchMedia?.(\"(prefers-reduced-motion: reduce)\")?.matches\n            ? \"smooth\"\n            : \"instant\";\n        const el = targetRef?.current;\n        if (el) {\n          el.focus({ preventScroll: true });\n          el.scrollIntoView({ behavior, block: \"start\" });\n        } else window.scrollTo({ top: 0, behavior });\n      }}\n      className={cn(\n        \"inline-flex items-center gap-2 rounded-full border border-hairline bg-surface-1 px-4 py-2 text-sm hover:border-neon-cyan\",\n        className,\n      )}\n    >\n      <ArrowUp aria-hidden size={16} className=\"text-neon-cyan\" />\n      {children}\n    </button>\n  );\n}\n",
+      "integrity": "sha256-YqIitfS9iceLNQfR1u49ObQ/BwpoHcERenJ7qyay4jY=",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ]
+}

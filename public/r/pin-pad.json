@@ -1,0 +1,20 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "pin-pad",
+  "type": "registry:ui",
+  "description": "A numeric keypad paired with a masked native input.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "integrity": "sha256-XvrngZ0kXKUJ91wY0aPDNHCippVcgseCLS8hCmpAKQw=",
+  "files": [
+    {
+      "path": "components/neoncite/pin-pad.tsx",
+      "content": "\"use client\";\nimport { cn } from \"@/lib/utils\";\nimport { Delete } from \"lucide-react\";\nexport function PinPad({\n  label,\n  value,\n  onValueChange,\n  length = 4,\n  name,\n  disabled,\n  className,\n}: {\n  label: string;\n  value: string;\n  onValueChange: (pin: string) => void;\n  length?: number;\n  name?: string;\n  disabled?: boolean;\n  className?: string;\n}) {\n  const size = Math.max(1, Math.min(16, Math.floor(length)));\n  return (\n    <fieldset\n      disabled={disabled}\n      className={cn(\"grid w-56 max-w-full grid-cols-3 gap-1.5 disabled:opacity-50\", className)}\n    >\n      <legend className=\"sr-only\">{label}</legend>\n      <input\n        type=\"password\"\n        aria-label={label}\n        name={name}\n        autoComplete=\"off\"\n        inputMode=\"numeric\"\n        pattern={\"[0-9]{\" + size + \"}\"}\n        value={value}\n        onChange={(e) => onValueChange(e.target.value.replace(/\\D/g, \"\").slice(0, size))}\n        className=\"col-span-3 mb-1 min-w-0 rounded-lg border border-hairline bg-surface-0 p-2 text-center tracking-[.4em] text-neon-yellow\"\n        placeholder={label}\n      />\n      {[\"1\", \"2\", \"3\", \"4\", \"5\", \"6\", \"7\", \"8\", \"9\", \"Clear\", \"0\", \"Delete\"].map((key) => (\n        <button\n          key={key}\n          type=\"button\"\n          aria-label={key}\n          className=\"grid min-h-9 place-items-center rounded-lg border border-hairline bg-surface-2 font-mono text-sm hover:border-neon-yellow active:bg-surface-3 disabled:opacity-50\"\n          disabled={key.length === 1 ? value.length >= size : !value}\n          onClick={() =>\n            onValueChange(\n              key === \"Clear\" ? \"\" : key === \"Delete\" ? value.slice(0, -1) : value + key,\n            )\n          }\n        >\n          {key === \"Delete\" ? <Delete size={16} /> : key}\n        </button>\n      ))}\n    </fieldset>\n  );\n}\n",
+      "integrity": "sha256-XvrngZ0kXKUJ91wY0aPDNHCippVcgseCLS8hCmpAKQw=",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ]
+}

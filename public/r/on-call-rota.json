@@ -1,0 +1,22 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "on-call-rota",
+  "type": "registry:block",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button",
+    "native-select"
+  ],
+  "integrity": "sha256-kIxaLRkLZ6O39HVOpRUGt4eu7kJ9SeL5JTs0eh8FCWA=",
+  "files": [
+    {
+      "path": "components/neoncite/blocks/on-call-rota.tsx",
+      "content": "\"use client\";\nimport { useState } from \"react\";\nimport { Headset, ArrowLeftRight } from \"lucide-react\";\nimport { Button } from \"@/registry/ui/button\";\nimport { NativeSelect } from \"@/registry/ui/native-select\";\n\nconst names = [\"Lee\", \"Ana\", \"Sam\", \"Noa\"];\nconst days = [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\", \"Sat\", \"Sun\"];\nconst initial = [0, 1, 2, 3, 0, 1, 2];\nexport function OnCallRota() {\n  const [schedule, setSchedule] = useState(initial);\n  const [from, setFrom] = useState(1);\n  const [to, setTo] = useState(4);\n  const [note, setNote] = useState(\"Select a day to begin a shift swap.\");\n  return (\n    <section className=\"@container overflow-hidden rounded-2xl border border-hairline bg-surface-0 text-sm text-foreground\">\n      <div className=\"space-y-5 p-4 @lg:p-7\">\n        <div className=\"flex flex-wrap items-center justify-between gap-3\">\n          <h2 className=\"flex items-center gap-2 text-xl font-semibold tracking-tight\">\n            <Headset className=\"text-neon-yellow\" aria-hidden />\n            On-call rota\n          </h2>\n          <span className=\"rounded-full border border-hairline bg-surface-2 px-2.5 py-1 font-mono text-[11px] text-muted-foreground\">\n            Week 14 · demo\n          </span>\n        </div>\n        <div className=\"grid grid-cols-4 gap-2 @xl:grid-cols-7\">\n          {days.map((day, i) => (\n            <button\n              type=\"button\"\n              key={day}\n              aria-pressed={from === i}\n              onClick={() => setFrom(i)}\n              className=\"grid justify-items-center gap-3 rounded-xl border border-hairline bg-surface-1 py-3 hover:border-neon-pink aria-pressed:border-neon-cyan\"\n            >\n              <span className=\"text-xs leading-relaxed text-muted-foreground\">{day}</span>\n              <span\n                className={\n                  \"grid size-8 place-items-center rounded-full \" +\n                  [\n                    \"bg-neon-yellow/15 text-neon-yellow\",\n                    \"bg-neon-cyan/15 text-neon-cyan\",\n                    \"bg-neon-pink/15 text-neon-pink\",\n                    \"bg-neon-green/15 text-neon-green\",\n                  ][schedule[i]]\n                }\n              >\n                {names[schedule[i]][0]}\n              </span>\n              <span>{names[schedule[i]]}</span>\n            </button>\n          ))}\n        </div>\n        <div className=\"rounded-xl border border-hairline bg-surface-1 p-4\">\n          <div className=\"flex flex-wrap items-center justify-between gap-3\">\n            <span>\n              {days[from]} · {names[schedule[from]]}\n            </span>\n            <ArrowLeftRight aria-hidden size={16} />\n            <NativeSelect\n              aria-label=\"Swap with\"\n              value={to}\n              onChange={(e) => setTo(+e.target.value)}\n            >\n              {days.map((d, i) => (\n                <option value={i} key={d}>\n                  {d} · {names[schedule[i]]}\n                </option>\n              ))}\n            </NativeSelect>\n            <Button\n              type=\"button\"\n              variant=\"primary\"\n              size=\"sm\"\n              disabled={schedule[from] === schedule[to]}\n              onClick={() => {\n                const next = [...schedule];\n                next[from] = schedule[to];\n                next[to] = schedule[from];\n                setSchedule(next);\n                setNote(days[from] + \" and \" + days[to] + \" swapped locally.\");\n              }}\n            >\n              Swap\n            </Button>\n          </div>\n        </div>\n        <p role=\"status\" className=\"text-xs leading-relaxed text-muted-foreground\">\n          {schedule[from] === schedule[to] ? \"Choose another teammate.\" : note}\n        </p>\n      </div>\n    </section>\n  );\n}\n",
+      "integrity": "sha256-kIxaLRkLZ6O39HVOpRUGt4eu7kJ9SeL5JTs0eh8FCWA=",
+      "type": "registry:block",
+      "target": ""
+    }
+  ]
+}

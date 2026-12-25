@@ -56,10 +56,2693 @@ const nativeProps: PropDoc[] = [
   },
 ];
 
+// Compound widgets share a few contracts. Keep the guidance and component-specific
+// options alongside the widget that uses them.
+function prop(name: string, type: string, description: string, initial?: string): PropDoc {
+  return { name, type, description, ...(initial === undefined ? {} : { default: initial }) };
+}
+function key(key: string, behavior: string): KeyboardDoc {
+  return { key, behavior };
+}
+function guide(guidance: string, props: PropDoc[], states: string[], keyboard: KeyboardDoc[] = []) {
+  return { guidance, props, states, keyboard };
+}
+const openProps = [
+  prop(
+    "open / defaultOpen",
+    "boolean",
+    "Set visibility from parent state or choose the initial visibility.",
+  ),
+  prop(
+    "onOpenChange",
+    "(open: boolean) => void",
+    "Update parent state when the widget requests a visibility change.",
+  ),
+];
+const disabledProp = prop(
+  "disabled",
+  "boolean",
+  "Prevent activation and remove the control from keyboard navigation.",
+);
+const selectionProps = [
+  prop(
+    "value / defaultValue",
+    "string",
+    "Control selection or provide the initial item identifier.",
+  ),
+  prop("onValueChange", "(value: string) => void", "Receive the selected item identifier."),
+];
+const textProps = [
+  prop(
+    "value / defaultValue",
+    "string",
+    "Bind the current text or set the initial text for an uncontrolled field.",
+  ),
+  prop("onChange", "ChangeEventHandler", "Read the edited string from event.currentTarget.value."),
+];
+const buttonKeys = [
+  key("Tab", "Move focus to the enabled button."),
+  key("Enter / Space", "Activate the focused button."),
+];
+const linkKeys = [
+  key("Tab / Shift+Tab", "Move through links with an href."),
+  key("Enter", "Follow the focused link."),
+];
+const inputKeys = [
+  key("Tab / Shift+Tab", "Move between form controls."),
+  key("Arrow keys", "Move the insertion point in a text field."),
+];
+const modalKeys = [
+  key("Enter / Space", "Activate the trigger or a focused action."),
+  key("Tab / Shift+Tab", "Cycle through focusable controls in the open modal."),
+  key("Escape", "Request dismissal and return focus to the trigger."),
+];
+const menuKeys = [
+  key("↑ / ↓", "Move between enabled items."),
+  key("Home / End", "Focus the first or last item."),
+  key("Enter / Space", "Activate the focused item or open its submenu."),
+  key("Escape", "Close the current menu level."),
+];
+const menuItemProps = [
+  prop(
+    "Item.onSelect",
+    "(event: Event) => void",
+    "Run the selected action. Call preventDefault on this event to keep the menu open.",
+  ),
+  prop(
+    "Item.inset",
+    "boolean",
+    "Align text with neighboring items that include leading indicators.",
+  ),
+  prop(
+    "CheckboxItem.checked",
+    'boolean | "indeterminate"',
+    "Represent an enabled, disabled or partially selected option.",
+  ),
+];
+const popupStates = ["closed", "open", "focus returned"];
+const pressStates = ["rest", "focus visible", "pressed", "disabled"];
+const editStates = ["empty", "editing", "read only", "invalid", "disabled"];
+
+const fundamentals = {
+  button: guide(
+    "Set type to button for actions inside forms. When using asChild, the single child must accept the passed props and ref. Give icon buttons a name.",
+    [
+      prop(
+        "variant",
+        '"default" | "primary" | "neon" | "ghost" | "outline" | "destructive"',
+        "Match emphasis to the action. Reserve destructive for operations that remove data.",
+        '"default"',
+      ),
+      prop(
+        "size",
+        '"sm" | "md" | "lg" | "icon"',
+        "Choose a text button height or a square icon target.",
+        '"md"',
+      ),
+      prop(
+        "asChild",
+        "boolean",
+        "Apply button styling to a child element, such as a navigation link.",
+        "false",
+      ),
+      prop("animated", "boolean", "Scale on hover and press when motion is enabled.", "false"),
+      prop("type", '"button" | "submit" | "reset"', "Choose the native form behavior."),
+      disabledProp,
+    ],
+    pressStates,
+    buttonKeys,
+  ),
+  "icon-button": guide(
+    "Describe the action in the label. Hide a decorative glyph from screen readers and use a tooltip for extra context.",
+    [
+      prop("label", "string", "Required action name forwarded to aria-label."),
+      prop("size", '"sm" | "md" | "lg"', "Set the square control dimensions.", '"md"'),
+      prop("variant", "ButtonProps['variant']", "Use the same surface variants as Button."),
+      prop("children", "ReactNode", "Supply the icon to display."),
+    ],
+    pressStates,
+    buttonKeys,
+  ),
+  "button-group": guide(
+    "The wrapper has role group. Keep actions in reading order and label the group by purpose. Each child retains its own focus stop.",
+    [
+      prop("aria-label", "string", "Describe the shared task, such as Edit history."),
+      prop(
+        "children",
+        "ReactNode",
+        "Place adjacent buttons, ButtonGroupText and ButtonGroupSeparator in the desired order.",
+      ),
+    ],
+    ["joined", "with separator", "with text"],
+    buttonKeys,
+  ),
+  "copy-button": guide(
+    "Keep the original text selectable in case clipboard access fails. Browsers usually require HTTPS and user activation.",
+    [
+      prop("value", "string", "Plain text to write to the clipboard."),
+      prop(
+        "idleLabel / copiedLabel",
+        "string",
+        "Label before copying and after a successful write.",
+      ),
+      prop(
+        "iconOnly",
+        "boolean",
+        "Visually hide the label while keeping feedback available to screen readers.",
+        "false",
+      ),
+      prop("resetAfter", "number", "Milliseconds before the success label resets.", "1600"),
+      prop("onCopied", "() => void", "Runs after the clipboard accepts the text."),
+    ],
+    ["idle", "copied", "copy failed"],
+    buttonKeys,
+  ),
+  badge: guide(
+    "Use a short text label that communicates meaning without color. Wrap the badge in an appropriately named link or button when it needs an action.",
+    [
+      prop(
+        "variant",
+        '"default" | "pink" | "cyan" | "green" | "yellow" | "red" | "outline"',
+        "Choose the border, background and text palette.",
+        '"default"',
+      ),
+      prop("animated", "boolean", "Enable a small hover lift and press scale.", "false"),
+      prop("children", "ReactNode", "Compact text or a count with context."),
+    ],
+    ["neutral", "colored", "outlined", "animated"],
+  ),
+  card: guide(
+    "CardTitle renders an h3. Check its position in the page outline and keep links or actions as real interactive children.",
+    [
+      prop("children", "ReactNode", "Compose CardHeader, CardContent and CardFooter."),
+      prop("CardTitle.id", "string", "Identify the title for use with aria-labelledby."),
+      prop("role", "AriaRole", "Use a named region for a standalone section when appropriate."),
+    ],
+    ["content only", "with heading", "with actions"],
+  ),
+  "aspect-ratio": guide(
+    "Set a width on the parent. Fill the reserved area with a sized image or video, and choose object-fit to control cropping.",
+    [
+      prop("ratio", "number", "Width divided by height, such as 16 / 9.", "1"),
+      prop("children", "ReactNode", "Media or layout content inside the ratio box."),
+    ],
+    ["square", "portrait", "landscape"],
+  ),
+  avatar: guide(
+    "Give the image a meaningful alt when it identifies a person. Use empty alt text beside a visible duplicate name.",
+    [
+      prop(
+        "AvatarImage.src",
+        "string",
+        "Portrait URL. The fallback covers missing or failed images.",
+      ),
+      prop("AvatarImage.alt", "string", "Text equivalent for the portrait."),
+      prop(
+        "AvatarFallback.delayMs",
+        "number",
+        "Delay the fallback to avoid a flash during a fast image load.",
+      ),
+      prop("AvatarFallback.children", "ReactNode", "Initials or a representative icon."),
+    ],
+    ["loading", "image loaded", "fallback"],
+  ),
+  breadcrumb: guide(
+    "Place ancestor links in BreadcrumbList and end with BreadcrumbPage. It marks the current location and stays out of the tab sequence.",
+    [
+      prop("aria-label", "string", "Localize the navigation landmark name.", '"breadcrumb"'),
+      prop("BreadcrumbLink.href", "string", "Address of a parent route."),
+      prop("BreadcrumbPage.children", "ReactNode", "Name of the current page."),
+    ],
+    ["ancestor", "current", "collapsed path"],
+    linkKeys,
+  ),
+  pagination: guide(
+    "Give every page link a real URL. Render unavailable previous or next destinations as plain text or omit them.",
+    [
+      prop("PaginationLink.href", "string", "URL containing the destination page or cursor."),
+      prop(
+        "PaginationLink.isActive",
+        "boolean",
+        "Mark the current page with aria-current and the active appearance.",
+      ),
+      prop(
+        "PaginationLink.size",
+        "ButtonProps['size']",
+        "Choose a square numeric link or a labeled control.",
+        '"icon"',
+      ),
+    ],
+    ["available", "current", "ellipsis"],
+    linkKeys,
+  ),
+  separator: guide(
+    "Keep visual dividers decorative. Use decorative false when a section boundary conveys structure to assistive technology.",
+    [
+      prop(
+        "orientation",
+        '"horizontal" | "vertical"',
+        "Set the divider axis. Vertical dividers need a parent with height.",
+        '"horizontal"',
+      ),
+      prop(
+        "decorative",
+        "boolean",
+        "Hide purely visual lines from accessibility semantics.",
+        "true",
+      ),
+    ],
+    ["horizontal", "vertical", "semantic"],
+  ),
+  label: guide(
+    "Match htmlFor to the control id. Keep interactive help links outside the label so pointer activation targets the intended field.",
+    [
+      prop("htmlFor", "string", "ID of the associated labelable element."),
+      prop("children", "ReactNode", "Persistent field name, including units when needed."),
+    ],
+    ["default", "associated with disabled control"],
+  ),
+  code: guide(
+    "Use InlineCode for a term in running prose and Code inside a pre element for whitespace-sensitive text. Pass snippets as strings.",
+    [
+      prop("children", "ReactNode", "Literal code, CLI flag or identifier."),
+      prop(
+        "dir",
+        '"ltr" | "rtl" | "auto"',
+        "Keep code punctuation in reading order in localized paragraphs.",
+      ),
+    ],
+    ["inline", "plain", "preformatted"],
+  ),
+  kbd: guide(
+    "Kbd displays keyboard hints. Pair it with a working command and spell out unfamiliar key symbols for screen readers.",
+    [
+      prop("children", "ReactNode", "Key name or symbol."),
+      prop("KbdGroup.children", "ReactNode", "Adjacent keycaps forming a chord or sequence."),
+    ],
+    ["single key", "chord"],
+  ),
+  input: guide(
+    "Link a visible label to the input id. Associate help and validation messages using aria-describedby. Keep format hints visible after typing starts.",
+    [
+      prop(
+        "type",
+        "HTMLInputTypeAttribute",
+        "Pick browser behavior for text, email, URL or another supported input type.",
+        '"text"',
+      ),
+      ...textProps,
+      prop("name", "string", "Field key used in a native submission."),
+      prop("autoComplete", "string", "Give the browser a field purpose for autofill."),
+      disabledProp,
+    ],
+    editStates,
+    inputKeys,
+  ),
+  textarea: guide(
+    "Provide a visible label and leave room for multiline content. Explain any length limit before editing starts.",
+    [
+      ...textProps,
+      prop("rows", "number", "Starting number of visible lines, subject to CSS minimum height."),
+      prop("maxLength", "number", "Browser limit measured in UTF-16 code units."),
+      prop("readOnly", "boolean", "Keep text selectable while preventing changes."),
+    ],
+    editStates,
+    [...inputKeys, key("Enter", "Insert a line break.")],
+  ),
+  "input-group": guide(
+    "Label the nested input or textarea directly. Connect a unit or prefix with aria-describedby and hide purely decorative icons.",
+    [
+      prop(
+        "children",
+        "ReactNode",
+        "Combine one InputGroupInput or InputGroupTextarea with addons, text and optional actions.",
+      ),
+      prop("InputGroupInput.id", "string", "Associate the editable control with its label."),
+      prop(
+        "InputGroupButton.type",
+        '"button" | "submit" | "reset"',
+        "Choose how the adjoining action behaves inside a form.",
+        '"button"',
+      ),
+    ],
+    ["empty", "focus within", "multiline", "with action"],
+    [...inputKeys, key("Space / Enter", "Activate a focused addon button.")],
+  ),
+  "search-input": guide(
+    "Use a controlled value when providing a clear action. Clear the query in onClear and restore focus to the input when the action disappears.",
+    [
+      ...textProps,
+      prop(
+        "onClear",
+        "() => void",
+        "Show the clear action for a nonempty value and handle its activation.",
+      ),
+      prop("aria-controls", "string", "Identify a result list filtered by the query."),
+    ],
+    ["empty", "query entered", "clear available"],
+    [...inputKeys, key("Enter / Space", "Activate the focused Clear search button.")],
+  ),
+  "password-input": guide(
+    "Let the built-in reveal button manage the input type. Preserve paste and password manager support and keep password requirements visible.",
+    [
+      prop(
+        "autoComplete",
+        '"current-password" | "new-password"',
+        "Tell password managers whether to retrieve or generate credentials.",
+      ),
+      prop("minLength", "number", "Minimum browser-validated password length."),
+      ...textProps,
+    ],
+    ["masked", "revealed", "invalid"],
+    [...inputKeys, key("Space / Enter", "Toggle visibility with the focused reveal button.")],
+  ),
+  "input-otp": guide(
+    "Label the shared input once. Render one slot for each allowed character and keep the code as a string to preserve leading zeros.",
+    [
+      prop("maxLength", "number", "Number of characters required for completion."),
+      prop("InputOTPSlot.index", "number", "Zero-based position in the shared input."),
+      prop("value / defaultValue", "string", "Current or initial code."),
+      prop(
+        "onChange / onComplete",
+        "(code: string) => void",
+        "Handle edits or run an action when the code is complete.",
+      ),
+      prop("pattern", "string", "Restrict allowed input using a regular expression string."),
+    ],
+    ["empty", "active slot", "partially filled", "complete"],
+    [
+      key("Tab", "Focus the single input behind the slots."),
+      key("← / →", "Move the caret."),
+      key("Backspace", "Remove the preceding character."),
+    ],
+  ),
+  "time-picker": guide(
+    "The browser displays the native time editor using local preferences. Store the resulting wall-clock string and specify a time zone separately for scheduled events.",
+    [
+      prop("value / defaultValue", "string", "Use 24-hour HH:mm or HH:mm:ss for second precision."),
+      prop("min / max", "string", "Earliest and latest valid time strings."),
+      prop("step", "number", "Allowed increment in seconds.", "60"),
+      prop(
+        "onChange",
+        "ChangeEventHandler<HTMLInputElement>",
+        "Read the normalized value from the input.",
+      ),
+    ],
+    ["empty", "editing", "valid", "out of range"],
+    [
+      key("Tab", "Move between controls or native segments."),
+      key("↑ / ↓", "Adjust the selected time segment where the browser supports it."),
+    ],
+  ),
+  form: guide(
+    "Spread useForm methods onto Form and place a native form inside it. Keep FormLabel, FormControl, FormDescription and FormMessage in the same FormItem to share field IDs.",
+    [
+      prop("FormField.name", "FieldPath<TFieldValues>", "Path registered with React Hook Form."),
+      prop(
+        "FormField.control",
+        "Control<TFieldValues>",
+        "Pass the control object returned by useForm.",
+      ),
+      prop(
+        "FormField.render",
+        "ControllerProps['render']",
+        "Connect field handlers and the ref to one editable control.",
+      ),
+      prop(
+        "FormField.rules",
+        "ControllerProps['rules']",
+        "Set field-level constraints and validation messages.",
+      ),
+    ],
+    ["pristine", "dirty", "touched", "invalid", "submitting"],
+    [
+      key("Tab", "Follow the native field order."),
+      key("Enter", "Submit from eligible controls in the inner form."),
+    ],
+  ),
+  checkbox: guide(
+    "Use a visible label and a unique id. Reserve the indeterminate state for aggregate choices such as selecting several rows.",
+    [
+      prop(
+        "checked / defaultChecked",
+        'boolean | "indeterminate"',
+        "Control the selection or set its initial state.",
+      ),
+      prop(
+        "onCheckedChange",
+        '(state: boolean | "indeterminate") => void',
+        "Update the selection, preserving the mixed state when needed.",
+      ),
+      prop("name / value", "string", "Identify the checked option in a form submission."),
+      disabledProp,
+    ],
+    ["unchecked", "checked", "indeterminate", "disabled"],
+    [key("Tab", "Focus the checkbox."), key("Space", "Toggle the checked state.")],
+  ),
+  switch: guide(
+    "Give the switch a stable setting name such as Email alerts. Let the checked state communicate whether the setting is active.",
+    [
+      prop("checked / defaultChecked", "boolean", "Bind the setting or choose its initial state."),
+      prop("onCheckedChange", "(checked: boolean) => void", "Receive the next on or off state."),
+      prop("name", "string", "Submit a value when the setting is enabled."),
+      disabledProp,
+    ],
+    ["off", "on", "disabled"],
+    buttonKeys,
+  ),
+  "radio-group": guide(
+    "Give the group a shared question with aria-labelledby and pair each item with a visible answer label.",
+    [
+      ...selectionProps,
+      prop("RadioGroupItem.value", "string", "Unique answer identifier."),
+      prop("name", "string", "Shared form submission key."),
+      prop(
+        "orientation",
+        '"horizontal" | "vertical"',
+        "Restrict arrow navigation to the matching layout axis.",
+      ),
+    ],
+    ["unselected", "selected", "disabled"],
+    [
+      key("Tab", "Enter at the checked answer or first enabled item."),
+      key("Arrow keys", "Move to and select another answer."),
+      key("Space", "Check the focused option."),
+    ],
+  ),
+  select: guide(
+    "Name SelectTrigger with a visible label. Give each SelectItem a unique nonempty string and use SelectValue for the placeholder.",
+    [
+      ...selectionProps,
+      prop("SelectValue.placeholder", "ReactNode", "Display when the selection is empty."),
+      prop(
+        "SelectContent.position",
+        '"item-aligned" | "popper"',
+        "Align with the selected item or position relative to the trigger.",
+        '"popper"',
+      ),
+      prop("name", "string", "Submit the selected string under this field name."),
+    ],
+    ["placeholder", "open", "selected", "disabled"],
+    [
+      key("Space / Enter", "Open the list or select the focused option."),
+      key("↑ / ↓", "Move through enabled options."),
+      key("Type a prefix", "Find a matching option."),
+      key("Escape", "Dismiss without changing the selection."),
+    ],
+  ),
+  toggle: guide(
+    "Keep the label stable, for example Bold, so aria-pressed conveys the state. Prefer pressed and onPressedChange over the deprecated checked aliases.",
+    [
+      prop(
+        "pressed / defaultPressed",
+        "boolean",
+        "Control the pressed state or its initial value.",
+      ),
+      prop(
+        "onPressedChange",
+        "(pressed: boolean) => void",
+        "Apply the next state to the selected tool.",
+      ),
+      disabledProp,
+    ],
+    ["off", "on", "disabled"],
+    buttonKeys,
+  ),
+  "toggle-group": guide(
+    "Name the group and each icon-only item. A single-selection group can return an empty string when the active item is pressed again.",
+    [
+      prop(
+        "type",
+        '"single" | "multiple"',
+        "Choose one active option or a set of independent options.",
+      ),
+      prop(
+        "value / defaultValue",
+        "string | string[]",
+        "Use a string in single mode and an array in multiple mode.",
+      ),
+      prop(
+        "onValueChange",
+        "(value: string) => void | (values: string[]) => void",
+        "Receive the selection for the chosen mode.",
+      ),
+      prop("ToggleGroupItem.value", "string", "Stable option identifier."),
+      prop("variant", '"default" | "outline"', "Choose the shared item treatment."),
+      prop("size", '"sm" | "md" | "lg"', "Set the default item dimensions."),
+    ],
+    ["single", "multiple", "none selected", "disabled"],
+    [
+      key("Tab", "Enter the group."),
+      key("Arrow keys", "Move focus among items."),
+      key("Enter / Space", "Toggle the focused item."),
+    ],
+  ),
+
+  accordion: guide(
+    "Give each AccordionItem a unique value. Keep the trigger a short descriptive heading and place secondary actions outside it.",
+    [
+      prop("type", '"single" | "multiple"', "Allow one expanded panel or several."),
+      prop(
+        "value / defaultValue",
+        "string | string[]",
+        "Use an item identifier in single mode or an array in multiple mode.",
+      ),
+      prop(
+        "collapsible",
+        "boolean",
+        "Allow a single open panel to close when its trigger is activated again.",
+        "false",
+      ),
+      prop("AccordionItem.value", "string", "Identify the trigger and its corresponding content."),
+      prop("AccordionItem.disabled", "boolean", "Skip this section during interaction."),
+    ],
+    ["collapsed", "expanded", "disabled"],
+    [
+      key("Tab", "Visit panel triggers and visible controls."),
+      key("Enter / Space", "Toggle the focused panel."),
+      key("↑ / ↓", "Move between vertical triggers."),
+      key("Home / End", "Focus the first or last enabled trigger."),
+    ],
+  ),
+  collapsible: guide(
+    "Use CollapsibleTrigger as the only control for a section and keep a meaningful button label visible in either state.",
+    [
+      ...openProps,
+      disabledProp,
+      prop(
+        "CollapsibleContent.forceMount",
+        "true",
+        "Keep the panel mounted for custom exit transitions. Ensure closed content is hidden and unfocusable.",
+      ),
+    ],
+    ["closed", "open", "disabled"],
+    buttonKeys,
+  ),
+  tabs: guide(
+    "Name TabsList and match each TabsTrigger value to one TabsContent. Use manual activation when panels require a network request.",
+    [
+      ...selectionProps,
+      prop(
+        "activationMode",
+        '"automatic" | "manual"',
+        "Choose whether focus also changes the visible panel.",
+        '"automatic"',
+      ),
+      prop(
+        "orientation",
+        '"horizontal" | "vertical"',
+        "Set the navigation axis and match it in the layout.",
+        '"horizontal"',
+      ),
+      prop("TabsTrigger.disabled", "boolean", "Make an unavailable tab inert."),
+    ],
+    ["inactive", "active", "disabled"],
+    [
+      key("Tab", "Enter at the selected tab or move on to the panel."),
+      key("← / → or ↑ / ↓", "Move focus along the tab list."),
+      key("Space / Enter", "Activate a tab in manual mode."),
+      key("Home / End", "Move to the first or last enabled tab."),
+    ],
+  ),
+  dialog: guide(
+    "Include DialogTitle and a concise DialogDescription. Keep an accessible close control and choose an initial focus target that fits the task.",
+    [
+      ...openProps,
+      prop("modal", "boolean", "Constrain interaction to the dialog while open.", "true"),
+      prop("DialogTrigger.asChild", "boolean", "Use a single child button as the opener."),
+      prop(
+        "DialogContent.onOpenAutoFocus",
+        "(event: Event) => void",
+        "Prevent the default when moving focus to a specific element yourself.",
+      ),
+    ],
+    popupStates,
+    modalKeys,
+  ),
+  "alert-dialog": guide(
+    "Describe the consequence in AlertDialogDescription and use an explicit action label. Include AlertDialogCancel so users can exit without applying the action.",
+    [
+      ...openProps,
+      prop("AlertDialogTitle.children", "ReactNode", "Short statement of the decision required."),
+      prop(
+        "AlertDialogAction.onClick",
+        "MouseEventHandler",
+        "Perform the confirmed action. Manage open state when waiting for an async result.",
+      ),
+      prop("AlertDialogCancel.children", "ReactNode", "The safe exit that receives initial focus."),
+    ],
+    popupStates,
+    modalKeys,
+  ),
+  drawer: guide(
+    "Use DrawerTitle and DrawerDescription inside DrawerContent. Include a DrawerClose button so users can dismiss the bottom drawer without dragging.",
+    [
+      ...openProps,
+      prop(
+        "dismissible",
+        "boolean",
+        "Allow outside interaction and swipe dismissal when enabled.",
+        "true",
+      ),
+      prop(
+        "snapPoints",
+        "(number | string)[]",
+        "Set ordered resting heights as viewport fractions or pixel strings.",
+      ),
+      prop("modal", "boolean", "Limit interaction to the drawer while open.", "true"),
+    ],
+    ["closed", "dragging", "open", "snapped"],
+    modalKeys,
+  ),
+  sheet: guide(
+    "Give SheetContent a SheetTitle. Describe the panel purpose with SheetDescription and preserve an obvious way to return to the page.",
+    [
+      ...openProps,
+      prop(
+        "SheetContent.side",
+        '"top" | "right" | "bottom" | "left"',
+        "Choose the physical edge for entry and exit.",
+        '"right"',
+      ),
+      prop("SheetTrigger.asChild", "boolean", "Attach trigger behavior to a child control."),
+    ],
+    popupStates,
+    modalKeys,
+  ),
+  popover: guide(
+    "Keep interactive controls in PopoverContent and give the trigger a meaningful name. Use PopoverAnchor when the panel should align to a different element.",
+    [
+      ...openProps,
+      prop("modal", "boolean", "Restrict outside interaction while the panel is open.", "false"),
+      prop(
+        "PopoverContent.align",
+        '"start" | "center" | "end"',
+        "Align the content with the trigger or anchor.",
+        '"center"',
+      ),
+      prop("PopoverContent.sideOffset", "number", "Distance from the anchor in pixels.", "6"),
+    ],
+    popupStates,
+    [
+      ...buttonKeys,
+      key("Tab", "Move through the open content."),
+      key("Escape", "Close the panel and return to the trigger."),
+    ],
+  ),
+  tooltip: guide(
+    "Wrap related tooltips in TooltipProvider and use a focusable trigger. Keep the hint brief and put links or actions in a popover instead.",
+    [
+      ...openProps,
+      prop(
+        "delayDuration",
+        "number",
+        "Milliseconds before a pointer hover opens the hint. Inherits from TooltipProvider.",
+      ),
+      prop(
+        "TooltipContent.side",
+        '"top" | "right" | "bottom" | "left"',
+        "Preferred edge before collision handling.",
+      ),
+      prop("TooltipContent.sideOffset", "number", "Gap from the trigger in pixels.", "6"),
+    ],
+    ["closed", "delayed", "visible"],
+    [
+      key("Tab", "Reveal the hint when the trigger receives focus."),
+      key("Escape", "Dismiss the hint without moving focus."),
+    ],
+  ),
+  "hover-card": guide(
+    "Use the card for a supplementary preview. Make the trigger a real link to the same information for touch and keyboard users.",
+    [
+      ...openProps,
+      prop(
+        "openDelay / closeDelay",
+        "number",
+        "Set the delays in milliseconds for entering and leaving the preview.",
+      ),
+      prop(
+        "HoverCardContent.align",
+        '"start" | "center" | "end"',
+        "Align the preview to the link.",
+        '"center"',
+      ),
+      prop(
+        "HoverCardContent.sideOffset",
+        "number",
+        "Pixel gap separating the preview from the link.",
+        "8",
+      ),
+    ],
+    ["waiting", "previewing", "closed"],
+    linkKeys,
+  ),
+  "dropdown-menu": guide(
+    "Use a named button for DropdownMenuTrigger. Label each action by its outcome and keep disabled items visible when their availability matters.",
+    [
+      ...openProps,
+      prop(
+        "DropdownMenuContent.sideOffset",
+        "number",
+        "Gap in pixels between the menu and trigger.",
+        "6",
+      ),
+      ...menuItemProps,
+    ],
+    ["closed", "open", "submenu", "disabled item"],
+    [key("Enter / Space / ↓", "Open from the trigger."), ...menuKeys],
+  ),
+  "context-menu": guide(
+    "Use a focusable target and provide a visible alternate action menu for touch devices or browsers with reserved context shortcuts.",
+    [
+      prop("onOpenChange", "(open: boolean) => void", "Observe menu visibility changes."),
+      prop(
+        "ContextMenuTrigger.disabled",
+        "boolean",
+        "Restore default context behavior on the target.",
+      ),
+      ...menuItemProps,
+    ],
+    ["closed", "open at target", "submenu"],
+    [key("Shift+F10 / Menu", "Request the context menu on supported browsers."), ...menuKeys],
+  ),
+  menubar: guide(
+    "Label the complete menubar and give each MenubarTrigger a short category name. Shortcut hints describe commands that your application registers separately.",
+    [
+      ...selectionProps,
+      prop("MenubarMenu.value", "string", "ID of one top-level menu."),
+      prop("loop", "boolean", "Wrap focus when moving past the final trigger."),
+      ...menuItemProps,
+    ],
+    ["idle", "open", "submenu", "checked item"],
+    [key("← / →", "Move between top-level triggers or into and out of submenus."), ...menuKeys],
+  ),
+  "navigation-menu": guide(
+    "Use NavigationMenuLink for destinations and NavigationMenuTrigger for sections with panels. Give the navigation landmark a distinct name.",
+    [
+      ...selectionProps,
+      prop(
+        "delayDuration",
+        "number",
+        "Wait this many milliseconds before opening a panel on hover.",
+      ),
+      prop("NavigationMenuLink.active", "boolean", "Mark the link to the current page."),
+      prop("NavigationMenuItem.value", "string", "Identify a section in controlled navigation."),
+    ],
+    ["closed", "expanded", "current link"],
+    [
+      ...linkKeys,
+      key("Space / Enter", "Open a focused section trigger."),
+      key("Arrow keys", "Move within the menu or enter an open panel."),
+      key("Escape", "Close the panel and return focus to its trigger."),
+    ],
+  ),
+  command: guide(
+    "Label the command collection, provide CommandEmpty for no results and give items stable unique values. Wrap in a dialog when using it as a modal palette.",
+    [
+      prop("label", "string", "Accessible name for the command list.", '"Command menu"'),
+      prop(
+        "value / onValueChange",
+        "string / (value: string) => void",
+        "Control the highlighted command.",
+      ),
+      prop(
+        "CommandInput.onValueChange",
+        "(query: string) => void",
+        "Read changes to the filter text independently from selection.",
+      ),
+      prop(
+        "shouldFilter",
+        "boolean",
+        "Turn off internal filtering when a server supplies ranked matches.",
+        "true",
+      ),
+      prop("CommandItem.onSelect", "(value: string) => void", "Run the selected command."),
+    ],
+    ["idle", "filtering", "match highlighted", "no results"],
+    [
+      key("Type", "Filter available commands."),
+      key("↑ / ↓", "Highlight the previous or next match."),
+      key("Enter", "Run the highlighted command."),
+    ],
+  ),
+  "command-bar": guide(
+    "This trigger opens a command palette through your onClick handler. Register any displayed shortcut in your application and preserve a visible pointer target.",
+    [
+      prop(
+        "children",
+        "ReactNode",
+        "Search prompt displayed beside the icon.",
+        '"Search commands…"',
+      ),
+      prop(
+        "shortcut",
+        "ReactNode",
+        "Display platform-appropriate keycaps, or pass null to omit them.",
+      ),
+      prop(
+        "onClick",
+        "MouseEventHandler<HTMLButtonElement>",
+        "Open the command menu and move focus to its search input.",
+      ),
+    ],
+    pressStates,
+    buttonKeys,
+  ),
+  calendar: guide(
+    "Choose the selection mode before binding dates. Provide an accessible month name and use date objects with a consistent time zone across server and client.",
+    [
+      prop(
+        "mode",
+        '"single" | "multiple" | "range"',
+        "Select one date, several dates or an interval.",
+      ),
+      prop(
+        "selected",
+        "Date | Date[] | DateRange",
+        "Value shape follows the mode. Leave undefined when nothing is selected.",
+      ),
+      prop("onSelect", "OnSelectHandler<T>", "Receive the updated selection and triggering date."),
+      prop("disabled", "Matcher | Matcher[]", "Exclude unavailable dates from selection."),
+      prop(
+        "showOutsideDays",
+        "boolean",
+        "Display neighboring dates in the current month grid.",
+        "true",
+      ),
+    ],
+    ["today", "selected", "disabled", "range start", "range end"],
+    [
+      key("← / →", "Move by one day."),
+      key("↑ / ↓", "Move by one week."),
+      key("Page Up / Page Down", "Move by one month."),
+      key("Home / End", "Move to a week boundary."),
+      key("Enter / Space", "Select the focused day."),
+    ],
+  ),
+  carousel: guide(
+    "Name the carousel region and describe each slide, including its position. Keep the previous and next controls accessible and provide pause controls for autoplay plugins.",
+    [
+      prop(
+        "orientation",
+        '"horizontal" | "vertical"',
+        "Set the slide axis and position the controls.",
+        '"horizontal"',
+      ),
+      prop("opts", "EmblaOptionsType", "Configure alignment, looping or slide grouping."),
+      prop("plugins", "EmblaPluginType[]", "Pass optional Embla extensions."),
+      prop(
+        "setApi",
+        "(api: CarouselApi) => void",
+        "Receive the carousel API for slide indicators or custom controls.",
+      ),
+    ],
+    ["first slide", "between slides", "last slide", "looping"],
+    [
+      key("← / →", "Move to the previous or next slide when focus is inside the carousel."),
+      key("Enter / Space", "Use the focused previous or next control."),
+    ],
+  ),
+  resizable: guide(
+    "Place ResizableHandle between sibling panels. Give the group a bounded size and ensure each panel remains usable at its minimum size.",
+    [
+      prop(
+        "orientation",
+        '"horizontal" | "vertical"',
+        "Arrange panels side by side or in a stack.",
+      ),
+      prop(
+        "ResizablePanel.defaultSize",
+        "number | string",
+        "Initial panel size. Use a percentage string for proportional layouts.",
+      ),
+      prop(
+        "ResizablePanel.minSize",
+        "number | string",
+        "Lower size bound for the adjacent handle.",
+      ),
+      prop("ResizableHandle.withHandle", "boolean", "Show a grip in the separator."),
+    ],
+    ["rest", "focused handle", "resizing", "at size bound"],
+    [
+      key("Tab", "Focus the separator between panels."),
+      key("Arrow keys", "Resize the neighboring panels along their layout axis."),
+    ],
+  ),
+  "scroll-area": guide(
+    "Constrain the root height to make content scrollable. Keep important actions reachable and verify that the viewport can receive keyboard focus in supported browsers.",
+    [
+      prop(
+        "type",
+        '"auto" | "always" | "scroll" | "hover"',
+        "Set when the scrollbar is visible.",
+        '"hover"',
+      ),
+      prop(
+        "scrollHideDelay",
+        "number",
+        "Milliseconds to wait before hiding an inactive scrollbar.",
+      ),
+      prop("children", "ReactNode", "Content inside the vertically scrolling viewport."),
+    ],
+    ["content fits", "overflow", "scrolling"],
+    [
+      key("Page Up / Page Down", "Scroll a focused viewport by roughly one screen."),
+      key("Home / End", "Reach a boundary of the active scroll region."),
+    ],
+  ),
+
+  alert: guide(
+    "The root announces urgent updates with role alert. Set role to status for a nonurgent update or use a plain container for static instructions.",
+    [
+      prop(
+        "variant",
+        '"default" | "info" | "success" | "warning" | "destructive"',
+        "Match the tone to the outcome.",
+        '"default"',
+      ),
+      prop("role", "AriaRole", "Set announcement urgency.", '"alert"'),
+      prop(
+        "children",
+        "ReactNode",
+        "Combine AlertTitle, AlertDescription and an optional decorative icon.",
+      ),
+    ],
+    ["informational", "success", "warning", "destructive"],
+  ),
+  progress: guide(
+    "Name the task with aria-label or aria-labelledby. Pass null while the total is unknown. Show a readable percentage or remaining amount alongside the bar.",
+    [
+      prop(
+        "value",
+        "number | null",
+        "Completed units. Values are bounded between zero and max. An omitted or nonfinite value shows an indeterminate bar.",
+      ),
+      prop("max", "number", "Positive total used by both the fill and accessible range.", "100"),
+      prop(
+        "getValueLabel",
+        "(value: number, max: number) => string",
+        "Provide a localized value such as 3 of 8 files.",
+      ),
+    ],
+    ["indeterminate", "in progress", "complete"],
+  ),
+  spinner: guide(
+    "The SVG has role status and a default loading label. If visible text already announces the task, hide the duplicate icon with aria-hidden.",
+    [
+      prop("aria-label", "string", "Describe the pending operation.", '"Loading"'),
+      prop("strokeWidth", "number | string", "Adjust the width of the circular stroke."),
+    ],
+    ["spinning", "reduced motion"],
+  ),
+  skeleton: guide(
+    "Match the final layout to prevent shifts. Hide placeholders from assistive technology and mark the surrounding region busy while data loads.",
+    [
+      prop("aria-hidden", "boolean", "Hide decorative blocks from the accessibility tree."),
+      prop(
+        "style",
+        "CSSProperties",
+        "Set dimensions or aspect ratio when the loaded content size is known.",
+      ),
+    ],
+    ["placeholder", "reduced motion"],
+  ),
+  "loading-overlay": guide(
+    "Render inside a positioned region. Disable or make covered controls inert for the duration of a blocking operation, then restore access when the overlay unmounts.",
+    [
+      prop("label", "ReactNode", "Short task name above the supporting message.", '"Loading"'),
+      prop(
+        "description",
+        "ReactNode",
+        "Explain what is happening or how long the task usually takes.",
+      ),
+    ],
+    ["busy", "with description"],
+  ),
+  "empty-state": guide(
+    "Explain why the list is empty. Suggest a specific recovery action when users can create an item, retry or change the current filters.",
+    [
+      prop("title", "ReactNode", "Name the missing content."),
+      prop("description", "ReactNode", "Provide context and a next step."),
+      prop("icon", "ReactNode", "Optional supporting symbol."),
+      prop("action", "ReactNode", "A working button or link for the suggested next step."),
+    ],
+    ["empty collection", "no matches", "with action"],
+    [key("Tab", "Reach an optional action when supplied.")],
+  ),
+  sonner: guide(
+    "Mount one Toaster near the app root. Keep critical information and time-sensitive actions available after the message disappears.",
+    [
+      prop(
+        "position",
+        "ToasterProps['position']",
+        "Choose a viewport corner or center edge.",
+        '"bottom-right"',
+      ),
+      prop("theme", '"dark" | "light" | "system"', "Set the notification appearance.", '"dark"'),
+      prop("duration", "number", "Default display time in milliseconds."),
+      prop("hotkey", "string[]", "Override the key combination for focusing notifications."),
+      prop("closeButton", "boolean", "Add a visible dismiss action."),
+    ],
+    ["queued", "visible", "expanded", "dismissed"],
+    [
+      key("Alt+T", "Focus the toast region with the default shortcut."),
+      key("Tab", "Move to available toast actions."),
+      key("Escape", "Return focus from the toast region."),
+    ],
+  ),
+  "status-indicator": guide(
+    "The glowing dot is decorative. Include the actual state as child text, especially when users need to distinguish warning, idle and offline.",
+    [
+      prop(
+        "status",
+        '"online" | "warning" | "offline" | "info" | "idle"',
+        "Set the LED and text tone.",
+        '"idle"',
+      ),
+      prop("pulse", "boolean", "Animate the dot when reduced motion is off.", "false"),
+      prop("children", "ReactNode", "Visible status message."),
+    ],
+    ["online", "warning", "offline", "info", "idle"],
+  ),
+  chart: guide(
+    "Provide a title and a text summary or accessible data table. Keep series identifiers stable and use trusted CSS values in the chart config.",
+    [
+      prop(
+        "ChartContainer.config",
+        "ChartConfig",
+        "Map each series key to a label and icon plus a color or light and dark theme values.",
+      ),
+      prop("ChartContainer.id", "string", "Optional unique suffix for the scoped chart styles."),
+      prop("ChartContainer.children", "ReactElement", "Supply one responsive Recharts chart."),
+      prop(
+        "ChartTooltipContent.indicator",
+        '"line" | "dot" | "dashed"',
+        "Style the series symbol in a tooltip.",
+        '"dot"',
+      ),
+      prop("ChartLegendContent.hideIcon", "boolean", "Suppress custom icons in the chart key."),
+    ],
+    ["single series", "multiple series", "tooltip", "legend"],
+  ),
+  "data-list": guide(
+    "Use a definition list for key-value pairs. Keep each label and its value together in a DataListItem so the association survives layout changes.",
+    [
+      prop("children", "ReactNode", "One or more DataListItem rows inside the dl."),
+      prop("DataListLabel.children", "ReactNode", "The term displayed in a dt element."),
+      prop(
+        "DataListValue.children",
+        "ReactNode",
+        "A dd containing the corresponding description or value.",
+      ),
+    ],
+    ["single pair", "multiple pairs", "rich value"],
+  ),
+  "activity-stream": guide(
+    "Supply events in reading order with stable IDs. Include the outcome in each title or detail, especially when providing a custom icon in place of the status light.",
+    [
+      prop(
+        "items",
+        "ActivityItem[]",
+        "Events with a required title and optional id, detail and time.",
+      ),
+      prop(
+        "items[].status",
+        '"online" | "warning" | "error" | "info" | "idle"',
+        "Tone for the default event marker.",
+        '"idle"',
+      ),
+      prop(
+        "items[].icon",
+        "ReactNode",
+        "Replace the default marker with an event-specific symbol.",
+      ),
+    ],
+    ["status marker", "custom icon", "timestamped"],
+  ),
+  timeline: guide(
+    "Order entries chronologically or clearly label a newest-first view. A time element with dateTime preserves the exact timestamp behind a compact date.",
+    [
+      prop("items", "TimelineItem[]", "Milestones with a required title and optional stable id."),
+      prop(
+        "items[].time / description",
+        "ReactNode",
+        "Provide timing and the outcome of each milestone.",
+      ),
+      prop("items[].icon", "ReactNode", "Customize the timeline marker."),
+    ],
+    ["title only", "dated", "annotated"],
+  ),
+  stepper: guide(
+    "Use the ordered list to show progress. Include a textual current-step cue and supply separate Back and Continue controls for navigation.",
+    [
+      prop("items", "StepperItem[]", "Ordered steps with a title and optional description."),
+      prop(
+        "current",
+        "number",
+        "Zero-based active index. Earlier steps show check marks. Pass the item count to mark all steps complete.",
+      ),
+    ],
+    ["upcoming", "current", "complete"],
+  ),
+  "connection-status": guide(
+    "Use a short public endpoint name and omit stale latency readings after disconnecting. Avoid announcing every latency sample in a live region.",
+    [
+      prop(
+        "state",
+        '"connected" | "connecting" | "disconnected"',
+        "Determines the visible state, wireless icon and LED.",
+      ),
+      prop("endpoint", "ReactNode", "Optional service or region label."),
+      prop("latency", "number", "Round-trip time in milliseconds."),
+    ],
+    ["connected", "connecting", "disconnected"],
+  ),
+  "deployment-status": guide(
+    "Pair the project name with the environment to distinguish simultaneous releases. Use a short commit identifier and a duration with units.",
+    [
+      prop("name", "ReactNode", "Project or deployment identifier."),
+      prop(
+        "status",
+        '"queued" | "building" | "ready" | "failed"',
+        "Select the deployment stage, label and icon.",
+      ),
+      prop("environment", "ReactNode", "Destination such as staging or production."),
+      prop("commit / duration", "ReactNode", "Revision and elapsed time displayed as metadata."),
+    ],
+    ["queued", "building", "ready", "failed"],
+  ),
+  "diagnostic-panel": guide(
+    "Write the result in each check title and include a repair or investigation step for failures. Order urgent problems before informational findings.",
+    [
+      prop("title", "ReactNode", "Heading for the group of checks.", '"Diagnostics"'),
+      prop(
+        "items",
+        "DiagnosticItem[]",
+        "Checks with a title and severity plus optional id and detail.",
+      ),
+      prop(
+        "items[].severity",
+        '"pass" | "info" | "warning" | "error"',
+        "Choose the icon and accent for a result.",
+      ),
+    ],
+    ["pass", "info", "warning", "error"],
+  ),
+  "hud-panel": guide(
+    "Use a recognizable section name for the small header. Connect important panel content to a heading with aria-labelledby when needed.",
+    [
+      prop("label", "ReactNode", "Compact header text above the panel body."),
+      prop("corner", "ReactNode", "Secondary readout or control opposite the label."),
+      prop("children", "ReactNode", "Primary panel body, such as a chart or telemetry summary."),
+    ],
+    ["body only", "labeled", "with corner detail"],
+  ),
+  "kpi-card": guide(
+    "Include the unit in the formatted value and the comparison period in the delta. Use an explicit sign so direction stays clear without color.",
+    [
+      prop("label", "string", "Name the measurement."),
+      prop("value", "string | number", "Primary formatted reading."),
+      prop("delta", "string", "Change relative to the chosen baseline."),
+      prop(
+        "trend",
+        '"up" | "down" | "flat"',
+        "Set the comparison color independently of the delta string.",
+        '"flat"',
+      ),
+      prop(
+        "accent",
+        '"pink" | "cyan" | "green" | "yellow" | "purple"',
+        "Set the reading and rim color.",
+        '"cyan"',
+      ),
+    ],
+    ["rising", "falling", "flat", "no comparison"],
+  ),
+  "latency-indicator": guide(
+    "Measure and report latency in milliseconds. Use increasing threshold values and choose them for the application’s response budget.",
+    [
+      prop("value", "number", "Measured latency in milliseconds."),
+      prop(
+        "thresholds",
+        "{ good: number; warning: number }",
+        "Inclusive limits for four and three bars. Longer delays show one bar.",
+        "{ good: 80, warning: 180 }",
+      ),
+    ],
+    ["good", "warning", "slow"],
+  ),
+  "metric-grid": guide(
+    "Order cards by importance in the DOM. Keep related metrics together as the grid changes from one to two to four columns.",
+    [
+      prop("children", "ReactNode", "Metric cards or summaries laid out as direct grid children."),
+      prop("aria-labelledby", "string", "Reference an external heading when using a named region."),
+    ],
+    ["single column", "two columns", "four columns"],
+  ),
+  "server-card": guide(
+    "Include a recognizable host and region. Omit unavailable resource readings so users can distinguish missing measurements from zero utilization.",
+    [
+      prop("name / region", "ReactNode", "Host identifier and optional deployment location."),
+      prop(
+        "status",
+        '"online" | "warning" | "error" | "idle"',
+        "Overall host state. Warnings pulse when motion is enabled.",
+        '"online"',
+      ),
+      prop(
+        "cpu / memory / storage",
+        "number",
+        "Independent utilization readings as percentages from 0 to 100.",
+      ),
+    ],
+    ["online", "warning", "error", "idle", "partial telemetry"],
+  ),
+  "system-health": guide(
+    "Give every check a readable outcome and include remediation context for degraded systems. Keep essential information in the label or value because long details may truncate.",
+    [
+      prop("title", "ReactNode", "Heading for the health summary.", '"System health"'),
+      prop(
+        "checks",
+        "HealthCheck[]",
+        "Supply label and status with optional value and detail for each service.",
+      ),
+      prop(
+        "checks[].status",
+        '"online" | "warning" | "error" | "idle"',
+        "Set the corresponding status light.",
+      ),
+    ],
+    ["healthy", "degraded", "error", "idle"],
+  ),
+  "telemetry-panel": guide(
+    "Provide the measurement interval or source in TelemetryHeader. Pair each value with a unit so readings remain clear when scanned individually.",
+    [
+      prop("children", "ReactNode", "Group a TelemetryHeader and TelemetryRow elements."),
+      prop(
+        "TelemetryRow.label / value",
+        "ReactNode",
+        "Required measurement name and formatted reading.",
+      ),
+      prop(
+        "TelemetryRow.detail",
+        "ReactNode",
+        "Secondary context, such as the averaging interval.",
+      ),
+      prop(
+        "TelemetryRow.tone",
+        '"default" | "green" | "cyan" | "yellow" | "red" | "purple"',
+        "Choose the value accent.",
+        '"default"',
+      ),
+    ],
+    ["neutral", "accented", "with detail"],
+  ),
+};
+
 const reference: Record<
   string,
   { props: PropDoc[]; guidance: string; states?: string[]; keyboard?: KeyboardDoc[] }
 > = {
+  ...fundamentals,
+  combobox: guide(
+    "Set a persistent label for the trigger. Search matches option values, labels, groups and descriptions. Use unique, nonempty values, and explain an invalid selection next to the field.",
+    [
+      prop(
+        "options",
+        "ComboboxOption[]",
+        "Supply value and label. Add group, description and disabled per choice.",
+      ),
+      prop(
+        "multiple",
+        "boolean",
+        "Select several items without closing the list. Use arrays for values in this mode.",
+        "false",
+      ),
+      prop(
+        "value / defaultValue",
+        "string | string[]",
+        "Control the selection or set its initial value. An empty string or empty array clears the selection.",
+      ),
+      prop(
+        "onValueChange",
+        "(next: string) => void | (next: string[]) => void",
+        "Receive the selected value or all selected values, according to multiple.",
+      ),
+      prop(
+        "label",
+        "string",
+        "Persistent accessible name for the trigger, popup and clear control.",
+      ),
+      prop(
+        "placeholder / searchPlaceholder",
+        "string",
+        "Prompts shown before selection and while filtering.",
+      ),
+      prop("emptyText", "string", "Message for a query with no matches.", "No results found."),
+      prop("clearable", "boolean", "Show a clear button beside a nonempty selection.", "false"),
+      prop(
+        "disabled / invalid",
+        "boolean",
+        "Disable both controls or mark the trigger invalid.",
+        "false",
+      ),
+    ],
+    ["closed", "filtering", "no matches", "selected", "disabled option", "invalid"],
+    [
+      key(
+        "Enter / Space / ArrowDown",
+        "Open the list from its trigger. Type to filter the results.",
+      ),
+      key("↑ / ↓", "Move between available options, skipping disabled choices."),
+      key(
+        "Enter",
+        "Commit the highlighted option. In multiple mode, toggle it and continue picking.",
+      ),
+      key("Escape", "Close the list and return focus to the trigger."),
+    ],
+  ),
+  "data-table": guide(
+    "Name the table and search input separately. Provide stable row IDs when enabling selection, especially when rows can move or disappear. The header checkbox selects the current page. Selection persists when the user filters rows.",
+    [
+      prop("data", "TData[]", "Records to sort, filter and paginate locally."),
+      prop(
+        "columns",
+        "ColumnDef<TData, TValue>[]",
+        "TanStack Table column definitions. Use SortableHeader in headers that should sort.",
+      ),
+      prop("label", "string", "Accessible table name.", "Data"),
+      prop(
+        "searchKey / searchPlaceholder",
+        "string",
+        "Column ID to filter and a descriptive visible search prompt.",
+      ),
+      prop("pageSize", "number", "Initial number of rows per page.", "8"),
+      prop(
+        "columnPicker",
+        "boolean",
+        "Let users hide optional columns. One data column always remains visible.",
+        "false",
+      ),
+      prop(
+        "selectable",
+        "boolean",
+        "Enable checkboxes and a summary of selected records.",
+        "false",
+      ),
+      prop(
+        "getRowId",
+        "(row, index) => string",
+        "Provide a stable identifier from the underlying record instead of an array index.",
+      ),
+      prop(
+        "renderSelection",
+        "(rows: TData[]) => ReactNode",
+        "Render contextual actions for the current selection, including filtered-out records.",
+      ),
+      prop(
+        "emptyMessage",
+        "string",
+        "Fallback in the table body when no rows match.",
+        "No results.",
+      ),
+    ],
+    ["sorted ascending or descending", "filtered", "partial selection", "empty", "paginated"],
+    [
+      key(
+        "Tab / Shift+Tab",
+        "Move between filter, column menu, sort buttons, selection and pagination.",
+      ),
+      key("Enter", "Toggle the column menu or activate the focused sort or page button."),
+      key("Space", "Toggle a row, page selection or column visibility."),
+    ],
+  ),
+  aurora: {
+    props: [
+      {
+        name: "variant",
+        type: '"polar" | "sunset" | "mint"',
+        description: "Choose colors for the three atmospheric bands.",
+      },
+      {
+        name: "animated",
+        type: "boolean",
+        description: "Enable motion when the system permits it. Defaults to false.",
+      },
+    ],
+    states: ["polar", "sunset", "mint", "animated", "reduced motion"],
+    guidance:
+      "Use a positioned parent and a quiet area behind text. Add a pause button for continuous motion.",
+    keyboard: [],
+  },
+  "retro-grid": {
+    props: [
+      {
+        name: "angle",
+        type: "number",
+        description: "Plane tilt in degrees from 15 to 78.",
+      },
+      {
+        name: "spacing",
+        type: "number",
+        description: "Cell width in pixels from 12 to 96.",
+      },
+      {
+        name: "sun",
+        type: "boolean",
+        description: "Show the striped solar disk, on by default.",
+      },
+      {
+        name: "animated",
+        type: "boolean",
+        description: "Enable motion when the system permits it. Defaults to false.",
+      },
+    ],
+    states: ["static", "moving", "sunless", "reduced motion"],
+    guidance:
+      "Place inside a positioned container. Use the decorative grid behind short display copy and offer a pause control.",
+    keyboard: [],
+  },
+  "dot-matrix": {
+    props: [
+      {
+        name: "children",
+        type: "ReactNode",
+        description: "Content above the pattern.",
+      },
+      {
+        name: "spacing",
+        type: "number",
+        description: "Distance between dots, from 6 to 48 pixels.",
+      },
+      {
+        name: "radius",
+        type: "number",
+        description: "Light radius in pixels.",
+      },
+    ],
+    states: ["rest", "tracking", "reduced motion"],
+    guidance:
+      "Wrap foreground controls inside the component so their pointer events reach the field. The light is decorative.",
+    keyboard: [],
+  },
+  constellation: {
+    props: [
+      {
+        name: "seed",
+        type: "number",
+        description: "Integer for reproducible coordinates.",
+      },
+      {
+        name: "count",
+        type: "number",
+        description: "Number of stars from 4 to 80.",
+      },
+      {
+        name: "animated",
+        type: "boolean",
+        description: "Enable motion when the system permits it. Defaults to false.",
+      },
+    ],
+    states: ["static", "twinkling", "reduced motion"],
+    guidance:
+      "Choose a stable seed for server rendering. Keep the SVG inside a relatively positioned parent.",
+    keyboard: [],
+  },
+  "ripple-button": {
+    props: [
+      {
+        name: "variant",
+        type: '"solid" | "outline"',
+        description: "Choose the surface treatment.",
+      },
+      {
+        name: "children",
+        type: "ReactNode",
+        description: "Button label.",
+      },
+      {
+        name: "type",
+        type: '"button" | "submit" | "reset"',
+        description: "Defaults to button to prevent accidental submission.",
+      },
+    ],
+    states: ["rest", "hover", "pressed", "disabled"],
+    guidance:
+      "Keep a visible label or supply aria-label. Keyboard activation creates a centered ripple.",
+    keyboard: [
+      {
+        key: "Tab",
+        behavior: "Focus the control.",
+      },
+      {
+        key: "Space / Enter",
+        behavior: "Activate the control.",
+      },
+    ],
+  },
+  "tilt-card": {
+    props: [
+      {
+        name: "children",
+        type: "ReactNode",
+        description: "Card content.",
+      },
+      {
+        name: "strength",
+        type: "number",
+        description: "Maximum rotation in degrees from 0 to 18.",
+      },
+      {
+        name: "foil",
+        type: "boolean",
+        description: "Enable the reflective layer, on by default.",
+      },
+    ],
+    states: ["rest", "tracking", "focus within", "reduced motion"],
+    guidance:
+      "Use short content and a modest tilt. Keyboard focus returns the surface to its resting angle.",
+    keyboard: [],
+  },
+  "scramble-text": {
+    props: [
+      {
+        name: "text",
+        type: "string",
+        description: "Phrase to decode.",
+      },
+      {
+        name: "duration",
+        type: "number",
+        description: "Milliseconds for one pass, capped at 4000.",
+      },
+      {
+        name: "alphabet",
+        type: "string",
+        description: "Set of replacement glyphs.",
+      },
+    ],
+    states: ["decoding", "resolved", "reduced motion"],
+    guidance:
+      "Keep the phrase short and monospace. A single stable phrase remains available to screen readers. Change the key to replay.",
+    keyboard: [],
+  },
+  marquee: {
+    props: [
+      {
+        name: "items",
+        type: "string[]",
+        description: "Labels to display in sequence.",
+      },
+      {
+        name: "duration",
+        type: "number",
+        description: "Seconds per pass, at least four.",
+      },
+      {
+        name: "reverse",
+        type: "boolean",
+        description: "Travel in the opposite direction.",
+      },
+    ],
+    states: ["playing", "hover pause", "paused", "reduced motion"],
+    guidance:
+      "Supply plain text or decorative marks. Repeated tracks are hidden from assistive technology. Reduced motion allows manual scrolling.",
+    keyboard: [
+      {
+        key: "Tab",
+        behavior: "Focus the control.",
+      },
+      {
+        key: "Space / Enter",
+        behavior: "Activate the control.",
+      },
+    ],
+  },
+  "reveal-on-scroll": {
+    props: [
+      {
+        name: "children",
+        type: "ReactNode",
+        description: "Content to reveal once.",
+      },
+      {
+        name: "variant",
+        type: '"rise" | "zoom" | "fade"',
+        description: "Choose the entrance.",
+      },
+      {
+        name: "duration",
+        type: "number",
+        description: "Animation time in milliseconds, capped at 1500.",
+      },
+    ],
+    states: ["waiting", "entering", "visible", "reduced motion"],
+    guidance:
+      "The content remains visible before hydration and with reduced motion. Keep important focus targets out of long transitions.",
+    keyboard: [],
+  },
+  typewriter: {
+    props: [
+      {
+        name: "text",
+        type: "string",
+        description: "Final typed message.",
+      },
+      {
+        name: "speed",
+        type: "number",
+        description: "Milliseconds per character, with four seconds maximum per phrase.",
+      },
+      {
+        name: "cursor",
+        type: "boolean",
+        description: "Show the terminal caret while typing.",
+      },
+    ],
+    states: ["typing", "complete", "reduced motion"],
+    guidance:
+      "Use a short phrase. The full message is available to screen readers immediately and does not trigger live updates.",
+    keyboard: [],
+  },
+  "tags-input": {
+    props: [
+      {
+        name: "label",
+        type: "string",
+        description: "Accessible field name.",
+      },
+      {
+        name: "value",
+        type: "string[]",
+        description: "Controlled field value.",
+      },
+      {
+        name: "onValueChange",
+        type: "(next: string[]) => void",
+        description: "Update the field when the user edits it.",
+      },
+      {
+        name: "name",
+        type: "string",
+        description: "Repeated form field name.",
+      },
+      {
+        name: "limit",
+        type: "number",
+        description: "Maximum tag count, default 12.",
+      },
+      {
+        name: "disabled",
+        type: "boolean",
+        description: "Prevent interaction.",
+      },
+    ],
+    states: ["empty", "editing", "at limit", "disabled"],
+    guidance: "Use unique, trimmed tags. Form submission includes each tag as a separate value.",
+    keyboard: [
+      {
+        key: "Enter / comma",
+        behavior: "Commit a draft tag.",
+      },
+      {
+        key: "Backspace",
+        behavior: "Remove the final tag when the field is empty.",
+      },
+      {
+        key: "Tab",
+        behavior: "Move through removal controls and the draft field.",
+      },
+    ],
+  },
+  "color-picker": {
+    props: [
+      {
+        name: "label",
+        type: "string",
+        description: "Accessible field name.",
+      },
+      {
+        name: "value",
+        type: "string",
+        description: "Controlled field value.",
+      },
+      {
+        name: "onValueChange",
+        type: "(next: string) => void",
+        description: "Update the field when the user edits it.",
+      },
+      {
+        name: "swatches",
+        type: "string[]",
+        description: "Optional palette of hexadecimal values.",
+      },
+      {
+        name: "name",
+        type: "string",
+        description: "Native color field name.",
+      },
+      {
+        name: "disabled",
+        type: "boolean",
+        description: "Prevent interaction.",
+      },
+    ],
+    states: ["custom", "preset", "disabled"],
+    guidance:
+      "Supply unique six-digit hex colors. Each preset exposes its value and checked state.",
+    keyboard: [
+      {
+        key: "Tab",
+        behavior: "Focus the control.",
+      },
+      {
+        key: "Space / Enter",
+        behavior: "Activate the control.",
+      },
+    ],
+  },
+  rating: {
+    props: [
+      {
+        name: "label",
+        type: "string",
+        description: "Accessible field name.",
+      },
+      {
+        name: "value",
+        type: "number",
+        description: "Controlled field value.",
+      },
+      {
+        name: "onValueChange",
+        type: "(next: number) => void",
+        description: "Update the field when the user edits it.",
+      },
+      {
+        name: "max",
+        type: "number",
+        description: "Number of choices from one to ten.",
+      },
+      {
+        name: "variant",
+        type: '"star" | "heart"',
+        description: "Choose a glyph.",
+      },
+      {
+        name: "name",
+        type: "string",
+        description: "Radio group name.",
+      },
+      {
+        name: "disabled",
+        type: "boolean",
+        description: "Prevent interaction.",
+      },
+    ],
+    states: ["unrated", "preview", "selected", "disabled"],
+    guidance:
+      "Provide an explicit name for form submission. Use a value of zero before the first rating.",
+    keyboard: [
+      {
+        key: "Tab",
+        behavior: "Enter the group.",
+      },
+      {
+        key: "Arrow keys",
+        behavior: "Move and select.",
+      },
+      {
+        key: "Space",
+        behavior: "Select the focused score.",
+      },
+    ],
+  },
+  "range-slider": {
+    props: [
+      {
+        name: "label",
+        type: "string",
+        description: "Accessible field name.",
+      },
+      {
+        name: "value",
+        type: "[number, number]",
+        description: "Controlled field value.",
+      },
+      {
+        name: "onValueChange",
+        type: "(next: [number, number]) => void",
+        description: "Update the field when the user edits it.",
+      },
+      {
+        name: "min / max",
+        type: "number",
+        description: "Track endpoints, default zero and 100.",
+      },
+      {
+        name: "step / minStepsBetweenThumbs",
+        type: "number",
+        description: "Increment and required gap measured in steps.",
+      },
+      {
+        name: "format",
+        type: "(n: number) => string",
+        description: "Display units or currency.",
+      },
+      {
+        name: "name",
+        type: "string",
+        description: "Submit the pair with a shared name.",
+      },
+      {
+        name: "disabled",
+        type: "boolean",
+        description: "Prevent interaction.",
+      },
+    ],
+    states: ["lower thumb", "upper thumb", "disabled"],
+    guidance:
+      "Use ordered bounds aligned with the step and a positive step. The visible bounds are announced for each thumb.",
+    keyboard: [
+      {
+        key: "Tab",
+        behavior: "Move between bounds.",
+      },
+      {
+        key: "Arrows",
+        behavior: "Move by one step.",
+      },
+      {
+        key: "Home / End",
+        behavior: "Move toward a track endpoint.",
+      },
+    ],
+  },
+  "currency-input": {
+    props: [
+      {
+        name: "label",
+        type: "string",
+        description: "Accessible field name.",
+      },
+      {
+        name: "value",
+        type: "string",
+        description: "Controlled field value.",
+      },
+      {
+        name: "onValueChange",
+        type: "(next: string) => void",
+        description: "Update the field when the user edits it.",
+      },
+      {
+        name: "currency",
+        type: "string",
+        description: "ISO code such as USD or EUR.",
+      },
+      {
+        name: "locale",
+        type: "string",
+        description: "Preview locale, default en-US.",
+      },
+      {
+        name: "name",
+        type: "string",
+        description: "Submit the unformatted decimal amount.",
+      },
+      {
+        name: "disabled",
+        type: "boolean",
+        description: "Prevent interaction.",
+      },
+    ],
+    states: ["empty", "editing", "formatted", "disabled"],
+    guidance:
+      "Use a decimal string for form submission to preserve trailing zeros. Accept a comma or dot for the decimal point. Grouping belongs only in the preview.",
+    keyboard: [
+      {
+        key: "Tab",
+        behavior: "Focus the decimal field.",
+      },
+      {
+        key: "0–9 / comma / period",
+        behavior: "Enter a nonnegative amount.",
+      },
+    ],
+  },
+  "character-counter": {
+    props: [
+      {
+        name: "label",
+        type: "string",
+        description: "Accessible field name.",
+      },
+      {
+        name: "value",
+        type: "string",
+        description: "Controlled field value.",
+      },
+      {
+        name: "onValueChange",
+        type: "(next: string) => void",
+        description: "Update the field when the user edits it.",
+      },
+      {
+        name: "limit",
+        type: "number",
+        description: "Recommended character budget.",
+      },
+      {
+        name: "rows",
+        type: "number",
+        description: "Text area height in lines.",
+      },
+      {
+        name: "name",
+        type: "string",
+        description: "Native field name.",
+      },
+      {
+        name: "disabled",
+        type: "boolean",
+        description: "Prevent interaction.",
+      },
+    ],
+    states: ["empty", "within limit", "exceeded", "disabled"],
+    guidance:
+      "This is a soft limit. Preserve the draft when the user exceeds it and validate before submission. Older engines fall back to code points.",
+    keyboard: [
+      {
+        key: "Tab",
+        behavior: "Focus the text area.",
+      },
+      {
+        key: "Enter",
+        behavior: "Insert a line break.",
+      },
+    ],
+  },
+  "pin-pad": {
+    props: [
+      {
+        name: "label",
+        type: "string",
+        description: "Accessible field name.",
+      },
+      {
+        name: "value",
+        type: "string",
+        description: "Controlled field value.",
+      },
+      {
+        name: "onValueChange",
+        type: "(next: string) => void",
+        description: "Update the field when the user edits it.",
+      },
+      {
+        name: "length",
+        type: "number",
+        description: "Maximum digits, default four.",
+      },
+      {
+        name: "name",
+        type: "string",
+        description: "Native form field name.",
+      },
+      {
+        name: "disabled",
+        type: "boolean",
+        description: "Prevent interaction.",
+      },
+    ],
+    states: ["empty", "partially filled", "complete", "disabled"],
+    guidance:
+      "Keep the input available for typing, paste and password managers. Masking only hides characters visually. Validate the submitted value separately.",
+    keyboard: [
+      {
+        key: "Tab",
+        behavior: "Focus the control.",
+      },
+      {
+        key: "Space / Enter",
+        behavior: "Activate the control.",
+      },
+      {
+        key: "0–9 / Backspace",
+        behavior: "Edit the focused PIN field.",
+      },
+    ],
+  },
+  "duration-input": {
+    props: [
+      {
+        name: "label",
+        type: "string",
+        description: "Accessible field name.",
+      },
+      {
+        name: "value",
+        type: "number",
+        description: "Controlled field value.",
+      },
+      {
+        name: "onValueChange",
+        type: "(next: number) => void",
+        description: "Update the field when the user edits it.",
+      },
+      {
+        name: "name",
+        type: "string",
+        description: "Submit total seconds.",
+      },
+      {
+        name: "disabled",
+        type: "boolean",
+        description: "Prevent interaction.",
+      },
+    ],
+    states: ["zero", "editing", "at maximum", "disabled"],
+    guidance:
+      "Hours can exceed 23. Supply whole seconds between 0 and 359999. Minutes and seconds clamp to 59.",
+    keyboard: [
+      {
+        key: "Tab",
+        behavior: "Move through the three units.",
+      },
+      {
+        key: "Arrow up / down",
+        behavior: "Step the focused unit.",
+      },
+    ],
+  },
+  "checkbox-cards": {
+    props: [
+      {
+        name: "label",
+        type: "string",
+        description: "Accessible field name.",
+      },
+      {
+        name: "value",
+        type: "string[]",
+        description: "Controlled field value.",
+      },
+      {
+        name: "onValueChange",
+        type: "(next: string[]) => void",
+        description: "Update the field when the user edits it.",
+      },
+      {
+        name: "options",
+        type: "{label:string; value:string; description?:string; disabled?:boolean}[]",
+        description: "Available choices.",
+      },
+      {
+        name: "name",
+        type: "string",
+        description: "Shared form field name.",
+      },
+      {
+        name: "disabled",
+        type: "boolean",
+        description: "Prevent interaction.",
+      },
+    ],
+    states: ["unchecked", "checked", "disabled"],
+    guidance:
+      "Use distinct option values and a short group label. Selected options share the same submission name.",
+    keyboard: [
+      {
+        key: "Tab",
+        behavior: "Move through enabled choices.",
+      },
+      {
+        key: "Space",
+        behavior: "Toggle the focused checkbox.",
+      },
+    ],
+  },
+  "transfer-list": {
+    props: [
+      {
+        name: "label",
+        type: "string",
+        description: "Accessible field name.",
+      },
+      {
+        name: "value",
+        type: "string[]",
+        description: "Controlled field value.",
+      },
+      {
+        name: "onValueChange",
+        type: "(next: string[]) => void",
+        description: "Update the field when the user edits it.",
+      },
+      {
+        name: "options",
+        type: "string[]",
+        description: "Set of unique available names.",
+      },
+      {
+        name: "name",
+        type: "string",
+        description: "Submit included entries as repeated fields.",
+      },
+      {
+        name: "disabled",
+        type: "boolean",
+        description: "Prevent interaction.",
+      },
+    ],
+    states: ["available", "marked", "included", "disabled"],
+    guidance:
+      "Use unique options. Pick one or more items on either side, then activate the corresponding transfer button.",
+    keyboard: [
+      {
+        key: "Tab",
+        behavior: "Move between options and actions.",
+      },
+      {
+        key: "Space",
+        behavior: "Mark a checkbox or apply a transfer.",
+      },
+    ],
+  },
+  "waterfall-chart": {
+    props: [
+      {
+        name: "label",
+        type: "string",
+        description: "Accessible chart title.",
+      },
+      {
+        name: "data",
+        type: "{label:string; value:number}[]",
+        description: "Ordered categories with finite values.",
+      },
+      {
+        name: "unit",
+        type: "string",
+        description: "A suffix for values.",
+      },
+    ],
+    states: ["positive", "negative", "zero", "empty"],
+    guidance:
+      "Supply short category names and signed changes. The first bar starts at zero and the final balance appears separately.",
+    keyboard: [],
+  },
+  "radar-chart": {
+    props: [
+      {
+        name: "label",
+        type: "string",
+        description: "Accessible chart title.",
+      },
+      {
+        name: "data",
+        type: "{label:string; value:number}[]",
+        description: "Ordered categories with finite values.",
+      },
+      {
+        name: "max",
+        type: "number",
+        description: "Shared upper bound, default 100.",
+      },
+      {
+        name: "levels",
+        type: "number",
+        description: "Grid polygon count, from two to eight.",
+      },
+    ],
+    states: ["profile", "insufficient axes", "zero"],
+    guidance:
+      "Use three to eight short axis names on the same measurement scale. The chart clips values to the visual scale and exposes raw readings.",
+    keyboard: [],
+  },
+  "funnel-chart": {
+    props: [
+      {
+        name: "label",
+        type: "string",
+        description: "Accessible chart title.",
+      },
+      {
+        name: "data",
+        type: "{label:string; value:number}[]",
+        description: "Ordered categories with finite values.",
+      },
+      {
+        name: "relativeTo",
+        type: '"first" | "previous"',
+        description: "Choose the denominator for each conversion.",
+      },
+    ],
+    states: ["first", "previous", "empty", "zero baseline"],
+    guidance:
+      "Use nonnegative counts in process order. A dash indicates a zero or missing baseline.",
+    keyboard: [],
+  },
+  "bullet-chart": {
+    props: [
+      {
+        name: "label",
+        type: "string",
+        description: "Accessible chart title.",
+      },
+      {
+        name: "value",
+        type: "number",
+        description: "Current reading.",
+      },
+      {
+        name: "max",
+        type: "number",
+        description: "Upper scale limit, default 100.",
+      },
+      {
+        name: "target",
+        type: "number",
+        description: "Desired reading.",
+      },
+      {
+        name: "unit",
+        type: "string",
+        description: "Unit appended to readings.",
+      },
+      {
+        name: "lowerIsBetter",
+        type: "boolean",
+        description: "Reverse the success condition for cost or latency.",
+      },
+    ],
+    states: ["below target", "at target", "above target"],
+    guidance:
+      "Use positive bounds and a shared unit. The marker shows the target and the fill shows the measurement.",
+    keyboard: [],
+  },
+  "distribution-plot": {
+    props: [
+      {
+        name: "label",
+        type: "string",
+        description: "Accessible chart title.",
+      },
+      {
+        name: "samples",
+        type: "number[]",
+        description: "Finite observations. Nonfinite entries are ignored.",
+      },
+      {
+        name: "bins",
+        type: "number",
+        description: "Number of equal-width bins, from two to 48.",
+      },
+      {
+        name: "unit",
+        type: "string",
+        description: "Measurement suffix.",
+      },
+    ],
+    states: ["empty", "constant", "distribution"],
+    guidance:
+      "Supply raw measurements. Equal samples form a single bin. Exact counts remain available in the accessible image description.",
+    keyboard: [],
+  },
+  "contribution-ring": {
+    props: [
+      {
+        name: "label",
+        type: "string",
+        description: "Accessible chart title.",
+      },
+      {
+        name: "value / max",
+        type: "number",
+        description: "Current amount and goal. The goal defaults to 100.",
+      },
+      {
+        name: "previous",
+        type: "number",
+        description: "Optional previous amount on the same scale.",
+      },
+      {
+        name: "thickness",
+        type: "number",
+        description: "Stroke width from 3 to 14 SVG units.",
+      },
+    ],
+    states: ["empty", "comparing", "achieved", "exceeded"],
+    guidance:
+      "Use a positive goal. Extra progress stays visible in the text while the graphical ring stops at the goal.",
+    keyboard: [],
+  },
+  "diff-viewer": {
+    props: [
+      {
+        name: "lines",
+        type: '{type:"add" | "remove" | "context"; text:string}[]',
+        description: "Ordered patch lines.",
+      },
+      {
+        name: "label",
+        type: "string",
+        description: "Name of the file or patch.",
+      },
+      {
+        name: "oldStart / newStart",
+        type: "number",
+        description: "First line number on each side.",
+      },
+      {
+        name: "wrap",
+        type: "boolean",
+        description: "Wrap long lines instead of scrolling.",
+      },
+    ],
+    states: ["context", "insertion", "deletion", "empty"],
+    guidance:
+      "Provide a precomputed diff with one line per entry. Text labels and signs distinguish changes without color.",
+    keyboard: [
+      {
+        key: "Arrow keys",
+        behavior: "Scroll the focused code area.",
+      },
+    ],
+  },
+  "json-tree": {
+    props: [
+      {
+        name: "data",
+        type: "unknown",
+        description: "A JSON-compatible value.",
+      },
+      {
+        name: "label",
+        type: "string",
+        description: "Root property name.",
+      },
+      {
+        name: "depth",
+        type: "number",
+        description: "Initially expanded levels, capped at four.",
+      },
+    ],
+    states: ["expanded", "collapsed", "primitive", "empty"],
+    guidance:
+      "Use parsed JSON. Limit initial depth on large responses. Nested data mounts when its parent is expanded.",
+    keyboard: [
+      {
+        key: "Tab",
+        behavior: "Focus the control.",
+      },
+      {
+        key: "Space / Enter",
+        behavior: "Activate the control.",
+      },
+    ],
+  },
+  "gantt-chart": {
+    props: [
+      {
+        name: "label",
+        type: "string",
+        description: "Accessible chart title.",
+      },
+      {
+        name: "tasks",
+        type: "{label:string; start:number; end:number; progress?:number}[]",
+        description: "Intervals with optional percentage complete.",
+      },
+      {
+        name: "format",
+        type: "(time:number) => string",
+        description: "Format a numeric endpoint.",
+      },
+    ],
+    states: ["scheduled", "in progress", "complete", "empty"],
+    guidance:
+      "Use one numeric time scale across tasks. Provide end values greater than start. Each row exposes its range and completion.",
+    keyboard: [],
+  },
+  countdown: {
+    props: [
+      {
+        name: "target",
+        type: "number",
+        description: "Deadline in epoch milliseconds.",
+      },
+      {
+        name: "label",
+        type: "string",
+        description: "Timer name.",
+      },
+      {
+        name: "onComplete",
+        type: "() => void",
+        description: "Called once when this deadline expires.",
+      },
+      {
+        name: "compact",
+        type: "boolean",
+        description: "Remove unit captions.",
+      },
+    ],
+    states: ["pending hydration", "counting", "complete"],
+    guidance:
+      "Use an absolute epoch timestamp, shared between server and client. The timer stays quiet for screen readers until completion.",
+    keyboard: [],
+  },
+  "relative-time": {
+    props: [
+      {
+        name: "date",
+        type: "number",
+        description: "Epoch milliseconds.",
+      },
+      {
+        name: "now",
+        type: "number",
+        description: "Fixed reference, otherwise the clock refreshes every minute.",
+      },
+      {
+        name: "locale",
+        type: "string",
+        description: "Locale for the relative label, default en-US.",
+      },
+      {
+        name: "style",
+        type: '"long" | "short" | "narrow"',
+        description: "Unit name length.",
+      },
+    ],
+    states: ["absolute", "past", "future", "fixed"],
+    guidance:
+      "Supply a fixed now for reproducible historical labels. Live labels mount with the exact UTC date for hydration.",
+    keyboard: [],
+  },
+  "avatar-stack": {
+    props: [
+      {
+        name: "members",
+        type: "{name:string; src?:string}[]",
+        description: "People in display order.",
+      },
+      {
+        name: "limit",
+        type: "number",
+        description: "Visible portraits before overflow.",
+      },
+      {
+        name: "size",
+        type: '"sm" | "md" | "lg"',
+        description: "Portrait diameter.",
+      },
+    ],
+    states: ["image", "initials", "overflow", "empty"],
+    guidance:
+      "Pass names for every member, including hidden ones. Use the stack as a summary with a separate full member list.",
+    keyboard: [],
+  },
+  "shortcut-recorder": {
+    props: [
+      {
+        name: "label",
+        type: "string",
+        description: "Accessible field name.",
+      },
+      {
+        name: "value",
+        type: "string",
+        description: "Controlled field value.",
+      },
+      {
+        name: "onValueChange",
+        type: "(next: string) => void",
+        description: "Update the field when the user edits it.",
+      },
+      {
+        name: "disabled",
+        type: "boolean",
+        description: "Prevent interaction.",
+      },
+    ],
+    states: ["idle", "listening", "saved", "disabled"],
+    guidance:
+      "Capture only while the control is armed. Browser and operating system shortcuts may be reserved. The component records a string and never installs a global shortcut.",
+    keyboard: [
+      {
+        key: "Enter / Space",
+        behavior: "Start recording.",
+      },
+      {
+        key: "Escape / Tab",
+        behavior: "Cancel recording.",
+      },
+      {
+        key: "Backspace / Delete",
+        behavior: "Clear the binding.",
+      },
+      {
+        key: "Ctrl, Alt, Shift or Meta + key",
+        behavior: "Save a chord.",
+      },
+    ],
+  },
+  "scroll-progress": {
+    props: [
+      {
+        name: "label",
+        type: "string",
+        description: "Name of the scroll region.",
+      },
+      {
+        name: "children",
+        type: "ReactNode",
+        description: "Long content to scroll.",
+      },
+      {
+        name: "position",
+        type: '"top" | "bottom"',
+        description: "Pinned edge for the progress bar.",
+      },
+    ],
+    states: ["start", "scrolling", "end", "content fits"],
+    guidance:
+      "Set a height on the component. The scroll area is focusable and the bar exposes a numerical percentage.",
+    keyboard: [
+      {
+        key: "Tab",
+        behavior: "Focus the region.",
+      },
+      {
+        key: "Page Up / Page Down",
+        behavior: "Scroll by a viewport.",
+      },
+      {
+        key: "Home / End",
+        behavior: "Jump to the beginning or end.",
+      },
+    ],
+  },
+  "back-to-top": {
+    props: [
+      {
+        name: "targetRef",
+        type: "RefObject<HTMLElement | null>",
+        description: "Optional element to scroll into view and focus.",
+      },
+      {
+        name: "children",
+        type: "ReactNode",
+        description: "Visible label, default Back to top.",
+      },
+      {
+        name: "smooth",
+        type: "boolean",
+        description: "Request smooth scrolling when permitted.",
+      },
+    ],
+    states: ["page", "targeted", "reduced motion"],
+    guidance:
+      "Point targetRef at a focusable heading or container with tabIndex of minus one. Without a target the control scrolls the page.",
+    keyboard: [
+      {
+        key: "Tab",
+        behavior: "Focus the control.",
+      },
+      {
+        key: "Space / Enter",
+        behavior: "Activate the control.",
+      },
+    ],
+  },
+  "expandable-text": {
+    props: [
+      {
+        name: "text",
+        type: "string",
+        description: "Full passage.",
+      },
+      {
+        name: "words",
+        type: "number",
+        description: "Number of whitespace-delimited words to keep.",
+      },
+      {
+        name: "defaultExpanded",
+        type: "boolean",
+        description: "Start with the complete text.",
+      },
+      {
+        name: "more / less",
+        type: "string",
+        description: "Localized button labels.",
+      },
+    ],
+    states: ["short", "collapsed", "expanded"],
+    guidance:
+      "Use plain text and choose a limit suited to the language. Short passages render without an extra button.",
+    keyboard: [
+      {
+        key: "Tab",
+        behavior: "Focus the control.",
+      },
+      {
+        key: "Space / Enter",
+        behavior: "Activate the control.",
+      },
+    ],
+  },
+  highlight: {
+    props: [
+      {
+        name: "text",
+        type: "string",
+        description: "Source text.",
+      },
+      {
+        name: "query",
+        type: "string",
+        description: "Literal text to locate.",
+      },
+      {
+        name: "caseSensitive",
+        type: "boolean",
+        description: "Match casing exactly.",
+      },
+      {
+        name: "variant",
+        type: '"marker" | "underline"',
+        description: "Highlight treatment.",
+      },
+    ],
+    states: ["no query", "no match", "matched"],
+    guidance:
+      "Use plain text. The query is escaped before matching and the resulting fragments stay as text nodes.",
+    keyboard: [],
+  },
   "glow-field": {
     props: [
       { name: "density", type: "number", description: "Render 4 to 64 contours. Defaults to 22." },
@@ -572,29 +3255,6 @@ const reference: Record<
   },
 };
 const componentSpecific: Record<string, PropDoc[]> = {
-  combobox: [
-    {
-      name: "options",
-      type: "ComboboxOption[]",
-      description: "Searchable value/label options.",
-    },
-    {
-      name: "value",
-      type: "string",
-      description: "Controlled selected value.",
-    },
-    {
-      name: "defaultValue",
-      type: "string",
-      default: '""',
-      description: "Initial uncontrolled value.",
-    },
-    {
-      name: "onValueChange",
-      type: "(value: string) => void",
-      description: "Called when an option is selected.",
-    },
-  ],
   "date-picker": [
     {
       name: "value",
@@ -787,7 +3447,7 @@ export function getComponentDocs(item: RegistryItem): ComponentDocs {
     radixBacked ||
     ["attachment", "toast", "trace", "message-scroller", "code-block"].includes(item.slug);
   const props: PropDoc[] = [
-    ...nativeProps,
+    ...(item.slug === "data-table" ? [] : nativeProps),
     ...(reference[item.slug]?.props ?? componentSpecific[item.slug] ?? []),
     {
       name: "…native / primitive props",

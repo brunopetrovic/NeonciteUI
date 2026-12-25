@@ -1,0 +1,20 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "range-slider",
+  "type": "registry:ui",
+  "description": "Two linked thumbs with formatted bounds and a minimum gap.",
+  "dependencies": [
+    "@radix-ui/react-slider"
+  ],
+  "registryDependencies": [],
+  "integrity": "sha256-RiZQsNsAdpOb7jcUa3vN5GMLO8FboLhoSbFngIhj8MM=",
+  "files": [
+    {
+      "path": "components/neoncite/range-slider.tsx",
+      "content": "\"use client\";\nimport { cn } from \"@/lib/utils\";\nimport * as Slider from \"@radix-ui/react-slider\";\nexport function RangeSlider({\n  label,\n  value,\n  onValueChange,\n  min = 0,\n  max = 100,\n  step = 1,\n  minStepsBetweenThumbs = 1,\n  name,\n  format = String,\n  disabled,\n  className,\n}: {\n  label: string;\n  value: [number, number];\n  onValueChange: (range: [number, number]) => void;\n  min?: number;\n  max?: number;\n  step?: number;\n  minStepsBetweenThumbs?: number;\n  name?: string;\n  format?: (n: number) => string;\n  disabled?: boolean;\n  className?: string;\n}) {\n  return (\n    <div className={cn(\"grid w-full gap-3\", disabled && \"opacity-50\", className)}>\n      <div className=\"flex justify-between gap-2 text-sm\">\n        <span>{label}</span>\n        <span className=\"font-mono text-neon-cyan\">\n          {format(value[0])} – {format(value[1])}\n        </span>\n      </div>\n      <Slider.Root\n        min={min}\n        max={max}\n        name={name}\n        step={step}\n        disabled={disabled}\n        minStepsBetweenThumbs={minStepsBetweenThumbs}\n        value={value}\n        onValueChange={([low, high]) => onValueChange([low, high])}\n        className=\"relative flex h-7 touch-none select-none items-center\"\n      >\n        <Slider.Track className=\"relative h-1.5 grow rounded-full bg-surface-3\">\n          <Slider.Range className=\"absolute h-full rounded-full bg-linear-to-r from-neon-blue to-neon-cyan\" />\n        </Slider.Track>\n        {[\"minimum\", \"maximum\"].map((item, i) => (\n          <Slider.Thumb\n            aria-label={label + \" \" + item}\n            aria-valuetext={format(value[i])}\n            key={item}\n            className=\"block size-5 rounded-full border-4 border-neon-cyan bg-surface-0 shadow-lg focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background\"\n          />\n        ))}\n      </Slider.Root>\n    </div>\n  );\n}\n",
+      "integrity": "sha256-RiZQsNsAdpOb7jcUa3vN5GMLO8FboLhoSbFngIhj8MM=",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ]
+}

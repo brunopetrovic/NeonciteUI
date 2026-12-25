@@ -1,3 +1,4 @@
+import { StarterLink } from "@/components/docs/StarterLink";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ChevronLeft, ExternalLink, Monitor, Smartphone, Tablet } from "lucide-react";
 import { BlockPreview } from "@/components/blocks/BlockPreview";
@@ -7,11 +8,17 @@ import * as React from "react";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { CopyButton } from "@/registry/ui/copy-button";
-import { BLOCKS, getBlock } from "@/registry/block-loader";
+import { BLOCKS, type BlockMetadata } from "@/registry/block-index";
 
 export const Route = createFileRoute("/blocks/$slug")({
-  head: ({ params }) => {
+  loader: async ({ params }) => {
+    const { getBlock } = await import("@/registry/block-index");
     const block = getBlock(params.slug);
+    if (!block) throw notFound();
+    return { block };
+  },
+  head: ({ loaderData }) => {
+    const block = loaderData?.block;
     return {
       meta: [
         { title: block ? `${block.name} Block — Neoncite/UI` : "Block not found — Neoncite/UI" },
@@ -23,11 +30,6 @@ export const Route = createFileRoute("/blocks/$slug")({
         },
       ],
     };
-  },
-  loader: ({ params }) => {
-    const block = getBlock(params.slug);
-    if (!block) throw notFound();
-    return { block };
   },
   component: BlockDetailPage,
 });
@@ -41,7 +43,7 @@ const widths: Record<Viewport, string> = {
 };
 
 function BlockDetailPage() {
-  const { block } = Route.useLoaderData() as { block: ReturnType<typeof getBlock> & object };
+  const { block } = Route.useLoaderData() as { block: BlockMetadata };
 
   const [viewport, setViewport] = React.useState<Viewport>("desktop");
   const command = `npx neoncite add ${block.slug}`;
@@ -60,29 +62,22 @@ function BlockDetailPage() {
           <ChevronLeft className="h-3 w-3" /> All Blocks
         </Link>
 
-        <header className="mb-8 flex flex-col gap-5 border-b border-[color:var(--hairline)] pb-8 lg:flex-row lg:items-end lg:justify-between">
+        <header className="mb-6 flex flex-col gap-5 border-b border-[color:var(--hairline)] pb-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-[.2em] neon-cyan">
-              registry:block
+              {block.category} · Sample data
             </p>
-            <h1 className="mt-2 font-mono text-[36px] font-bold tracking-tighter neon-white md:text-[52px]">
+            <h1 className="mt-2 font-mono text-[36px] font-semibold leading-tight tracking-[-.05em] text-white md:text-[48px]">
               {block.name}
             </h1>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-              Installable source Block composed from public Neoncite primitives. Preview data is
-              illustrative and should be replaced with your product content.
+              Try the demo or download the React project. Replace sample data with your own
+              services.
             </p>
           </div>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <StarterLink slug={block.slug} />
             <CopyButton value={command} idleLabel="Copy install" />
-            <a
-              href={`/r/${block.slug}.json`}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex h-8 items-center gap-1.5 rounded-[8px] border border-[color:var(--hairline)] px-3 font-mono text-[10px] uppercase tracking-wider text-muted-foreground hover:bg-white/5 hover:text-foreground"
-            >
-              Registry JSON <ExternalLink className="h-3 w-3" />
-            </a>
             <Link
               to="/preview/$slug"
               params={{ slug: block.slug }}

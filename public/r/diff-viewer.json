@@ -1,0 +1,18 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "diff-viewer",
+  "type": "registry:ui",
+  "description": "A line-by-line change review with separate old and new numbers.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "integrity": "sha256-8SSrFFT6PXjjYgLotTw8NKO/ZaWU+wVz0Z+8jG9iK+Q=",
+  "files": [
+    {
+      "path": "components/neoncite/diff-viewer.tsx",
+      "content": "import { cn } from \"@/lib/utils\";\nexport function DiffViewer({\n  lines,\n  label,\n  oldStart = 1,\n  newStart = 1,\n  wrap = false,\n  className,\n}: {\n  lines: { type: \"add\" | \"remove\" | \"context\"; text: string }[];\n  label: string;\n  oldStart?: number;\n  newStart?: number;\n  wrap?: boolean;\n  className?: string;\n}) {\n  let before = oldStart,\n    after = newStart;\n  return (\n    <figure\n      className={cn(\n        \"min-w-0 overflow-hidden rounded-xl border border-hairline bg-surface-1 font-mono text-xs\",\n        className,\n      )}\n    >\n      <figcaption className=\"flex items-center gap-3 border-b border-hairline p-3\">\n        <span className=\"me-auto truncate\">{label}</span>\n        <span className=\"text-neon-green\">+{lines.filter((l) => l.type === \"add\").length}</span>\n        <span className=\"text-neon-pink\">−{lines.filter((l) => l.type === \"remove\").length}</span>\n      </figcaption>\n      <div\n        role=\"region\"\n        aria-label={label + \" changes\"}\n        dir=\"ltr\"\n        tabIndex={0}\n        className=\"max-h-96 overflow-auto py-2 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring\"\n      >\n        <div className={cn(!wrap && \"w-max min-w-full\")}>\n          {!lines.length && <p className=\"p-3\">No changes</p>}\n          {lines.map(({ text, type }, i) => (\n            <div\n              key={i}\n              className={cn(\n                \"grid grid-cols-[3ch_3ch_2ch_1fr] gap-1 px-2 py-1\",\n                type === \"add\" && \"bg-neon-green/10 text-neon-green\",\n                type === \"remove\" && \"bg-neon-pink/10 text-neon-pink\",\n              )}\n            >\n              <span className=\"text-muted-foreground\">{type !== \"add\" && before++}</span>\n              <span className=\"text-muted-foreground\">{type !== \"remove\" && after++}</span>\n              <span aria-hidden>{type === \"add\" ? \"+\" : type === \"remove\" ? \"−\" : \" \"}</span>\n              <code className={wrap ? \"whitespace-pre-wrap break-all\" : \"whitespace-pre\"}>\n                <span className=\"sr-only\">{type + \" \"}</span>\n                {text}\n              </code>\n            </div>\n          ))}\n        </div>\n      </div>\n    </figure>\n  );\n}\n",
+      "integrity": "sha256-8SSrFFT6PXjjYgLotTw8NKO/ZaWU+wVz0Z+8jG9iK+Q=",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ]
+}

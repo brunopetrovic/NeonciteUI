@@ -35,3 +35,6 @@ packages/cli/theme.css
 *.sw?
 test-results/
 playwright-report/
+
+# Built from canonical registry sources before dev and build
+/public/starters/

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "permissions-consent",
+  "type": "registry:block",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button"
+  ],
+  "integrity": "sha256-l0oZHeVYKzQ7aOj3bcaBD807zPOdXZLHqtHThVOlqx8=",
+  "files": [
+    {
+      "path": "components/neoncite/blocks/permissions-consent.tsx",
+      "content": "\"use client\";\nimport { useState } from \"react\";\nimport { AppWindow, ArrowRight, Shield } from \"lucide-react\";\nimport { Button } from \"@/registry/ui/button\";\nconst scopes = [\n  { label: \"Read project names\", required: true },\n  { label: \"Read deployment history\", required: false },\n  { label: \"Create incident notes\", required: false },\n];\nexport function PermissionsConsent() {\n  const [granted, setGranted] = useState([true, true, false]);\n  const [result, setResult] = useState(\"\");\n  return (\n    <section className=\"@container rounded-2xl border border-hairline bg-surface-1 text-sm text-foreground [overflow-wrap:anywhere]\">\n      <div className=\"p-5 @lg:p-8 mx-auto max-w-lg\">\n        <div className=\"flex flex-wrap items-center gap-3 mb-6\">\n          <div className=\"rounded-xl border border-hairline bg-surface-0 p-4\">\n            <AppWindow className=\"text-neon-pink\" />\n          </div>\n          <ArrowRight className=\"text-muted-foreground\" />\n          <div className=\"rounded-xl border border-hairline bg-surface-0 p-4\">\n            <Shield className=\"text-neon-cyan\" />\n          </div>\n        </div>\n        <p className=\"font-mono text-[11px] uppercase tracking-[.15em] text-neon-cyan\">\n          OAuth consent demo\n        </p>\n        <h2 className=\"text-2xl font-semibold tracking-tight\">Connect Log Viewer?</h2>\n        <p className=\"text-sm text-muted-foreground mt-2\">\n          Choose what this sample app may do in your test workspace. No access is granted.\n        </p>\n        <fieldset disabled={!!result} className=\"my-5 divide-y divide-hairline\">\n          <legend className=\"sr-only\">Requested permissions</legend>\n          {scopes.map((s, i) => (\n            <label key={s.label} className=\"flex flex-wrap items-center justify-between gap-3 py-3\">\n              <span className=\"flex flex-wrap items-center gap-3\">\n                <input\n                  type=\"checkbox\"\n                  className=\"size-4 shrink-0 accent-neon-cyan focus-visible:outline-ring\"\n                  disabled={s.required}\n                  checked={granted[i]}\n                  onChange={(e) =>\n                    setGranted(granted.map((v, j) => (i === j ? e.target.checked : v)))\n                  }\n                />\n                {s.label}\n              </span>\n              <span className=\"text-xs text-muted-foreground\">\n                {s.required ? \"Required\" : \"Optional\"}\n              </span>\n            </label>\n          ))}\n        </fieldset>\n        <div role=\"status\">\n          {result && (\n            <p className=\"rounded-xl border border-hairline bg-surface-0 p-4 mb-4\">{result}</p>\n          )}\n        </div>\n        {result ? (\n          <Button type=\"button\" onClick={() => setResult(\"\")}>\n            Review again\n          </Button>\n        ) : (\n          <div className=\"flex flex-wrap items-center justify-between gap-3\">\n            <Button\n              type=\"button\"\n              variant=\"outline\"\n              onClick={() => setResult(\"Request declined in this preview.\")}\n            >\n              Deny\n            </Button>\n            <Button\n              type=\"button\"\n              variant=\"neon\"\n              onClick={() =>\n                setResult(`Demo approved with ${granted.filter(Boolean).length} permissions.`)\n              }\n            >\n              Allow selected\n            </Button>\n          </div>\n        )}\n      </div>\n    </section>\n  );\n}\n",
+      "integrity": "sha256-l0oZHeVYKzQ7aOj3bcaBD807zPOdXZLHqtHThVOlqx8=",
+      "type": "registry:block",
+      "target": ""
+    }
+  ]
+}

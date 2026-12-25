@@ -1,5 +1,35 @@
 [
   {
+    "name": "Sprint Studio",
+    "category": "Template",
+    "source": "SprintStudio.tsx",
+    "slug": "sprint-studio"
+  },
+  {
+    "slug": "signal-summit",
+    "name": "Signal Summit",
+    "source": "SignalSummit.tsx",
+    "category": "Template"
+  },
+  {
+    "name": "Support Desk",
+    "category": "Template",
+    "source": "SupportDesk.tsx",
+    "slug": "support-desk"
+  },
+  {
+    "slug": "studio-storefront",
+    "name": "Studio Storefront",
+    "source": "StudioStorefront.tsx",
+    "category": "Template"
+  },
+  {
+    "name": "Release Center",
+    "category": "Template",
+    "source": "ReleaseCenter.tsx",
+    "slug": "release-center"
+  },
+  {
     "slug": "orbital-hero",
     "name": "Orbital Hero",
     "source": "OrbitalHero.tsx",
@@ -16,6 +46,426 @@
     "name": "Incident Copilot",
     "source": "IncidentCopilot.tsx",
     "category": "AI"
+  },
+  {
+    "name": "JSON Workbench",
+    "category": "Developer",
+    "source": "JsonWorkbench.tsx",
+    "slug": "json-workbench"
+  },
+  {
+    "name": "CSS Shadow Lab",
+    "category": "Developer",
+    "source": "CssShadowLab.tsx",
+    "slug": "css-shadow-lab"
+  },
+  {
+    "name": "Cron Planner",
+    "category": "Developer",
+    "source": "CronPlanner.tsx",
+    "slug": "cron-planner"
+  },
+  {
+    "name": "API Playground",
+    "category": "Developer",
+    "source": "ApiPlayground.tsx",
+    "slug": "api-playground"
+  },
+  {
+    "name": "Git History",
+    "category": "Developer",
+    "source": "GitHistory.tsx",
+    "slug": "git-history"
+  },
+  {
+    "name": "Webhook Inspector",
+    "category": "Developer",
+    "source": "WebhookInspector.tsx",
+    "slug": "webhook-inspector"
+  },
+  {
+    "name": "Diff Review",
+    "category": "Developer",
+    "source": "DiffReview.tsx",
+    "slug": "diff-review"
+  },
+  {
+    "name": "Conversion Funnel",
+    "category": "Analytics",
+    "source": "ConversionFunnel.tsx",
+    "slug": "conversion-funnel"
+  },
+  {
+    "name": "Retention Cohorts",
+    "category": "Analytics",
+    "source": "RetentionCohorts.tsx",
+    "slug": "retention-cohorts"
+  },
+  {
+    "name": "Traffic Mix",
+    "category": "Analytics",
+    "source": "TrafficMix.tsx",
+    "slug": "traffic-mix"
+  },
+  {
+    "name": "Experiment Results",
+    "category": "Analytics",
+    "source": "ExperimentResults.tsx",
+    "slug": "experiment-results"
+  },
+  {
+    "name": "Revenue Bridge",
+    "category": "Analytics",
+    "source": "RevenueBridge.tsx",
+    "slug": "revenue-bridge"
+  },
+  {
+    "name": "Session Replay",
+    "category": "Analytics",
+    "source": "SessionReplay.tsx",
+    "slug": "session-replay"
+  },
+  {
+    "name": "Activity Clock",
+    "category": "Analytics",
+    "source": "ActivityClock.tsx",
+    "slug": "activity-clock"
+  },
+  {
+    "name": "On Call Rota",
+    "category": "Operations",
+    "source": "OnCallRota.tsx",
+    "slug": "on-call-rota"
+  },
+  {
+    "name": "Incident Timeline",
+    "category": "Operations",
+    "source": "IncidentTimeline.tsx",
+    "slug": "incident-timeline"
+  },
+  {
+    "name": "Queue Monitor",
+    "category": "Operations",
+    "source": "QueueMonitor.tsx",
+    "slug": "queue-monitor"
+  },
+  {
+    "name": "Service Map",
+    "category": "Operations",
+    "source": "ServiceMap.tsx",
+    "slug": "service-map"
+  },
+  {
+    "name": "Resource Budget",
+    "category": "Operations",
+    "source": "ResourceBudget.tsx",
+    "slug": "resource-budget"
+  },
+  {
+    "name": "Maintenance Window",
+    "category": "Operations",
+    "source": "MaintenanceWindow.tsx",
+    "slug": "maintenance-window"
+  },
+  {
+    "name": "Feature Rollout",
+    "category": "Operations",
+    "source": "FeatureRollout.tsx",
+    "slug": "feature-rollout"
+  },
+  {
+    "name": "Prompt Studio",
+    "category": "AI",
+    "source": "PromptStudio.tsx",
+    "slug": "prompt-studio"
+  },
+  {
+    "name": "Context Budget",
+    "category": "AI",
+    "source": "ContextBudget.tsx",
+    "slug": "context-budget"
+  },
+  {
+    "name": "Model Router",
+    "category": "AI",
+    "source": "ModelRouter.tsx",
+    "slug": "model-router"
+  },
+  {
+    "name": "Answer Grading",
+    "category": "AI",
+    "source": "AnswerGrading.tsx",
+    "slug": "answer-grading"
+  },
+  {
+    "name": "Retrieval Preview",
+    "category": "AI",
+    "source": "RetrievalPreview.tsx",
+    "slug": "retrieval-preview"
+  },
+  {
+    "name": "Tool Permissions",
+    "category": "AI",
+    "source": "ToolPermissions.tsx",
+    "slug": "tool-permissions"
+  },
+  {
+    "name": "Inference Costs",
+    "category": "AI",
+    "source": "InferenceCosts.tsx",
+    "slug": "inference-costs"
+  },
+  {
+    "name": "Focus Timer",
+    "category": "Productivity",
+    "source": "FocusTimer.tsx",
+    "slug": "focus-timer"
+  },
+  {
+    "name": "Timezone Overlap",
+    "slug": "timezone-overlap",
+    "source": "TimezoneOverlap.tsx",
+    "category": "Productivity"
+  },
+  {
+    "name": "Decision Poll",
+    "category": "Productivity",
+    "source": "DecisionPoll.tsx",
+    "slug": "decision-poll"
+  },
+  {
+    "name": "Priority Matrix",
+    "category": "Productivity",
+    "source": "PriorityMatrix.tsx",
+    "slug": "priority-matrix"
+  },
+  {
+    "name": "Note Index",
+    "category": "Productivity",
+    "source": "NoteIndex.tsx",
+    "slug": "note-index"
+  },
+  {
+    "name": "Weekly Habits",
+    "category": "Productivity",
+    "source": "WeeklyHabits.tsx",
+    "slug": "weekly-habits"
+  },
+  {
+    "name": "Time Ledger",
+    "category": "Productivity",
+    "source": "TimeLedger.tsx",
+    "slug": "time-ledger"
+  },
+  {
+    "slug": "waveform-hero",
+    "name": "Waveform Hero",
+    "source": "WaveformHero.tsx",
+    "category": "Marketing"
+  },
+  {
+    "slug": "integration-directory",
+    "name": "Integration Directory",
+    "source": "IntegrationDirectory.tsx",
+    "category": "Marketing"
+  },
+  {
+    "slug": "release-timeline",
+    "name": "Release Timeline",
+    "source": "ReleaseTimeline.tsx",
+    "category": "Marketing"
+  },
+  {
+    "slug": "benchmark-lab",
+    "name": "Benchmark Lab",
+    "source": "BenchmarkLab.tsx",
+    "category": "Marketing"
+  },
+  {
+    "slug": "developer-quickstart",
+    "name": "Developer Quickstart",
+    "source": "DeveloperQuickstart.tsx",
+    "category": "Marketing"
+  },
+  {
+    "slug": "workshop-agenda",
+    "name": "Workshop Agenda",
+    "source": "WorkshopAgenda.tsx",
+    "category": "Marketing"
+  },
+  {
+    "slug": "resource-shelf",
+    "name": "Resource Shelf",
+    "source": "ResourceShelf.tsx",
+    "category": "Marketing"
+  },
+  {
+    "slug": "project-brief",
+    "name": "Project Brief",
+    "source": "ProjectBrief.tsx",
+    "category": "Business"
+  },
+  {
+    "slug": "meeting-planner",
+    "name": "Meeting Planner",
+    "source": "MeetingPlanner.tsx",
+    "category": "Business"
+  },
+  {
+    "slug": "proposal-builder",
+    "name": "Proposal Builder",
+    "source": "ProposalBuilder.tsx",
+    "category": "Business"
+  },
+  {
+    "slug": "invoice-ledger",
+    "name": "Invoice Ledger",
+    "source": "InvoiceLedger.tsx",
+    "category": "Business"
+  },
+  {
+    "slug": "lead-pipeline",
+    "name": "Lead Pipeline",
+    "source": "LeadPipeline.tsx",
+    "category": "Business"
+  },
+  {
+    "slug": "hardware-configurator",
+    "name": "Hardware Configurator",
+    "source": "HardwareConfigurator.tsx",
+    "category": "Commerce"
+  },
+  {
+    "slug": "parts-cart",
+    "name": "Parts Cart",
+    "source": "PartsCart.tsx",
+    "category": "Commerce"
+  },
+  {
+    "slug": "shipping-quote",
+    "name": "Shipping Quote",
+    "source": "ShippingQuote.tsx",
+    "category": "Commerce"
+  },
+  {
+    "slug": "pickup-locator",
+    "name": "Pickup Locator",
+    "source": "PickupLocator.tsx",
+    "category": "Commerce"
+  },
+  {
+    "slug": "return-request",
+    "name": "Return Request",
+    "source": "ReturnRequest.tsx",
+    "category": "Commerce"
+  },
+  {
+    "slug": "order-tracker",
+    "name": "Order Tracker",
+    "source": "OrderTracker.tsx",
+    "category": "Commerce"
+  },
+  {
+    "slug": "seat-planner",
+    "name": "Seat Planner",
+    "source": "SeatPlanner.tsx",
+    "category": "Pricing"
+  },
+  {
+    "slug": "volume-rates",
+    "name": "Volume Rates",
+    "source": "VolumeRates.tsx",
+    "category": "Pricing"
+  },
+  {
+    "slug": "budget-envelope",
+    "name": "Budget Envelope",
+    "source": "BudgetEnvelope.tsx",
+    "category": "Pricing"
+  },
+  {
+    "slug": "credit-pack",
+    "name": "Credit Pack",
+    "source": "CreditPack.tsx",
+    "category": "Pricing"
+  },
+  {
+    "slug": "workspace-invite",
+    "name": "Workspace Invite",
+    "source": "WorkspaceInvite.tsx",
+    "category": "Account"
+  },
+  {
+    "slug": "code-verification",
+    "name": "Code Verification",
+    "source": "CodeVerification.tsx",
+    "category": "Account"
+  },
+  {
+    "slug": "profile-studio",
+    "name": "Profile Studio",
+    "source": "ProfileStudio.tsx",
+    "category": "Account"
+  },
+  {
+    "slug": "active-sessions",
+    "name": "Active Sessions",
+    "source": "ActiveSessions.tsx",
+    "category": "Account"
+  },
+  {
+    "slug": "recovery-checklist",
+    "name": "Recovery Checklist",
+    "source": "RecoveryChecklist.tsx",
+    "category": "Account"
+  },
+  {
+    "slug": "permissions-consent",
+    "name": "Permissions Consent",
+    "source": "PermissionsConsent.tsx",
+    "category": "Account"
+  },
+  {
+    "slug": "account-export",
+    "name": "Account Export",
+    "source": "AccountExport.tsx",
+    "category": "Account"
+  },
+  {
+    "slug": "notification-matrix",
+    "name": "Notification Matrix",
+    "source": "NotificationMatrix.tsx",
+    "category": "Settings"
+  },
+  {
+    "slug": "quiet-hours",
+    "name": "Quiet Hours",
+    "source": "QuietHours.tsx",
+    "category": "Settings"
+  },
+  {
+    "slug": "locale-preview",
+    "name": "Locale Preview",
+    "source": "LocalePreview.tsx",
+    "category": "Settings"
+  },
+  {
+    "slug": "domain-rules",
+    "name": "Domain Rules",
+    "source": "DomainRules.tsx",
+    "category": "Settings"
+  },
+  {
+    "slug": "retention-policy",
+    "name": "Retention Policy",
+    "source": "RetentionPolicy.tsx",
+    "category": "Settings"
+  },
+  {
+    "slug": "workspace-transfer",
+    "name": "Workspace Transfer",
+    "source": "WorkspaceTransfer.tsx",
+    "category": "Settings"
   },
   {
     "slug": "feature-bento",

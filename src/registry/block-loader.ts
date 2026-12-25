@@ -1,17 +1,9 @@
 import { lazy, type ComponentType } from "react";
-import blocks from "./blocks.json";
-
-export const BLOCKS = blocks;
-export type BlockMetadata = (typeof BLOCKS)[number];
-
+import { BLOCKS } from "./block-index";
 const modules = import.meta.glob<Record<string, ComponentType>>([
   "../components/blocks/*.tsx",
   "!../components/blocks/Block{Frame,Preview}.tsx",
 ]);
-
-export function getBlock(slug: string) {
-  return BLOCKS.find((block) => block.slug === slug);
-}
 
 // Keep the component identity stable across filter and viewport changes.
 const previews = new Map(

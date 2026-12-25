@@ -60,3 +60,30 @@ describe("DataTable", () => {
     expect(previous).toBeEnabled();
   });
 });
+
+it("keeps stable selections while paging, filtering and hiding columns", async () => {
+  const user = userEvent.setup();
+  render(
+    <DataTable
+      columns={columns}
+      data={data}
+      columnPicker
+      selectable
+      searchKey="name"
+      pageSize={2}
+      getRowId={(row) => row.name}
+      renderSelection={(rows) => <output>{rows.map((row) => row.name).join("/")}</output>}
+    />,
+  );
+  await user.click(screen.getByLabelText("Select this page"));
+  expect(screen.getByText("Beta/Alpha")).toBeInTheDocument();
+  await user.click(screen.getByRole("button", { name: "Next page" }));
+  await user.click(screen.getByLabelText("Select row Gamma"));
+  await user.type(screen.getByRole("textbox"), "Bet");
+  expect(screen.getByText("3 selected")).toBeInTheDocument();
+  await user.click(screen.getByText("Columns"));
+  await user.click(screen.getByRole("checkbox", { name: "Status" }));
+  expect(screen.queryByRole("columnheader", { name: "Status" })).toBeNull();
+  await user.click(screen.getByRole("button", { name: "Clear selection" }));
+  expect(screen.getByLabelText("Select row Beta")).not.toBeChecked();
+});

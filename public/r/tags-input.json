@@ -1,0 +1,20 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "tags-input",
+  "type": "registry:ui",
+  "description": "Create and remove tags with paste and keyboard support.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "integrity": "sha256-9qkfZTYRx+OseYoW3WlOtI/m1AGT/ypa4DUaghX3tJA=",
+  "files": [
+    {
+      "path": "components/neoncite/tags-input.tsx",
+      "content": "\"use client\";\nimport { cn } from \"@/lib/utils\";\nimport { useState, useRef } from \"react\";\nimport { X } from \"lucide-react\";\nexport function TagsInput({\n  label,\n  value,\n  onValueChange,\n  name,\n  disabled,\n  limit = 12,\n  className,\n}: {\n  label: string;\n  value: string[];\n  onValueChange: (tags: string[]) => void;\n  name?: string;\n  disabled?: boolean;\n  limit?: number;\n  className?: string;\n}) {\n  const [draft, setDraft] = useState(\"\");\n  const input = useRef<HTMLInputElement>(null);\n  function add(raw: string) {\n    const tags = raw\n      .split(/[,\\n]/)\n      .map((s) => s.trim())\n      .filter(Boolean);\n    const next = [...new Set([...value, ...tags])].slice(0, Math.max(limit, value.length));\n    if (next.length > value.length) onValueChange(next);\n    setDraft(tags.filter((t) => !next.includes(t)).join(\", \"));\n  }\n  return (\n    <div\n      className={cn(\n        \"flex flex-wrap items-center gap-1.5 rounded-xl border border-hairline bg-surface-1 p-2 text-sm focus-within:border-neon-cyan\",\n        disabled && \"opacity-50\",\n        className,\n      )}\n    >\n      {value.map((tag) => (\n        <span\n          key={tag}\n          className=\"flex max-w-full items-center gap-1 rounded-lg bg-neon-cyan/10 ps-2 text-neon-cyan\"\n        >\n          <span className=\"truncate\">{tag}</span>\n          {name && <input type=\"hidden\" name={name} value={tag} disabled={disabled} />}\n          <button\n            type=\"button\"\n            aria-label={\"Remove \" + tag}\n            disabled={disabled}\n            onClick={() => {\n              onValueChange(value.filter((t) => t !== tag));\n              input.current?.focus();\n            }}\n            className=\"rounded-md p-1.5 hover:bg-neon-cyan/10\"\n          >\n            <X size={14} />\n          </button>\n        </span>\n      ))}\n      <input\n        aria-label={label}\n        ref={input}\n        value={draft}\n        disabled={disabled}\n        readOnly={value.length >= limit && !draft}\n        placeholder={value.length >= limit ? \"Limit reached\" : \"Add tag\"}\n        className=\"min-w-20 flex-1 bg-transparent px-1 py-1 outline-none\"\n        onChange={(e) => setDraft(e.target.value)}\n        onKeyDown={(e) => {\n          if (e.nativeEvent.isComposing) return;\n          if ((e.key === \"Enter\" && draft.trim()) || e.key === \",\") {\n            e.preventDefault();\n            add(draft);\n          }\n          if (e.key === \"Backspace\" && !draft && value.length) onValueChange(value.slice(0, -1));\n        }}\n        onPaste={(e) => {\n          const paste = e.clipboardData.getData(\"text\");\n          if (/[,\\n]/.test(paste) && !e.currentTarget.readOnly) {\n            e.preventDefault();\n            add(draft + paste);\n          }\n        }}\n      />\n    </div>\n  );\n}\n",
+      "integrity": "sha256-9qkfZTYRx+OseYoW3WlOtI/m1AGT/ypa4DUaghX3tJA=",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ]
+}

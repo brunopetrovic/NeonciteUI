@@ -1,0 +1,36 @@
+{
+  "components": 150,
+  "blocks": 100,
+  "templates": [
+    {
+      "slug": "sprint-studio",
+      "source": "SprintStudio.tsx",
+      "name": "Sprint Studio",
+      "category": "Template"
+    },
+    {
+      "slug": "signal-summit",
+      "source": "SignalSummit.tsx",
+      "name": "Signal Summit",
+      "category": "Template"
+    },
+    {
+      "slug": "support-desk",
+      "source": "SupportDesk.tsx",
+      "name": "Support Desk",
+      "category": "Template"
+    },
+    {
+      "slug": "studio-storefront",
+      "source": "StudioStorefront.tsx",
+      "name": "Studio Storefront",
+      "category": "Template"
+    },
+    {
+      "slug": "release-center",
+      "source": "ReleaseCenter.tsx",
+      "name": "Release Center",
+      "category": "Template"
+    }
+  ]
+}

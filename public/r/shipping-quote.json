@@ -1,0 +1,21 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "shipping-quote",
+  "type": "registry:block",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "segmented-control"
+  ],
+  "integrity": "sha256-N2GuRJ6zNVMbC3qDp5XjZvS980FrEep7pWxzi71AK44=",
+  "files": [
+    {
+      "path": "components/neoncite/blocks/shipping-quote.tsx",
+      "content": "\"use client\";\nimport { useState } from \"react\";\nimport { Box, Truck, Plane } from \"lucide-react\";\nimport { SegmentedControl } from \"@/registry/ui/segmented-control\";\nconst methods = [\n  { name: \"Ground\", days: \"3–5 days\", icon: Truck, base: 4, rate: 1.6 },\n  { name: \"Express\", days: \"1–2 days\", icon: Plane, base: 10, rate: 3.4 },\n];\nexport function ShippingQuote() {\n  const [weight, setWeight] = useState(2);\n  const [zone, setZone] = useState(\"Local\");\n  const [method, setMethod] = useState(methods[0]);\n  const factor = zone === \"Local\" ? 1 : 1.8;\n  const price = (m: typeof method) => (m.base + m.rate * Math.ceil(weight) * factor).toFixed(2);\n  return (\n    <section className=\"@container rounded-2xl border border-hairline bg-surface-1 text-sm text-foreground [overflow-wrap:anywhere]\">\n      <div className=\"p-5 @lg:p-8\">\n        <p className=\"font-mono text-[11px] uppercase tracking-[.15em] text-neon-cyan\">\n          Shipping simulator · USD\n        </p>\n        <h2 className=\"text-2xl font-semibold tracking-tight mb-6\">Compare delivery costs</h2>\n        <div className=\"grid gap-4 @2xl:grid-cols-2\">\n          <div className=\"rounded-xl border border-hairline bg-surface-0 p-4 grid gap-5\">\n            <div className=\"grid h-32 place-items-center\">\n              <Box strokeWidth={1} size={50 + weight * 4} className=\"text-neon-cyan\" />\n            </div>\n            <label className=\"grid gap-3\">\n              <span className=\"flex flex-wrap items-center justify-between gap-3\">\n                Parcel weight <span className=\"font-mono\">{weight.toFixed(1)} kg</span>\n              </span>\n              <input\n                type=\"range\"\n                aria-label=\"Parcel weight\"\n                aria-valuetext={`${weight.toFixed(1)} kg`}\n                min={0.5}\n                max={18}\n                step={0.5}\n                className=\"w-full cursor-pointer accent-neon-cyan focus-visible:outline-ring\"\n                value={weight}\n                onChange={(e) => setWeight(+e.target.value)}\n              />\n            </label>\n            <SegmentedControl\n              label=\"Delivery zone\"\n              value={zone}\n              onValueChange={setZone}\n              options={[\"Local\", \"Regional\"].map((value) => ({ value, label: value }))}\n            />\n          </div>\n          <div className=\"grid gap-3\">\n            {methods.map((m) => (\n              <button\n                type=\"button\"\n                key={m.name}\n                className=\"rounded-xl border border-hairline bg-surface-2 p-4 text-start hover:border-muted-foreground aria-pressed:border-neon-cyan aria-pressed:bg-neon-cyan/5 focus-visible:outline-ring\"\n                aria-pressed={method === m}\n                onClick={() => setMethod(m)}\n              >\n                <m.icon className=\"mb-4 text-neon-cyan\" />\n                <span className=\"flex flex-wrap items-center justify-between gap-3\">\n                  <strong>{m.name}</strong>\n                  <span className=\"font-mono\">${price(m)}</span>\n                </span>\n                <span className=\"text-xs text-muted-foreground\">{m.days}</span>\n              </button>\n            ))}\n          </div>\n        </div>\n        <div className=\"flex flex-wrap items-center justify-between gap-3 mt-5\">\n          <p className=\"text-xs text-muted-foreground\">Sample rates round up to the nearest kg.</p>\n          <span role=\"status\">\n            {method.name} · ${price(method)}\n          </span>\n        </div>\n      </div>\n    </section>\n  );\n}\n",
+      "integrity": "sha256-N2GuRJ6zNVMbC3qDp5XjZvS980FrEep7pWxzi71AK44=",
+      "type": "registry:block",
+      "target": ""
+    }
+  ]
+}

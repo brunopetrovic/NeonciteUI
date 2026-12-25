@@ -1,18 +1,19 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { getBlock } from "@/registry/block-loader";
 import { BlockPreview } from "@/components/blocks/BlockPreview";
 
 export const Route = createFileRoute("/preview/$slug")({
-  head: ({ params }) => ({
+  loader: async ({ params }) => {
+    const { getBlock } = await import("@/registry/block-index");
+    const block = getBlock(params.slug);
+    if (!block) throw notFound();
+    return block;
+  },
+  head: ({ loaderData }) => ({
     meta: [
-      { title: `${getBlock(params.slug)?.name ?? "Block"} demo — Neoncite/UI` },
+      { title: `${loaderData?.name ?? "Block"} demo — Neoncite/UI` },
       { name: "robots", content: "noindex" },
     ],
   }),
-  loader: ({ params }) => {
-    if (!getBlock(params.slug)) throw notFound();
-    return params.slug;
-  },
   component: PreviewPage,
 });
 function PreviewPage() {

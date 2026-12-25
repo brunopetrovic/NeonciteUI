@@ -33,6 +33,16 @@ export const Route = createFileRoute("/components/")({
 });
 
 const studio = new Set([
+  "aurora",
+  "retro-grid",
+  "dot-matrix",
+  "constellation",
+  "ripple-button",
+  "tilt-card",
+  "scramble-text",
+  "marquee",
+  "reveal-on-scroll",
+  "typewriter",
   "glow-field",
   "orbit-map",
   "spotlight-card",
@@ -201,7 +211,8 @@ function ComponentsIndex() {
             </span>
           </h1>
           <p className="mt-4 max-w-xl text-zinc-400">
-            Open a preview or use + to build a single install command.
+            Open any component to customize its props and copy the code. Use + to install several
+            together.
           </p>
         </header>
         <PreviewRegistry />

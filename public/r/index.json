@@ -139,7 +139,7 @@
         "@radix-ui/react-progress"
       ],
       "registryDependencies": [],
-      "integrity": "sha256-jF+fx1GpsD1QgCeOMYDElBsU6x+tcKY3OVRUgb9i5pc="
+      "integrity": "sha256-8v+0Hj8aKn3v0pW/Gx9W+/EixsLwYP3okUDZrmiU2EE="
     },
     {
       "name": "kpi-card",
@@ -315,7 +315,7 @@
       "registryDependencies": [
         "table"
       ],
-      "integrity": "sha256-lFBgee/7TPgUdzC4juY/vGxsxMpGXZcmPOmrrZWIpNI="
+      "integrity": "sha256-5NGLLnMkWYZmn4p9f6ztuHrM0DNpfEoBIKZJVYwZydI="
     },
     {
       "name": "calendar",
@@ -500,7 +500,7 @@
         "command",
         "popover"
       ],
-      "integrity": "sha256-sZG2AGg7OMysKWrhNcLNoWaF67m6HlLYqDtXYC9Vfqo="
+      "integrity": "sha256-DsxtK6ykziFnM6fJDavYI8YxU3DcbbwKh4P0VaYPxq8="
     },
     {
       "name": "date-picker",
@@ -1113,6 +1113,383 @@
       "integrity": "sha256-OqltZkCZyHHx+qU4c1n9G6DuhPSW2yNE3lnBGh+lWDs="
     },
     {
+      "name": "aurora",
+      "type": "registry:ui",
+      "description": "Layered curtains of colored light with three palettes.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-+//MfPW6uFFtSnwdKBgbEnISH1sjpJbfETfMV9IndrQ="
+    },
+    {
+      "name": "retro-grid",
+      "type": "registry:ui",
+      "description": "Perspective grid and striped sun with optional forward travel.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-nH5UaGNYq6DVEHxv0hiVIKOMwiy8fokOE5nZwnRG4y8="
+    },
+    {
+      "name": "dot-matrix",
+      "type": "registry:ui",
+      "description": "A field of pin lights that follows the pointer.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-1QNi64ugCzVQyxQvROSBduh45jOlpwzEx1dhX6XHXFw="
+    },
+    {
+      "name": "constellation",
+      "type": "registry:ui",
+      "description": "Deterministic star maps with fine links and pulsing nodes.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-UZK4EREMLOATTEEYhEJqpgY6+57mCCQYfvQFsz3DAFs="
+    },
+    {
+      "name": "ripple-button",
+      "type": "registry:ui",
+      "description": "A native button with radial feedback at the activation point.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-cIVsYIk/e1xldaSvtXqMOnlpm6jhucycTTZowCBbEFk="
+    },
+    {
+      "name": "tilt-card",
+      "type": "registry:ui",
+      "description": "A perspective surface with pointer tilt and foil reflections.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-lxVyOCxP1uVjy5BxtydfbQar6xQ6Yw/mtLe+P4Sl+yk="
+    },
+    {
+      "name": "scramble-text",
+      "type": "registry:ui",
+      "description": "Reveal a phrase through staggered glyph substitutions.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-zMTolZBmjY0glpdh4sANYYck7qxWccLPDaIy51xqKDg="
+    },
+    {
+      "name": "marquee",
+      "type": "registry:ui",
+      "description": "A pausable ribbon of repeated, non-interactive items.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "integrity": "sha256-iwLtcTpG+15k8qUDyFxURtB0K/EgpIZWpwirLwlloZI="
+    },
+    {
+      "name": "reveal-on-scroll",
+      "type": "registry:ui",
+      "description": "A single entrance as content reaches the viewport.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-3rUCaoHVhwgLJEkcJq76AxcxFDyLjkO/TxB+83GWu6A="
+    },
+    {
+      "name": "typewriter",
+      "type": "registry:ui",
+      "description": "A grapheme-aware typing pass that reserves the final line height.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-Qud/fYdxth6Ik11STCfSzJIajMd/J4DwqGxy7C2+mHY="
+    },
+    {
+      "name": "tags-input",
+      "type": "registry:ui",
+      "description": "Create and remove tags with paste and keyboard support.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "integrity": "sha256-9qkfZTYRx+OseYoW3WlOtI/m1AGT/ypa4DUaghX3tJA="
+    },
+    {
+      "name": "color-picker",
+      "type": "registry:ui",
+      "description": "Native custom color selection with quick swatches and a hex readout.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "integrity": "sha256-QSPH338TtKhRHoKAxfWkBNRamPiiP0SSw8j3YupDbs8="
+    },
+    {
+      "name": "rating",
+      "type": "registry:ui",
+      "description": "A native rating group with preview and star or heart marks.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "integrity": "sha256-bIUw8Z6ZW1crtO62TEpIuhsgrV6Rb270zsiUhihhuSw="
+    },
+    {
+      "name": "range-slider",
+      "type": "registry:ui",
+      "description": "Two linked thumbs with formatted bounds and a minimum gap.",
+      "dependencies": [
+        "@radix-ui/react-slider"
+      ],
+      "registryDependencies": [],
+      "integrity": "sha256-RiZQsNsAdpOb7jcUa3vN5GMLO8FboLhoSbFngIhj8MM="
+    },
+    {
+      "name": "currency-input",
+      "type": "registry:ui",
+      "description": "Edit decimal strings with an ISO currency label and localized preview.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-Yjm4FUOKW0PQYPhG8rCh+7MzKyXKNUsIgCmVys4Q9Ew="
+    },
+    {
+      "name": "character-counter",
+      "type": "registry:ui",
+      "description": "A text area with a grapheme count, progress line and overflow warning.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-nEDW47ml83uB6ouqMIvRqt7oF1ElQzppSi6XKeGqw9c="
+    },
+    {
+      "name": "pin-pad",
+      "type": "registry:ui",
+      "description": "A numeric keypad paired with a masked native input.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "integrity": "sha256-XvrngZ0kXKUJ91wY0aPDNHCippVcgseCLS8hCmpAKQw="
+    },
+    {
+      "name": "duration-input",
+      "type": "registry:ui",
+      "description": "Three native number fields that combine into elapsed seconds.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-JOOhzyk8k28lmtowRrrd8DywMHJZhHUzX4pjnQQL23E="
+    },
+    {
+      "name": "checkbox-cards",
+      "type": "registry:ui",
+      "description": "Multi-select cards with descriptions and a native checkbox per option.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-wjqhp7R2Q9FfmMByQKc3lwDntixx8WEIrW1ldj8mJZE="
+    },
+    {
+      "name": "transfer-list",
+      "type": "registry:ui",
+      "description": "Move selected items between available and included lists.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-NE+cpJL5QX5f9M3UAsEC7IZoVYM0j8KDSNgswQYNwNU="
+    },
+    {
+      "name": "waterfall-chart",
+      "type": "registry:ui",
+      "description": "Signed changes connected at the running balance.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-72rzhkyPyrgERvT4NCrmEIFDX/WDambIzih2IqeWk/0="
+    },
+    {
+      "name": "radar-chart",
+      "type": "registry:ui",
+      "description": "Multi-axis profile with a nested reference grid and exact readings.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-Ijl6S24JtxoRnbdDNFAeS27ipSDMWWz7Dk5q8Z73PgU="
+    },
+    {
+      "name": "funnel-chart",
+      "type": "registry:ui",
+      "description": "Stage volumes and conversion rates against the first or previous step.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-033RfM2gqZpRc1dqm0MXfusdRR7cMFCyZPTF1G0SHcE="
+    },
+    {
+      "name": "bullet-chart",
+      "type": "registry:ui",
+      "description": "Compare a measured value to a target with qualitative bands.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-vesL2D6e4dDVqi289E0l/OUu++ELB54/iVaRgsbBp/w="
+    },
+    {
+      "name": "distribution-plot",
+      "type": "registry:ui",
+      "description": "A histogram with a median line and per-bin counts.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-WZgmMDal0JWYjg0AOs9OXza1dcsu7HgnNeUc/zxMfaQ="
+    },
+    {
+      "name": "contribution-ring",
+      "type": "registry:ui",
+      "description": "Goal progress with milestone ticks and an optional previous-period ring.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-Qmy9wRSCzLBDlpKej1fZ+FU0c422J2vHKmXzzcORL6w="
+    },
+    {
+      "name": "diff-viewer",
+      "type": "registry:ui",
+      "description": "A line-by-line change review with separate old and new numbers.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-8SSrFFT6PXjjYgLotTw8NKO/ZaWU+wVz0Z+8jG9iK+Q="
+    },
+    {
+      "name": "json-tree",
+      "type": "registry:ui",
+      "description": "Inspect nested JSON with keyboard disclosures and lazy child rendering.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-n7KbAaHjm0qbnIW/dwRJsfkY0SfpA3hCPLL0mpWdWDo="
+    },
+    {
+      "name": "gantt-chart",
+      "type": "registry:ui",
+      "description": "Task intervals on a shared timeline with progress inside each bar.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-vsaOy3dw2n0EVYrVt673Jz8OQq1dEFWtbGIOzfDyU00="
+    },
+    {
+      "name": "countdown",
+      "type": "registry:ui",
+      "description": "A deadline timer with drift correction and a completion callback.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-b4SvG6BGDOV+NtomBTdfLfnL0DOzwxDX+pPIPLdjBFY="
+    },
+    {
+      "name": "relative-time",
+      "type": "registry:ui",
+      "description": "A localized time label with an exact UTC timestamp on hover.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-5xpBIStAaqVttKCjebjZP6iD4xEB1oFZh9r8H6fCnvY="
+    },
+    {
+      "name": "avatar-stack",
+      "type": "registry:ui",
+      "description": "Overlapping portraits with initials and a named overflow count.",
+      "dependencies": [],
+      "registryDependencies": [
+        "avatar"
+      ],
+      "integrity": "sha256-qy9O54Z5l+rMCyTSwKJEPLpfMs0ZAsdRp7Zgznpp8pY="
+    },
+    {
+      "name": "shortcut-recorder",
+      "type": "registry:ui",
+      "description": "Capture a modifier chord on demand with cancel and clear actions.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-Ru8WM3YthuMmlDJFifk0btS4g4CvTCCgDw23O3f0Mvg="
+    },
+    {
+      "name": "scroll-progress",
+      "type": "registry:ui",
+      "description": "A reading progress bar for its own scrollable viewport.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-VrpM1R58bb+479dtzMNNbd6Hj+h4Dz6xK6QSVvD/Hu0="
+    },
+    {
+      "name": "back-to-top",
+      "type": "registry:ui",
+      "description": "Return to a page or panel start and restore keyboard focus.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "integrity": "sha256-YqIitfS9iceLNQfR1u49ObQ/BwpoHcERenJ7qyay4jY="
+    },
+    {
+      "name": "expandable-text",
+      "type": "registry:ui",
+      "description": "Collapse long passages at a word boundary with a disclosure button.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-ptsVK6hV1m+L6qppgliwUJZprODlcpC7t4DDhkX23rA="
+    },
+    {
+      "name": "highlight",
+      "type": "registry:ui",
+      "description": "Mark literal search hits while preserving casing and punctuation.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "integrity": "sha256-BLGWMd4WC9tImDmqf2e8nQg36dYhPTvzNvHli2RBPbg="
+    },
+    {
+      "name": "sprint-studio",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "native-select",
+        "progress",
+        "segmented-control"
+      ],
+      "integrity": "sha256-RciL18q4y2Q9BwwPNhPliHIRlsX56i7YUFPbKpRz6kg="
+    },
+    {
+      "name": "signal-summit",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "segmented-control"
+      ],
+      "integrity": "sha256-h8k/G2bOW9R8AW8hzcFYpQWxeCLgW5SesBCLbQctmo8="
+    },
+    {
+      "name": "support-desk",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "textarea"
+      ],
+      "integrity": "sha256-4pUbu5JAB427LSUn/J8QZI7km2BtFldPUmrqm8QgYCs="
+    },
+    {
+      "name": "studio-storefront",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "segmented-control"
+      ],
+      "integrity": "sha256-Mhb3WyBzRqQbnWvFv8GfHEOTWfnng6LlfRQ9c8r8IO8="
+    },
+    {
+      "name": "release-center",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "progress",
+        "segmented-control"
+      ],
+      "integrity": "sha256-SAgsEWnTZJ87VRnyzjOJI8Th/xWhoaIour6QiH8yJ0A="
+    },
+    {
       "name": "orbital-hero",
       "type": "registry:block",
       "dependencies": [
@@ -1148,6 +1525,831 @@
         "trace"
       ],
       "integrity": "sha256-qRNSHktr0/cqoj6pek+Lwr/VwLK0JWJcdSDgGRSxCBQ="
+    },
+    {
+      "name": "json-workbench",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "copy-button",
+        "segmented-control",
+        "textarea"
+      ],
+      "integrity": "sha256-XyCuhmSh2GHkQ/AgMDdooU8GJAp1Vr2hlFGSfaRS2A0="
+    },
+    {
+      "name": "css-shadow-lab",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "copy-button",
+        "slider"
+      ],
+      "integrity": "sha256-k06GOHe5ktD9BOtyJwUI1MoS9LK3IY9/P0nPdukZYU4="
+    },
+    {
+      "name": "cron-planner",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "copy-button",
+        "native-select"
+      ],
+      "integrity": "sha256-HcugyQgU4Pzfxh3YAofErc2pq62kV2ZFZ9D5rB+htuo="
+    },
+    {
+      "name": "api-playground",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "copy-button",
+        "native-select",
+        "segmented-control"
+      ],
+      "integrity": "sha256-WbGqXXBCalg0j8fEJDpGOOlrFJpNELTw7kpQ9GdCTmM="
+    },
+    {
+      "name": "git-history",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "copy-button",
+        "input"
+      ],
+      "integrity": "sha256-gL0Xli61aLmD0n4ZEwT/IbgvoLXRIUJFe/bMSsKU0VY="
+    },
+    {
+      "name": "webhook-inspector",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "integrity": "sha256-xLbErUxIBmkACtVDrblrtDWP68eViHyp8nb7Ovl2AdU="
+    },
+    {
+      "name": "diff-review",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "switch"
+      ],
+      "integrity": "sha256-fPyUgxuesyMK63ys/0mxaec0wj+hq//0qkzSmVYftlI="
+    },
+    {
+      "name": "conversion-funnel",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "segmented-control"
+      ],
+      "integrity": "sha256-l9zlee0qHte3St68LVCydcMGBP3a3s4RXNQh8oI6gy4="
+    },
+    {
+      "name": "retention-cohorts",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "segmented-control"
+      ],
+      "integrity": "sha256-YkI75pLXxPYt31rA50ngLb6gjSnIotYatG2VSwda35I="
+    },
+    {
+      "name": "traffic-mix",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "integrity": "sha256-x1uyxdemB8oz+GXSW/qaIGsajyjpgx2A94jaK8JG2LE="
+    },
+    {
+      "name": "experiment-results",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "native-select",
+        "switch"
+      ],
+      "integrity": "sha256-QgdfH6BtfYFU4Tw9js28DrsjI7mvtNDGrcT8tBtwv0w="
+    },
+    {
+      "name": "revenue-bridge",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "native-select"
+      ],
+      "integrity": "sha256-yOSbtfDUZxErUF94gBqzw/Hjw+pgYdpUPDOEThenUdY="
+    },
+    {
+      "name": "session-replay",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "slider"
+      ],
+      "integrity": "sha256-fSCi4A2gAYVkxQ3HXgUxMRGaRyQsS1pkmeXJyZS2Tbs="
+    },
+    {
+      "name": "activity-clock",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "native-select",
+        "slider"
+      ],
+      "integrity": "sha256-jI+xoAgtUf9PInWqCrf+lfEFn7gIRZkAvBXQ7vYve08="
+    },
+    {
+      "name": "on-call-rota",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "native-select"
+      ],
+      "integrity": "sha256-kIxaLRkLZ6O39HVOpRUGt4eu7kJ9SeL5JTs0eh8FCWA="
+    },
+    {
+      "name": "incident-timeline",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "copy-button",
+        "switch"
+      ],
+      "integrity": "sha256-XNdSXeIQVbEfsn54HbkHVi0R2/Z0dVtn5OFpG57+H7Q="
+    },
+    {
+      "name": "queue-monitor",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "progress"
+      ],
+      "integrity": "sha256-Hunoa097aJpkkUrRTUgIw5VKYUfurZEr34ZQ/qi0+TA="
+    },
+    {
+      "name": "service-map",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "switch"
+      ],
+      "integrity": "sha256-mKOT0OuhCOyKQ1z17SIN0AJ8YZeiUeJP8H0/XFH5m+0="
+    },
+    {
+      "name": "resource-budget",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "slider"
+      ],
+      "integrity": "sha256-Qwcho6jjc4LjHSep9UWsgMrRIR4ZTXLj9e9LMMK5l3Q="
+    },
+    {
+      "name": "maintenance-window",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "copy-button",
+        "native-select",
+        "slider"
+      ],
+      "integrity": "sha256-zs62JjOOg5oBTCD8IgLFe9I61w94VoSglbAl1ijIHZM="
+    },
+    {
+      "name": "feature-rollout",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "slider",
+        "switch"
+      ],
+      "integrity": "sha256-p3hbFUBTGKRNIUWJr41THzBqvNsp7Fzvg5BRq6qoMmQ="
+    },
+    {
+      "name": "prompt-studio",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "copy-button",
+        "input",
+        "textarea"
+      ],
+      "integrity": "sha256-lxFHez5Don/Dk7ZarHREEKf6MLK0RZtRptILX7ConWE="
+    },
+    {
+      "name": "context-budget",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "gauge",
+        "native-select",
+        "slider"
+      ],
+      "integrity": "sha256-KjYonq+q6pfS3Wde8I5d5m+L18gH+PKuqWOWjQYDma4="
+    },
+    {
+      "name": "model-router",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "slider"
+      ],
+      "integrity": "sha256-9TniSWeRMCOJAV/mi8AkPa4idrpQPQyoTb66wLCrES0="
+    },
+    {
+      "name": "answer-grading",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "copy-button"
+      ],
+      "integrity": "sha256-47yNTe5ejJdO7l6nC2lcEBYTFybGyK8X28UC95IUjGw="
+    },
+    {
+      "name": "retrieval-preview",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "copy-button",
+        "input",
+        "native-select"
+      ],
+      "integrity": "sha256-+HQnRthoFmPHKQCHk0BIovNfW+bNNO2LqQVvE0HC+fw="
+    },
+    {
+      "name": "tool-permissions",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "native-select",
+        "segmented-control"
+      ],
+      "integrity": "sha256-Y2AYFiOPIra5zYjavutXJNXpzoFUw2o1FB3GuMD4tP8="
+    },
+    {
+      "name": "inference-costs",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "slider"
+      ],
+      "integrity": "sha256-ESDHLovZkeO8XfA3CCMCujkQdpsZ+bWhbmviLU5L0Lw="
+    },
+    {
+      "name": "focus-timer",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "input"
+      ],
+      "integrity": "sha256-q4F6nkZquT4qImUFiAZyrPV7pzB/p9V3I9rhS7EhBik="
+    },
+    {
+      "name": "timezone-overlap",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "native-select",
+        "slider"
+      ],
+      "integrity": "sha256-XH8kqJgqnzjzgC8L/oifG/itovuPq67Hd2RQN2+1R8w="
+    },
+    {
+      "name": "decision-poll",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "integrity": "sha256-9zqE926tmBhzb4FeyH/lNEvkTn4oDxxn6W7SVl8Umq0="
+    },
+    {
+      "name": "priority-matrix",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "native-select"
+      ],
+      "integrity": "sha256-IITuZoAg3dPBF+x7noccwODLxRj+YEtcA77jxfSKhyU="
+    },
+    {
+      "name": "note-index",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "copy-button",
+        "input",
+        "textarea"
+      ],
+      "integrity": "sha256-CToprAu1kPodiNC01FxPWWB84cTD5Eln2mmBZDTyAXU="
+    },
+    {
+      "name": "weekly-habits",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "progress"
+      ],
+      "integrity": "sha256-kZSEs2TK5nmR9zs57Rbwohyaz7MJDEMSc1FwqfV81Tk="
+    },
+    {
+      "name": "time-ledger",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "copy-button",
+        "native-select"
+      ],
+      "integrity": "sha256-JMlxI5+0KZ1EkpZ4Ywjma+D0zLbYtS1C8dc5xfKQHpM="
+    },
+    {
+      "name": "waveform-hero",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "segmented-control"
+      ],
+      "integrity": "sha256-9mKegzIxJtYlLAuamRX2/yeqBARRqLuzW6Hkqqvz+tA="
+    },
+    {
+      "name": "integration-directory",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "input"
+      ],
+      "integrity": "sha256-fTxLAnV6JdHAjDTCa0GfcFQRBPfiwo2CgPWBrRpL8Bs="
+    },
+    {
+      "name": "release-timeline",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "segmented-control"
+      ],
+      "integrity": "sha256-ypzzhjwV632Uusq3a/0ZnOcpwVX6CmslV2I2kcXNH2g="
+    },
+    {
+      "name": "benchmark-lab",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "segmented-control"
+      ],
+      "integrity": "sha256-b9Xo+E0kPu86aFBuUtDVMXpvhnsgrfK5cuZZavjgEzY="
+    },
+    {
+      "name": "developer-quickstart",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "segmented-control"
+      ],
+      "integrity": "sha256-+ZzZjqhMeVjnnV1tcXYjdwdnHBhuY1S3lazEm4dHpT4="
+    },
+    {
+      "name": "workshop-agenda",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "integrity": "sha256-ksTYXCTfuih708HthfgQ5aMK+zCiyuLKv2CGE5Ee1fo="
+    },
+    {
+      "name": "resource-shelf",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "integrity": "sha256-uxB1PYG+UuXelGrsRXwQImdOW0uMfgu73J5vBMZ3HC4="
+    },
+    {
+      "name": "project-brief",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "segmented-control",
+        "textarea"
+      ],
+      "integrity": "sha256-iXr5Zd02RrCffdDZOnPei/kQHM2ngS/l/A8IMqmI5BA="
+    },
+    {
+      "name": "meeting-planner",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "integrity": "sha256-aIL+h/sdJpldyzCfp6u1h20CKCkC34IyswtFYdsnZqc="
+    },
+    {
+      "name": "proposal-builder",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "integrity": "sha256-geES0wEml60xnj7F/gZjfuoaZ/hYkJgItkrDvjkUMw4="
+    },
+    {
+      "name": "invoice-ledger",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "segmented-control"
+      ],
+      "integrity": "sha256-wHGNSu1GEZYnKLtHSxgbl5/wERHeBoPz7zvaCAxQpr4="
+    },
+    {
+      "name": "lead-pipeline",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "integrity": "sha256-Xw0TuLA+8apqXyj8YktBIl8U8SPan0Gp/ao6yZDRPfw="
+    },
+    {
+      "name": "hardware-configurator",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "segmented-control",
+        "switch"
+      ],
+      "integrity": "sha256-RDcuZ1ZBl2DKH+pxFOFBn/nLSkTkhrqRdQ0yv/obKpk="
+    },
+    {
+      "name": "parts-cart",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "integrity": "sha256-dt2VgrKFs9dnHZaSpnUcA3BDrNOA9nsQlYSkAQ4Ey8E="
+    },
+    {
+      "name": "shipping-quote",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "segmented-control"
+      ],
+      "integrity": "sha256-N2GuRJ6zNVMbC3qDp5XjZvS980FrEep7pWxzi71AK44="
+    },
+    {
+      "name": "pickup-locator",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "integrity": "sha256-UHwMoGzTHiMUzxBZXOSnx7akdNDoWM2YAn0PO6CnUyg="
+    },
+    {
+      "name": "return-request",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "segmented-control"
+      ],
+      "integrity": "sha256-6MbXPLW0F0EJnGbOpiCCpIy3Kfl4fI6mL/CtLMZiwJE="
+    },
+    {
+      "name": "order-tracker",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "integrity": "sha256-4uUb3d56FAYabY/SD8K3z1oXzwBkUibm+Ph5kvDN4Y8="
+    },
+    {
+      "name": "seat-planner",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "switch"
+      ],
+      "integrity": "sha256-ClHTtAY/BzW8yY3iNBHNjpRUqboope/3LMR+ux9wbBg="
+    },
+    {
+      "name": "volume-rates",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "integrity": "sha256-42Vil6IqTclyRLc5id3GW++LBw/Q7OkOUXEWXbsr5fA="
+    },
+    {
+      "name": "budget-envelope",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "integrity": "sha256-SShKld7zMfHLj2/3m+9gPobiBB7VKI6HFNUWOuyPRO8="
+    },
+    {
+      "name": "credit-pack",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "segmented-control"
+      ],
+      "integrity": "sha256-mNqDalGmw1ddIe0JiOB93q4/oAaRP70zdB1/phv85KI="
+    },
+    {
+      "name": "workspace-invite",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "segmented-control"
+      ],
+      "integrity": "sha256-+waSpe8ML/NJ2LrkIYsnoNo8p58/snOlDqhI2lG59qw="
+    },
+    {
+      "name": "code-verification",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "input-otp"
+      ],
+      "integrity": "sha256-vOP9FEO0Yof3yCkj9XoXmfFXT7D/0wPPhv+h2/dY/Ro="
+    },
+    {
+      "name": "profile-studio",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "input",
+        "segmented-control",
+        "switch",
+        "textarea"
+      ],
+      "integrity": "sha256-ioE5yqbW7ufd1YmgruDavdM2kaZvMhOZ6lKX9fjbkgM="
+    },
+    {
+      "name": "active-sessions",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "integrity": "sha256-+ULi4BtUCYxBtiakJjrAtA72SRul4bhlkRaruRy8HTU="
+    },
+    {
+      "name": "recovery-checklist",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "integrity": "sha256-WNddbZsF4u0ic0Pg+LyDNFw7MNp5/q11WfOc5aonBm4="
+    },
+    {
+      "name": "permissions-consent",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "integrity": "sha256-l0oZHeVYKzQ7aOj3bcaBD807zPOdXZLHqtHThVOlqx8="
+    },
+    {
+      "name": "account-export",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "integrity": "sha256-0Zv9D0UFH5A0rBVKgkY0KM8HgTAji2GqgGGZG4WtSgY="
+    },
+    {
+      "name": "notification-matrix",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "switch"
+      ],
+      "integrity": "sha256-71W8/qjQLzflLoBBe/5COm5Gug08fLxJvIAmyCX85tE="
+    },
+    {
+      "name": "quiet-hours",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "switch"
+      ],
+      "integrity": "sha256-Lv0QQGvsDXBd7hLRnrJRXRc+MUMs8Hvrh5OdIyHXnns="
+    },
+    {
+      "name": "locale-preview",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "switch"
+      ],
+      "integrity": "sha256-LD38N93TkupylR/pe4thaoOEVPodey1lTwN2UF48HZM="
+    },
+    {
+      "name": "domain-rules",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "input"
+      ],
+      "integrity": "sha256-3Exe0UP9Lzf28tv6BD+aJ1zK4V2X+8/M1FpBV5IqxO0="
+    },
+    {
+      "name": "retention-policy",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "segmented-control",
+        "switch"
+      ],
+      "integrity": "sha256-sdkxDFH+gIaVWX/RkPAM3wiVj3iuXpODVuZSye1G08Y="
+    },
+    {
+      "name": "workspace-transfer",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "input"
+      ],
+      "integrity": "sha256-owKEyoEYOv+PEW8TA1qsmnTrsSvhM6PU/Bh+qjHcTHg="
     },
     {
       "name": "feature-bento",
@@ -1202,21 +2404,26 @@
     {
       "name": "hero-console",
       "type": "registry:block",
-      "dependencies": [],
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [
         "badge",
         "button"
       ],
-      "integrity": "sha256-yXbI0dHzD1vqXNjSj1AuB6jmfHEnGB8/TKN/uQmn+Ds="
+      "integrity": "sha256-xTjnnGmZMwob/6N6Cpi15jdcAURiFdhmEGw+P64GqcA="
     },
     {
       "name": "stats-strip",
       "type": "registry:block",
-      "dependencies": [],
-      "registryDependencies": [
-        "kpi-card"
+      "dependencies": [
+        "lucide-react"
       ],
-      "integrity": "sha256-9y2svR02ocy4toYaWl1rO12rbXKI4+wiy3rigtzanUo="
+      "registryDependencies": [
+        "kpi-card",
+        "segmented-control"
+      ],
+      "integrity": "sha256-KGjthZMFeDBBQaecuQ8d5OGrLq5WPwHAf6gaafBqq+M="
     },
     {
       "name": "pricing-three-tiers",
@@ -1225,36 +2432,35 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "badge",
         "button",
-        "card",
-        "separator"
+        "switch"
       ],
-      "integrity": "sha256-YQufoNgRW8V8GLgbZOhEYmUUHYsr4+qNa1fAg2ZXM14="
+      "integrity": "sha256-D7XDVSkgAjPxop8GBnTvHkgd9Zb2oOm2vpxLFy/eOes="
     },
     {
       "name": "status-health",
       "type": "registry:block",
-      "dependencies": [],
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [
         "badge",
-        "card",
-        "progress"
+        "button"
       ],
-      "integrity": "sha256-3rsMyRm/A3BKB1wxHpvDKG1Jz8ERtxqyJ5+4K03XFHM="
+      "integrity": "sha256-E+mlVJcDeoY3+2kLjgQDt+cR69mMRy/Hpp7wbT9l9zE="
     },
     {
       "name": "auth-console",
       "type": "registry:block",
-      "dependencies": [],
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [
         "badge",
         "button",
-        "checkbox",
-        "input",
-        "label"
+        "input"
       ],
-      "integrity": "sha256-NztsCYzZ59yNTFEJ17b3oCdJwXJIWplGsPYLGN55ZCU="
+      "integrity": "sha256-D5WmiRkT3lGwbASWNyJDS8KJzjsCVrrYfCPlHH0X00w="
     },
     {
       "name": "features-grid",
@@ -1263,27 +2469,31 @@
         "lucide-react"
       ],
       "registryDependencies": [],
-      "integrity": "sha256-xYCt2Y5Y7bDiR9vafMvUOovC+sBAPwVkbOk7QaUC83o="
+      "integrity": "sha256-RLd/tOzRShh9qHjlit1TJV7jL9TEXjBcKNVBnBI7foQ="
     },
     {
       "name": "testimonials",
       "type": "registry:block",
-      "dependencies": [],
-      "registryDependencies": [
-        "avatar",
-        "badge",
-        "card"
+      "dependencies": [
+        "lucide-react"
       ],
-      "integrity": "sha256-zI5H0W5afo6JGeJmFj9FhI4itnq9KIYbYLWELhdQyDs="
+      "registryDependencies": [
+        "switch"
+      ],
+      "integrity": "sha256-/cgiGWDHuFzOQya3N3iBNtXZl9p4vvCGHBseLePDFTY="
     },
     {
       "name": "faq-folded",
       "type": "registry:block",
-      "dependencies": [],
-      "registryDependencies": [
-        "accordion"
+      "dependencies": [
+        "lucide-react"
       ],
-      "integrity": "sha256-3R+Atht8HkB3tkk6k/q1lrgMonK4RDeOySUbaSJ3z28="
+      "registryDependencies": [
+        "accordion",
+        "button",
+        "input"
+      ],
+      "integrity": "sha256-oOwvryk5n8oUz5c7BCv4nI7Y9zd4bUk12btU98l+jpM="
     },
     {
       "name": "pricing-tiers-alternative",
@@ -1292,21 +2502,23 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "badge",
         "button",
-        "card"
+        "switch"
       ],
-      "integrity": "sha256-73Ofg20ZSNTzWoa9uLHBvoZFKc6U9Y0E2qCCxx0vFdc="
+      "integrity": "sha256-Eq/9pVHUCV0m3GgGjNqQhQyVToH36CbFAPWJEurfpug="
     },
     {
       "name": "cta-banner",
       "type": "registry:block",
-      "dependencies": [],
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [
         "badge",
-        "button"
+        "button",
+        "segmented-control"
       ],
-      "integrity": "sha256-EuBwtVuG9hgrgxugF0z9JUlkLzMDzvA1SH/sZwSWou0="
+      "integrity": "sha256-ApgouHIykHGLugicQAl64WEMSECnoShTMCBlh8dGLos="
     },
     {
       "name": "dashboard-activity",
@@ -1321,7 +2533,7 @@
         "chart",
         "separator"
       ],
-      "integrity": "sha256-ST6H/H/LbhH8f922gaHykgbtBkNiprVUZgma+AaTxfA="
+      "integrity": "sha256-AgWByu0kb/uZ3xrh534JuC5welE/wj/EkYF/rImgkxo="
     },
     {
       "name": "dashboard-shell",
@@ -1330,13 +2542,16 @@
         "lucide-react"
       ],
       "registryDependencies": [
+        "activity-stream",
         "command-bar",
+        "input",
         "kpi-card",
         "metric-grid",
         "server-card",
-        "status-indicator"
+        "status-indicator",
+        "switch"
       ],
-      "integrity": "sha256-EEv8aVyXDZx6ytoF2brATrSGzPCcfBLvfMnWya14Z/0="
+      "integrity": "sha256-nON+wUky/WiwHeeV0kUBA3L6G2QiU+xhR0PIKH1h9Jc="
     },
     {
       "name": "telemetry-dashboard",
@@ -1357,10 +2572,11 @@
       "dependencies": [],
       "registryDependencies": [
         "activity-stream",
+        "button",
         "deployment-status",
         "diagnostic-panel"
       ],
-      "integrity": "sha256-KYFLC7bXG6BHtcS21uoePKwuDMUEKofEcDKcOwPFlSI="
+      "integrity": "sha256-oxfLAEu19vME9nhlG8rSS3drOoIVJeOjm0ofv/1s4kc="
     },
     {
       "name": "ai-agent-console",
@@ -1375,7 +2591,7 @@
         "status-indicator",
         "terminal"
       ],
-      "integrity": "sha256-cdX9n6pVwUrQJAaK27pQNR040VXA3/dUGjOj4ZqjQ6Q="
+      "integrity": "sha256-ROBdmzzuHZbNP12Ug77bTQTRXLQV7q6Yf+oMlf9DM50="
     },
     {
       "name": "settings-panel",
@@ -1390,7 +2606,7 @@
         "separator",
         "switch"
       ],
-      "integrity": "sha256-HBXanlrFTXZ6m9bTIgn7AUFkl5gmC2MqsPELmZo2waI="
+      "integrity": "sha256-ZCsqCrElORnh0hheCDvGpe1I8lDaj31wJfi/yw8qN9c="
     },
     {
       "name": "onboarding-panel",
@@ -1400,9 +2616,10 @@
       ],
       "registryDependencies": [
         "button",
+        "native-select",
         "stepper"
       ],
-      "integrity": "sha256-+359eU001ytuaZRTzq5yq/aGng7I1m0cC/qqF2XbinY="
+      "integrity": "sha256-v8PXMvEwH8Qanv+ozAQQn/150ST/n/37hL/oa0AlVk8="
     },
     {
       "name": "error-state-page",
@@ -1414,7 +2631,7 @@
         "button",
         "diagnostic-panel"
       ],
-      "integrity": "sha256-t4oBit1tkOQpgN5x5pRgBI8XQFqgTxTJ8eI8fTUJYRo="
+      "integrity": "sha256-rUlej/vBzFqJqwMQDrpoPwCdaXomNczxMfHjLeVefUo="
     },
     {
       "name": "theme-neoncite",

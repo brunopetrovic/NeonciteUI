@@ -1,0 +1,23 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "incident-timeline",
+  "type": "registry:block",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button",
+    "copy-button",
+    "switch"
+  ],
+  "integrity": "sha256-XNdSXeIQVbEfsn54HbkHVi0R2/Z0dVtn5OFpG57+H7Q=",
+  "files": [
+    {
+      "path": "components/neoncite/blocks/incident-timeline.tsx",
+      "content": "\"use client\";\nimport { useState } from \"react\";\nimport { Siren, CheckCircle2, CircleDashed } from \"lucide-react\";\nimport { Button } from \"@/registry/ui/button\";\nimport { Switch } from \"@/registry/ui/switch\";\nimport { CopyButton } from \"@/registry/ui/copy-button\";\n\nconst stages = [\n  { name: \"Detected\", time: \"11:06\", detail: \"The media queue crossed 4,000 pending uploads.\" },\n  {\n    name: \"Identified\",\n    time: \"11:12\",\n    detail: \"Two workers are waiting for an unavailable storage mount.\",\n  },\n  {\n    name: \"Mitigated\",\n    time: \"11:24\",\n    detail: \"Healthy workers cleared the queue after traffic shifted.\",\n  },\n  {\n    name: \"Resolved\",\n    time: \"11:44\",\n    detail: \"No delayed uploads during the 20-minute observation period.\",\n  },\n];\nexport function IncidentTimeline() {\n  const [step, setStep] = useState(1);\n  const [expanded, setExpanded] = useState(false);\n  const stage = stages[step];\n  const summary = stages\n    .slice(0, step + 1)\n    .map((s) => s.time + \" UTC · \" + s.name + \" — \" + s.detail)\n    .join(\"\\n\");\n  return (\n    <section className=\"@container overflow-hidden rounded-2xl border border-hairline bg-surface-0 text-sm text-foreground\">\n      <div className=\"space-y-5 p-4 @lg:p-7\">\n        <div className=\"flex flex-wrap items-center justify-between gap-3\">\n          <span className=\"inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[.15em] text-neon-pink\">\n            <Siren aria-hidden size={16} />\n            INC-042 · Drill\n          </span>\n          <CopyButton value={summary} idleLabel=\"Copy log\" />\n        </div>\n        <h2 className=\"text-2xl font-semibold tracking-tight\">Delayed uploads</h2>\n        <div className=\"flex flex-wrap items-center justify-between gap-3\">\n          <span className=\"font-mono text-xs tracking-wide text-neon-cyan\" role=\"status\">\n            {stage.name} · {stage.time} UTC\n          </span>\n          <label className=\"flex flex-wrap items-center gap-2\">\n            <Switch checked={expanded} onCheckedChange={setExpanded} />\n            Show history\n          </label>\n        </div>\n        <ol>\n          {stages.map((s, i) => (\n            <li className=\"flex items-start gap-4\" key={s.name}>\n              <div className=\"relative pt-1\">\n                {i <= step ? (\n                  <CheckCircle2 className=\"text-neon-cyan\" aria-hidden size={18} />\n                ) : (\n                  <CircleDashed aria-hidden className=\"text-muted-foreground\" size={18} />\n                )}\n              </div>\n              <div className=\"min-w-0 flex-1 border-s border-hairline ps-4 pb-5\">\n                <div className=\"flex flex-wrap items-center justify-between gap-3\">\n                  <strong>{s.name}</strong>\n                  <span className=\"text-xs leading-relaxed text-muted-foreground\">\n                    {i <= step ? s.time + \" UTC\" : \"Pending\"}\n                  </span>\n                </div>\n                {(i === step || (expanded && i < step)) && (\n                  <p className=\"mt-2 text-sm text-muted-foreground\">{s.detail}</p>\n                )}\n              </div>\n            </li>\n          ))}\n        </ol>\n        <div className=\"flex flex-wrap items-center justify-between gap-3\">\n          <Button type=\"button\" size=\"sm\" onClick={() => setStep(0)}>\n            Restart\n          </Button>\n          <Button\n            type=\"button\"\n            size=\"sm\"\n            variant=\"neon\"\n            disabled={step === stages.length - 1}\n            onClick={() => setStep(step + 1)}\n          >\n            Advance drill\n          </Button>\n        </div>\n      </div>\n    </section>\n  );\n}\n",
+      "integrity": "sha256-XNdSXeIQVbEfsn54HbkHVi0R2/Z0dVtn5OFpG57+H7Q=",
+      "type": "registry:block",
+      "target": ""
+    }
+  ]
+}

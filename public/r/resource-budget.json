@@ -1,0 +1,22 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "resource-budget",
+  "type": "registry:block",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button",
+    "slider"
+  ],
+  "integrity": "sha256-Qwcho6jjc4LjHSep9UWsgMrRIR4ZTXLj9e9LMMK5l3Q=",
+  "files": [
+    {
+      "path": "components/neoncite/blocks/resource-budget.tsx",
+      "content": "\"use client\";\nimport { useState } from \"react\";\nimport { Cpu } from \"lucide-react\";\nimport { Button } from \"@/registry/ui/button\";\nimport { Slider } from \"@/registry/ui/slider\";\n\nconst workloads = [\"API\", \"Jobs\", \"Search\"];\nconst limit = 32;\nexport function ResourceBudget() {\n  const [cores, setCores] = useState([8, 12, 4]);\n  const used = cores.reduce((a, b) => a + b, 0);\n  const free = limit - used;\n  return (\n    <section className=\"@container overflow-hidden rounded-2xl border border-hairline bg-surface-0 text-sm text-foreground\">\n      <div className=\"space-y-5 p-4 @lg:p-7\">\n        <div className=\"flex flex-wrap items-center justify-between gap-3\">\n          <h2 className=\"flex items-center gap-2 text-xl font-semibold tracking-tight\">\n            <Cpu aria-hidden className=\"text-neon-yellow\" />\n            Compute allocation\n          </h2>\n          <Button type=\"button\" size=\"sm\" onClick={() => setCores([8, 8, 8])}>\n            Balance\n          </Button>\n        </div>\n        <div className=\"grid items-center gap-5 @xl:grid-cols-[1fr_1.5fr]\">\n          <div className=\"rounded-xl border border-hairline bg-surface-1 p-4\">\n            <div className=\"grid grid-cols-8 gap-1\" aria-hidden>\n              {Array.from({ length: limit }, (_, i) => (\n                <span\n                  key={i}\n                  className={\n                    \"aspect-square rounded-sm \" +\n                    (i < cores[0]\n                      ? \"bg-neon-cyan\"\n                      : i < cores[0] + cores[1]\n                        ? \"bg-neon-pink\"\n                        : i < used\n                          ? \"bg-neon-yellow\"\n                          : \"bg-surface-3\")\n                  }\n                />\n              ))}\n            </div>\n            <p className=\"mt-4 font-mono text-lg\" role=\"status\">\n              {free} / {limit} free\n            </p>\n          </div>\n          <div className=\"space-y-7\">\n            {workloads.map((w, i) => (\n              <div key={w} className=\"space-y-4\">\n                <div className=\"flex flex-wrap items-center justify-between gap-3\">\n                  <span className=\"flex flex-wrap items-center gap-2\">\n                    <span\n                      className={\n                        \"size-2 rounded-full \" +\n                        [\"bg-neon-cyan\", \"bg-neon-pink\", \"bg-neon-yellow\"][i]\n                      }\n                    />\n                    {w}\n                  </span>\n                  <code>{cores[i]} vCPU</code>\n                </div>\n                <Slider\n                  aria-label={w + \" cores\"}\n                  min={1}\n                  max={limit - 2}\n                  value={[cores[i]]}\n                  onValueChange={([v]) =>\n                    setCores(cores.map((n, j) => (i === j ? Math.min(v, n + free) : n)))\n                  }\n                />\n              </div>\n            ))}\n          </div>\n        </div>\n        <p className=\"text-xs leading-relaxed text-muted-foreground\">\n          Capacity planner · Each workload keeps one core. Reduce a share to free more capacity.\n        </p>\n      </div>\n    </section>\n  );\n}\n",
+      "integrity": "sha256-Qwcho6jjc4LjHSep9UWsgMrRIR4ZTXLj9e9LMMK5l3Q=",
+      "type": "registry:block",
+      "target": ""
+    }
+  ]
+}

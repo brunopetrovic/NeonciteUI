@@ -4,7 +4,7 @@ export const usage = `import { Badge } from "@/components/neoncite/badge"
 
 export function Demo() {
   return (
-    <div className="flex gap-2">
+    <div className="flex flex-wrap justify-center gap-2">
       <Badge variant="green">Online</Badge>
       <Badge variant="yellow">Degraded</Badge>
       <Badge variant="red">Down</Badge>

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "conversion-funnel",
+  "type": "registry:block",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "segmented-control"
+  ],
+  "integrity": "sha256-l9zlee0qHte3St68LVCydcMGBP3a3s4RXNQh8oI6gy4=",
+  "files": [
+    {
+      "path": "components/neoncite/blocks/conversion-funnel.tsx",
+      "content": "\"use client\";\nimport { useState } from \"react\";\nimport { ListFilter } from \"lucide-react\";\nimport { SegmentedControl } from \"@/registry/ui/segmented-control\";\n\nconst channels = {\n  Organic: [8240, 4620, 2300, 948],\n  Referral: [3420, 2640, 1520, 996],\n  Paid: [6230, 2710, 1150, 405],\n};\nconst steps = [\"Visited\", \"Signed up\", \"Activated\", \"Upgraded\"];\nexport function ConversionFunnel() {\n  const [channel, setChannel] = useState(\"Organic\");\n  const [step, setStep] = useState(1);\n  const values = channels[channel as keyof typeof channels];\n  return (\n    <section className=\"@container overflow-hidden rounded-2xl border border-hairline bg-surface-0 text-sm text-foreground\">\n      <div className=\"space-y-5 p-4 @lg:p-7\">\n        <div className=\"flex flex-wrap items-center justify-between gap-3\">\n          <h2 className=\"flex items-center gap-2 text-xl font-semibold tracking-tight\">\n            <ListFilter className=\"text-neon-pink\" aria-hidden />\n            Acquisition funnel\n          </h2>\n          <span className=\"rounded-full border border-hairline bg-surface-2 px-2.5 py-1 font-mono text-[11px] text-muted-foreground\">\n            30 days · demo\n          </span>\n        </div>\n        <div className=\"flex flex-wrap items-center justify-between gap-3\">\n          <div>\n            <p className=\"text-xs leading-relaxed text-muted-foreground\">Visit to upgrade</p>\n            <p className=\"font-mono text-3xl tracking-tight tabular-nums\">\n              {((values[3] * 100) / values[0]).toFixed(1)}%\n            </p>\n          </div>\n          <SegmentedControl\n            label=\"Channel\"\n            options={Object.keys(channels).map((value) => ({ value, label: value }))}\n            value={channel}\n            onValueChange={setChannel}\n          />\n        </div>\n        <div className=\"space-y-1\">\n          {steps.map((s, i) => (\n            <button\n              type=\"button\"\n              key={s}\n              onClick={() => setStep(i)}\n              aria-pressed={i === step}\n              className=\"relative grid w-full grid-cols-2 overflow-hidden rounded-lg border border-transparent bg-surface-1 p-4 text-start hover:bg-surface-2 aria-pressed:border-neon-cyan\"\n            >\n              <span\n                className=\"absolute inset-y-0 start-0 bg-gradient-to-r from-neon-purple/15 to-neon-cyan/20 motion-safe:transition-[width]\"\n                style={{ width: (values[i] * 100) / values[0] + \"%\" }}\n              />\n              <span className=\"relative\">\n                {i + 1}. {s}\n              </span>\n              <span className=\"relative text-end font-mono\">\n                {values[i].toLocaleString(\"en-US\")}\n              </span>\n            </button>\n          ))}\n        </div>\n        <p role=\"status\" className=\"text-xs leading-relaxed text-muted-foreground\">\n          {step\n            ? steps[step] +\n              \" · \" +\n              ((values[step] * 100) / values[step - 1]).toFixed(1) +\n              \"% continued, \" +\n              (values[step - 1] - values[step]) +\n              \" dropped off.\"\n            : \"Visited · All entrants in this channel.\"}\n        </p>\n      </div>\n    </section>\n  );\n}\n",
+      "integrity": "sha256-l9zlee0qHte3St68LVCydcMGBP3a3s4RXNQh8oI6gy4=",
+      "type": "registry:block",
+      "target": ""
+    }
+  ]
+}

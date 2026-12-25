@@ -1,0 +1,23 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "retrieval-preview",
+  "type": "registry:block",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "copy-button",
+    "input",
+    "native-select"
+  ],
+  "integrity": "sha256-+HQnRthoFmPHKQCHk0BIovNfW+bNNO2LqQVvE0HC+fw=",
+  "files": [
+    {
+      "path": "components/neoncite/blocks/retrieval-preview.tsx",
+      "content": "\"use client\";\nimport { useState } from \"react\";\nimport { BookOpenText } from \"lucide-react\";\nimport { Input } from \"@/registry/ui/input\";\nimport { NativeSelect } from \"@/registry/ui/native-select\";\nimport { CopyButton } from \"@/registry/ui/copy-button\";\n\nconst docs = [\n  { title: \"Export options\", body: \"Export reports as CSV or PDF from the reports menu.\" },\n  {\n    title: \"Workspace roles\",\n    body: \"Only editors and owners can export data or change permissions.\",\n  },\n  { title: \"Scheduled reports\", body: \"Email weekly reports to subscribers every Monday.\" },\n  { title: \"Data retention\", body: \"Reports older than one year move into the archive.\" },\n];\nconst terms = (s: string) => [...new Set(s.toLowerCase().match(/[a-z0-9]+/g) ?? [])];\nexport function RetrievalPreview() {\n  const [query, setQuery] = useState(\"export reports\");\n  const [limit, setLimit] = useState(2);\n  const tokens = terms(query);\n  const ranked = docs\n    .map((d) => {\n      const words = terms(d.title + \" \" + d.body);\n      return { ...d, hits: tokens.filter((t) => words.includes(t)).length };\n    })\n    .filter((d) => d.hits)\n    .sort((a, b) => b.hits - a.hits)\n    .slice(0, limit);\n  return (\n    <section className=\"@container overflow-hidden rounded-2xl border border-hairline bg-surface-0 text-sm text-foreground\">\n      <div className=\"space-y-5 p-4 @lg:p-7\">\n        <div className=\"flex flex-wrap items-center justify-between gap-3\">\n          <h2 className=\"flex items-center gap-2 text-xl font-semibold tracking-tight\">\n            <BookOpenText className=\"text-neon-yellow\" aria-hidden />\n            Retrieval preview\n          </h2>\n          <span className=\"rounded-full border border-hairline bg-surface-2 px-2.5 py-1 font-mono text-[11px] text-muted-foreground\">\n            {docs.length} sample docs\n          </span>\n        </div>\n        <div className=\"grid gap-3 @md:grid-cols-[1fr_auto]\">\n          <Input\n            aria-label=\"Search documents\"\n            type=\"search\"\n            maxLength={120}\n            value={query}\n            onChange={(e) => setQuery(e.target.value)}\n            placeholder=\"Search reports, roles, data…\"\n          />\n          <NativeSelect\n            aria-label=\"Results limit\"\n            value={limit}\n            onChange={(e) => setLimit(+e.target.value)}\n          >\n            {[1, 2, 3, 4].map((n) => (\n              <option key={n} value={n}>\n                Top {n}\n              </option>\n            ))}\n          </NativeSelect>\n        </div>\n        <p className=\"text-xs leading-relaxed text-muted-foreground\" role=\"status\">\n          {ranked.length} excerpts · Ranked by exact word matches\n        </p>\n        {ranked.map((d, i) => (\n          <div className=\"rounded-xl border border-hairline bg-surface-1 p-4\" key={d.title}>\n            <div className=\"flex flex-wrap items-center justify-between gap-3\">\n              <h3 className=\"text-base font-medium tracking-tight\">\n                {i + 1}. {d.title}\n              </h3>\n              <span className=\"font-mono text-xs tracking-wide text-neon-cyan\">\n                {d.hits}/{tokens.length} terms\n              </span>\n            </div>\n            <p className=\"mt-3 leading-6\">\n              {d.body.split(/([a-z0-9]+)/i).map((w, n) =>\n                tokens.includes(w.toLowerCase()) ? (\n                  <mark className=\"rounded bg-neon-yellow/20 text-neon-yellow\" key={n}>\n                    {w}\n                  </mark>\n                ) : (\n                  w\n                ),\n              )}\n            </p>\n          </div>\n        ))}\n        <CopyButton\n          idleLabel=\"Copy context\"\n          disabled={!ranked.length}\n          value={ranked.map((d) => d.title + \"\\n\" + d.body).join(\"\\n\\n\")}\n        />\n      </div>\n    </section>\n  );\n}\n",
+      "integrity": "sha256-+HQnRthoFmPHKQCHk0BIovNfW+bNNO2LqQVvE0HC+fw=",
+      "type": "registry:block",
+      "target": ""
+    }
+  ]
+}

@@ -54,12 +54,16 @@ Neoncite/UI targets current evergreen browsers:
 
 Several components use `backdrop-filter`. Firefox support landed well before the documented Firefox 115 minimum (the feature was unavailable without a flag before Firefox 103), so Firefox 115+ is the supported baseline.
 
+## Try a project
+
+Open a component and choose **Customize** to change its example, copy the resulting TSX, or download a starter with your settings. To try a complete workflow, open **Blocks → Template**, choose a design and select **Download starter**. Each archive contains a Vite app, local React source, styles and a package manifest. Extract it and run `npm install` and `npm run dev` from its root using Node 22.13 or later. Run `npm run build` for a type check and production build. Templates use sample data and local interactions. Connect your own persistence, authentication and service integrations.
+
 ## Installation
 
 Initialize Neoncite with non-interactive defaults:
 
 ```bash
-npx neoncite@latest init -y
+npx neoncite@latest init -y --registry https://neoncite-ui.thorus.workers.dev/r
 ```
 
 Initialization creates `neoncite.json`, scaffolds the shared `cn()` utility when missing, installs the small utility dependencies required by the token layer, and wires the Neoncite theme into a detected global Tailwind v4 stylesheet.
@@ -138,6 +142,12 @@ npm run validate
 `validate:registry` verifies that component imports are represented by `dependencies` or `registryDependencies` and enforces registry motion/token rules. `validate:generated` detects drift between canonical source and generated registry/package/SEO output.
 
 The core Button + Input + `cn()` bundle has a CI budget of **<20 KiB gzipped**. Use `npm run check:bundle` for the enforceable core budget and `npm run build:analyze` for a full production visualization.
+
+### Editing the examples
+
+Edit component examples in `src/registry/showcases` alongside the controls in `scripts/playground-controls.mjs`. Run `npm run validate:examples` to check the example and generated code. Run `npm run build:dist` to regenerate the registry, package sources and ZIP downloads. Each build checks that every archive includes its local imports and declares its external dependencies.
+
+To refresh a block thumbnail, start the dev server on port 4173 and run `node scripts/capture-blocks.mjs sprint-studio` with the relevant slug. Set `PREVIEW_ORIGIN` for another local port. Omitting slugs refreshes the whole gallery. Review and commit changed images under `public/previews`. Archives under `public/starters` are generated during the build.
 
 ## Project structure
 

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "checkbox-cards",
+  "type": "registry:ui",
+  "description": "Multi-select cards with descriptions and a native checkbox per option.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "integrity": "sha256-wjqhp7R2Q9FfmMByQKc3lwDntixx8WEIrW1ldj8mJZE=",
+  "files": [
+    {
+      "path": "components/neoncite/checkbox-cards.tsx",
+      "content": "\"use client\";\nimport { cn } from \"@/lib/utils\";\nexport function CheckboxCards({\n  label,\n  value,\n  onValueChange,\n  options,\n  name,\n  disabled,\n  className,\n}: {\n  label: string;\n  value: string[];\n  onValueChange: (values: string[]) => void;\n  options: { label: string; value: string; description?: string; disabled?: boolean }[];\n  name?: string;\n  disabled?: boolean;\n  className?: string;\n}) {\n  return (\n    <fieldset disabled={disabled} className={cn(\"grid min-w-0 gap-2\", className)}>\n      <legend className=\"mb-2 text-sm font-medium\">{label}</legend>\n      {options.map((option) => (\n        <label\n          key={option.value}\n          className=\"flex cursor-pointer items-center gap-3 rounded-xl border border-hairline bg-surface-1 px-4 py-3 has-checked:border-neon-green/60 has-checked:bg-neon-green/5 has-disabled:cursor-default has-disabled:opacity-50\"\n        >\n          <input\n            type=\"checkbox\"\n            name={name}\n            value={option.value}\n            disabled={option.disabled}\n            checked={value.includes(option.value)}\n            onChange={(e) =>\n              onValueChange(\n                e.target.checked\n                  ? [...value, option.value]\n                  : value.filter((item) => item !== option.value),\n              )\n            }\n            className=\"size-4 shrink-0 accent-neon-green\"\n          />\n          <span className=\"grid gap-0.5 text-sm\">\n            {option.label}\n            {option.description && (\n              <span className=\"text-xs text-muted-foreground\">{option.description}</span>\n            )}\n          </span>\n        </label>\n      ))}\n    </fieldset>\n  );\n}\n",
+      "integrity": "sha256-wjqhp7R2Q9FfmMByQKc3lwDntixx8WEIrW1ldj8mJZE=",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ]
+}

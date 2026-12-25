@@ -1,0 +1,21 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "diff-review",
+  "type": "registry:block",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "switch"
+  ],
+  "integrity": "sha256-fPyUgxuesyMK63ys/0mxaec0wj+hq//0qkzSmVYftlI=",
+  "files": [
+    {
+      "path": "components/neoncite/blocks/diff-review.tsx",
+      "content": "\"use client\";\nimport { useState } from \"react\";\nimport { FileDiff, CheckCheck } from \"lucide-react\";\nimport { Switch } from \"@/registry/ui/switch\";\n\nconst changes = [\n  {\n    file: \"layout.css\",\n    before: \"gap: 16px;\",\n    after: \"gap: 1rem;\",\n    note: \"Respect root font scaling.\",\n  },\n  {\n    file: \"card.css\",\n    before: \"width: 380px;\",\n    after: \"width: min(100%, 380px);\",\n    note: \"Allow narrow screens.\",\n  },\n  {\n    file: \"theme.css\",\n    before: \"color: gray;\",\n    after: \"color: var(--muted-foreground);\",\n    note: \"Use semantic tokens.\",\n  },\n];\nexport function DiffReview() {\n  const [reviewed, setReviewed] = useState<string[]>([]);\n  const [hide, setHide] = useState(false);\n  const visible = changes.filter((c) => !hide || !reviewed.includes(c.file));\n  return (\n    <section className=\"@container overflow-hidden rounded-2xl border border-hairline bg-surface-0 text-sm text-foreground\">\n      <div className=\"space-y-5 p-4 @lg:p-7\">\n        <div className=\"flex flex-wrap items-center justify-between gap-3\">\n          <h2 className=\"flex items-center gap-2 text-xl font-semibold tracking-tight\">\n            <FileDiff className=\"text-neon-green\" aria-hidden />\n            Patch review\n          </h2>\n          <span className=\"rounded-full border border-hairline bg-surface-2 px-2.5 py-1 font-mono text-[11px] text-muted-foreground\">\n            Demo · {reviewed.length} / {changes.length}\n          </span>\n        </div>\n        <div className=\"flex flex-wrap items-center justify-between gap-3\">\n          <p className=\"text-xs leading-relaxed text-muted-foreground\">#81 · Accessible styles</p>\n          <label className=\"flex flex-wrap items-center gap-2\">\n            <Switch checked={hide} onCheckedChange={setHide} />\n            Hide reviewed\n          </label>\n        </div>\n        {visible.map((c) => (\n          <article\n            key={c.file}\n            className=\"overflow-hidden rounded-xl border border-hairline bg-surface-1\"\n          >\n            <div className=\"flex flex-wrap items-center justify-between gap-2 p-3\">\n              <code>{c.file}</code>\n              <label className=\"flex flex-wrap items-center gap-2\">\n                <input\n                  type=\"checkbox\"\n                  className=\"accent-neon-cyan\"\n                  aria-label={\"Reviewed \" + c.file}\n                  checked={reviewed.includes(c.file)}\n                  onChange={(e) =>\n                    setReviewed(\n                      e.target.checked\n                        ? [...reviewed, c.file]\n                        : reviewed.filter((f) => f !== c.file),\n                    )\n                  }\n                />\n                Reviewed\n              </label>\n            </div>\n            <p className=\"bg-neon-pink/10 px-4 py-2 font-mono text-xs [overflow-wrap:anywhere] text-neon-pink\">\n              − {c.before}\n            </p>\n            <p className=\"bg-neon-green/10 px-4 py-2 font-mono text-xs [overflow-wrap:anywhere] text-neon-green\">\n              + {c.after}\n            </p>\n            <p className=\"p-3 text-xs text-muted-foreground\">{c.note}</p>\n          </article>\n        ))}\n        {!visible.length && (\n          <p role=\"status\" className=\"flex flex-wrap items-center gap-2\">\n            <CheckCheck aria-hidden className=\"text-neon-green\" />\n            Every file reviewed\n          </p>\n        )}\n      </div>\n    </section>\n  );\n}\n",
+      "integrity": "sha256-fPyUgxuesyMK63ys/0mxaec0wj+hq//0qkzSmVYftlI=",
+      "type": "registry:block",
+      "target": ""
+    }
+  ]
+}

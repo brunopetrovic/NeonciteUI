@@ -1,0 +1,18 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "transfer-list",
+  "type": "registry:ui",
+  "description": "Move selected items between available and included lists.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "integrity": "sha256-NE+cpJL5QX5f9M3UAsEC7IZoVYM0j8KDSNgswQYNwNU=",
+  "files": [
+    {
+      "path": "components/neoncite/transfer-list.tsx",
+      "content": "\"use client\";\nimport { cn } from \"@/lib/utils\";\nimport { useState } from \"react\";\nexport function TransferList({\n  label,\n  value,\n  onValueChange,\n  options,\n  name,\n  disabled,\n  className,\n}: {\n  label: string;\n  value: string[];\n  onValueChange: (next: string[]) => void;\n  options: string[];\n  name?: string;\n  disabled?: boolean;\n  className?: string;\n}) {\n  const [marked, setMarked] = useState<string[]>([]);\n  return (\n    <fieldset\n      disabled={disabled}\n      className={cn(\"grid grid-cols-2 gap-2 disabled:opacity-50\", className)}\n    >\n      <legend className=\"sr-only\">{label}</legend>\n      {name && value.map((item) => <input key={item} type=\"hidden\" name={name} value={item} />)}\n      {[false, true].map((included) => {\n        const entries = options.filter((item) => value.includes(item) === included);\n        const selected = entries.filter((item) => marked.includes(item));\n        const title = included ? \"Included\" : \"Available\";\n        return (\n          <div\n            key={title}\n            className=\"flex min-w-0 flex-col gap-2 rounded-xl border border-hairline bg-surface-1 p-3 text-xs\"\n          >\n            <p className=\"font-medium\" aria-live=\"polite\">\n              {title} · {entries.length}\n            </p>\n            <div role=\"group\" aria-label={title} className=\"max-h-40 min-h-16 grow overflow-auto\">\n              {entries.map((item) => (\n                <label\n                  key={item}\n                  className=\"flex items-center gap-2 rounded-md p-1.5 hover:bg-surface-3\"\n                >\n                  <input\n                    type=\"checkbox\"\n                    checked={marked.includes(item)}\n                    onChange={(e) =>\n                      setMarked(\n                        e.target.checked ? [...marked, item] : marked.filter((x) => x !== item),\n                      )\n                    }\n                    className=\"accent-neon-cyan\"\n                  />\n                  <span className=\"truncate\">{item}</span>\n                </label>\n              ))}\n            </div>\n            <button\n              type=\"button\"\n              className=\"rounded-lg bg-neon-cyan/10 py-2 text-neon-cyan disabled:opacity-50\"\n              disabled={!selected.length}\n              onClick={() => {\n                onValueChange(\n                  included\n                    ? value.filter((item) => !selected.includes(item))\n                    : [...value, ...selected],\n                );\n                setMarked(marked.filter((item) => !selected.includes(item)));\n              }}\n            >\n              {included ? \"Remove\" : \"Add\"}\n            </button>\n          </div>\n        );\n      })}\n    </fieldset>\n  );\n}\n",
+      "integrity": "sha256-NE+cpJL5QX5f9M3UAsEC7IZoVYM0j8KDSNgswQYNwNU=",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ]
+}

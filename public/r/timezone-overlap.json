@@ -1,0 +1,23 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "timezone-overlap",
+  "type": "registry:block",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button",
+    "native-select",
+    "slider"
+  ],
+  "integrity": "sha256-XH8kqJgqnzjzgC8L/oifG/itovuPq67Hd2RQN2+1R8w=",
+  "files": [
+    {
+      "path": "components/neoncite/blocks/timezone-overlap.tsx",
+      "content": "\"use client\";\nimport { useState } from \"react\";\nimport { Globe2 } from \"lucide-react\";\nimport { Button } from \"@/registry/ui/button\";\nimport { NativeSelect } from \"@/registry/ui/native-select\";\nimport { Slider } from \"@/registry/ui/slider\";\n\nconst zones = [-8, -7, -5, -4, 0, 1, 2, 5.5, 8, 9, 10];\nconst clock = (hour: number) =>\n  String(Math.floor((hour + 24) % 24)).padStart(2, \"0\") + (hour % 1 ? \":30\" : \":00\");\nfunction available(time: number) {\n  return time >= 9 && time < 17;\n}\nexport function TimezoneOverlap() {\n  const [offsets, setOffsets] = useState([-4, 1]);\n  const [hour, setHour] = useState(14);\n  const overlap = Array.from({ length: 24 }, (_, i) => offsets.every((o) => available(i + o)));\n  return (\n    <section className=\"@container overflow-hidden rounded-2xl border border-hairline bg-surface-0 text-sm text-foreground\">\n      <div className=\"space-y-5 p-4 @lg:p-7\">\n        <div className=\"flex flex-wrap items-center justify-between gap-3\">\n          <h2 className=\"flex items-center gap-2 text-xl font-semibold tracking-tight\">\n            <Globe2 className=\"text-neon-cyan\" aria-hidden />\n            Working hours\n          </h2>\n          <span className=\"rounded-full border border-hairline bg-surface-2 px-2.5 py-1 font-mono text-[11px] text-muted-foreground\">\n            09:00 – 17:00\n          </span>\n        </div>\n        {offsets.map((o, i) => {\n          const t = hour + o;\n          return (\n            <div key={i} className=\"rounded-xl border border-hairline bg-surface-1 p-4\">\n              <div className=\"flex flex-wrap items-center justify-between gap-3\">\n                <label className=\"flex flex-wrap items-center gap-2\">\n                  Team {i + 1}\n                  <NativeSelect\n                    value={o}\n                    onChange={(e) =>\n                      setOffsets(offsets.map((v, n) => (n === i ? +e.target.value : v)))\n                    }\n                  >\n                    {zones.map((z) => (\n                      <option key={z} value={z}>\n                        UTC{z > 0 ? \"+\" : \"\"}\n                        {z || \"\"}\n                      </option>\n                    ))}\n                  </NativeSelect>\n                </label>\n                <span className=\"font-mono text-xl tabular-nums\">\n                  {clock(t)}\n                  {t >= 24 ? \" +1d\" : t < 0 ? \" −1d\" : \"\"}\n                </span>\n              </div>\n              <div className=\"mt-5 grid grid-cols-24 gap-0.5\" aria-hidden>\n                {overlap.map((joint, h) => (\n                  <span\n                    key={h}\n                    className={\n                      \"h-8 rounded-sm \" +\n                      (joint\n                        ? \"bg-neon-green\"\n                        : available(h + o)\n                          ? \"bg-neon-cyan/50\"\n                          : \"bg-surface-3\") +\n                      (hour === h ? \" ring-2 ring-foreground\" : \"\")\n                    }\n                  />\n                ))}\n              </div>\n            </div>\n          );\n        })}\n        <div className=\"flex flex-wrap items-center justify-between gap-3\">\n          <span role=\"status\" className=\"font-mono text-xs tracking-wide text-neon-cyan\">\n            {clock(hour)} UTC · {overlap[hour] ? \"Both working\" : \"Outside overlap\"}\n          </span>\n          <Button\n            type=\"button\"\n            size=\"sm\"\n            disabled={!overlap.includes(true)}\n            onClick={() => setHour(overlap.indexOf(true))}\n          >\n            {overlap.includes(true) ? \"First overlap\" : \"No shared hour\"}\n          </Button>\n        </div>\n        <Slider\n          min={0}\n          max={23}\n          value={[hour]}\n          onValueChange={([v]) => setHour(v)}\n          aria-label=\"UTC hour\"\n        />\n        <p className=\"text-xs leading-relaxed text-muted-foreground\">\n          Fixed UTC offsets. Green marks shared start times on the hour.\n        </p>\n      </div>\n    </section>\n  );\n}\n",
+      "integrity": "sha256-XH8kqJgqnzjzgC8L/oifG/itovuPq67Hd2RQN2+1R8w=",
+      "type": "registry:block",
+      "target": ""
+    }
+  ]
+}
