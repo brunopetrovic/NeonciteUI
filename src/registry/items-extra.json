@@ -765,7 +765,7 @@
     "category": "neoncite",
     "targetPath": "components/neoncite/border-beam.tsx",
     "dependencies": [],
-    "registryDeps": [],
+    "registryDeps": ["motion-control"],
     "accent": "text-neon-pink",
     "icon": "Square"
   },
@@ -886,7 +886,7 @@
     "category": "neoncite",
     "targetPath": "components/neoncite/aurora.tsx",
     "dependencies": [],
-    "registryDeps": [],
+    "registryDeps": ["motion-control"],
     "accent": "text-neon-cyan",
     "icon": "Activity"
   },
@@ -897,7 +897,7 @@
     "category": "neoncite",
     "targetPath": "components/neoncite/retro-grid.tsx",
     "dependencies": [],
-    "registryDeps": [],
+    "registryDeps": ["motion-control"],
     "accent": "text-neon-pink",
     "icon": "Table2"
   },
@@ -919,7 +919,7 @@
     "category": "neoncite",
     "targetPath": "components/neoncite/constellation.tsx",
     "dependencies": [],
-    "registryDeps": [],
+    "registryDeps": ["motion-control"],
     "accent": "text-neon-yellow",
     "icon": "Radio"
   },
@@ -962,8 +962,8 @@
     "description": "A pausable ribbon of repeated, non-interactive items.",
     "category": "primitives",
     "targetPath": "components/neoncite/marquee.tsx",
-    "dependencies": ["lucide-react"],
-    "registryDeps": [],
+    "dependencies": [],
+    "registryDeps": ["motion-control"],
     "accent": "text-neon-yellow",
     "icon": "Tags"
   },
@@ -1293,7 +1293,7 @@
     "category": "neoncite",
     "targetPath": "components/neoncite/fluid-gradient.tsx",
     "dependencies": [],
-    "registryDeps": [],
+    "registryDeps": ["motion-control"],
     "accent": "text-neon-pink",
     "icon": "Activity"
   },
@@ -1304,7 +1304,7 @@
     "category": "neoncite",
     "targetPath": "components/neoncite/light-rays.tsx",
     "dependencies": [],
-    "registryDeps": [],
+    "registryDeps": ["motion-control"],
     "accent": "text-neon-cyan",
     "icon": "Radio"
   },
@@ -1315,7 +1315,7 @@
     "category": "neoncite",
     "targetPath": "components/neoncite/particle-field.tsx",
     "dependencies": [],
-    "registryDeps": [],
+    "registryDeps": ["motion-control"],
     "accent": "text-neon-cyan",
     "icon": "MousePointer2"
   },
@@ -1326,7 +1326,7 @@
     "category": "neoncite",
     "targetPath": "components/neoncite/distortion-grid.tsx",
     "dependencies": [],
-    "registryDeps": [],
+    "registryDeps": ["motion-control"],
     "accent": "text-neon-green",
     "icon": "Table2"
   },
@@ -1381,8 +1381,19 @@
     "category": "neoncite",
     "targetPath": "components/neoncite/kinetic-text.tsx",
     "dependencies": [],
-    "registryDeps": [],
+    "registryDeps": ["motion-control"],
     "accent": "text-neon-cyan",
     "icon": "Type"
+  },
+  {
+    "slug": "motion-control",
+    "name": "Motion Control",
+    "description": "A play and pause button for loops with offscreen and reduced-motion handling.",
+    "category": "neoncite",
+    "targetPath": "components/neoncite/motion-control.tsx",
+    "dependencies": ["lucide-react"],
+    "registryDeps": [],
+    "accent": "text-neon-cyan",
+    "icon": "Sliders"
   }
 ]

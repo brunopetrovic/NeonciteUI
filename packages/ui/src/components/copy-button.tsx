@@ -1,6 +1,6 @@
 "use client";
 import * as React from "react";
-import { Check, Copy } from "lucide-react";
+import { Check, Copy, LoaderCircle, RotateCcw } from "lucide-react";
 import { Button, type ButtonProps } from "./button";
 
 export interface CopyButtonProps extends Omit<ButtonProps, "onClick"> {
@@ -26,25 +26,40 @@ export const CopyButton = React.forwardRef<HTMLButtonElement, CopyButtonProps>(
     },
     ref,
   ) => {
-    const [copied, setCopied] = React.useState(false);
-    const [failed, setFailed] = React.useState(false);
+    const [state, setState] = React.useState<"idle" | "copying" | "copied" | "failed">("idle");
+    const request = React.useRef(0);
     const timer = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-    React.useEffect(() => () => clearTimeout(timer.current), []);
+    React.useEffect(() => {
+      setState("idle");
+      return () => {
+        request.current += 1;
+        clearTimeout(timer.current);
+      };
+    }, [value]);
+
     async function copy() {
+      if (state === "copying") return;
+      clearTimeout(timer.current);
+      const current = ++request.current;
+      setState("copying");
       try {
         await navigator.clipboard.writeText(value);
       } catch {
-        setFailed(true);
-        setCopied(false);
+        if (current === request.current) setState("failed");
         return;
       }
-      setFailed(false);
-      setCopied(true);
-      clearTimeout(timer.current);
-      timer.current = setTimeout(() => setCopied(false), resetAfter);
+      if (current !== request.current) return;
+      setState("copied");
+      timer.current = setTimeout(() => setState("idle"), resetAfter);
       onCopied?.();
     }
-    const label = failed ? "Copy failed" : copied ? copiedLabel : idleLabel;
+    const label = {
+      idle: idleLabel,
+      copying: "Copying…",
+      copied: copiedLabel,
+      failed: "Retry copy",
+    }[state];
+    const Icon = { idle: Copy, copying: LoaderCircle, copied: Check, failed: RotateCcw }[state];
     return (
       <Button
         title={label}
@@ -52,17 +67,31 @@ export const CopyButton = React.forwardRef<HTMLButtonElement, CopyButtonProps>(
         type="button"
         variant="outline"
         size="sm"
+        aria-busy={state === "copying"}
+        data-copy-state={state}
         onClick={copy}
         {...props}
       >
         {children ?? (
           <>
-            {copied ? (
-              <Check className="h-3.5 w-3.5 text-[color:var(--neon-green)]" />
-            ) : (
-              <Copy className="h-3.5 w-3.5" />
-            )}
-            <span aria-live="polite" className={iconOnly && !failed ? "sr-only" : undefined}>
+            <Icon
+              aria-hidden
+              className={
+                state === "copying"
+                  ? "motion-safe:animate-spin"
+                  : state === "copied"
+                    ? "text-neon-green motion-safe:animate-in motion-safe:zoom-in-50 motion-safe:duration-200"
+                    : state === "failed"
+                      ? "text-neon-yellow"
+                      : undefined
+              }
+            />
+            <span
+              aria-live="polite"
+              aria-atomic="true"
+              className={iconOnly ? "sr-only" : undefined}
+            >
+              {state === "failed" && <span className="sr-only">Copy failed. </span>}
               {label}
             </span>
           </>

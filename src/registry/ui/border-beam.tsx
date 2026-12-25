@@ -1,3 +1,6 @@
+"use client";
+import { useEffect, useRef } from "react";
+import { observeMotion } from "@/registry/ui/motion-control";
 import { cn } from "@/lib/utils";
 
 export function BorderBeam({
@@ -11,6 +14,14 @@ export function BorderBeam({
   reverse?: boolean;
   repeat?: boolean;
 }) {
+  const beam = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const node = beam.current;
+    if (!node?.parentElement) return;
+    return observeMotion(node.parentElement, (visible, reduced) => {
+      node.style.animationPlayState = visible && !reduced ? "running" : "paused";
+    });
+  }, []);
   return (
     <span
       aria-hidden="true"
@@ -21,9 +32,11 @@ export function BorderBeam({
       )}
     >
       <span
+        ref={beam}
         className="absolute start-1/2 top-1/2 aspect-square w-[220%] -translate-x-1/2 -translate-y-1/2 bg-[conic-gradient(from_30deg,transparent_0deg,transparent_285deg,currentColor_349deg,var(--foreground)_360deg)] motion-safe:animate-spin rtl:translate-x-1/2"
         style={{
-          animationDuration: `${Math.max(0.5, duration)}s`,
+          animationPlayState: "paused",
+          animationDuration: (Number.isFinite(duration) ? Math.max(0.5, duration) : 3) + "s",
           animationIterationCount: repeat ? "infinite" : 1,
           animationDirection: reverse ? "reverse" : "normal",
         }}

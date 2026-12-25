@@ -35,6 +35,8 @@ export const Route = createFileRoute("/components/")({
 const studio = new Set([
   "magnetic-button",
   "sliding-tabs",
+  "motion-control",
+  "timeline",
   "split-text",
   "kinetic-text",
   "rolling-number",

@@ -1,7 +1,7 @@
 "use client";
 import { cn } from "@/lib/utils";
-import { useRef, useState, useEffect } from "react";
-import { Pause, Play } from "lucide-react";
+import { useId, useRef, useState, useEffect } from "react";
+import { MotionControl, observeMotion } from "@/registry/ui/motion-control";
 export function Marquee({
   items,
   duration = 18,
@@ -13,41 +13,54 @@ export function Marquee({
   reverse?: boolean;
   className?: string;
 }) {
+  const id = useId();
   const track = useRef<HTMLDivElement>(null);
   const [paused, setPaused] = useState(false);
   const [hover, setHover] = useState(false);
-  const animation = useRef<Animation | null>(null);
+  const sync = useRef<(() => void) | null>(null);
   useEffect(() => {
     const el = track.current;
-    if (!el?.animate) return;
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => {
-      animation.current?.cancel();
-      animation.current = motion.matches
-        ? null
-        : el.animate([{ transform: "translateX(0)" }, { transform: "translateX(-50%)" }], {
-            duration: Math.max(4, duration) * 1000,
+    if (!el?.animate || !items.length) return;
+    let animation: Animation | undefined;
+    const stop = observeMotion(el, (visible, reduced) => {
+      if (reduced) {
+        animation?.cancel();
+        animation = undefined;
+        sync.current = null;
+        return;
+      }
+      if (!animation && visible) {
+        animation = el.animate(
+          [{ transform: "translateX(0)" }, { transform: "translateX(-50%)" }],
+          {
+            duration: (Number.isFinite(duration) ? Math.max(4, duration) : 18) * 1000,
             iterations: Infinity,
             direction: reverse ? "reverse" : "normal",
-          });
-      if (animation.current && el.dataset.paused === "true") animation.current.pause();
-    };
-    sync();
-    motion.addEventListener("change", sync);
+          },
+        );
+      }
+      sync.current = () => {
+        if (visible && el.dataset.paused !== "true") animation?.play();
+        else animation?.pause();
+      };
+      sync.current();
+    });
     return () => {
-      motion.removeEventListener("change", sync);
-      animation.current?.cancel();
+      stop();
+      sync.current = null;
+      animation?.cancel();
     };
-  }, [duration, reverse]);
+  }, [duration, reverse, items.length]);
   useEffect(() => {
-    if (paused || hover) animation.current?.pause();
-    else animation.current?.play();
+    sync.current?.();
   }, [paused, hover]);
+  if (!items.length) return null;
   return (
     <div className={cn("flex w-full items-center gap-2", className)}>
       <div
+        id={id}
         dir="ltr"
-        className="min-w-0 flex-1 overflow-hidden motion-reduce:overflow-auto"
+        className="min-w-0 flex-1 overflow-hidden motion-safe:[mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)] motion-reduce:overflow-auto"
         onMouseEnter={() => setHover(true)}
         onMouseLeave={() => setHover(false)}
       >
@@ -78,14 +91,14 @@ export function Marquee({
           ))}
         </div>
       </div>
-      <button
-        type="button"
-        aria-label={paused ? "Play marquee" : "Pause marquee"}
-        onClick={() => setPaused(!paused)}
-        className="grid size-9 place-items-center rounded-full border border-hairline text-neon-cyan motion-reduce:hidden"
-      >
-        {paused ? <Play size={15} /> : <Pause size={15} />}
-      </button>
+      <MotionControl
+        label="marquee"
+        controls={id}
+        compact
+        playing={!paused}
+        onPlayingChange={(playing) => setPaused(!playing)}
+        className="text-neon-cyan"
+      />
     </div>
   );
 }

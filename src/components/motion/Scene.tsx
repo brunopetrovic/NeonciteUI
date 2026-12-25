@@ -18,6 +18,121 @@ import {
 import { Tabs, TabsList, TabsTrigger } from "@/registry/ui/tabs";
 import type { MotionRecipe } from "@/lib/motion-recipes";
 
+function PressDemo({ name, replay }: { name: string; replay: () => void }) {
+  const [held, setHeld] = useState(false);
+  const release = () => {
+    if (!held) return;
+    setHeld(false);
+    replay();
+  };
+  return (
+    <button
+      type="button"
+      data-testid="motion-pressed-demo"
+      data-held={held || undefined}
+      className="lab-hit"
+      onPointerDown={(event) => {
+        if (event.isPrimary && event.button === 0) setHeld(true);
+      }}
+      onPointerUp={release}
+      onPointerLeave={release}
+      onPointerCancel={release}
+      onBlur={release}
+      onKeyDown={(event) => {
+        if (event.key === " " || event.key === "Enter") setHeld(true);
+      }}
+      onKeyUp={(event) => {
+        if (event.key === " " || event.key === "Enter") release();
+      }}
+    >
+      <span className={"lab-action " + name}>
+        <span>
+          <Rocket size={20} aria-hidden />
+          Deploy build
+        </span>
+      </span>
+    </button>
+  );
+}
+
+function DeployDemo({ name, replay }: { name: string; replay: () => void }) {
+  const [status, setStatus] = useState<"idle" | "busy" | "done" | "error">("idle");
+  const [failNext, setFailNext] = useState(false);
+  const task = useRef<AbortController | null>(null);
+  useEffect(() => () => task.current?.abort(), []);
+  const busy = status === "busy";
+  const label = {
+    idle: "Deploy build",
+    busy: "Deploying…",
+    done: "Deployed",
+    error: "Retry build",
+  }[status];
+  const Icon = { idle: Rocket, busy: LoaderCircle, done: Check, error: TriangleAlert }[status];
+  const deploy = async () => {
+    if (task.current) return;
+    const controller = new AbortController();
+    task.current = controller;
+    setStatus("busy");
+    setFailNext(false);
+    replay();
+    try {
+      // Validate a real registry artifact. This demo never writes or deploys anything.
+      const response = await fetch("/r/button.json", { signal: controller.signal });
+      if (!response.ok || failNext) throw new Error("Build check failed");
+      const item = await response.json();
+      if (item.name !== "button" || !item.files?.length) throw new Error("Invalid build");
+      if (!controller.signal.aborted) setStatus("done");
+    } catch {
+      if (!controller.signal.aborted) setStatus("error");
+    } finally {
+      task.current = null;
+      if (!controller.signal.aborted) replay();
+    }
+  };
+  return (
+    <div className="grid justify-items-center gap-3 text-center">
+      <p className="font-mono text-[11px] uppercase tracking-widest text-zinc-300">
+        Demo deployment
+      </p>
+      <button
+        type="button"
+        onClick={deploy}
+        aria-disabled={busy}
+        aria-label={status === "done" ? "Deployed successfully" : label}
+        className="lab-action"
+        data-result={status}
+      >
+        <span className={name}>
+          <span className="flex items-center justify-center gap-2">
+            <Icon size={19} aria-hidden className={busy ? "motion-safe:animate-spin" : undefined} />
+            <span>{label}</span>
+          </span>
+        </span>
+      </button>
+      <p role="status" className="mt-1 text-xs text-zinc-200">
+        {
+          {
+            idle: "Checks the Button registry file.",
+            busy: "Checking the build…",
+            done: "Build verified. Run again anytime.",
+            error: "Build check failed. Try again.",
+          }[status]
+        }
+      </p>
+      <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-zinc-300">
+        <input
+          type="checkbox"
+          className="size-4 accent-neon-pink"
+          checked={failNext}
+          disabled={busy}
+          onChange={(event) => setFailNext(event.target.checked)}
+        />
+        Simulate next failure
+      </label>
+    </div>
+  );
+}
+
 export function Scene({
   recipe,
   name,
@@ -31,9 +146,6 @@ export function Scene({
 }) {
   const [index, setIndex] = useState(0);
   const [travel, setTravel] = useState(1);
-  const timer = useRef<number | undefined>(undefined);
-  useEffect(() => () => window.clearTimeout(timer.current), []);
-  const action = "lab-action";
   const panel =
     "rounded-2xl border border-white/20 bg-zinc-950 p-5 text-left text-white shadow-2xl";
   const error = recipe.id === "input-error";
@@ -48,55 +160,11 @@ export function Scene({
     setIndex(index ? 0 : 1);
     replay();
   };
-  const deploy = () => {
-    if (index === 1) return;
-    setIndex(1);
-    replay();
-    timer.current = window.setTimeout(() => {
-      setIndex(2);
-      replay();
-    }, 850);
-  };
-  const stamp = { className: name };
   switch (recipe.scene) {
     case "button":
-      return (
-        <button
-          type="button"
-          className={action + " " + name}
-          data-testid="motion-pressed-demo"
-          onClick={replay}
-        >
-          <span>
-            <Rocket size={20} aria-hidden />
-            Deploy build
-          </span>
-        </button>
-      );
+      return <PressDemo name={name} replay={replay} />;
     case "deploy":
-      return (
-        <button
-          type="button"
-          onClick={deploy}
-          aria-disabled={index === 1}
-          aria-live="polite"
-          aria-label={["Deploy build", "Deploying…", "Deployed successfully"][index]}
-          className={action}
-        >
-          <span {...stamp}>
-            <span className="flex items-center justify-center gap-2">
-              {index === 0 ? (
-                <Rocket size={19} />
-              ) : index === 1 ? (
-                <LoaderCircle aria-hidden size={19} className="motion-safe:animate-spin" />
-              ) : (
-                <Check size={19} />
-              )}
-              <span>{["Deploy build", "Deploying…", "Deployed"][index]}</span>
-            </span>
-          </span>
-        </button>
-      );
+      return <DeployDemo name={name} replay={replay} />;
     case "tabs":
       return (
         <div className="w-full max-w-[340px]">

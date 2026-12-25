@@ -85,10 +85,11 @@ test("home hero has no pre-release pill and uses solid white heading text", asyn
       backgroundImage: getComputedStyle(segment).backgroundImage,
     })),
   );
-  expect(segmentColors).toEqual([
-    { color: "rgb(255, 255, 255)", backgroundImage: "none" },
-    { color: "rgb(255, 255, 255)", backgroundImage: "none" },
-  ]);
+  // Check every word and wrapper, including the complete accessible phrase.
+  expect(segmentColors.length).toBeGreaterThan(2);
+  for (const style of segmentColors) {
+    expect(style).toEqual({ color: "rgb(255, 255, 255)", backgroundImage: "none" });
+  }
 });
 
 test("home is accessible and visually stable", async ({ page }, testInfo) => {

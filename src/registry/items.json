@@ -336,7 +336,7 @@
     "category": "data",
     "targetPath": "components/neoncite/data-table.tsx",
     "dependencies": ["@tanstack/react-table@^8", "lucide-react"],
-    "registryDeps": ["table"],
+    "registryDeps": ["table", "motion-control"],
     "accent": "text-neon-blue",
     "icon": "Table2"
   },

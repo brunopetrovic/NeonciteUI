@@ -18,7 +18,8 @@ async function expectNoSeriousA11yViolations(page: import("@playwright/test").Pa
 test("Motion Lab switches recipes, exposes source formats, and preserves keyboard semantics", async ({
   page,
 }, testInfo) => {
-  test.setTimeout(60_000);
+  // Includes all lazy gallery rows, an axe scan and the full desktop screenshot.
+  test.setTimeout(90_000);
   await page.goto("/docs/motion");
   await page.waitForLoadState("networkidle");
   await expect(page.getByRole("heading", { level: 1, name: "Motion Lab" })).toBeVisible();
@@ -42,18 +43,37 @@ test("Motion Lab switches recipes, exposes source formats, and preserves keyboar
   await page.getByTestId("motion-recipe-state-morph").click();
   await expect(page.getByTestId("motion-recipe-title")).toHaveText("State morph");
 
-  // Trigger the async deploy flow and verify status morphs.
-  const deployButton = page.getByRole("button", { name: "Deploy build" });
-  await expect(deployButton).toBeVisible();
-  await Promise.all([
-    expect(page.getByRole("button", { name: "Deploying…" })).toBeVisible(),
-    deployButton.click(),
-  ]);
-  await expect(
-    page
-      .getByRole("button", { name: "Deployed successfully" })
-      .getByText("Deployed", { exact: true }),
-  ).toBeVisible({ timeout: 4_000 });
+  // Hold the real, read-only registry check so even a cached response has a testable busy state.
+  let finish!: () => void;
+  const gate = new Promise<void>((resolve) => {
+    finish = resolve;
+  });
+  await page.route(
+    "**/r/button.json",
+    async (route) => {
+      await gate;
+      await route.continue();
+    },
+    { times: 1 },
+  );
+  const task = page.locator("button[data-result]");
+  await expect(task).toHaveAccessibleName("Deploy build");
+  await task.click();
+  try {
+    await expect(task).toHaveAccessibleName("Deploying…");
+    await expect(task).toBeDisabled();
+  } finally {
+    finish();
+  }
+  await expect(task).toHaveAccessibleName("Deployed successfully");
+  await page.getByLabel("Simulate next failure").check();
+  await task.press("Enter");
+  await expect(task).toHaveAccessibleName("Retry build");
+  await expect(task).toBeFocused();
+  await expect(page.getByLabel("Simulate next failure")).not.toBeChecked();
+  await task.press("Space");
+  await expect(task).toHaveAccessibleName("Deployed successfully");
+  await expect(task).toBeFocused();
 
   // Switch to the Focus relay recipe.
   await page.getByTestId("motion-recipe-focus-relay").click();
@@ -69,7 +89,23 @@ test("Motion Lab switches recipes, exposes source formats, and preserves keyboar
   await page.getByRole("tab", { name: "AI prompt" }).click();
   await expect(page.locator("pre")).toContainText("Create an accessible tab strip");
 
-  // Accessibility check (excluding code blocks which are decorative).
+  if (testInfo.project.name === "chromium-desktop") {
+    // All four rows load on approach. Visit them before checking accessibility
+    // and recording the full-page visual baseline, including both canvases.
+    const gallery = page.getByRole("region", { name: /Motion components/ });
+    for (const name of ["Particle Field", "Distortion Grid", "Rolling Number", "Motion Control"]) {
+      const preview = gallery.getByRole("group", { name: name + " preview" });
+      await preview.scrollIntoViewIfNeeded();
+      await expect(preview.getByRole("button").first()).toBeVisible();
+    }
+    await expect(gallery.locator("canvas")).toHaveCount(2);
+    await expect(gallery.locator('canvas[width="300"][height="150"]')).toHaveCount(0);
+    await expect(gallery.getByText("$4,342.18", { exact: true }).last()).toBeVisible();
+    await expect(gallery.getByRole("region", { name: "Release history" })).toBeVisible();
+    await gallery.getByRole("button", { name: "Pause waveform" }).click();
+    await expect(gallery.getByRole("button", { name: "Play waveform" })).toBeVisible();
+    await page.mouse.move(0, 0);
+  }
   await expectNoSeriousA11yViolations(page);
 
   if (testInfo.project.name === "chromium-desktop") {
@@ -133,4 +169,32 @@ test("shared spring settings, scrubbing and playback work without layout overflo
   await page.getByTestId("motion-recipe-menu-unfold").click();
   await expect(page.getByTestId("motion-recipe-title")).toHaveText("Menu unfold");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test("the press demo moves only its face while held and releases on cancel", async ({ page }) => {
+  await page.goto("/docs/motion");
+  await expect(page.getByRole("status")).toContainText("Full motion preview", { timeout: 20000 });
+  const button = page.getByTestId("motion-pressed-demo");
+  const face = button.locator(".nc-pressed-surface");
+  await button.scrollIntoViewIfNeeded();
+  await button.hover();
+  const target = await button.boundingBox();
+  await page.mouse.down();
+  await expect(button).toHaveAttribute("data-held", "true");
+  await expect(face).toHaveCSS("transform", "matrix(0.96, 0, 0, 0.96, 0, 4)");
+  expect(await button.boundingBox()).toEqual(target);
+  await page.mouse.move(0, 0);
+  await expect(button).not.toHaveAttribute("data-held", "true");
+  await page.mouse.up();
+  await button.focus();
+  for (const key of ["Space", "Enter"]) {
+    await page.keyboard.down(key);
+    await expect(button).toHaveAttribute("data-held", "true");
+    await page.keyboard.up(key);
+    await expect(button).not.toHaveAttribute("data-held", "true");
+  }
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.keyboard.down("Space");
+  await expect(face).toHaveCSS("transform", "none");
+  await page.keyboard.up("Space");
 });

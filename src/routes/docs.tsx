@@ -53,10 +53,11 @@ function SidebarContent({ path, onNavigate }: { path: string; onNavigate?: () =>
                   key={item.to}
                   to={item.to}
                   onClick={onNavigate}
+                  activeOptions={{ exact: true, includeSearch: false }}
                   className={cn(
-                    "rounded-[8px] border px-3 py-1.5 text-[13px] transition-colors",
+                    "rounded-[8px] border px-3 py-1.5 text-[13px] motion-safe:transition-colors",
                     active
-                      ? "border-[color:var(--hairline)] bg-white/[0.06] text-foreground"
+                      ? "border-[color:var(--hairline)] bg-white/[0.06] text-foreground border-s-neon-cyan"
                       : "border-transparent text-muted-foreground hover:bg-white/[0.03] hover:text-foreground",
                   )}
                 >

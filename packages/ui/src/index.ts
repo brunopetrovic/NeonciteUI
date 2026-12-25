@@ -162,5 +162,6 @@ export * from "./components/sliding-tabs";
 export * from "./components/split-text";
 export * from "./components/rolling-number";
 export * from "./components/kinetic-text";
+export * from "./components/motion-control";
 
 export { cn } from "./lib/utils";

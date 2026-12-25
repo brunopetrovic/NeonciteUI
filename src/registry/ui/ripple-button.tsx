@@ -25,6 +25,7 @@ export const RippleButton = forwardRef<
       type={type}
       className={cn(
         "relative isolate inline-flex items-center justify-center gap-2 overflow-hidden rounded-xl border px-5 py-3 text-sm font-semibold focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50",
+        "motion-safe:transition-[scale,filter,border-color] motion-safe:duration-150 motion-safe:active:scale-[.975] motion-safe:active:duration-75",
         variant === "solid"
           ? "border-transparent bg-neon-pink text-surface-0 hover:brightness-110"
           : "border-neon-cyan/40 bg-surface-1 text-neon-cyan hover:border-neon-cyan",
@@ -44,7 +45,7 @@ export const RippleButton = forwardRef<
               { transform: "scale(0)", opacity: 0.4 },
               { transform: "scale(1)", opacity: 0 },
             ],
-            { duration: 550, easing: "ease-out" },
+            { duration: 390, easing: "cubic-bezier(.2,.8,.2,1)" },
           );
         }
         onClick?.(e);

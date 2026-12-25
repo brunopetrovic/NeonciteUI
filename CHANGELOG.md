@@ -4,6 +4,10 @@
 
 ### Neoncite Motion
 
+- Added held-state and keyboard feedback to Pressed surface. State morph checks a registry artifact and supports a simulated failure and retry. Copy Button reports real clipboard outcomes.
+- Added a directional navigation marker, a one-shot highlight on primary actions and a masked headline reveal. The landing page includes a live typography playground.
+- Added scroll progress to Timeline, the changelog and Release Timeline. Small tables and Sprint Studio now animate repositioned records while preserving keyboard focus.
+- Added Motion Control with shared visibility, playback and layout helpers. Ambient effects pause offscreen and in hidden tabs.
 - Added a searchable Motion Lab with shareable spring settings, a live curve, playback controls and synchronized React, CSS and prompt output.
 - Added Magnetic Button, Sliding Tabs, Split Text, Rolling Number, Kinetic Text, Fluid Gradient, Light Rays, Particle Field and Distortion Grid.
 - Added native page and shared title transitions in supporting browsers, with instant navigation for reduced motion.

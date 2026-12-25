@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useMotionLayers } from "./motion-control";
 import { cn } from "../lib/utils";
 
 const palettes = {
@@ -10,7 +10,7 @@ const palettes = {
 
 const movements = [
   {
-    frames: [{ transform: "scale(1)" }, { transform: "scale(1.24)", opacity: 0.75 }],
+    frames: [{ transform: "scale(1)" }, { transform: "scale(1.16)", opacity: 0.75 }],
     period: 5200,
   },
   { frames: [{ transform: "rotate(0deg)" }, { transform: "rotate(13deg)" }], period: 9200 },
@@ -32,62 +32,7 @@ export function LightRays({
   className?: string;
   origin?: "center" | "left" | "right";
 }) {
-  const container = useRef<HTMLDivElement>(null);
-  const tracks = useRef<Animation[]>([]);
-
-  // Start lazily and preserve the current phase when the user pauses.
-  useEffect(
-    () => () => {
-      tracks.current.forEach((track) => track.cancel());
-      tracks.current = [];
-    },
-    [],
-  );
-  useEffect(() => {
-    const node = container.current;
-    if (!animated || !node || typeof node.animate !== "function") return;
-    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-    let visible = typeof IntersectionObserver === "undefined";
-    const sync = () => {
-      if (!visible || document.hidden || reduce?.matches) {
-        tracks.current.forEach((track) => track.pause());
-        return;
-      }
-      if (!tracks.current.length) {
-        tracks.current = Array.from(node.children, (layer, index) => {
-          const { frames, period } = movements[index];
-          return layer.animate(frames, {
-            duration: period,
-            iterations: Infinity,
-            easing: "ease-in-out",
-            direction: "alternate",
-          });
-        });
-      }
-      for (const track of tracks.current) {
-        track.playbackRate = Number.isFinite(speed) ? Math.min(3, Math.max(0.25, speed)) : 1;
-        track.play();
-      }
-    };
-    const observer =
-      typeof IntersectionObserver === "undefined"
-        ? null
-        : new IntersectionObserver(([entry]) => {
-            visible = entry.isIntersecting;
-            sync();
-          });
-    observer?.observe(node);
-    reduce?.addEventListener("change", sync);
-    document.addEventListener("visibilitychange", sync);
-    sync();
-    return () => {
-      observer?.disconnect();
-      reduce?.removeEventListener("change", sync);
-      document.removeEventListener("visibilitychange", sync);
-      tracks.current.forEach((track) => track.pause());
-    };
-  }, [animated, speed]);
-
+  const container = useMotionLayers(movements, animated, speed);
   const [a, b, c] = palettes[variant];
   const x = { left: "24.67%", center: "50%", right: "75.33%" }[origin];
   const source = x + " 10.67%";
@@ -101,8 +46,11 @@ export function LightRays({
     <div
       aria-hidden
       ref={container}
-      className={cn("pointer-events-none absolute inset-0 isolate overflow-hidden", className)}
-      style={{ opacity: Number.isFinite(intensity) ? Math.max(0.1, Math.min(1, intensity)) : 1 }}
+      className={cn(
+        "pointer-events-none absolute inset-0 isolate overflow-hidden [contain:paint]",
+        className,
+      )}
+      style={{ opacity: Number.isFinite(intensity) ? Math.max(0, Math.min(1, intensity)) : 1 }}
     >
       <div
         className="absolute -inset-1/4"
@@ -113,7 +61,7 @@ export function LightRays({
             source +
             ",var(--foreground) 2%, " +
             c +
-            " 10%, " +
+            " 9%, " +
             a +
             " 23%,transparent 65%)",
         }}
@@ -127,7 +75,7 @@ export function LightRays({
             source +
             ",transparent 0deg, " +
             b +
-            " 11deg,transparent 13deg 18deg," +
+            " 9deg,transparent 16deg 18deg," +
             a +
             " 24deg,transparent 33deg 45deg)",
         }}
@@ -141,9 +89,9 @@ export function LightRays({
             source +
             ",transparent 0deg 6deg," +
             c +
-            " 10deg,transparent 11deg 17deg," +
+            " 9.5deg,transparent 11deg 17deg," +
             a +
-            " 18deg,transparent 20deg 24deg)",
+            " 18deg,transparent 21deg 24deg)",
         }}
       />
     </div>

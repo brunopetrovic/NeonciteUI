@@ -97,7 +97,10 @@
 @keyframes arrive {
   from {
     opacity: 0;
-    transform: translateY(5px);
+    transform: translate(
+      calc(var(--route-x, 0px) * var(--route-direction, 1)),
+      var(--route-y, 5px)
+    );
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -105,5 +108,100 @@
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation: none !important;
+  }
+}
+
+/* Draw from the leading edge and retract toward the trailing edge. The current
+   page owns the line even after the pointer leaves the navigation. */
+.site-line {
+  position: absolute;
+  inset-inline: 0.75rem;
+  bottom: 0.1rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--neon-cyan);
+  box-shadow: 0 1px 9px color-mix(in srgb, var(--neon-cyan) 50%, transparent);
+  transform: scaleX(0);
+  transform-origin: right;
+}
+.site-link:dir(rtl) .site-line {
+  transform-origin: left;
+}
+.site-link:is([aria-current], :hover, :focus-visible) .site-line {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.site-link:dir(rtl):is([aria-current], :hover, :focus-visible) .site-line {
+  transform-origin: right;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-line {
+    transition: transform var(--motion-fast) var(--motion-ease);
+  }
+  .site-link[aria-current] .site-line {
+    view-transition-name: page-marker;
+  }
+  /* Kept separate from the header snapshot so only the thin line travels. */
+  ::view-transition-group(page-marker) {
+    animation-duration: var(--motion-base);
+    animation-timing-function: cubic-bezier(0.18, 0.85, 0.25, 1);
+    z-index: 1;
+  }
+  :root:active-view-transition-type(detail) {
+    --route-x: 12px;
+    --route-y: 0px;
+  }
+  :root:active-view-transition-type(catalog) {
+    --route-x: -12px;
+    --route-y: 0px;
+  }
+  :root:dir(rtl) {
+    --route-direction: -1;
+  }
+  ::view-transition {
+    pointer-events: none;
+  }
+}
+
+.home-grid {
+  animation-play-state: paused;
+}
+.hero-assembly[data-playing="false"] {
+  --dx: 0px !important;
+  --dy: 0px !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-assembly {
+    --dx: 0px !important;
+    --dy: 0px !important;
+  }
+}
+@keyframes lift-layer {
+  from {
+    opacity: 0.4;
+    translate: 0 7%;
+  }
+}
+@keyframes settle-chart {
+  from {
+    opacity: 0.62;
+    transform: scaleY(0.86);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-base,
+  .hero-core,
+  .hero-cap {
+    animation: lift-layer 520ms var(--motion-ease) backwards;
+  }
+  .hero-core {
+    animation-delay: 50ms;
+  }
+  .hero-cap {
+    animation-delay: 100ms;
+  }
+  .traffic-plot {
+    transform-origin: bottom;
+    animation: settle-chart var(--motion-base) var(--motion-ease) both;
   }
 }

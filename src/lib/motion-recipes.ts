@@ -72,15 +72,15 @@ export const MOTION_RECIPES: readonly MotionRecipe[] = [
     "pressed-surface",
     "Pressed surface",
     "button",
-    "Compress a button on activation and let it spring back into place.",
-    hit("translateY(5px) scale(.91)"),
+    "Hold the button with a pointer, Space or Enter. Release to play the spring.",
+    ["transform: translateY(4px) scale(.96)", rest],
     { stiffness: 320, damping: 24 },
   ),
   press(
     "state-morph",
     "State morph",
     "deploy",
-    "Bring a new status label into view as a task completes.",
+    "Show progress, success and retry as a task settles. No deployment leaves this demo.",
     from("translateY(12px) scale(.94)"),
     { stiffness: 280, damping: 22 },
   ),
@@ -403,6 +403,14 @@ export function compileMotion(recipe: MotionRecipe, settings: Settings) {
       return `  ${percentage}% { ${frame};${timing} }`;
     })
     .join("\n");
+  const hold =
+    recipe.scene === "button"
+      ? `
+  /* The hit area stays fixed. Hold the first pose until release or cancellation. */
+  button[data-held="true"] > .${name} {
+    ${recipe.frames[0]} !important;
+  }`
+      : "";
   const css = `/* ${recipe.title} · ${physics} */
 @keyframes ${name} {
 ${poses}
@@ -412,7 +420,7 @@ ${poses}
     display: inline-block;
     animation: ${name} ${length}ms ease-out both;
     animation-timing-function: ${curve};${stagger ? "\n    animation-delay: calc(var(--index, 0) * " + stagger + "ms);" : ""}
-  }
+  }${hold}
 }`;
   const prompt =
     (recipe.scene === "tabs" ? "Create an accessible tab strip. " : "") +

@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 export type SplitTextProps = Omit<ComponentPropsWithoutRef<"span">, "children"> & {
   text: string;
   by?: "character" | "word";
-  effect?: "rise" | "drop" | "hinge";
+  effect?: "rise" | "drop" | "hinge" | "mask";
   /** Delay between units in milliseconds. */
   stagger?: number;
   /** Time for one unit to enter, in milliseconds. */
@@ -13,6 +13,7 @@ export type SplitTextProps = Omit<ComponentPropsWithoutRef<"span">, "children"> 
 };
 
 const entrances = {
+  mask: "translateY(112%)",
   rise: "translateY(.85em) skewX(-8deg)",
   drop: "translateY(-.8em) rotate(-8deg)",
   hinge: "perspective(5em) rotateX(-90deg) translateY(.25em)",
@@ -55,6 +56,9 @@ export function SplitText({
       }
       const group = document.createElement("span");
       group.className = "inline-block max-w-full [overflow-wrap:anywhere]";
+      if (effect === "mask") {
+        group.classList.add("overflow-clip", "align-bottom");
+      }
       const pieces = segmenter ? Array.from(segmenter.segment(word), (p) => p.segment) : [word];
       if (units.length + pieces.length > 120) return;
       for (const piece of pieces) {
@@ -104,7 +108,7 @@ export function SplitText({
       units.forEach((unit, i) => {
         const animation = unit.animate(
           [
-            { transform: entrances[effect], opacity: 0 },
+            { transform: entrances[effect], opacity: effect === "mask" ? 1 : 0 },
             { transform: "none", opacity: 1 },
           ],
           {
@@ -132,7 +136,7 @@ export function SplitText({
 
   return (
     <span {...props} className={cn("whitespace-pre-wrap [overflow-wrap:anywhere]", className)}>
-      <span className="sr-only">{text}</span>
+      <span className="sr-only select-none">{text}</span>
       <span aria-hidden key={text} ref={line}>
         {text}
       </span>

@@ -3,15 +3,24 @@ import type { MotionRecipe } from "./motion-recipes";
 // Keep the exported demos self-contained. React drives interaction and
 // accessibility state while the CSS sampled by the lab drives every pose.
 const press = `
-  const [presses, setPresses] = useState(0);
+  const [held, setHeld] = useState(false);
+  const [run, setRun] = useState(0);
+  function release() {
+    if (!held) return;
+    setHeld(false);
+    setRun(value => value + 1);
+  }
   return (
-    <button type="button"
-      onClick={() => setPresses(count => count + 1)}
+    <button type="button" data-held={held || undefined}
+      onPointerDown={e => { if (e.isPrimary && e.button === 0) setHeld(true); }}
+      onPointerUp={release} onPointerLeave={release} onPointerCancel={release} onBlur={release}
+      onKeyDown={e => { if (e.key === " " || e.key === "Enter") setHeld(true); }}
+      onKeyUp={e => { if (e.key === " " || e.key === "Enter") release(); }}
       style={{ background: "transparent", padding: 0, border: 0, cursor: "pointer", outlineOffset: 6 }}
     >
       <style>{css}</style>
-      <span key={presses} className={presses ? "#NAME" : undefined}
-        style={{ display: "inline-block", padding: "14px 26px", borderRadius: 14,
+      <span key={run} className="#NAME"
+        style={{ display: "inline-block", pointerEvents: "none", padding: "14px 26px", borderRadius: 14,
           background: "linear-gradient(175deg, #ff86cc, var(--neon-pink, #ff2a9d) 70%)",
           color: "#1c0010", fontSize: 17, fontWeight: 650,
           boxShadow: "inset 0 1px 1px #fff9, 0 5px 0 #720941, 0 0 74px #ff19954a" }}
@@ -22,32 +31,53 @@ const press = `
   );`;
 
 const deploy = `
-  const [status, setStatus] = useState<"Ready" | "Deploying" | "Deployed">("Ready");
-  const busy = status === "Deploying";
+  const [status, setStatus] = useState<"idle" | "busy" | "done" | "error">("idle");
+  const [failNext, setFailNext] = useState(false);
+  const task = useRef<AbortController | null>(null);
+  useEffect(() => () => task.current?.abort(), []);
+  const busy = status === "busy";
+  const label = {idle: "Deploy build", busy: "Deploying…", done: "Deployed", error: "Retry build"}[status];
 
-  useEffect(() => {
-    if (!busy) return;
-    // Replace this local simulation with your task's completion signal.
-    const timer = window.setTimeout(() => setStatus("Deployed"), 1400);
-    return () => window.clearTimeout(timer);
-  }, [busy]);
+  async function deploy() {
+    if (task.current) return;
+    const controller = new AbortController();
+    task.current = controller;
+    setStatus("busy");
+    setFailNext(false);
+    try {
+      // Supply an async action for your app. The standalone demo checks the generated CSS locally.
+      if (run) await run(controller.signal);
+      else {
+        const sheet = await new CSSStyleSheet().replace(css);
+        if (!sheet.cssRules.length || failNext) throw new Error("Build check failed");
+      }
+      if (!controller.signal.aborted) setStatus("done");
+    } catch {
+      if (!controller.signal.aborted) setStatus("error");
+    } finally {
+      task.current = null;
+    }
+  }
 
   return (
-    <div style={{ display: "grid", justifyItems: "center", gap: 16 }}>
+    <div style={{ display: "grid", justifyItems: "center", gap: 12 }}>
       <style>{css}</style>
-      <div role="status" aria-atomic="true">
-        <span key={status} className="#NAME" style={{ fontWeight: 700 }}>
-          {status === "Deployed" ? "✓ " : ""}{status}
-        </span>
-      </div>
-      <button type="button" aria-disabled={busy}
-        onClick={() => { if (!busy) setStatus("Deploying"); }}
-        style={{ padding: "10px 20px", borderRadius: 10, border: 0,
-          background: "var(--neon-cyan, aqua)", color: "black",
-          opacity: busy ? 0.6 : 1, cursor: busy ? "wait" : "pointer" }}
+      {!run && <small>Demo deployment</small>}
+      <button type="button" aria-disabled={busy} onClick={deploy}
+        style={{ padding: "14px 24px", minWidth: 184, borderRadius: 14, border: 0,
+          background: status === "error" ? "var(--neon-yellow, gold)"
+            : status === "done" ? "var(--neon-green, lime)" : "var(--neon-pink, hotpink)",
+          color: "black", fontWeight: 650, cursor: busy ? "wait" : "pointer" }}
       >
-        {status === "Deployed" ? "Deploy again" : "Deploy build"}
+        <span key={status} className="#NAME">{label}</span>
       </button>
+      <div role="status" aria-atomic="true">
+        {{idle: "", busy: "Deployment in progress", done: "Deployment complete", error: "Deployment failed. Try again."}[status]}
+      </div>
+      {!run && <label>
+        <input type="checkbox" checked={failNext} disabled={busy}
+          onChange={event => setFailNext(event.target.checked)} /> Simulate next failure
+      </label>}
     </div>
   );`;
 
@@ -243,7 +273,7 @@ export function reactSource(
       body = press;
       break;
     case "deploy":
-      imports = "useEffect, useState";
+      imports = "useEffect, useRef, useState";
       body = deploy;
       break;
     case "tabs":
@@ -298,6 +328,10 @@ export function reactSource(
   );`;
     }
   }
+  const props =
+    recipe.scene === "deploy"
+      ? "{ run }: { run?: (signal: AbortSignal) => Promise<void> } = {}"
+      : "";
   return `"use client";
 import { ${imports} } from "react";
 
@@ -305,6 +339,6 @@ import { ${imports} } from "react";
 // The sampled spring runs in CSS, with no animation package.
 const css = \`${css}\`;
 
-export function MotionExample() {${body.replaceAll("#NAME", name)}
+export function MotionExample(${props}) {${body.replaceAll("#NAME", name)}
 }`;
 }

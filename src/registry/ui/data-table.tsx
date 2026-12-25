@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useLayoutMotion } from "@/registry/ui/motion-control";
 import { Table, TableHeader, TableBody, TableHead, TableRow, TableCell } from "@/registry/ui/table";
 import {
   type Column,
@@ -26,6 +27,8 @@ interface DataTableProps<TData, TValue> {
   pageSize?: number;
   label?: string;
   getRowId?: (row: TData, index: number) => string;
+  /** Track row positions while sorting a short page. */
+  animateRows?: boolean;
   selectable?: boolean;
   columnPicker?: boolean;
   renderSelection?: (rows: TData[]) => React.ReactNode;
@@ -40,6 +43,7 @@ function DataTable<TData, TValue>({
   pageSize = 8,
   label = "Data",
   getRowId,
+  animateRows = true,
   selectable = false,
   columnPicker = false,
   renderSelection,
@@ -47,6 +51,8 @@ function DataTable<TData, TValue>({
 }: DataTableProps<TData, TValue>) {
   const [sorting, setSorting] = React.useState<SortingState>([]);
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>([]);
+
+  const rows = useLayoutMotion<HTMLTableSectionElement>(sorting, "data-row-id", animateRows);
 
   const displayColumns = React.useMemo<ColumnDef<TData, TValue>[]>(
     () =>
@@ -94,7 +100,10 @@ function DataTable<TData, TValue>({
     getSortedRowModel: getSortedRowModel(),
     getFilteredRowModel: getFilteredRowModel(),
     getPaginationRowModel: getPaginationRowModel(),
-    onSortingChange: setSorting,
+    onSortingChange: (update) => {
+      rows.capture();
+      setSorting(update);
+    },
     onColumnFiltersChange: setColumnFilters,
     state: { sorting, columnFilters },
     initialState: { pagination: { pageSize: Math.max(1, Math.floor(pageSize) || 1) } },
@@ -164,10 +173,14 @@ function DataTable<TData, TValue>({
             </TableRow>
           ))}
         </TableHeader>
-        <TableBody>
+        <TableBody ref={rows.ref}>
           {table.getRowModel().rows.length ? (
             table.getRowModel().rows.map((row) => (
-              <TableRow key={row.id} data-state={row.getIsSelected() && "selected"}>
+              <TableRow
+                key={row.id}
+                data-row-id={row.id}
+                data-state={row.getIsSelected() && "selected"}
+              >
                 {row.getVisibleCells().map((cell) => (
                   <TableCell key={cell.id}>
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}

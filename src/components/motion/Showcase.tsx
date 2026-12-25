@@ -1,6 +1,7 @@
 import { lazy, memo, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Pause, Play } from "lucide-react";
+import { MotionControl } from "@/registry/ui/motion-control";
+import { ArrowUpRight } from "lucide-react";
 
 // Keep the lab's initial download independent of the gallery and its examples.
 const Particles = lazy(() =>
@@ -33,10 +34,20 @@ const NumberDemo = lazy(() =>
   import("@/registry/showcases/rolling-number").then(({ Preview }) => ({ default: Preview })),
 );
 
+const TimelineDemo = lazy(() =>
+  import("@/registry/showcases/timeline").then(({ Preview }) => ({ default: Preview })),
+);
+const Waveform = lazy(() =>
+  import("@/registry/showcases/motion-control").then(({ Preview }) => ({ default: Preview })),
+);
+const Ripple = lazy(() =>
+  import("@/registry/showcases/ripple-button").then(({ Preview }) => ({ default: Preview })),
+);
+
 interface Example {
   slug: string;
   name: string;
-  group: "Background" | "Interaction" | "Type";
+  group: "Background" | "Interaction" | "Type" | "Scroll";
   preview: (playing: boolean) => ReactNode;
   loop?: boolean;
 }
@@ -103,6 +114,23 @@ const examples: Example[] = [
       </div>
     ),
   },
+  {
+    slug: "timeline",
+    name: "Timeline",
+    group: "Scroll",
+    preview: () => (
+      <div className="w-full max-w-[320px] [&>div]:max-h-44">
+        <TimelineDemo />
+      </div>
+    ),
+  },
+  {
+    slug: "motion-control",
+    name: "Motion Control",
+    group: "Interaction",
+    preview: () => <Waveform />,
+  },
+  { slug: "ripple-button", name: "Ripple Button", group: "Interaction", preview: () => <Ripple /> },
 ];
 
 function Demo({ example }: { example: Example }) {
@@ -156,18 +184,13 @@ function Demo({ example }: { example: Example }) {
               {example.preview(playing)}
             </div>
             {loop && (
-              <button
-                type="button"
-                aria-label={(playing ? "Pause " : "Play ") + name}
-                onClick={() => setPlaying((current) => !current)}
-                className="absolute end-3 bottom-3 grid size-9 place-items-center rounded-full border border-white/25 bg-black/75 text-white hover:bg-white hover:text-black focus-visible:ring-2 focus-visible:ring-ring motion-safe:transition-colors motion-reduce:hidden"
-              >
-                {playing ? (
-                  <Pause aria-hidden size={14} fill="currentColor" />
-                ) : (
-                  <Play aria-hidden size={14} fill="currentColor" />
-                )}
-              </button>
+              <MotionControl
+                compact
+                label={name}
+                playing={playing}
+                onPlayingChange={setPlaying}
+                className="absolute end-3 bottom-3"
+              />
             )}
           </Suspense>
         )}
@@ -177,7 +200,14 @@ function Demo({ example }: { example: Example }) {
         params={{ slug }}
         className="group flex items-center gap-3 border-t border-hairline px-4 py-3.5 text-sm font-medium hover:bg-surface-2 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring motion-safe:transition-colors"
       >
-        <span className="grow">{name}</span>
+        <span className="grow">
+          <span
+            className="inline-block"
+            style={{ viewTransitionName: "var(--vt-component-" + slug + ", none)" }}
+          >
+            {name}
+          </span>
+        </span>
         <span aria-hidden className="font-mono text-[10px] uppercase tracking-wider text-zinc-400">
           {group}
         </span>

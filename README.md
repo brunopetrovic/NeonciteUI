@@ -66,6 +66,12 @@ Open **Motion** in the top navigation or visit `/docs/motion`. Select a recipe, 
 - **CSS** exports the keyframes, timing curve and class. For staggered children, set the zero-based `--index` custom property on each child.
 - **AI prompt** describes the motion with the current physics settings.
 
+Hold **Pressed surface** with the pointer or Space to feel the compression. In **State morph**, choose **Simulate next failure**, activate the demo and retry. The site validates a read-only registry response. The copied example accepts an async action and an abort signal. No deployment occurs in the demo.
+
+**Motion Control** pairs a labeled play/pause button with a controlled animation. The [example](src/registry/showcases/motion-control.tsx) shows how to share playback state with a set of animated layers. Use `observeMotion` for custom visibility handling. The [data table](src/registry/ui/data-table.tsx) and [sprint board](src/components/blocks/SprintStudio.tsx) demonstrate `useLayoutMotion` for stable, keyed rows and cards.
+
+For a timeline that follows native scrolling, pass `progressive` to [Timeline](src/registry/showcases/timeline.tsx). Only the rail animates. To keep table reordering instant, set `animateRows={false}`. To disable the default light sweep on primary buttons, set `animated={false}`.
+
 The timeline follows the system motion preference immediately. With reduced motion enabled, you can still edit and export a recipe. The output follows the recipient's system setting. Browsers without CSS `linear()` use an ease-out fallback. Supported browsers animate page changes and carry catalog titles into detail views using native view transitions. Filtering and in-page links stay instant.
 
 Use the gallery below the editor to test and install individual components. Continuous background effects start paused. Particle Field and Distortion Grid listen to the pointer on their parent while playing. Place decorative layers inside a positioned container and keep text and controls on top.

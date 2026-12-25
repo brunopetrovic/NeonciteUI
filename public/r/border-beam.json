@@ -4,13 +4,15 @@
   "type": "registry:ui",
   "description": "A travelling rim light that settles after one pass.",
   "dependencies": [],
-  "registryDependencies": [],
-  "integrity": "sha256-u+ToLcq4sB4KLGLFwXWWAdJukW6WZp2bhpWx0CneuKc=",
+  "registryDependencies": [
+    "motion-control"
+  ],
+  "integrity": "sha256-of5RiriezBDMmTMwJIePveLeTcJUeIe0Ib2ppJZUxBg=",
   "files": [
     {
       "path": "components/neoncite/border-beam.tsx",
-      "content": "import { cn } from \"@/lib/utils\";\n\nexport function BorderBeam({\n  className,\n  duration = 3,\n  reverse = false,\n  repeat = false,\n}: {\n  className?: string;\n  duration?: number;\n  reverse?: boolean;\n  repeat?: boolean;\n}) {\n  return (\n    <span\n      aria-hidden=\"true\"\n      style={{ maskComposite: \"exclude\" }}\n      className={cn(\n        \"pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit] p-px text-neon-pink [mask:linear-gradient(black_0_0)_content-box,linear-gradient(black_0_0)]\",\n        className,\n      )}\n    >\n      <span\n        className=\"absolute start-1/2 top-1/2 aspect-square w-[220%] -translate-x-1/2 -translate-y-1/2 bg-[conic-gradient(from_30deg,transparent_0deg,transparent_285deg,currentColor_349deg,var(--foreground)_360deg)] motion-safe:animate-spin rtl:translate-x-1/2\"\n        style={{\n          animationDuration: `${Math.max(0.5, duration)}s`,\n          animationIterationCount: repeat ? \"infinite\" : 1,\n          animationDirection: reverse ? \"reverse\" : \"normal\",\n        }}\n      />\n    </span>\n  );\n}\n",
-      "integrity": "sha256-u+ToLcq4sB4KLGLFwXWWAdJukW6WZp2bhpWx0CneuKc=",
+      "content": "\"use client\";\nimport { useEffect, useRef } from \"react\";\nimport { observeMotion } from \"@/registry/ui/motion-control\";\nimport { cn } from \"@/lib/utils\";\n\nexport function BorderBeam({\n  className,\n  duration = 3,\n  reverse = false,\n  repeat = false,\n}: {\n  className?: string;\n  duration?: number;\n  reverse?: boolean;\n  repeat?: boolean;\n}) {\n  const beam = useRef<HTMLSpanElement>(null);\n  useEffect(() => {\n    const node = beam.current;\n    if (!node?.parentElement) return;\n    return observeMotion(node.parentElement, (visible, reduced) => {\n      node.style.animationPlayState = visible && !reduced ? \"running\" : \"paused\";\n    });\n  }, []);\n  return (\n    <span\n      aria-hidden=\"true\"\n      style={{ maskComposite: \"exclude\" }}\n      className={cn(\n        \"pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit] p-px text-neon-pink [mask:linear-gradient(black_0_0)_content-box,linear-gradient(black_0_0)]\",\n        className,\n      )}\n    >\n      <span\n        ref={beam}\n        className=\"absolute start-1/2 top-1/2 aspect-square w-[220%] -translate-x-1/2 -translate-y-1/2 bg-[conic-gradient(from_30deg,transparent_0deg,transparent_285deg,currentColor_349deg,var(--foreground)_360deg)] motion-safe:animate-spin rtl:translate-x-1/2\"\n        style={{\n          animationPlayState: \"paused\",\n          animationDuration: (Number.isFinite(duration) ? Math.max(0.5, duration) : 3) + \"s\",\n          animationIterationCount: repeat ? \"infinite\" : 1,\n          animationDirection: reverse ? \"reverse\" : \"normal\",\n        }}\n      />\n    </span>\n  );\n}\n",
+      "integrity": "sha256-of5RiriezBDMmTMwJIePveLeTcJUeIe0Ib2ppJZUxBg=",
       "type": "registry:ui",
       "target": ""
     }

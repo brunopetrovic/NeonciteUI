@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { GitCommitHorizontal } from "lucide-react";
+import { Timeline } from "@/registry/ui/timeline";
 import { SegmentedControl } from "@/registry/ui/segmented-control";
 const releases = [
   {
@@ -51,31 +52,33 @@ export function ReleaseTimeline() {
             options={["All", "Editor", "API"].map((value) => ({ value, label: value }))}
           />
         </div>
-        <ol>
-          {releases
+        <Timeline
+          progressive
+          aria-label="Shipping history"
+          items={releases
             .filter((r) => type === "All" || type === r.type)
-            .map((r) => (
-              <li
-                key={r.version}
-                className="relative ms-3 border-s border-hairline ps-6 pb-7 last:pb-0"
-              >
-                <GitCommitHorizontal className="absolute -start-3 top-0 bg-surface-1 text-neon-pink" />
-                <p className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground font-mono">
-                  {r.date}
-                  <span className="rounded-full border border-hairline bg-surface-2 px-3 py-1 font-mono text-xs">
+            .map((r) => ({
+              id: r.version,
+              icon: <GitCommitHorizontal aria-hidden size={18} className="text-neon-pink" />,
+              title: (
+                <span className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground font-mono">
+                  <span className="rounded-full border border-hairline bg-surface-2 px-3 py-1 text-foreground">
                     v{r.version}
                   </span>
                   {r.type}
-                </p>
+                </span>
+              ),
+              time: r.date,
+              description: (
                 <details className="mt-3">
-                  <summary className="cursor-pointer rounded text-lg font-medium hover:text-neon-cyan focus-visible:outline-ring">
+                  <summary className="cursor-pointer rounded text-lg font-medium text-foreground hover:text-neon-cyan focus-visible:outline-ring motion-safe:transition-colors">
                     {r.title}
                   </summary>
                   <p className="text-sm text-muted-foreground mt-2">{r.detail}</p>
                 </details>
-              </li>
-            ))}
-        </ol>
+              ),
+            }))}
+        />
       </div>
     </section>
   );

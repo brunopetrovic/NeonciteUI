@@ -1,4 +1,4 @@
-import { Link, useHydrated } from "@tanstack/react-router";
+import { Link, useHydrated, useRouterState } from "@tanstack/react-router";
 import { Github, Menu } from "lucide-react";
 import { CommandPaletteTrigger } from "@/components/site/CommandPalette";
 import {
@@ -21,6 +21,10 @@ const nav = [
 
 export function SiteHeader() {
   const hydrated = useHydrated();
+  // Motion has its own entry even though its route sits under Docs.
+  const motionPage = useRouterState({
+    select: (state) => state.location.pathname.startsWith("/docs/motion"),
+  });
   return (
     <header className="site-bar sticky top-0 z-40 w-full border-b border-[color:var(--hairline)] bg-[color:var(--surface-0)]/80 backdrop-blur-xl">
       <div className="mx-auto flex h-[68px] max-w-[1280px] items-center justify-between gap-6 px-6 sm:px-10">
@@ -32,21 +36,18 @@ export function SiteHeader() {
         </Link>
 
         <nav
-          className="hidden items-center gap-1 lg:flex me-auto ms-6"
+          className="hidden items-center gap-1 lg:flex me-auto xl:ms-6"
           aria-label="Primary navigation"
         >
           {nav.map((item) => (
             <Link
               key={item.to}
               to={item.to}
-              activeOptions={{ exact: item.to === "/docs" }}
-              className="rounded-[10px] px-3 py-1.5 text-sm font-medium text-zinc-400 transition-colors hover:bg-white/5 hover:text-foreground"
-              activeProps={{
-                className:
-                  "rounded-[10px] border border-[color:var(--hairline)] bg-white/[0.06] px-3 py-1.5 text-[13px] font-medium text-foreground",
-              }}
+              activeOptions={{ exact: item.to === "/docs" && motionPage, includeSearch: false }}
+              className="site-link relative rounded-lg px-3 py-2 text-sm font-medium text-zinc-400 hover:text-white aria-[current=page]:text-white focus-visible:text-white motion-safe:transition-colors"
             >
               {item.label}
+              <span aria-hidden className="site-line" />
             </Link>
           ))}
         </nav>
@@ -98,11 +99,11 @@ export function SiteHeader() {
                   <SheetClose asChild key={item.to}>
                     <Link
                       to={item.to}
-                      className="rounded-[10px] px-3 py-2.5 text-[14px] font-medium text-muted-foreground transition-colors hover:bg-white/5 hover:text-foreground"
-                      activeProps={{
-                        className:
-                          "rounded-[10px] border border-[color:var(--hairline)] bg-white/[0.06] px-3 py-2.5 text-[14px] font-medium text-foreground",
+                      activeOptions={{
+                        exact: item.to === "/docs" && motionPage,
+                        includeSearch: false,
                       }}
+                      className="rounded-lg border-s-2 border-transparent px-3 py-2.5 text-sm font-medium text-zinc-400 hover:bg-white/5 hover:text-foreground motion-safe:transition-colors aria-[current=page]:border-neon-cyan aria-[current=page]:bg-neon-cyan/5 aria-[current=page]:text-white"
                     >
                       {item.label}
                     </Link>

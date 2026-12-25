@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, type ComponentPropsWithoutRef } from "react";
+import { observeMotion } from "./motion-control";
 import { cn } from "../lib/utils";
 
 export type KineticTextProps = Omit<ComponentPropsWithoutRef<"span">, "children"> & {
@@ -38,7 +39,6 @@ export function KineticText({
     )
       return;
 
-    const media = window.matchMedia?.("(prefers-reduced-motion: reduce)");
     const segmenter = new Intl.Segmenter(undefined, { granularity: "grapheme" });
     const groups: (string | HTMLSpanElement)[] = [];
     const letters: HTMLSpanElement[] = [];
@@ -67,22 +67,18 @@ export function KineticText({
       pulse: "scale(" + (1 + amount / 100) + ")",
       tilt: "rotate(" + amount + "deg)",
     }[effect];
-    let disposed = false;
-    let visible = typeof IntersectionObserver === "undefined";
-    let observer: IntersectionObserver | undefined;
     const animations: Animation[] = [];
     function reset() {
       animations.forEach((a) => a.cancel());
       animations.length = 0;
       if (node) node.textContent = text;
     }
-    function sync() {
-      if (!node || disposed) return;
-      if (media?.matches) {
+    const stop = observeMotion(node, (visible, reduced) => {
+      if (reduced) {
         reset();
         return;
       }
-      if (!visible || document.hidden) {
+      if (!visible) {
         animations.forEach((a) => a.pause());
         return;
       }
@@ -111,21 +107,9 @@ export function KineticText({
           ),
         );
       });
-    }
-    media?.addEventListener("change", sync);
-    document.addEventListener("visibilitychange", sync);
-    if (typeof IntersectionObserver !== "undefined") {
-      observer = new IntersectionObserver(([entry]) => {
-        visible = entry.isIntersecting;
-        sync();
-      });
-      observer.observe(node);
-    } else sync();
+    });
     return () => {
-      disposed = true;
-      observer?.disconnect();
-      media?.removeEventListener("change", sync);
-      document.removeEventListener("visibilitychange", sync);
+      stop();
       reset();
     };
   }, [text, animated, effect, duration, amplitude]);

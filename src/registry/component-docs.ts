@@ -295,6 +295,31 @@ const motionGuides = {
       key("Enter / Space", "Select the focused tab."),
     ],
   ),
+  "motion-control": guide(
+    "Pair this control with the motion it governs. With reduced motion the button is hidden, so keep the content readable without playback. The exported helpers pause work outside the viewport or a visible tab.",
+    [
+      prop("playing", "boolean", "Whether playback is requested."),
+      prop(
+        "onPlayingChange",
+        "(playing: boolean) => void",
+        "Update the state shared by the animation and this control.",
+      ),
+      prop(
+        "label",
+        "string",
+        "Name the moving content. The button prefixes the label with Play or Pause.",
+      ),
+      prop("controls", "string", "ID of the region that this control operates."),
+      prop(
+        "compact",
+        "boolean",
+        "Show only the icon while keeping a full accessible name.",
+        "false",
+      ),
+    ],
+    ["playing", "paused", "offscreen", "reduced motion"],
+    buttonKeys,
+  ),
   "split-text": guide(
     "Use a short phrase inside a semantic heading. Assistive technology reads the complete string immediately. The entrance runs once when visible. Long strings above 500 UTF-16 code units or 120 animated pieces remain static.",
     [
@@ -307,8 +332,8 @@ const motionGuides = {
       ),
       prop(
         "effect",
-        '"rise" | "drop" | "hinge"',
-        "Choose an upward entrance, descending entrance or pivot from the baseline.",
+        '"rise" | "drop" | "hinge" | "mask"',
+        "Rise, descend, hinge from the baseline or reveal through a clipped word mask.",
         '"rise"',
       ),
       prop(
@@ -405,7 +430,12 @@ const fundamentals = {
         "Apply button styling to a child element, such as a navigation link.",
         "false",
       ),
-      prop("animated", "boolean", "Scale on hover and press when motion is enabled.", "false"),
+      prop(
+        "animated",
+        "boolean",
+        "Give a press immediate feedback. Primary buttons also sweep a highlight once on hover or keyboard focus.",
+        "true for primary, otherwise false",
+      ),
       prop("type", '"button" | "submit" | "reset"', "Choose the native form behavior."),
       disabledProp,
     ],
@@ -454,7 +484,7 @@ const fundamentals = {
       prop("resetAfter", "number", "Milliseconds before the success label resets.", "1600"),
       prop("onCopied", "() => void", "Runs after the clipboard accepts the text."),
     ],
-    ["idle", "copied", "copy failed"],
+    ["idle", "copying", "copied", "failed with retry"],
     buttonKeys,
   ),
   badge: guide(
@@ -1422,6 +1452,12 @@ const fundamentals = {
   timeline: guide(
     "Order entries chronologically or clearly label a newest-first view. A time element with dateTime preserves the exact timestamp behind a compact date.",
     [
+      prop(
+        "progressive",
+        "boolean",
+        "Trace the rail against the nearest scrolling container or the page. Keyboard users need a focusable, named region for a nested viewport. Reduced motion keeps a static rail.",
+        "false",
+      ),
       prop("items", "TimelineItem[]", "Milestones with a required title and optional stable id."),
       prop(
         "items[].time / description",
@@ -1430,7 +1466,7 @@ const fundamentals = {
       ),
       prop("items[].icon", "ReactNode", "Customize the timeline marker."),
     ],
-    ["title only", "dated", "annotated"],
+    ["title only", "dated", "annotated", "scroll progress", "reduced motion"],
   ),
   stepper: guide(
     "Use the ordered list to show progress. Include a textual current-step cue and supply separate Back and Continue controls for navigation.",
@@ -1665,6 +1701,12 @@ const reference: Record<
   "data-table": guide(
     "Name the table and search input separately. Provide stable row IDs when enabling selection, especially when rows can move or disappear. The header checkbox selects the current page. Selection persists when the user filters rows.",
     [
+      prop(
+        "animateRows",
+        "boolean",
+        "Follow repositioned rows on small pages of up to 24 items. Disable for instant visual comparisons. Reduced motion skips the animation.",
+        "true",
+      ),
       prop("data", "TData[]", "Records to sort, filter and paginate locally."),
       prop(
         "columns",
@@ -3732,6 +3774,13 @@ export function getComponentDocs(item: RegistryItem): ComponentDocs {
       (interactive ? (radixBacked ? radixKeys : interactiveKeys) : []),
     accessibility,
     composition: [
+      ...(item.slug === "motion-control"
+        ? [
+            "For layered art, attach the ref from useMotionLayers(layers, playing) to a wrapper with one child per layer. Define stable layers with frames and period in milliseconds.",
+            "For sorted lists, useLayoutMotion(order, 'data-row-id') returns a container ref and capture(). Mark children with stable IDs and call capture() immediately before changing the order.",
+            "For custom animation, observeMotion(node, (visible, reduced) => …) tracks the viewport, document visibility and system preference. Call the returned cleanup function on unmount.",
+          ]
+        : []),
       `Install with \`npx neoncite add ${item.slug}\`; registry dependencies are resolved recursively.`,
       item.registryDeps.length
         ? `Composes Neoncite primitives: ${item.registryDeps.join(", ")}. Customize those primitives rather than duplicating their behavior.`

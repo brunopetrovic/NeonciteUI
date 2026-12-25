@@ -11,7 +11,7 @@
         "class-variance-authority"
       ],
       "registryDependencies": [],
-      "integrity": "sha256-Ff9agNtUMZJ55ys8Ihq4Y5zP6kliFgZVUeEK2n5xNH4="
+      "integrity": "sha256-aFcn9QbGjDncvoH8mJm9ajBIIuc73xDtFtcX70kIG6k="
     },
     {
       "name": "input",
@@ -313,9 +313,10 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "table"
+        "table",
+        "motion-control"
       ],
-      "integrity": "sha256-F+Ve64XvrsWX128Ss1T6fJizbk+mOFrJWKoD+ytXwi0="
+      "integrity": "sha256-d6uIg0TS8cMOV8ipLSNBPVveFQI8OP+hnpt443qwnCk="
     },
     {
       "name": "calendar",
@@ -429,7 +430,7 @@
         "lucide-react"
       ],
       "registryDependencies": [],
-      "integrity": "sha256-v3rAhXKlYuS8+FgCbSB8NHNKPYt/zAzQ7BgdrQa+tVY="
+      "integrity": "sha256-7d1ZQWltUpD0TkkWYuCSt3WuRcQ5K3/p1yxNF8dWtHM="
     },
     {
       "name": "resizable",
@@ -573,7 +574,7 @@
       "registryDependencies": [
         "button"
       ],
-      "integrity": "sha256-JHGltGXgz2KU8qwSHBplrJnzCjM6jBp85b9na2B1S4s="
+      "integrity": "sha256-dD6sPgCzzcXF3F6dIPflt1EvYZ9kKeGnGIcTXrHYEMU="
     },
     {
       "name": "icon-button",
@@ -677,7 +678,7 @@
       "description": "Chronological event timeline with optional icons and timestamps.",
       "dependencies": [],
       "registryDependencies": [],
-      "integrity": "sha256-Lb77yZhQdl+3jZqaAWc6xmE3vD+QITO7gRNdb5zTzxU="
+      "integrity": "sha256-d0TukEJUnCPm3ok3UyQkjKn0/IO1MUomvFNLSX8sKQo="
     },
     {
       "name": "data-list",
@@ -1025,8 +1026,10 @@
       "type": "registry:ui",
       "description": "A travelling rim light that settles after one pass.",
       "dependencies": [],
-      "registryDependencies": [],
-      "integrity": "sha256-u+ToLcq4sB4KLGLFwXWWAdJukW6WZp2bhpWx0CneuKc="
+      "registryDependencies": [
+        "motion-control"
+      ],
+      "integrity": "sha256-of5RiriezBDMmTMwJIePveLeTcJUeIe0Ib2ppJZUxBg="
     },
     {
       "name": "spotlight-card",
@@ -1050,7 +1053,7 @@
       "description": "A word-by-word entrance with a bounded delay.",
       "dependencies": [],
       "registryDependencies": [],
-      "integrity": "sha256-YPtLPboPGHit1jfG9w9kr5ztHV8MSH3QeSGF3K97l6U="
+      "integrity": "sha256-RPrAzlpB0ns6gYd36sDSF5KAiSGVQoeRsjjl70b080o="
     },
     {
       "name": "number-roll",
@@ -1117,16 +1120,20 @@
       "type": "registry:ui",
       "description": "Layered curtains of colored light with three palettes.",
       "dependencies": [],
-      "registryDependencies": [],
-      "integrity": "sha256-+//MfPW6uFFtSnwdKBgbEnISH1sjpJbfETfMV9IndrQ="
+      "registryDependencies": [
+        "motion-control"
+      ],
+      "integrity": "sha256-pQF/2lVbg3iYfQYe3iAWcXGfAhzOTA/SJm3/2uSiUrE="
     },
     {
       "name": "retro-grid",
       "type": "registry:ui",
       "description": "Perspective grid and striped sun with optional forward travel.",
       "dependencies": [],
-      "registryDependencies": [],
-      "integrity": "sha256-P+jZEwVPwRJVLCINxroOlzz4CaBjJ4Wjz38YqFa04Oo="
+      "registryDependencies": [
+        "motion-control"
+      ],
+      "integrity": "sha256-lNBldbVlyj7Zj8F3afjUDTFpviJmxQtLos853lTO5T0="
     },
     {
       "name": "dot-matrix",
@@ -1141,8 +1148,10 @@
       "type": "registry:ui",
       "description": "Deterministic star maps with fine links and pulsing nodes.",
       "dependencies": [],
-      "registryDependencies": [],
-      "integrity": "sha256-UZK4EREMLOATTEEYhEJqpgY6+57mCCQYfvQFsz3DAFs="
+      "registryDependencies": [
+        "motion-control"
+      ],
+      "integrity": "sha256-0p4bK0nUDbm4RiOh/ZfY4XZpU978djDgaYupa/odV8U="
     },
     {
       "name": "ripple-button",
@@ -1150,7 +1159,7 @@
       "description": "A native button with radial feedback at the activation point.",
       "dependencies": [],
       "registryDependencies": [],
-      "integrity": "sha256-OXzk0rGL5abpqW8FUTb2BHvimcsK3E9kmWZmZjllCaE="
+      "integrity": "sha256-RwE151G30Slj+TipQlfeX/NkvIpDmPySu7RusijRJHE="
     },
     {
       "name": "tilt-card",
@@ -1172,11 +1181,11 @@
       "name": "marquee",
       "type": "registry:ui",
       "description": "A pausable ribbon of repeated, non-interactive items.",
-      "dependencies": [
-        "lucide-react"
+      "dependencies": [],
+      "registryDependencies": [
+        "motion-control"
       ],
-      "registryDependencies": [],
-      "integrity": "sha256-iwLtcTpG+15k8qUDyFxURtB0K/EgpIZWpwirLwlloZI="
+      "integrity": "sha256-WRjRF0Txx//Z/Mt7N3sYN3kIRwdhHQPHEZguU9oAwGc="
     },
     {
       "name": "reveal-on-scroll",
@@ -1396,7 +1405,7 @@
       "description": "A reading progress bar for its own scrollable viewport.",
       "dependencies": [],
       "registryDependencies": [],
-      "integrity": "sha256-VrpM1R58bb+479dtzMNNbd6Hj+h4Dz6xK6QSVvD/Hu0="
+      "integrity": "sha256-U61BJp9PnXVHyW4Qg0uS/CmNofQiyj/MYV5c8Ftl2oo="
     },
     {
       "name": "back-to-top",
@@ -1429,32 +1438,40 @@
       "type": "registry:ui",
       "description": "Layered pools of light that drift into iridescent folds.",
       "dependencies": [],
-      "registryDependencies": [],
-      "integrity": "sha256-lotHBM3H9VYNXorh5sYlgyymP2/LyHaKYzjv6aoestM="
+      "registryDependencies": [
+        "motion-control"
+      ],
+      "integrity": "sha256-ksQY5MZEor+MFvR+YTIXKtZ+MyqiQdmPAvzlN5XMDX8="
     },
     {
       "name": "light-rays",
       "type": "registry:ui",
       "description": "Directional shafts of light from a movable source.",
       "dependencies": [],
-      "registryDependencies": [],
-      "integrity": "sha256-sX5zy8jcbXYjOjtwVzpnOTGxy7pFTGjV/8Xl6Vps9uY="
+      "registryDependencies": [
+        "motion-control"
+      ],
+      "integrity": "sha256-vRC/fmIGy1XJF9aGbEDvgAiII1WqpnblxUmFWx3//Xk="
     },
     {
       "name": "particle-field",
       "type": "registry:ui",
       "description": "A luminous spiral of dust that bends around the pointer.",
       "dependencies": [],
-      "registryDependencies": [],
-      "integrity": "sha256-g5ndgpCQWIJiIrG6X3omfad2k9CobhPC90ANKKhMbbY="
+      "registryDependencies": [
+        "motion-control"
+      ],
+      "integrity": "sha256-IC/p7hQ1tOZL7nzYtaFXvbgiBuWcVi1Yznj14ZI9gRg="
     },
     {
       "name": "distortion-grid",
       "type": "registry:ui",
       "description": "A luminous wire mesh with a moving gravity well and pointer warp.",
       "dependencies": [],
-      "registryDependencies": [],
-      "integrity": "sha256-iOzcdItElL3bSNwsnVYa+NICQdQqsUfar3p1MBYfssg="
+      "registryDependencies": [
+        "motion-control"
+      ],
+      "integrity": "sha256-mSDQ9vE57hO+yTRg4N7+TilXUj0VPNMB9BNmKDC+LFw="
     },
     {
       "name": "magnetic-button",
@@ -1462,7 +1479,7 @@
       "description": "A pointer-responsive button with a stable hit area, spring return and tactile press.",
       "dependencies": [],
       "registryDependencies": [],
-      "integrity": "sha256-jIt2DY1o9VMgeJannWKbCP6H3zhi64nJaqoKJUwoYb0="
+      "integrity": "sha256-mq8F9GT5tb1j/e1i8IN4qnOgC+k2BnJ5HoR3yueJg4c="
     },
     {
       "name": "sliding-tabs",
@@ -1480,7 +1497,7 @@
       "description": "Reveal a phrase by grapheme or word with a staggered rise, drop or hinge.",
       "dependencies": [],
       "registryDependencies": [],
-      "integrity": "sha256-7q6TU6BVHaQQDoM6IOt/w5JS7jRQ1QHgYGWCicnvPSU="
+      "integrity": "sha256-IG+++BRzjcSviPJT7WxZtAS/e+xN1QP/EI3IeaNOw5k="
     },
     {
       "name": "rolling-number",
@@ -1495,8 +1512,20 @@
       "type": "registry:ui",
       "description": "A pausable wave, pulse or tilt across lettering that rests outside the viewport.",
       "dependencies": [],
+      "registryDependencies": [
+        "motion-control"
+      ],
+      "integrity": "sha256-Q9mnaajqcEUndkXl8q4ljMu0x0G419EDM95QRDJ6RU8="
+    },
+    {
+      "name": "motion-control",
+      "type": "registry:ui",
+      "description": "A play and pause button for loops with offscreen and reduced-motion handling.",
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [],
-      "integrity": "sha256-F6vgWiAxkunpDXj/4T/U04atWeeetmxS51y3mUmVaI0="
+      "integrity": "sha256-HvTgvx5Lc27zweUf4Hm25lVStm1+uqHyKw/w9M7+AXo="
     },
     {
       "name": "sprint-studio",
@@ -1507,11 +1536,12 @@
       "registryDependencies": [
         "button",
         "input",
+        "motion-control",
         "native-select",
         "progress",
         "segmented-control"
       ],
-      "integrity": "sha256-RciL18q4y2Q9BwwPNhPliHIRlsX56i7YUFPbKpRz6kg="
+      "integrity": "sha256-uqlWTmOZLdZc6eeWOacsD7jvGk3De5P7Csx3rUWsENk="
     },
     {
       "name": "signal-summit",
@@ -2058,9 +2088,10 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "segmented-control"
+        "segmented-control",
+        "timeline"
       ],
-      "integrity": "sha256-ypzzhjwV632Uusq3a/0ZnOcpwVX6CmslV2I2kcXNH2g="
+      "integrity": "sha256-Rk7KKKDh17nuaQGN4R1E2rBBLLCYTbFHVwV90eKrVoE="
     },
     {
       "name": "benchmark-lab",

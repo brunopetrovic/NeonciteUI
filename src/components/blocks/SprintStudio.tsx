@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import {
   Layers3,
   Plus,
@@ -10,6 +10,7 @@ import {
   CircleDot,
   CircleCheck,
 } from "lucide-react";
+import { useLayoutMotion } from "@/registry/ui/motion-control";
 import { Button } from "@/registry/ui/button";
 import { Input } from "@/registry/ui/input";
 import { NativeSelect } from "@/registry/ui/native-select";
@@ -52,7 +53,21 @@ export function SprintStudio() {
   );
   const done = shown.filter((i) => i.lane === 2);
   const ratio = sum(shown) ? Math.round((sum(done) * 100) / sum(shown)) : 0;
-  function move(issue: Issue, lane: number) {
+  const board = useLayoutMotion<HTMLDivElement>(issues, "data-issue-id");
+  const focus = useRef<number | null>(null);
+
+  // Crossing lanes remounts the card. Restore the original control so keyboard
+  // navigation continues in the destination lane.
+  useLayoutEffect(() => {
+    if (focus.current === null) return;
+    const selector = '[data-issue-id="' + focus.current + '"] select';
+    board.ref.current?.querySelector<HTMLSelectElement>(selector)?.focus();
+    focus.current = null;
+  }, [issues, board.ref]);
+
+  function move(issue: Issue, lane: number, control: HTMLSelectElement) {
+    board.capture(String(issue.id));
+    if (document.activeElement === control) focus.current = issue.id;
     setIssues(issues.map((i) => (i.id === issue.id ? { ...i, lane } : i)));
     setNotice("NX-" + issue.id + " moved to " + lanes[lane].name);
   }
@@ -207,7 +222,7 @@ export function SprintStudio() {
             </Button>
           </div>
         ) : view === "Board" ? (
-          <div className="grid gap-3 @3xl:grid-cols-3">
+          <div ref={board.ref} className="isolate grid gap-3 @3xl:grid-cols-3">
             {lanes.map(({ name, icon: Icon, tone }, index) => {
               const list = shown.filter((i) => i.lane === index);
               return (
@@ -225,7 +240,8 @@ export function SprintStudio() {
                   {list.map((i) => (
                     <article
                       key={i.id}
-                      className="space-y-3 rounded-xl border border-hairline bg-surface-2 p-3"
+                      data-issue-id={i.id}
+                      className="relative space-y-3 rounded-xl border border-hairline bg-surface-2 p-3"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <span className="font-mono text-xs tracking-wide text-neon-cyan">
@@ -248,7 +264,7 @@ export function SprintStudio() {
                           className="h-8 text-xs"
                           aria-label={"Move NX-" + i.id}
                           value={index}
-                          onChange={(e) => move(i, +e.target.value)}
+                          onChange={(e) => move(i, +e.target.value, e.currentTarget)}
                         >
                           {lanes.map((l, n) => (
                             <option value={n} key={l.name}>

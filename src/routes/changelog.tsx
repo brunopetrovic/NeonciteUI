@@ -1,3 +1,5 @@
+import { GitCommitHorizontal } from "lucide-react";
+import { Timeline } from "@/registry/ui/timeline";
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
@@ -22,11 +24,11 @@ const releases = [
     status: SOURCE_IS_PUBLIC ? "current release" : "next release",
     textAccent: "neon-cyan",
     dotAccent: "bg-[color:var(--neon-cyan)]",
-    summary:
-      "Hardening release: dependency boundaries, centralized design tokens, opt-in motion, supply-chain integrity, unit test coverage, and stricter CI policy.",
+    summary: "Neoncite Motion, shared design tokens and verified source installs.",
     changes: [
+      "Added Motion Lab with editable spring curves, a timeline scrubber and copyable React and CSS examples.",
+      "Added motion to sortable tables, sprint cards and release timelines with support for reduced motion.",
       "Centralized the neon palette and glow effects into canonical design tokens; registry components no longer hardcode raw color values.",
-      "Button and Badge micro-motion is now strictly opt-in via explicit motion variants, with reduced-motion behavior preserved.",
       "Registry generation embeds SHA-256 integrity digests, and the CLI verifies each digest before writing files.",
       "Added Vitest + React Testing Library coverage for Button, Input, Dialog, Select, Command, Sonner, Data Table, and Form foundations.",
       "Enabled stricter TypeScript flags (noUnusedLocals, noUnusedParameters, verbatimModuleSyntax) across source and tests.",
@@ -42,7 +44,7 @@ const releases = [
     dotAccent: "bg-[color:var(--neon-pink)]",
     summary: "Complete Neoncite/UI component, Block, theme, CLI, and package system.",
     changes: [
-      "Expanded the canonical registry to 84 UI components, including the Neoncite Signature family for technical products.",
+      "Expanded the registry with the Neoncite Signature family for technical products.",
       "Published 18 application-grade Blocks and five installable dark themes.",
       `Published neoncite@${PUBLIC_VERSION} and @neoncite/ui@${PUBLIC_VERSION} to npm with root and component subpath exports.`,
       "CLI init, add, list, and diff workflows now resolve registry dependencies and rewrite internal imports for consuming projects.",
@@ -78,40 +80,44 @@ function ChangelogPage() {
           registry, and documentation.
         </p>
 
-        <div className="mt-12 space-y-8">
-          {releases.map((release) => (
-            <section
-              key={release.version}
-              className="rounded-[16px] border border-[color:var(--hairline)] bg-gradient-to-b from-[color:var(--surface-2)] to-[color:var(--surface-1)] p-6 shadow-[var(--rim-light-shadow)]"
-            >
-              <div className="flex flex-wrap items-center gap-3">
-                <h2 className="font-mono text-[20px] font-bold neon-white">{release.version}</h2>
-                <span
-                  className={`rounded-full border border-[color:var(--hairline)] bg-white/[0.03] px-2.5 py-1 font-mono text-[9px] uppercase tracking-widest ${release.textAccent}`}
-                >
-                  {release.status}
-                </span>
+        <Timeline
+          progressive
+          aria-label="Release history, newest first"
+          className="mt-12 gap-12"
+          items={releases.map((release) => ({
+            id: release.version,
+            icon: <GitCommitHorizontal aria-hidden size={18} className={release.textAccent} />,
+            title: (
+              <h2 className="font-mono text-lg font-bold tracking-tight text-foreground sm:text-xl">
+                {release.version}
+              </h2>
+            ),
+            time: (
+              <span className={`uppercase tracking-widest ${release.textAccent}`}>
+                {release.status}
+              </span>
+            ),
+            description: (
+              <div className="mt-4 rounded-2xl border border-hairline bg-linear-to-b from-surface-2 to-surface-1 p-4 shadow-[var(--rim-light-shadow)] sm:p-6">
+                <p className="font-medium text-foreground">{release.summary}</p>
+                <ul className="mt-5 space-y-3">
+                  {release.changes.map((change) => (
+                    <li
+                      key={change}
+                      className="flex gap-3 text-[13px] leading-relaxed text-zinc-300"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className={`mt-2 size-1.5 shrink-0 rounded-full ${release.dotAccent}`}
+                      />
+                      <span className="min-w-0 [overflow-wrap:anywhere]">{change}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <p className="mt-3 text-[13px] leading-relaxed text-muted-foreground">
-                {release.summary}
-              </p>
-              <ul className="mt-5 space-y-3">
-                {release.changes.map((change) => (
-                  <li
-                    key={change}
-                    className="flex gap-3 text-[13px] leading-relaxed text-foreground"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${release.dotAccent}`}
-                    />
-                    <span>{change}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
-        </div>
+            ),
+          }))}
+        />
       </main>
       <SiteFooter />
     </div>

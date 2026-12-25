@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { MotionControl, observeMotion } from "@/registry/ui/motion-control";
+import { useEffect, useRef, useState } from "react";
 import { Layers, Layers2, Check } from "lucide-react";
 
 const finishes = [
@@ -6,34 +7,72 @@ const finishes = [
   { name: "Ion", color: "var(--neon-cyan)", hue: -135 },
   { name: "Ember", color: "var(--neon-orange)", hue: 65 },
 ] as const;
-export function HeroStack() {
+export function HeroGrid({ playing }: { playing: boolean }) {
+  const grid = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const node = grid.current;
+    if (!node || !playing) return;
+    const stop = observeMotion(node, (visible, reduced) => {
+      node.style.animationPlayState = visible && !reduced ? "running" : "paused";
+    });
+    return () => {
+      node.style.animationPlayState = "paused";
+      stop();
+    };
+  }, [playing]);
+  return (
+    <div
+      id="hero-grid"
+      ref={grid}
+      aria-hidden
+      className="home-grid bg-grid-drift absolute -z-10 opacity-60"
+    />
+  );
+}
+
+export function HeroStack({
+  playing,
+  onPlayingChange,
+}: {
+  playing: boolean;
+  onPlayingChange: (value: boolean) => void;
+}) {
   const [expanded, setExpanded] = useState(true);
   const [finish, setFinish] = useState(0);
+  const frame = useRef(0);
+  useEffect(() => () => cancelAnimationFrame(frame.current), []);
   return (
     <div className="relative select-none pb-7 sm:pb-4">
       <div
         className="hero-assembly relative aspect-[640/540]"
         aria-hidden
         data-open={expanded}
+        data-playing={playing}
         style={{ filter: finish ? `hue-rotate(${finishes[finish].hue}deg)` : undefined }}
         onPointerMove={(event) => {
           if (
+            !playing ||
             event.pointerType !== "mouse" ||
             window.matchMedia("(prefers-reduced-motion: reduce)").matches
           )
             return;
           const el = event.currentTarget;
-          const bounds = el.getBoundingClientRect();
-          el.style.setProperty(
-            "--dx",
-            ((event.clientX - bounds.left) / bounds.width - 0.5) * 24 + "px",
-          );
-          el.style.setProperty(
-            "--dy",
-            ((event.clientY - bounds.top) / bounds.height - 0.5) * 20 + "px",
-          );
+          const { clientX, clientY } = event;
+          cancelAnimationFrame(frame.current);
+          frame.current = requestAnimationFrame(() => {
+            const bounds = el.getBoundingClientRect();
+            el.style.setProperty(
+              "--dx",
+              ((clientX - bounds.left) / bounds.width - 0.5) * 24 + "px",
+            );
+            el.style.setProperty(
+              "--dy",
+              ((clientY - bounds.top) / bounds.height - 0.5) * 20 + "px",
+            );
+          });
         }}
         onPointerLeave={(event) => {
+          cancelAnimationFrame(frame.current);
           event.currentTarget.style.removeProperty("--dx");
           event.currentTarget.style.removeProperty("--dy");
         }}
@@ -90,6 +129,14 @@ export function HeroStack() {
               </span>
             </button>
           ))}
+          <MotionControl
+            compact
+            controls="hero-grid"
+            label="background motion"
+            className="ms-1 size-8 border-hairline bg-surface-2"
+            playing={playing}
+            onPlayingChange={onPlayingChange}
+          />
         </div>
       </div>
     </div>

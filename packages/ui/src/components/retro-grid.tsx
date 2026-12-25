@@ -1,4 +1,5 @@
 "use client";
+import { observeMotion } from "./motion-control";
 import { cn } from "../lib/utils";
 import { useEffect, useRef } from "react";
 export function RetroGrid({
@@ -14,26 +15,27 @@ export function RetroGrid({
   animated?: boolean;
   className?: string;
 }) {
-  const size = Math.max(12, Math.min(96, spacing));
+  const size = Number.isFinite(spacing) ? Math.max(12, Math.min(96, spacing)) : 32;
   const plane = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!animated || !plane.current?.animate) return;
     const node = plane.current;
-    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)");
     let animation: Animation | undefined;
-    function sync() {
-      animation?.cancel();
-      animation = query?.matches
-        ? undefined
-        : node.animate(
-            [{ transform: "translateY(0)" }, { transform: "translateY(" + size + "px)" }],
-            { duration: 1600, iterations: Infinity },
-          );
-    }
-    sync();
-    query?.addEventListener("change", sync);
+    const stop = observeMotion(node, (visible, reduced) => {
+      if (reduced) {
+        animation?.cancel();
+        animation = undefined;
+      } else if (!visible) animation?.pause();
+      else if (animation) animation.play();
+      else {
+        animation = node.animate(
+          [{ transform: "translateY(0)" }, { transform: "translateY(" + size + "px)" }],
+          { duration: 1600, iterations: Infinity },
+        );
+      }
+    });
     return () => {
-      query?.removeEventListener("change", sync);
+      stop();
       animation?.cancel();
     };
   }, [size, animated]);

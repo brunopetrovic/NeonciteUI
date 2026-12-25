@@ -20,13 +20,22 @@ export const getRouter = () => {
           // Name just one matching catalog title for either direction of travel.
           // Otherwise the browser captures a separate texture for every item.
           const style = document.documentElement.style;
-          if (sharedTitle) style.removeProperty(sharedTitle);
+          if (sharedTitle) {
+            style.removeProperty(sharedTitle);
+            sharedTitle = "";
+          }
           const detail = /^\/(component|block)s\/([a-z0-9-]+)\/?$/;
-          const match = detail.exec(toLocation.pathname) ?? detail.exec(fromLocation.pathname);
-          if (match) {
+          const entering = detail.exec(toLocation.pathname);
+          const match = entering ?? detail.exec(fromLocation.pathname);
+          const other = (entering ? fromLocation.pathname : toLocation.pathname).replace(/\/$/, "");
+          if (
+            match &&
+            (other === "/" + match[1] + "s" || other === "/docs/motion" || other === "")
+          ) {
             const name = match[1] + "-" + match[2];
             sharedTitle = "--vt-" + name;
             style.setProperty(sharedTitle, name);
+            return ["route", entering ? "detail" : "catalog"];
           }
           return ["route"];
         },

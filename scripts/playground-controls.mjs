@@ -105,11 +105,12 @@ export const controls = {
       defaultValue: ["build", "ship", "watch"],
     },
   },
+  "motion-control": { MotionControl: { label: "waveform", compact: false } },
   "split-text": {
     SplitText: {
       text: "Take the leap.",
       by: ["character", "word"],
-      effect: ["hinge", "rise", "drop"],
+      effect: ["hinge", "mask", "rise", "drop"],
       stagger: {
         initial: 42,
         min: 0,
@@ -254,6 +255,7 @@ export const controls = {
   "data-list": { DataListLabel: { $text: "Region" }, DataListValue: { $text: "fra-1" } },
   "data-table": {
     DataTable: {
+      animateRows: true,
       pageSize: range(3, 1, 4),
       searchKey: ["name", "status", "cpu"],
       selectable: true,
@@ -442,7 +444,10 @@ export const controls = {
   "text-reveal": { TextReveal: { text: "Good things happen at the edge." } },
   textarea: { Textarea: { ...field("// systemd unit description"), rows: range(3, 2, 8) } },
   "time-picker": { TimePicker: { defaultValue: ["14:30", "09:00", "18:15"], disabled: false } },
-  timeline: { $literal: { Title: "Build started", Time: "14:22" } },
+  timeline: {
+    Timeline: { progressive: true },
+    $literal: { Title: "Build started", Time: "14:22" },
+  },
   toast: { $literal: { Title: "Settings saved" } },
   "toggle-group": { ToggleGroup: { disabled: false, loop: true } },
   toggle: { Toggle: { defaultPressed: true, disabled: false } },

@@ -1,4 +1,8 @@
-import { HeroStack } from "@/components/site/HeroStack";
+import { MotionShelf } from "@/components/site/MotionShelf";
+import { Button } from "@/registry/ui/button";
+import { RollingNumber } from "@/registry/ui/rolling-number";
+import { TextReveal } from "@/registry/ui/text-reveal";
+import { HeroGrid, HeroStack } from "@/components/site/HeroStack";
 import { TemplateShelf } from "@/components/site/TemplateShelf";
 import { useRegistrySetup } from "@/hooks/use-registry-setup";
 import { Studio } from "@/components/site/Studio";
@@ -27,19 +31,19 @@ export const Route = createFileRoute("/")({ component: Landing });
 const samples = [
   {
     range: "1H",
-    value: "12,846",
+    value: 12846,
     change: "+18.4%",
     line: "M0 68 11 63 21 66 33 51 46 58 59 42 70 48 78 35 89 39 100 59 113 55 124 64 137 47 152 51 162 33 175 37 189 16 201 27 214 21 228 43 239 34 251 44 263 28 273 35 285 13 300 18 315 6",
   },
   {
     range: "24H",
-    value: "281,309",
+    value: 281309,
     change: "+9.7%",
     line: "M0 70 15 54 28 59 40 37 54 43 66 29 78 35 89 26 104 48 120 62 132 51 146 55 158 48 168 51 180 33 193 48 210 42 230 26 242 30 255 20 273 29 292 21 305 31 315 19",
   },
   {
     range: "7D",
-    value: "1,608,291",
+    value: 1608291,
     change: "+6.2%",
     line: "M0 45 12 55 24 40 40 56 50 50 63 64 80 46 95 54 106 48 122 22 137 36 150 45 161 33 180 54 191 47 209 55 224 47 237 30 250 35 261 23 274 30 290 24 302 12 315 16",
   },
@@ -75,7 +79,7 @@ function Traffic() {
         className="mt-4 flex items-center gap-3 text-3xl font-semibold tracking-tight tabular-nums"
         aria-live="polite"
       >
-        {sample.value}
+        <RollingNumber value={sample.value} from={samples[0].value} duration={340} />
         <span className="rounded-md bg-neon-green/10 px-2 py-1 font-mono text-xs font-medium text-neon-green">
           {sample.change}
         </span>
@@ -93,14 +97,16 @@ function Traffic() {
           </linearGradient>
         </defs>
         <path d="M0 18H320M0 45H320M0 72H320" stroke="var(--hairline)" strokeDasharray="3 4" />
-        <path d={sample.line + "V88H0Z"} fill="url(#traffic)" />
-        <path
-          d={sample.line}
-          fill="none"
-          stroke="var(--neon-cyan)"
-          strokeLinejoin="round"
-          strokeWidth="2"
-        />
+        <g key={sample.range} className="traffic-plot">
+          <path d={sample.line + "V88H0Z"} fill="url(#traffic)" />
+          <path
+            d={sample.line}
+            fill="none"
+            stroke="var(--neon-cyan)"
+            strokeLinejoin="round"
+            strokeWidth="2"
+          />
+        </g>
       </svg>
     </article>
   );
@@ -186,13 +192,14 @@ function Appearance() {
 }
 function Landing() {
   const { command } = useRegistrySetup();
+  const [playing, setPlaying] = useState(true);
   const { setOpen } = useCommandPalette();
   return (
     <div className="min-h-screen bg-black">
       <SiteHeader />
       <main>
         <section className="relative isolate overflow-hidden border-b border-hairline">
-          <div aria-hidden className="home-grid bg-grid-drift absolute -z-10 opacity-60" />
+          <HeroGrid playing={playing} />
           <div className="mx-auto grid max-w-[1280px] items-center px-6 sm:px-10 lg:grid-cols-[1.05fr_1fr]">
             <div className="relative z-10 pt-14 sm:pt-20 lg:py-[clamp(56px,5.25vw,84px)]">
               <Link
@@ -204,19 +211,26 @@ function Landing() {
                 {summary.blocks} blocks <ArrowUpRight size={13} className="text-muted-foreground" />
               </Link>
               <h1 className="mt-6 max-w-[610px] text-[clamp(36px,10.8vw,64px)] font-[620] leading-[1.015] tracking-[-.054em] text-white lg:text-[clamp(56px,5.55vw,78px)]">
-                <span>Machined components</span> <span>for the modern web.</span>
+                <TextReveal text="Machined components for the modern web." stagger={36} />
               </h1>
               <p className="mt-6 max-w-[485px] text-[16px] leading-[1.65] text-zinc-400 sm:text-[17px]">
                 Build dark interfaces for developer tools, AI products and dashboards. Customize
                 React components and copy the source.
               </p>
               <div className="mt-8 flex flex-wrap gap-3 text-sm font-semibold max-[380px]:[&>a]:w-full max-[380px]:[&>a]:justify-center">
-                <Link
-                  to="/docs/installation"
-                  className="inline-flex h-11 items-center gap-3 rounded-[10px] bg-neon-pink px-5 text-black shadow-[inset_0_1px_0_#ffffff55,0_4px_24px_#ff2a9d33] transition-colors hover:bg-pink-300"
+                <Button
+                  asChild
+                  variant="primary"
+                  className="group h-11 gap-3 rounded-[10px] px-5 font-sans text-sm font-semibold normal-case tracking-normal shadow-[inset_0_1px_0_#ffffff55,0_4px_24px_#ff2a9d33] hover:bg-pink-300"
                 >
-                  Get started <ArrowRight size={16} />
-                </Link>
+                  <Link to="/docs/installation">
+                    Get started{" "}
+                    <ArrowRight
+                      size={16}
+                      className="motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5"
+                    />
+                  </Link>
+                </Button>
                 <Link
                   to="/components"
                   className="inline-flex h-11 items-center gap-2 rounded-[10px] border border-zinc-700 bg-surface-2 px-4 font-medium shadow-[inset_0_1px_0_#ffffff0d] transition-colors hover:bg-surface-3"
@@ -238,7 +252,7 @@ function Landing() {
               </div>
             </div>
             <div className="relative -mx-4 -my-3 sm:mx-auto sm:w-[70%] lg:-mx-8 lg:my-0 lg:w-[114%]">
-              <HeroStack />
+              <HeroStack playing={playing} onPlayingChange={setPlaying} />
             </div>
           </div>
         </section>
@@ -264,6 +278,7 @@ function Landing() {
           <p className="mt-3 font-mono text-[11px] text-muted-foreground">
             Interactive demos · Sample data
           </p>
+          <MotionShelf />
           <TemplateShelf />
           <Studio />
           <nav aria-label="Explore" className="mt-12 grid gap-3 sm:grid-cols-3">
@@ -275,9 +290,9 @@ function Landing() {
             </Link>
             <Link
               className="demo-panel flex items-center justify-between hover:border-zinc-500"
-              to="/docs/motion"
+              to="/changelog"
             >
-              Explore Motion Lab <ArrowUpRight size={16} />
+              Release timeline <ArrowUpRight size={16} />
             </Link>
             <button
               type="button"
