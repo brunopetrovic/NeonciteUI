@@ -1178,6 +1178,104 @@ const fundamentals = {
     pressStates,
     buttonKeys,
   ),
+  "date-picker": guide(
+    "Use local calendar dates for the inclusive bounds. Selection and month navigation follow the same interval.",
+    [
+      prop("value / defaultValue", "Date", "Control the selected date or supply an initial date."),
+      prop(
+        "onValueChange",
+        "(date: Date | undefined) => void",
+        "Receive the selected date or undefined when cleared.",
+      ),
+      prop(
+        "fromDate / toDate",
+        "Date",
+        "First and last selectable days, inclusive. Either limit may be omitted.",
+      ),
+      prop("placeholder", "string", "Trigger text before selection.", '"Pick a date"'),
+      disabledProp,
+    ],
+    ["empty", "open", "selected", "unavailable day", "disabled"],
+    [
+      key("Enter / Space", "Open the picker or select the focused day."),
+      key("Arrow keys", "Move through available days and weeks."),
+      key("Escape", "Close the picker and return focus to its trigger."),
+    ],
+  ),
+  "file-upload": guide(
+    "The named native input handles browsing and drops. An invalid replacement clears the entire selection and announces why. Cancelling the picker keeps the current selection. Validate accepted files again on the server.",
+    [
+      prop("label", "ReactNode", "Visible name of the file input.", '"Drop files or browse"'),
+      prop("description", "ReactNode", "Describe accepted files and restrictions."),
+      prop("name", "string", "Submit files under this form field name."),
+      prop(
+        "onFilesChange",
+        "(files: File[]) => void",
+        "Receive the submitted selection, or an empty array after clearing or rejection.",
+      ),
+      prop(
+        "accept",
+        "string",
+        "Comma-separated extensions, MIME types or media wildcards, such as .csv,image/*.",
+      ),
+      prop("multiple", "boolean", "Allow more than one file per selection.", "false"),
+      prop("required", "boolean", "Require at least one accepted file for submission.", "false"),
+      disabledProp,
+    ],
+    ["empty", "selected", "rejected", "disabled"],
+    [
+      key("Enter / Space", "Open the file picker or activate Clear selection."),
+      key("Tab", "Move from the file input to Clear selection when files are present."),
+    ],
+  ),
+  "number-field": guide(
+    "Label the numeric input and use readOnly for a focusable value that cannot be changed. Both steppers respect the same limits as the field.",
+    [
+      prop("value", "number", "Controlled numeric value."),
+      prop("defaultValue", "number", "Initial uncontrolled value.", "0"),
+      prop("onValueChange", "(value: number) => void", "Receive a bounded value when it changes."),
+      prop("min / max", "number | string", "Lower and upper numeric limits."),
+      prop(
+        "step",
+        "number | string",
+        "Positive step size. With any, the buttons step by one.",
+        "1",
+      ),
+      prop("readOnly", "boolean", "Prevent editing and disable both steppers.", "false"),
+      disabledProp,
+    ],
+    ["editable", "at limit", "read-only", "disabled"],
+    [
+      key("↑ / ↓", "Increase or decrease the focused input by one step."),
+      key("Enter / Space", "Activate the focused stepper."),
+    ],
+  ),
+  "tree-view": guide(
+    "Give the tree a descriptive aria-label or aria-labelledby. Focus moves independently of selection and skips disabled items.",
+    [
+      prop(
+        "nodes",
+        "TreeNode[]",
+        "Nested items with unique IDs, labels, optional icons, children and disabled states.",
+      ),
+      prop(
+        "selectedId",
+        "string",
+        "Control selection with a node ID. Omit to manage selection internally.",
+      ),
+      prop("onSelect", "(node: TreeNode) => void", "Receive the activated node."),
+      prop("defaultExpanded", "string[]", "Node IDs expanded on first render.", "[]"),
+    ],
+    ["expanded", "collapsed", "focused", "selected", "disabled"],
+    [
+      key("Tab", "Enter or leave the tree through a single tab stop."),
+      key("↑ / ↓", "Move to the previous or next visible, enabled item."),
+      key("→", "Expand a folder or enter its first enabled child."),
+      key("←", "Collapse a folder or move to the parent."),
+      key("Home / End", "Focus the first or last enabled item."),
+      key("Enter / Space", "Select an item and toggle its folder if present."),
+    ],
+  ),
   calendar: guide(
     "Choose the selection mode before binding dates. Provide an accessible month name and use date objects with a consistent time zone across server and client.",
     [
@@ -3537,41 +3635,6 @@ const reference: Record<
   },
 };
 const componentSpecific: Record<string, PropDoc[]> = {
-  "date-picker": [
-    {
-      name: "value",
-      type: "Date | undefined",
-      description: "Controlled selected date.",
-    },
-    {
-      name: "defaultValue",
-      type: "Date | undefined",
-      description: "Initial uncontrolled date.",
-    },
-    {
-      name: "onValueChange",
-      type: "(date?: Date) => void",
-      description: "Called when the selected date changes.",
-    },
-  ],
-  "file-upload": [
-    {
-      name: "onFilesChange",
-      type: "(files: File[]) => void",
-      description: "Receives selected or dropped files.",
-    },
-    {
-      name: "accept",
-      type: "string",
-      description: "Native file accept filter.",
-    },
-    {
-      name: "multiple",
-      type: "boolean",
-      default: "false",
-      description: "Allows multiple file selection.",
-    },
-  ],
   gauge: [
     { name: "value", type: "number", description: "Current meter value." },
     {
@@ -3625,44 +3688,6 @@ const componentSpecific: Record<string, PropDoc[]> = {
       name: "value",
       type: "ReactNode",
       description: "Primary displayed metric.",
-    },
-  ],
-  "tree-view": [
-    {
-      name: "nodes",
-      type: "TreeNode[]",
-      description: "Hierarchical tree node model.",
-    },
-    {
-      name: "selectedId",
-      type: "string",
-      description: "Externally selected node identifier.",
-    },
-    {
-      name: "defaultExpanded",
-      type: "string[]",
-      default: "[]",
-      description: "Node IDs expanded on first render.",
-    },
-  ],
-  "number-field": [
-    { name: "value", type: "number", description: "Controlled numeric value." },
-    {
-      name: "defaultValue",
-      type: "number",
-      default: "0",
-      description: "Initial uncontrolled value.",
-    },
-    {
-      name: "onValueChange",
-      type: "(value: number) => void",
-      description: "Called after a bounded value change.",
-    },
-    {
-      name: "step",
-      type: "number",
-      default: "1",
-      description: "Increment/decrement amount.",
     },
   ],
   "status-led": [
@@ -3749,10 +3774,6 @@ export function getComponentDocs(item: RegistryItem): ComponentDocs {
     "All non-essential animation must respect prefers-reduced-motion.",
   ];
   if (reference[item.slug]) accessibility.unshift(reference[item.slug].guidance);
-  if (item.slug === "file-upload")
-    accessibility.push(
-      "The drop zone is keyboard activatable and the hidden file input remains the native file-selection mechanism.",
-    );
   if (item.slug === "gauge" || item.slug === "resource-meter")
     accessibility.push(
       "Exposes meter semantics with numeric bounds/current value; pair with a visible label in product UI.",
@@ -3761,11 +3782,6 @@ export function getComponentDocs(item: RegistryItem): ComponentDocs {
     accessibility.push(
       "Uses role=log and polite live updates; avoid replacing the full log array at high frequency for assistive technology users.",
     );
-  if (item.slug === "tree-view")
-    accessibility.push(
-      "For production file explorers, add full treeitem/group ARIA semantics if nested keyboard navigation beyond the provided disclosure behavior is required.",
-    );
-
   return {
     props,
     states: reference[item.slug]?.states ?? stateByCategory[item.category],

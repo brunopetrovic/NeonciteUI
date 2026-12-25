@@ -1,3 +1,4 @@
+import { SiteMain } from "@/components/site/SiteMain";
 import { GitCommitHorizontal } from "lucide-react";
 import { Timeline } from "@/registry/ui/timeline";
 import { createFileRoute } from "@tanstack/react-router";
@@ -70,7 +71,7 @@ function ChangelogPage() {
   return (
     <div className="min-h-screen bg-[color:var(--surface-0)]">
       <SiteHeader />
-      <main className="mx-auto w-full max-w-[900px] px-4 py-16 md:px-8 md:py-24">
+      <SiteMain className="mx-auto w-full max-w-[900px] px-4 py-16 md:px-8 md:py-24">
         <p className="mb-3 font-mono text-[11px] uppercase tracking-widest neon-pink">Project</p>
         <h1 className="font-mono text-[40px] font-bold tracking-tighter neon-white md:text-[52px]">
           Changelog
@@ -118,7 +119,7 @@ function ChangelogPage() {
             ),
           }))}
         />
-      </main>
+      </SiteMain>
       <SiteFooter />
     </div>
   );

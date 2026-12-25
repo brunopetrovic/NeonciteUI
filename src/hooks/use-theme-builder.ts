@@ -269,16 +269,24 @@ export function useThemeBuilder() {
         const parsed = z
           .array(z.object({ name: z.string(), config: ThemeConfigSchema }))
           .parse(JSON.parse(savedNamed));
+        parsed.forEach(({ config }) => assertDarkTheme(config));
         setSavedThemes(parsed);
       }
+    } catch {
+      // Storage may be blocked or from an older build. Shared URLs still work.
+    }
 
-      const params = new URLSearchParams(window.location.search);
-      const sharedTheme = params.get("theme");
-      if (sharedTheme) {
-        applyConfig(normalizeImportedTheme(JSON.parse(sharedTheme)), "Shared");
+    const shared = new URLSearchParams(window.location.search).get("theme");
+    if (shared) {
+      try {
+        applyConfig(normalizeImportedTheme(JSON.parse(shared)), "Shared");
         return;
+      } catch {
+        // An invalid link must not mask a valid active theme.
       }
+    }
 
+    try {
       const saved = localStorage.getItem(ACTIVE_THEME_KEY);
       if (saved) {
         const config = normalizeImportedTheme(JSON.parse(saved));
@@ -288,8 +296,8 @@ export function useThemeBuilder() {
         );
         applyConfig(config, preset?.name);
       }
-    } catch (error) {
-      console.error("Failed to hydrate Neoncite theme state", error);
+    } catch {
+      // Keep the built-in preset. Loading the builder never writes to storage.
     }
   }, [applyConfig]);
 
@@ -345,9 +353,18 @@ export function useThemeBuilder() {
         ...savedThemes.filter((theme) => theme.name.toLowerCase() !== trimmed.toLowerCase()),
         { name: trimmed, config: currentConfig },
       ].sort((a, b) => a.name.localeCompare(b.name));
-      setSavedThemes(next);
-      localStorage.setItem(SAVED_THEMES_KEY, JSON.stringify(next));
+      // Preserve the existing two-key format. Publish the React state only
+      // after both writes succeed, restoring the old active theme on failure.
+      const previous = localStorage.getItem(ACTIVE_THEME_KEY);
       localStorage.setItem(ACTIVE_THEME_KEY, JSON.stringify(currentConfig));
+      try {
+        localStorage.setItem(SAVED_THEMES_KEY, JSON.stringify(next));
+      } catch (error) {
+        if (previous === null) localStorage.removeItem(ACTIVE_THEME_KEY);
+        else localStorage.setItem(ACTIVE_THEME_KEY, previous);
+        throw error;
+      }
+      setSavedThemes(next);
       setActivePreset(trimmed);
     },
     [currentConfig, savedThemes],
@@ -356,10 +373,11 @@ export function useThemeBuilder() {
   const deleteSavedTheme = useCallback(
     (name: string) => {
       const next = savedThemes.filter((theme) => theme.name !== name);
-      setSavedThemes(next);
       localStorage.setItem(SAVED_THEMES_KEY, JSON.stringify(next));
+      setSavedThemes(next);
+      if (activePreset === name) setActivePreset("Custom");
     },
-    [savedThemes],
+    [activePreset, savedThemes],
   );
 
   const loadSavedTheme = useCallback(

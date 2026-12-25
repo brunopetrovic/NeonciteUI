@@ -17,9 +17,9 @@ const registry = new Map(
 );
 const blocks = JSON.parse(read("src/registry/blocks.json"));
 const licenses = read("LICENSE");
-const styles = read("packages/ui/tokens.css")
-  .replace(" source(none)", "")
-  .replace(/^@source .+$/gm, "");
+// The starter's local components are covered by Tailwind's app scan.
+const styles =
+  '@import "tailwindcss";\n' + read("packages/ui/tokens.css").replace(/^@source .+$/gm, "");
 const base = {
   LICENSE: licenses,
   ".gitignore": "node_modules/\ndist/\n",

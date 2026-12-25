@@ -328,7 +328,7 @@
         "lucide-react"
       ],
       "registryDependencies": [],
-      "integrity": "sha256-FI9SykoRaMYBOo0/7fjDW9w9TYIxNliTws/pCCoZC6I="
+      "integrity": "sha256-YrNVMnzGgjKiYJNV+H09Whi/bOhE4FDUwBtrdBetVwk="
     },
     {
       "name": "form",
@@ -385,7 +385,7 @@
         "@radix-ui/react-scroll-area"
       ],
       "registryDependencies": [],
-      "integrity": "sha256-ykcY/ZmJgP7OkDy2646sSGYnhuXmpw0BxbZFEyt+BWc="
+      "integrity": "sha256-gYVvXQ8JcobxLHVve1tcnCZYdd8cZpH/3Gv4MDgkjn8="
     },
     {
       "name": "toggle-group",
@@ -516,7 +516,7 @@
         "calendar",
         "popover"
       ],
-      "integrity": "sha256-pkWPeC3CGgyBAC9vtE2FqsPCFu9R1NGVO5QKSS6djVI="
+      "integrity": "sha256-pDA6xBgOe+fV74DCmXjavy+YoVQtgDWPd9YPRuD1jl4="
     },
     {
       "name": "empty-state",
@@ -640,7 +640,7 @@
         "lucide-react"
       ],
       "registryDependencies": [],
-      "integrity": "sha256-CFzV5CQMSSvoKxtJ2c2YBuNfgd4Xo3qKhOUJH+mYRXE="
+      "integrity": "sha256-Ko16t8MWPDL3rwTaQUicuunqWLYFISgoRE1al2oE2kA="
     },
     {
       "name": "time-picker",
@@ -660,7 +660,7 @@
         "lucide-react"
       ],
       "registryDependencies": [],
-      "integrity": "sha256-Ke1BH6CWDfjXaQZwYlaaeLUNr8vPGmgCJoE8l/gOZKk="
+      "integrity": "sha256-0crsPUQkurV0khXe1UsscT9voBj/Go11BVgMJa4yo3o="
     },
     {
       "name": "stepper",
@@ -696,7 +696,7 @@
         "lucide-react"
       ],
       "registryDependencies": [],
-      "integrity": "sha256-SSA3y1L86s7HQPbk0TJsMx5esjTJ0C20e4CoA51VjL4="
+      "integrity": "sha256-Jr5xd++iiFJT+Q3l4SIzlUbGkghGzUpXZ2rvYLreTL4="
     },
     {
       "name": "terminal",
@@ -712,7 +712,7 @@
       "description": "Structured live-log surface with severity, timestamp and source fields.",
       "dependencies": [],
       "registryDependencies": [],
-      "integrity": "sha256-05DjxsUVp9lNFuL6Y2oZx3Gwz0zKeojCjLhfNppa54Y="
+      "integrity": "sha256-TWX9li5yE1768fXxr17h72nQixuA1RUqUwNPtYQMiYc="
     },
     {
       "name": "status-led",
@@ -1185,7 +1185,7 @@
       "registryDependencies": [
         "motion-control"
       ],
-      "integrity": "sha256-WRjRF0Txx//Z/Mt7N3sYN3kIRwdhHQPHEZguU9oAwGc="
+      "integrity": "sha256-7eTZKWhZZ1NDNR/QvVnpDLKvzfWjC6sygG7oL02Krwo="
     },
     {
       "name": "reveal-on-scroll",
@@ -1299,7 +1299,7 @@
       "description": "Signed changes connected at the running balance.",
       "dependencies": [],
       "registryDependencies": [],
-      "integrity": "sha256-72rzhkyPyrgERvT4NCrmEIFDX/WDambIzih2IqeWk/0="
+      "integrity": "sha256-csHsnYLaYmRV1A6Jdl2Sshslyq11WimNKP2gppD3d34="
     },
     {
       "name": "radar-chart",

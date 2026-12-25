@@ -32,7 +32,6 @@ export * from "./components/hover-card";
 export * from "./components/breadcrumb";
 export * from "./components/sonner";
 export * from "./components/command";
-export * from "./components/chart";
 export * from "./components/data-table";
 export * from "./components/calendar";
 export * from "./components/form";

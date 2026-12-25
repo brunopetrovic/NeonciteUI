@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from "re
 import { Pause, Play, RotateCcw, Repeat2, Maximize, Minimize } from "lucide-react";
 import type { MotionRecipe, compileMotion } from "@/lib/motion-recipes";
 import { Scene } from "./Scene";
+import { observeMotion } from "@/registry/ui/motion-control";
 
 import { Ribbon } from "./Ribbon";
 
@@ -24,13 +25,19 @@ export function Stage({
   const screen = useRef<HTMLDivElement>(null);
   const head = useRef<HTMLInputElement>(null);
   const readout = useRef<HTMLSpanElement>(null);
-  const frame = useRef(0);
+  const [visible, setVisible] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [loop, setLoop] = useState(false);
   const [rate, setRate] = useState(1);
-  const [take, setTake] = useState(0);
-  const replay = () => setTake((n) => n + 1);
-  const position = useRef(duration);
+  const position = useRef(0);
+  const paused = useRef(false);
+  const [request, setRequest] = useState(0);
+  function transport(ms: number, pause: boolean) {
+    paused.current = pause;
+    position.current = ms;
+    setRequest((id) => id + 1);
+  }
+  const replay = () => transport(0, false);
   const seek = useCallback(
     (ms: number) => {
       position.current = ms;
@@ -42,91 +49,71 @@ export function Stage({
     },
     [duration],
   );
-  const animations = useCallback(
-    () =>
+  useEffect(() => {
+    const node = screen.current;
+    if (node) return observeMotion(node, setVisible);
+  }, []);
+
+  useEffect(() => {
+    // Parameter edits can replace the animation even when its viewport is hidden.
+    // Preserve a manually scrubbed or paused position across such changes.
+    if (!paused.current) position.current = 0;
+  }, [track]);
+
+  useEffect(() => {
+    const clips =
       screen.current
         ?.getAnimations?.({ subtree: true })
-        .filter((a) => "animationName" in a && a.animationName === track.name) ?? [],
-    [track.name],
-  );
-  const pause = useCallback(() => {
-    cancelAnimationFrame(frame.current);
-    animations().forEach((a) => a.pause());
-    setPlaying(false);
-  }, [animations]);
-  const scrub = (ms: number) => {
-    pause();
-    animations().forEach((a) => {
-      a.currentTime = ms;
-    });
-    seek(ms);
-  };
-  const play = useCallback(
-    (start: number) => {
-      cancelAnimationFrame(frame.current);
-      const clips = animations();
-      if (reduced !== false || !clips.length) {
-        seek(duration);
-        setPlaying(false);
-        return;
+        .filter((a) => "animationName" in a && a.animationName === track.name) ?? [];
+    const start = Math.min(position.current, duration);
+    const canPlay =
+      visible && reduced === false && !paused.current && start < duration && clips.length > 0;
+    setPlaying(canPlay);
+    if (reduced !== false) {
+      // The reduced-motion stylesheet renders the settled pose. Keep the
+      // previous position so returning to full motion honors a manual pause.
+      if (head.current) {
+        head.current.value = String(duration);
+        head.current.style.setProperty("--progress", "100%");
       }
-      function begin(ms: number) {
-        clips.forEach((a) => {
-          a.currentTime = ms;
-          a.playbackRate = rate;
-          a.play();
-        });
-      }
-      function tick() {
-        const last = clips[clips.length - 1];
-        const time =
-          last.playState === "finished" ? duration : Math.min(duration, Number(last.currentTime));
-        seek(time);
-        if (time >= duration) {
-          if (!loop) {
-            setPlaying(false);
-            return;
-          }
-          begin(0);
+      if (readout.current) readout.current.textContent = (duration / 1000).toFixed(2);
+      return;
+    }
+    seek(start);
+    for (const clip of clips) {
+      clip.currentTime = start;
+      clip.playbackRate = rate;
+      if (canPlay) clip.play();
+      else clip.pause();
+    }
+    if (!canPlay) return;
+
+    // CSS interpolates on the compositor. Only the timeline and time label
+    // are updated per frame, outside the React tree.
+    let frame = 0;
+    const last = clips[clips.length - 1];
+    function tick() {
+      const ms =
+        last.playState === "finished" ? duration : Math.min(duration, Number(last.currentTime));
+      seek(ms);
+      if (ms >= duration) {
+        if (!loop) {
+          setPlaying(false);
+          return;
         }
-        frame.current = requestAnimationFrame(tick);
+        for (const clip of clips) {
+          clip.currentTime = 0;
+          clip.play();
+        }
       }
-      begin(start);
-      setPlaying(true);
-      frame.current = requestAnimationFrame(tick);
-    },
-    [animations, rate, reduced, loop, seek, duration],
-  );
-  // CSS handles interpolation on the compositor. The only per-frame DOM writes
-  // are the timeline thumb and time label, isolated from the React tree.
-  const playRef = useRef(play);
-  useEffect(() => {
-    playRef.current = play;
-  });
-  useEffect(() => {
-    playRef.current(0);
-    return () => cancelAnimationFrame(frame.current);
-  }, [track, take, reduced]);
-  useEffect(() => {
-    if (playing) play(position.current >= duration ? 0 : position.current);
-  }, [play, playing, duration]);
-  useEffect(() => {
-    const hidden = () => {
-      if (document.hidden) pause();
-    };
-    document.addEventListener("visibilitychange", hidden);
-    const observer =
-      typeof IntersectionObserver === "undefined"
-        ? null
-        : new IntersectionObserver((entries) => {
-            if (!entries[0].isIntersecting) pause();
-          });
-    if (screen.current) observer?.observe(screen.current);
+      frame = requestAnimationFrame(tick);
+    }
+    frame = requestAnimationFrame(tick);
     return () => {
-      observer?.disconnect();
-      document.removeEventListener("visibilitychange", hidden);
+      cancelAnimationFrame(frame);
+      clips.forEach((clip) => clip.pause());
     };
-  }, [pause]);
+  }, [track, request, visible, reduced, duration, rate, loop, seek]);
   return (
     <section
       aria-label="Live motion preview"
@@ -177,9 +164,9 @@ export function Stage({
           <button
             className="me-1 grid size-9 shrink-0 place-items-center rounded-full bg-white text-black hover:bg-zinc-200 disabled:opacity-40"
             aria-label={playing ? "Pause motion" : "Play motion"}
-            disabled={!!reduced}
+            disabled={reduced !== false}
             onClick={() =>
-              playing ? pause() : play(position.current >= duration ? 0 : position.current)
+              transport(!playing && position.current >= duration ? 0 : position.current, playing)
             }
           >
             {playing ? (
@@ -193,7 +180,7 @@ export function Stage({
             className="lab-icon"
             title="Replay"
             aria-label="Replay"
-            disabled={!!reduced}
+            disabled={reduced !== false}
             onClick={replay}
           >
             <RotateCcw size={16} />
@@ -203,7 +190,7 @@ export function Stage({
             className="lab-icon"
             title="Loop"
             aria-label="Loop"
-            disabled={!!reduced}
+            disabled={reduced !== false}
             aria-pressed={loop}
             onClick={() => setLoop(!loop)}
           >
@@ -219,7 +206,7 @@ export function Stage({
           <select
             aria-label="Playback speed"
             value={rate}
-            disabled={!!reduced}
+            disabled={reduced !== false}
             onChange={(e) => setRate(Number(e.target.value))}
             className="ms-1 max-w-[70px] rounded-md border border-hairline bg-surface-2 p-1 font-mono text-[11px] text-zinc-200 sm:ms-3"
           >
@@ -240,9 +227,9 @@ export function Stage({
           max={duration}
           aria-label="Timeline in milliseconds"
           defaultValue={duration}
-          disabled={!!reduced}
+          disabled={reduced !== false}
           style={{ "--progress": "100%" } as CSSProperties}
-          onChange={(e) => scrub(e.currentTarget.valueAsNumber)}
+          onChange={(e) => transport(e.currentTarget.valueAsNumber, true)}
         />
         <p className="mt-3 text-[13px] leading-5 text-zinc-400">{recipe.description}</p>
       </div>

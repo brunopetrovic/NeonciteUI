@@ -28,6 +28,21 @@ export function ComponentPreview({
     customize ? "customize" : "preview",
   );
   const [custom, save] = React.useState<CustomExample>();
+  const container = React.useRef<HTMLDivElement>(null);
+  const [scrollable, setScrollable] = React.useState(false);
+
+  React.useEffect(() => {
+    const box = container.current;
+    if (!box) return;
+    const measure = () =>
+      setScrollable(box.scrollWidth > box.clientWidth || box.scrollHeight > box.clientHeight);
+    measure();
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(box);
+    if (box.lastElementChild) observer.observe(box.lastElementChild);
+    return () => observer.disconnect();
+  }, [tab, preview]);
 
   return (
     <div
@@ -71,10 +86,14 @@ export function ComponentPreview({
       ) : tab === "preview" ? (
         <div
           data-preview-container
-          className="relative min-h-[260px] flex items-center justify-center p-4 sm:p-10 bg-grid overflow-auto"
+          ref={container}
+          role={scrollable ? "region" : undefined}
+          tabIndex={scrollable ? 0 : undefined}
+          aria-label={scrollable ? (slug || filename || "Component") + " preview" : undefined}
+          className="relative min-h-[260px] flex items-center p-3 sm:p-10 bg-grid overflow-auto focus-visible:-outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring"
         >
           <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[color:var(--surface-1)]/40 pointer-events-none" />
-          <div className="relative z-10 max-w-full">{preview}</div>
+          <div className="relative z-10 mx-auto max-w-full [&>*]:max-w-full">{preview}</div>
         </div>
       ) : (
         <CodeBlock

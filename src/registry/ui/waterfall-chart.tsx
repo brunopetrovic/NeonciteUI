@@ -33,7 +33,12 @@ export function WaterfallChart({
       {!steps.length ? (
         <p>No changes</p>
       ) : (
-        <div className="flex overflow-x-auto">
+        <div
+          role="group"
+          aria-label={label + " values"}
+          tabIndex={0}
+          className="flex overflow-x-auto focus-visible:outline-2 focus-visible:outline-ring"
+        >
           {steps.map(({ label, value, start, end }, i) => (
             <div key={i} className="min-w-14 flex-1 text-center">
               <div aria-hidden className="relative h-24 border-y border-hairline">

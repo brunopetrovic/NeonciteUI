@@ -15,6 +15,13 @@ const CLI_VERSION = "0.3.0";
 const DEFAULT_REGISTRY = "https://neoncite-ui.thorus.workers.dev/r";
 const BOOTSTRAP_DEPS = ["clsx", "tailwind-merge", "tw-animate-css"];
 
+function configSchemaUrl(registry: string) {
+  // Preview releases can add config fields before the production schema is live.
+  const { origin } = new URL(registry);
+  const officialPreview = /^https:\/\/neoncite-ui-pr-\d+\.thorus\.workers\.dev$/.test(origin);
+  return new URL("/neoncite.schema.json", officialPreview ? origin : DEFAULT_REGISTRY).href;
+}
+
 const RegistryFile = z.object({
   path: z.string(),
   content: z.string(),
@@ -34,17 +41,24 @@ type TRegistryItem = z.infer<typeof RegistryItem>;
 
 type NeonciteConfig = z.infer<typeof ConfigSchema>;
 
-const ConfigSchema = z.object({
-  $schema: z.string().optional(),
-  style: z.string().default("neoncite"),
-  registry: z.string().default(DEFAULT_REGISTRY),
-  aliases: z
-    .object({
-      components: z.string().default("@/components"),
-      utils: z.string().default("@/lib/utils"),
-    })
-    .default({ components: "@/components", utils: "@/lib/utils" }),
-});
+const RegistryUrl = z
+  .string()
+  .url()
+  .regex(/^https?:\/\/[^\s?#]+$/, "Use an HTTP(S) registry URL without a query or fragment");
+const ConfigSchema = z
+  .object({
+    $schema: z.string().min(1).optional(),
+    style: z.string().min(1).default("neoncite"),
+    registry: RegistryUrl,
+    aliases: z
+      .object({
+        components: z.string().min(1).default("@/components"),
+        utils: z.string().min(1).default("@/lib/utils"),
+      })
+      .strict()
+      .default({ components: "@/components", utils: "@/lib/utils" }),
+  })
+  .strict();
 
 const program = new Command();
 program.name("neoncite").description("Neoncite UI design system CLI").version(CLI_VERSION);
@@ -62,13 +76,28 @@ async function readJson(p: string) {
   return JSON.parse(await fs.readFile(p, "utf8")) as Record<string, unknown>;
 }
 
-async function readConfig(cwd: string) {
-  const p = path.join(cwd, "neoncite.json");
+async function readOptionalFile(file: string) {
   try {
-    const raw = await fs.readFile(p, "utf8");
+    return await fs.readFile(file, "utf8");
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
+    throw new Error(`Cannot read ${file}. Check the file and its permissions. ${error}`);
+  }
+}
+
+async function readConfig(cwd: string) {
+  const raw = await readOptionalFile(path.join(cwd, "neoncite.json"));
+  if (raw === null) return null;
+  try {
     return ConfigSchema.parse(JSON.parse(raw));
-  } catch {
-    return null;
+  } catch (error) {
+    const reason =
+      error instanceof z.ZodError
+        ? error.issues
+            .map((issue) => `${issue.path.join(".") || "config"}: ${issue.message}`)
+            .join("; ")
+        : String(error);
+    throw new Error(`Invalid neoncite.json. Fix the file and try again. ${reason}`);
   }
 }
 
@@ -196,11 +225,12 @@ function registryTarget(cwd: string, file: z.infer<typeof RegistryFile>, config:
 
 async function findCssEntry(cwd: string) {
   const candidates = [
+    "src/app/globals.css",
+    "app/globals.css",
     "src/index.css",
     "src/styles.css",
     "src/globals.css",
     "src/app.css",
-    "app/globals.css",
     "styles/globals.css",
   ];
 
@@ -234,25 +264,28 @@ async function ensureUtils(cwd: string, config: NeonciteConfig) {
   console.log(kleur.green("  + ") + path.relative(cwd, utilsPath));
 }
 
-async function ensureThemeCss(cwd: string) {
+async function ensureThemeCss(cwd: string, updateTheme = false) {
   const cssEntry = await findCssEntry(cwd);
-  const themePath = path.join(path.dirname(cssEntry.path), "neoncite.css");
+  const dir = path.dirname(cssEntry.path);
+  const themePath = path.join(dir, "neoncite.css");
+  const themeCss = await fs.readFile(new URL("../theme.css", import.meta.url), "utf8");
+  const current = await readOptionalFile(themePath);
+  const original = await fs.readFile(cssEntry.path, "utf8");
+  const newline = original.includes("\r\n") ? "\r\n" : "\n";
+  let entryContent = original;
 
-  if (!(await exists(themePath))) {
-    const themeUrl = new URL("../theme.css", import.meta.url);
-    const themeCss = await fs.readFile(themeUrl, "utf8");
-    await fs.writeFile(themePath, themeCss);
+  if (current === null) {
+    await fs.writeFile(themePath, themeCss, { flag: "wx" });
     console.log(kleur.green("  + ") + path.relative(cwd, themePath));
   } else {
     console.log(kleur.dim(`  exists ${path.relative(cwd, themePath)}`));
   }
 
-  const relativeTheme = `./${path.basename(themePath)}`;
-  const importLine = `@import "${relativeTheme}";`;
-  let entryContent = await fs.readFile(cssEntry.path, "utf8");
-
-  if (!entryContent.includes(importLine)) {
-    const lines = entryContent.split("\n");
+  const localImport = (file: string) =>
+    new RegExp(String.raw`^[ \t]*@import\s+["']\./${file.replaceAll(".", "\\.")}["']\s*;`, "m");
+  const themeImport = localImport("neoncite.css");
+  if (!themeImport.test(entryContent)) {
+    const lines = entryContent.split(newline);
     let insertAt = 0;
     while (
       insertAt < lines.length &&
@@ -260,8 +293,38 @@ async function ensureThemeCss(cwd: string) {
     ) {
       insertAt += 1;
     }
-    lines.splice(insertAt, 0, importLine);
-    entryContent = lines.join("\n");
+    lines.splice(insertAt, 0, '@import "./neoncite.css";');
+    entryContent = lines.join(newline);
+  }
+
+  // Keep the original file byte-for-byte, including custom selectors and comments.
+  // Loading defaults first fills missing tokens while preserving the local cascade.
+  const defaultsFile = `neoncite-${CLI_VERSION}.css`;
+  const defaultsImport = `@import "./${defaultsFile}";`;
+  const defaultsLoaded = localImport(defaultsFile).test(entryContent);
+  if (current !== null && current !== themeCss && updateTheme) {
+    const defaultsPath = path.join(dir, defaultsFile);
+    const existing = await readOptionalFile(defaultsPath);
+    if (existing === null) {
+      await fs.writeFile(defaultsPath, themeCss, { flag: "wx" });
+      console.log(kleur.green("  + ") + path.relative(cwd, defaultsPath));
+    } else if (existing !== themeCss) {
+      throw new Error(
+        `Move your changes in ${defaultsFile} to neoncite.css and rename ${defaultsFile} before retrying --update-theme.`,
+      );
+    }
+    if (!defaultsLoaded) {
+      entryContent = entryContent.replace(themeImport, (line) => defaultsImport + newline + line);
+    }
+  } else if (current !== null && current !== themeCss && !defaultsLoaded) {
+    console.log(
+      kleur.yellow(
+        "  ! Existing theme differs. Run init --update-theme to load missing defaults before your overrides.",
+      ),
+    );
+  }
+
+  if (entryContent !== original) {
     await fs.writeFile(cssEntry.path, entryContent);
     console.log(
       kleur.green("  ~ ") + `${path.relative(cwd, cssEntry.path)} (imported Neoncite theme)`,
@@ -286,10 +349,22 @@ async function ensureThemeCss(cwd: string) {
 program
   .command("init")
   .description("Initialize Neoncite in this project")
-  .option("--registry <url>", "Registry URL", DEFAULT_REGISTRY)
+  .option("--registry <url>", "Registry URL for new projects")
+  .option("--update-theme", "Load this CLI's theme defaults before your existing neoncite.css")
   .option("-y, --yes", "Use non-interactive defaults")
-  .action(async (opts: { registry: string; yes?: boolean }) => {
+  .action(async (opts: { registry?: string; yes?: boolean; updateTheme?: boolean }) => {
     const cwd = process.cwd();
+    const existing = await readConfig(cwd);
+    const registry = RegistryUrl.parse(opts.registry ?? DEFAULT_REGISTRY);
+    if (
+      existing &&
+      opts.registry &&
+      existing.registry.replace(/\/$/, "") !== registry.replace(/\/$/, "")
+    ) {
+      throw new Error(
+        `--registry conflicts with neoncite.json. Edit its registry field to switch registries, or omit --registry to keep ${existing.registry}.`,
+      );
+    }
     const pkg = await readProjectPackage(cwd);
     const pm = await detectPackageManager(cwd);
     const tailwindVersion = dependencyVersion(pkg, "tailwindcss");
@@ -308,7 +383,6 @@ program
       );
     }
 
-    const existing = await readConfig(cwd);
     let config: NeonciteConfig;
 
     if (existing) {
@@ -328,15 +402,17 @@ program
           ]);
 
       config = ConfigSchema.parse({
-        $schema: "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+        $schema: configSchemaUrl(registry),
         style: "neoncite",
-        registry: opts.registry,
+        registry,
         aliases: {
           components: answers.components || "@/components",
           utils: answers.utils || "@/lib/utils",
         },
       });
-      await fs.writeFile(path.join(cwd, "neoncite.json"), `${JSON.stringify(config, null, 2)}\n`);
+      await fs.writeFile(path.join(cwd, "neoncite.json"), `${JSON.stringify(config, null, 2)}\n`, {
+        flag: "wx",
+      });
       console.log(kleur.green("  + ") + "neoncite.json");
     }
 
@@ -344,10 +420,10 @@ program
     if (missingBootstrapDeps.length) await installDeps(missingBootstrapDeps, pm, cwd);
 
     await ensureUtils(cwd, config);
-    await ensureThemeCss(cwd);
+    await ensureThemeCss(cwd, opts.updateTheme);
 
     console.log(kleur.green("\n✓ Neoncite initialized."));
-    console.log(kleur.dim("  Next: ") + kleur.cyan("npx neoncite add button"));
+    console.log(kleur.dim("  Next: ") + kleur.cyan("Use the same CLI to run add button"));
   });
 
 program
@@ -358,8 +434,8 @@ program
   .option("-o, --overwrite", "Overwrite existing files")
   .action(async (names: string[], opts: { all?: boolean; yes?: boolean; overwrite?: boolean }) => {
     const cwd = process.cwd();
-    const config = (await readConfig(cwd)) ?? ConfigSchema.parse({});
-    const registry = config.registry || DEFAULT_REGISTRY;
+    const config = (await readConfig(cwd)) ?? ConfigSchema.parse({ registry: DEFAULT_REGISTRY });
+    const registry = config.registry;
     const pm = await detectPackageManager(cwd);
 
     let itemsToResolve = names;
@@ -465,7 +541,7 @@ program
   .description("Show drift between a local registry item and the upstream version")
   .action(async (name: string) => {
     const cwd = process.cwd();
-    const config = (await readConfig(cwd)) ?? ConfigSchema.parse({});
+    const config = (await readConfig(cwd)) ?? ConfigSchema.parse({ registry: DEFAULT_REGISTRY });
     const item = await fetchItem(config.registry, name);
     for (const f of item.files) {
       verifyRegistryIntegrity(item.name, f);

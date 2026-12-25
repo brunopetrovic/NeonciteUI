@@ -1,7 +1,8 @@
+import { SiteMain } from "@/components/site/SiteMain";
 import { StarterLink } from "@/components/docs/StarterLink";
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, useHydrated } from "@tanstack/react-router";
 import { ChevronLeft, ExternalLink, Monitor, Smartphone, Tablet } from "lucide-react";
-import { BlockPreview } from "@/components/blocks/BlockPreview";
+import { useRegistrySetup } from "@/hooks/use-registry-setup";
 import { SourceDisclosure } from "@/components/docs/SourceDisclosure";
 import { PreviewRegistry } from "@/components/docs/PreviewRegistry";
 import * as React from "react";
@@ -42,11 +43,54 @@ const widths: Record<Viewport, string> = {
   mobile: "390px",
 };
 
+// Keep a single browsing context so media queries respond to the frame width
+// without losing drafts, selections or scroll state when changing devices.
+function BlockViewport({ block, viewport }: { block: BlockMetadata; viewport: Viewport }) {
+  const frame = React.useRef<HTMLIFrameElement>(null);
+
+  React.useEffect(() => {
+    const node = frame.current;
+    if (!node || typeof ResizeObserver === "undefined") return;
+    let observer: ResizeObserver | undefined;
+    function measure() {
+      observer?.disconnect();
+      const main = node?.contentDocument?.querySelector("main");
+      if (!node || !main) return;
+      const resize = () => {
+        node.style.height = Math.ceil(main.getBoundingClientRect().height) + "px";
+      };
+      observer = new ResizeObserver(resize);
+      observer.observe(main);
+      resize();
+    }
+    node.addEventListener("load", measure);
+    measure();
+    return () => {
+      node.removeEventListener("load", measure);
+      observer?.disconnect();
+    };
+  }, []);
+
+  return (
+    <div className="bg-surface-1 max-sm:-mx-4 sm:rounded-[18px] sm:border sm:border-hairline sm:p-3 md:p-5">
+      <iframe
+        ref={frame}
+        title={block.name + " " + viewport + " preview"}
+        className="mx-auto block h-[75vh] min-h-48 max-w-full border-0 bg-surface-0 motion-safe:transition-[width] motion-safe:duration-200 sm:rounded-[14px]"
+        style={{ width: widths[viewport] }}
+        src={`/preview/${block.slug}`}
+      />
+    </div>
+  );
+}
+
 function BlockDetailPage() {
   const { block } = Route.useLoaderData() as { block: BlockMetadata };
 
   const [viewport, setViewport] = React.useState<Viewport>("desktop");
-  const command = `npx neoncite add ${block.slug}`;
+  const hydrated = useHydrated();
+  const { cli } = useRegistrySetup();
+  const command = `${cli} add ${block.slug}`;
   const currentIndex = BLOCKS.findIndex((item) => item.slug === block.slug);
   const previous = currentIndex > 0 ? BLOCKS[currentIndex - 1] : null;
   const next = currentIndex < BLOCKS.length - 1 ? BLOCKS[currentIndex + 1] : null;
@@ -54,7 +98,7 @@ function BlockDetailPage() {
   return (
     <div className="min-h-screen flex flex-col bg-[color:var(--surface-0)]">
       <SiteHeader />
-      <main className="flex-1 mx-auto w-full max-w-[1400px] px-4 md:px-8 py-10 md:py-14">
+      <SiteMain className="flex-1 mx-auto w-full max-w-[1400px] px-4 md:px-8 py-10 md:py-14">
         <Link
           to="/blocks"
           className="mb-6 inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-widest text-muted-foreground hover:text-foreground"
@@ -95,7 +139,9 @@ function BlockDetailPage() {
         <PreviewRegistry />
         <section className="mb-8">
           <div className="mb-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <code className="font-mono text-[11px] text-muted-foreground">{command}</code>
+            <code className="min-w-0 break-words font-mono text-[11px] text-muted-foreground">
+              {command}
+            </code>
             <div className="inline-flex self-start rounded-[9px] border border-[color:var(--hairline)] bg-[color:var(--surface-1)] p-1">
               {(
                 [
@@ -106,6 +152,7 @@ function BlockDetailPage() {
               ).map(([id, Icon, label]) => (
                 <button
                   key={id}
+                  disabled={!hydrated}
                   type="button"
                   onClick={() => setViewport(id)}
                   aria-pressed={viewport === id}
@@ -121,22 +168,7 @@ function BlockDetailPage() {
             </div>
           </div>
 
-          <div className="overflow-x-auto rounded-[18px] border border-[color:var(--hairline)] bg-[color:var(--surface-1)] p-3 md:p-5">
-            <div
-              className="mx-auto overflow-hidden rounded-[14px] border border-[color:var(--hairline)] bg-[color:var(--surface-0)] transition-[width] duration-200 motion-reduce:transition-none"
-              style={{ width: widths[viewport] }}
-            >
-              {viewport === "desktop" ? (
-                <BlockPreview slug={block.slug} />
-              ) : (
-                <iframe
-                  title={block.name + " " + viewport + " preview"}
-                  className="h-[75vh] min-h-96 w-full border-0"
-                  src={`/preview/${block.slug}`}
-                />
-              )}
-            </div>
-          </div>
+          <BlockViewport key={"frame-" + block.slug} block={block} viewport={viewport} />
           <SourceDisclosure key={block.slug} slug={block.slug} />
         </section>
 
@@ -170,7 +202,7 @@ function BlockDetailPage() {
             <div />
           )}
         </nav>
-      </main>
+      </SiteMain>
       <SiteFooter />
     </div>
   );

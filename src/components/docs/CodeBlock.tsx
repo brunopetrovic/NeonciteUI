@@ -12,7 +12,7 @@ const neonciteTheme: PrismTheme = {
   styles: [
     {
       types: ["comment", "prolog", "doctype", "cdata"],
-      style: { color: "#636366", fontStyle: "italic" as const },
+      style: { color: "#9898a5", fontStyle: "italic" as const },
     },
     { types: ["punctuation"], style: { color: "#8e8e93" } },
     { types: ["namespace"], style: { opacity: 0.7 } },
@@ -23,7 +23,7 @@ const neonciteTheme: PrismTheme = {
       style: { color: "#00ff66" },
     }, // neon-green
     { types: ["operator", "entity", "url", "variable"], style: { color: "#00f0ff" } }, // neon-cyan
-    { types: ["atrule", "attr-value", "keyword"], style: { color: "#b829ff" } }, // neon-purple
+    { types: ["atrule", "attr-value", "keyword"], style: { color: "#c770ff" } },
     { types: ["function", "class-name"], style: { color: "#3399ff" } }, // neon-blue
     { types: ["regex", "important"], style: { color: "#ff6600" } }, // neon-orange
     { types: ["deleted"], style: { color: "#ff003c" } }, // neon-red

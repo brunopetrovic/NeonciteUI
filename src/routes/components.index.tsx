@@ -1,6 +1,17 @@
+import { useRegistrySetup } from "@/hooks/use-registry-setup";
+import { SiteMain } from "@/components/site/SiteMain";
 import { createFileRoute, Link, useHydrated } from "@tanstack/react-router";
-import { memo, useCallback, useEffect, useRef, useState, useDeferredValue } from "react";
-import { Check, Plus, ArrowUpRight, LayoutGrid, List, Search, X } from "lucide-react";
+import {
+  memo,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useDeferredValue,
+  startTransition,
+  useOptimistic,
+} from "react";
+import { Check, Plus, ArrowUpRight, LayoutGrid, List, ListFilter, Search, X } from "lucide-react";
 import { CopyButton } from "@/registry/ui/copy-button";
 import { PreviewRegistry } from "@/components/docs/PreviewRegistry";
 import { SiteHeader } from "@/components/site/SiteHeader";
@@ -14,10 +25,24 @@ const initialPreviews = import.meta.glob<import("react").ComponentType>(
   { eager: true, import: "Preview" },
 );
 
+type CatalogSearch = {
+  pick?: string;
+  collection?: "studio";
+  category?: string;
+  q?: string;
+  view?: "list";
+};
+
 export const Route = createFileRoute("/components/")({
-  validateSearch: (search: Record<string, unknown>): { pick?: string; collection?: string } => ({
+  validateSearch: (search: Record<string, unknown>): CatalogSearch => ({
     pick: typeof search.pick === "string" ? search.pick : undefined,
     collection: search.collection === "studio" ? "studio" : undefined,
+    category:
+      search.collection === "studio"
+        ? undefined
+        : CATEGORIES.find(({ id }) => id === search.category)?.id,
+    q: typeof search.q === "string" ? search.q : undefined,
+    view: search.view === "list" ? "list" : undefined,
   }),
   head: () => ({
     meta: [
@@ -132,6 +157,7 @@ const Tile = memo(function Tile({
         <h2 className="flex items-center gap-2 font-semibold text-[15px]">
           <item.icon size={16} className={item.accent} />
           <Link
+            id={`component-${item.slug}`}
             to="/components/$slug"
             params={{ slug: item.slug }}
             className="after:absolute after:inset-0 focus-visible:outline-none"
@@ -166,10 +192,12 @@ const Tile = memo(function Tile({
 
 function ComponentsIndex() {
   const hydrated = useHydrated();
-  const { pick, collection } = Route.useSearch();
+  const { cli } = useRegistrySetup();
+  const { pick, collection, category, q = "", view } = Route.useSearch();
   const navigate = Route.useNavigate();
   const selected = new Set(pick?.split(","));
   const picks = REGISTRY.filter((item) => selected.has(item.slug));
+  const installCommand = `${cli} add ${picks.map((item) => item.slug).join(" ")}`;
   const toggle = useCallback(
     (slug: string) => {
       void navigate({
@@ -185,18 +213,46 @@ function ComponentsIndex() {
     },
     [navigate],
   );
-  function chooseCategory(id: string) {
-    setCategory(id === "studio" ? "all" : id);
-    void navigate({
+  function update(changes: CatalogSearch) {
+    return navigate({
       replace: true,
       resetScroll: false,
-      search: (prev) => ({ ...prev, collection: id === "studio" ? "studio" : undefined }),
+      search: (prev) => ({ ...prev, ...changes }),
     });
   }
-  const [query, setQuery] = useState("");
-  const [category, setCategory] = useState("all");
-  const [compact, setCompact] = useState(false);
+  function chooseCategory(id: string) {
+    update({
+      category: id === "studio" || id === "all" ? undefined : id,
+      collection: id === "studio" ? "studio" : undefined,
+    });
+  }
+  const compact = view === "list";
+  const [query, setQuery] = useOptimistic(q);
   const search = useRef<HTMLInputElement>(null);
+  const [showFilters, setShowFilters] = useState(false);
+  useEffect(() => {
+    const field = search.current;
+    if (!field || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setShowFilters(!entry.isIntersecting && entry.boundingClientRect.top < 68);
+      },
+      { rootMargin: "-68px 0px 0px" },
+    );
+    observer.observe(field);
+    return () => observer.disconnect();
+  }, []);
+  function changeQuery(value: string, changes: CatalogSearch = {}) {
+    // Update the controlled input immediately, even while the route is transitioning.
+    startTransition(async () => {
+      setQuery(value);
+      await update({ ...changes, q: value || undefined });
+    });
+  }
+  function focusFilters() {
+    search.current?.focus({ preventScroll: true });
+    search.current?.scrollIntoView({ block: "start" });
+  }
   const filter = useDeferredValue(query).trim().toLowerCase().split(/\s+/);
   const matches = REGISTRY.filter((item) =>
     filter.every((term) =>
@@ -206,19 +262,32 @@ function ComponentsIndex() {
         .includes(term),
     ),
   );
-  const current = collection ?? category;
+  const current = collection ?? category ?? "all";
   const items = matches.filter((item) =>
     current === "studio" ? studio.has(item.slug) : current === "all" || item.category === current,
   );
   function reset() {
-    chooseCategory("all");
-    setQuery("");
-    search.current?.focus();
+    changeQuery("", { category: undefined, collection: undefined });
+    focusFilters();
   }
   return (
     <div className="min-h-screen bg-black">
-      <SiteHeader />
-      <main className="mx-auto max-w-[1280px] px-6 pt-12 sm:px-10 sm:pt-16">
+      <SiteHeader
+        action={
+          showFilters && (
+            <button
+              type="button"
+              onClick={focusFilters}
+              aria-label="Back to filters"
+              className="inline-flex h-8 items-center gap-2 rounded-lg border border-hairline bg-surface-2 px-2 text-xs text-zinc-300 hover:text-white"
+            >
+              <ListFilter size={15} />
+              <span className="hidden sm:inline">Filters</span>
+            </button>
+          )
+        }
+      />
+      <SiteMain className="mx-auto max-w-[1280px] px-6 pt-12 sm:px-10 sm:pt-16">
         <header className="mb-9">
           <h1 className="flex items-start gap-3 text-[clamp(2rem,10vw,3rem)] font-semibold tracking-[-.055em] sm:text-6xl">
             Components{" "}
@@ -236,23 +305,24 @@ function ComponentsIndex() {
           <div className="flex h-12 flex-1 min-w-0 items-center gap-3 rounded-xl border border-hairline bg-surface-1 px-4 focus-within:border-primary">
             <Search size={18} className="shrink-0 text-muted-foreground" />
             <input
+              id="component-filter"
               ref={search}
               disabled={!hydrated}
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => changeQuery(e.target.value)}
               onKeyDown={(e) => {
-                if (e.key === "Escape") setQuery("");
+                if (e.key === "Escape") changeQuery("");
               }}
               aria-label="Filter components"
               placeholder="Search components…"
-              className="h-full min-w-0 flex-1 text-sm focus-visible:outline-none"
+              className="h-full min-w-0 flex-1 scroll-mt-24 text-sm focus-visible:outline-none"
             />
             {query && (
               <button
                 type="button"
                 aria-label="Clear search"
                 onClick={() => {
-                  setQuery("");
+                  changeQuery("");
                   search.current?.focus();
                 }}
               >
@@ -267,7 +337,7 @@ function ComponentsIndex() {
                 key={i}
                 aria-label={i ? "List view" : "Grid view"}
                 aria-pressed={compact === !!i}
-                onClick={() => setCompact(!!i)}
+                onClick={() => update({ view: i ? "list" : undefined })}
                 className="grid size-9 place-items-center rounded-lg text-muted-foreground hover:text-white aria-pressed:bg-surface-3 aria-pressed:text-white"
               >
                 <Icon size={16} />
@@ -331,32 +401,26 @@ function ComponentsIndex() {
           >
             <span className="px-1 text-sm font-medium">{picks.length} selected</span>
             <code className="order-last w-full overflow-x-auto whitespace-nowrap rounded-lg bg-black px-3 py-2 font-mono text-xs text-zinc-300 md:order-none md:w-auto md:flex-1">
-              npx neoncite add {picks.map((i) => i.slug).join(" ")}
+              {installCommand}
             </code>
             <CopyButton
               className="ms-auto"
               variant="primary"
               idleLabel="Copy CLI"
-              value={`npx neoncite add ${picks.map((i) => i.slug).join(" ")}`}
+              value={installCommand}
             />
             <button
               type="button"
               className="p-2 text-zinc-400 hover:text-white"
               aria-label="Clear selection"
               disabled={!hydrated}
-              onClick={() =>
-                void navigate({
-                  replace: true,
-                  resetScroll: false,
-                  search: (prev) => ({ ...prev, pick: undefined }),
-                })
-              }
+              onClick={() => update({ pick: undefined })}
             >
               <X size={16} />
             </button>
           </aside>
         )}
-      </main>
+      </SiteMain>
       <SiteFooter />
     </div>
   );

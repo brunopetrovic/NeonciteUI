@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Link, useHydrated, useRouterState } from "@tanstack/react-router";
 import { Github, Menu } from "lucide-react";
 import { CommandPaletteTrigger } from "@/components/site/CommandPalette";
@@ -10,16 +11,9 @@ import {
   SheetTrigger,
 } from "@/registry/ui/sheet";
 
-const nav = [
-  { to: "/docs", label: "Docs" },
-  { to: "/components", label: "Components" },
-  { to: "/blocks", label: "Blocks" },
-  { to: "/docs/motion", label: "Motion" },
-  { to: "/themes", label: "Themes" },
-  { to: "/changelog", label: "Changelog" },
-] as const;
+import { primaryLinks } from "./navigation";
 
-export function SiteHeader() {
+export function SiteHeader({ action }: { action?: ReactNode }) {
   const hydrated = useHydrated();
   // Motion has its own entry even though its route sits under Docs.
   const motionPage = useRouterState({
@@ -27,7 +21,7 @@ export function SiteHeader() {
   });
   return (
     <header className="site-bar sticky top-0 z-40 w-full border-b border-[color:var(--hairline)] bg-[color:var(--surface-0)]/80 backdrop-blur-xl">
-      <div className="mx-auto flex h-[68px] max-w-[1280px] items-center justify-between gap-6 px-6 sm:px-10">
+      <div className="mx-auto flex h-[68px] max-w-[1280px] items-center justify-between gap-2 px-6 sm:gap-6 sm:px-10">
         <Link to="/" className="group flex items-center gap-2.5">
           <img src="/neoncite.svg" alt="" width="31" height="27" />
           <span className="text-xl font-semibold tracking-[-.05em] text-white">
@@ -39,7 +33,7 @@ export function SiteHeader() {
           className="hidden items-center gap-1 lg:flex me-auto xl:ms-6"
           aria-label="Primary navigation"
         >
-          {nav.map((item) => (
+          {primaryLinks.map((item) => (
             <Link
               key={item.to}
               to={item.to}
@@ -53,6 +47,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
+          {action}
           <CommandPaletteTrigger />
           <a
             href="https://github.com/brunopetrovic/NeonciteUI"
@@ -76,7 +71,7 @@ export function SiteHeader() {
             </SheetTrigger>
             <SheetContent
               side="left"
-              className="w-[280px] bg-[color:var(--surface-0)] p-0 sm:max-w-[320px]"
+              className="max-h-dvh w-[280px] overflow-y-auto overscroll-contain bg-[color:var(--surface-0)] p-0 sm:max-w-[320px]"
             >
               <SheetTitle className="sr-only">Navigation</SheetTitle>
               <SheetDescription className="sr-only">
@@ -95,7 +90,7 @@ export function SiteHeader() {
               </div>
 
               <nav className="flex flex-col gap-0.5 p-3" aria-label="Mobile navigation">
-                {nav.map((item) => (
+                {primaryLinks.map((item) => (
                   <SheetClose asChild key={item.to}>
                     <Link
                       to={item.to}

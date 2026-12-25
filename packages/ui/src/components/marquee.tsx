@@ -60,21 +60,21 @@ export function Marquee({
       <div
         id={id}
         dir="ltr"
-        className="min-w-0 flex-1 overflow-hidden motion-safe:[mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)] motion-reduce:overflow-auto"
+        className="min-w-0 flex-1 overflow-hidden motion-safe:[mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)] motion-reduce:overflow-visible"
         onMouseEnter={() => setHover(true)}
         onMouseLeave={() => setHover(false)}
       >
         <div
           ref={track}
           data-paused={paused || hover}
-          className="flex w-max min-w-[200%] motion-reduce:min-w-full"
+          className="flex w-max min-w-[200%] motion-reduce:w-full motion-reduce:min-w-full"
         >
           {[0, 1].map((copy) => (
             <ul
               key={copy}
               aria-hidden={copy === 1}
               className={cn(
-                "flex flex-1 items-center justify-around",
+                "flex flex-1 items-center justify-around motion-reduce:flex-wrap motion-reduce:gap-y-2",
                 copy && "motion-reduce:hidden",
               )}
             >

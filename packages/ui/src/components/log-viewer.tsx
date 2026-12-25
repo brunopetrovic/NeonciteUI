@@ -26,10 +26,12 @@ export function LogViewer({ entries, compact = false, className, ...props }: Log
   return (
     <div
       className={cn(
-        "overflow-auto rounded-[14px] border border-[color:var(--hairline)] bg-[color:var(--recessed-bg)] font-mono shadow-[var(--recessed-shadow)]",
+        "overflow-auto focus-visible:outline-2 focus-visible:outline-ring rounded-[14px] border border-[color:var(--hairline)] bg-[color:var(--recessed-bg)] font-mono shadow-[var(--recessed-shadow)]",
         className,
       )}
       role="log"
+      tabIndex={0}
+      aria-label="Log entries"
       aria-live="polite"
       {...props}
     >

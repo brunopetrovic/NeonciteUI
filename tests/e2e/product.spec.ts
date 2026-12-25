@@ -3,10 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { PUBLIC_VERSION, SOURCE_IS_PUBLIC, SOURCE_VERSION } from "../../src/lib/release-status";
 
 async function expectNoSeriousA11yViolations(page: import("@playwright/test").Page) {
-  const results = await new AxeBuilder({ page })
-    .exclude("[data-preview-container]") // Component previews are demo content
-    .exclude("pre") // Code blocks have technical coloring
-    .analyze();
+  const results = await new AxeBuilder({ page }).analyze();
   const serious = results.violations.filter((violation) =>
     ["serious", "critical"].includes(violation.impact ?? ""),
   );

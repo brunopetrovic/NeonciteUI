@@ -1,6 +1,7 @@
 "use client";
 
 import { Link } from "@tanstack/react-router";
+import { useRegistrySetup } from "@/hooks/use-registry-setup";
 import { CopyButton } from "@/registry/ui/copy-button";
 import { ArrowUpRight, ExternalLink } from "lucide-react";
 import { type ReactNode } from "react";
@@ -14,7 +15,8 @@ export function BlockFrame({
   slug: string;
   children: ReactNode;
 }) {
-  const command = `npx neoncite add ${slug}`;
+  const { cli } = useRegistrySetup();
+  const command = `${cli} add ${slug}`;
 
   return (
     <section id={slug} className="scroll-mt-24">

@@ -1,3 +1,5 @@
+import { docSections } from "@/components/site/navigation";
+import { SiteMain } from "@/components/site/SiteMain";
 import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
@@ -9,45 +11,17 @@ export const Route = createFileRoute("/docs")({
   component: DocsLayout,
 });
 
-const sections = [
-  {
-    label: "Getting started",
-    items: [
-      { to: "/docs/", label: "Overview" },
-      { to: "/docs/installation", label: "Installation" },
-      { to: "/docs/cli", label: "CLI" },
-    ],
-  },
-  {
-    label: "Foundations",
-    items: [
-      { to: "/docs/theming", label: "Theming" },
-      { to: "/docs/motion", label: "Motion Lab" },
-      { to: "/themes", label: "Theme Builder" },
-      { to: "/docs/accessibility", label: "Accessibility" },
-    ],
-  },
-  {
-    label: "Project",
-    items: [
-      { to: "/blocks", label: "Blocks" },
-      { to: "/changelog", label: "Changelog" },
-    ],
-  },
-];
-
 function SidebarContent({ path, onNavigate }: { path: string; onNavigate?: () => void }) {
   return (
     <>
-      {sections.map((section) => (
+      {docSections.map((section) => (
         <div key={section.label} className="mb-6">
           <h4 className="mb-2 px-3 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
             {section.label}
           </h4>
           <nav className="flex flex-col gap-0.5" aria-label={`${section.label} documentation`}>
             {section.items.map((item) => {
-              const active =
-                item.to === "/docs/" ? path === "/docs" || path === "/docs/" : path === item.to;
+              const active = path.replace(/\/$/, "") === item.to;
               return (
                 <Link
                   key={item.to}
@@ -79,9 +53,9 @@ function DocsLayout() {
     return (
       <>
         <SiteHeader />
-        <main>
+        <SiteMain>
           <Outlet />
-        </main>
+        </SiteMain>
         <SiteFooter />
       </>
     );
@@ -119,9 +93,9 @@ function DocsLayout() {
           </div>
         )}
 
-        <main className="min-w-0">
+        <SiteMain className="min-w-0">
           <Outlet />
-        </main>
+        </SiteMain>
       </div>
       <SiteFooter />
     </div>

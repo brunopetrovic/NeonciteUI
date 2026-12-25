@@ -41,7 +41,7 @@ The direct-consumption package and registry use peers to keep framework and heav
 - Button and Badge use CSS for optional press feedback and respect reduced motion without a JavaScript animation dependency.
 - `recharts >=2.0.0` — required only when installing chart components that actually import Recharts. Registry metadata installs it automatically for those items.
 
-Framer Motion and Recharts are optional peers of `@neoncite/ui`; plain Button/Input/core usage does not require either package at runtime.
+Framer Motion and Recharts are optional peers of `@neoncite/ui`. Import chart components from `@neoncite/ui/chart` with Recharts installed. The root entry supports Button and other core imports without either package.
 
 ## Browser Support
 
@@ -78,27 +78,59 @@ Use the gallery below the editor to test and install individual components. Cont
 
 ## Installation
 
-Initialize Neoncite with non-interactive defaults:
+### Preview source (v0.3.0)
+
+**Use the starter ZIP on the preview component or block page** for a complete project with matching source and theme. The npm CLI v0.2.0 bundles an older theme even when you point it at a preview registry.
+
+For an existing app, build the matching CLI in the NeonciteUI checkout for the preview revision.
 
 ```bash
-npx neoncite@latest init -y --registry https://neoncite-ui.thorus.workers.dev/r
+npm ci --prefix packages/cli
+npm run build --prefix packages/cli
+npm pack ./packages/cli
 ```
 
-Initialization creates `neoncite.json`, scaffolds the shared `cn()` utility when missing, installs the small utility dependencies required by the token layer, and wires the Neoncite theme into a detected global Tailwind v4 stylesheet.
-
-Then install one or more components:
+Copy `neoncite-0.3.0.tgz` to your app root. Run the following in your app, using the exact registry URL shown on the preview’s **Docs → Installation** page in place of `<preview-origin>/r`.
 
 ```bash
-npx neoncite add button card dialog
+npm install --save-dev ./neoncite-0.3.0.tgz
+npx --no-install neoncite@0.3.0 init -y --registry "<preview-origin>/r"
+npx --no-install neoncite@0.3.0 add button card dialog
 ```
 
-With the default configuration, installed component source lives under:
+For a project with an existing `neoncite.json`, edit its `registry` field to select the preview. The source CLI stops on a conflicting URL or invalid config. New configs point to the [project schema](public/neoncite.schema.json). To upgrade an older theme after installing the matching CLI, run the following in place of the init step above.
 
-```text
-src/components/neoncite/
+```bash
+npx --no-install neoncite@0.3.0 init -y --update-theme
 ```
 
-The aliases stored in `neoncite.json` control where Neoncite writes components and utilities. The CLI resolves those locations to relative imports inside installed source, avoiding an extra bundler-alias requirement.
+This imports `neoncite-0.3.0.css` before your existing `neoncite.css` in the global stylesheet. It fills in missing tokens while leaving your file intact. Check any old values you want to replace because local overrides still win.
+
+If your older stylesheet imports Google Fonts, move that external import to the top of your app stylesheet, before Tailwind, to avoid a CSS import-order warning.
+
+For a versioned UI dependency, build the local package in the NeonciteUI checkout.
+
+```bash
+npm ci --prefix packages/ui
+npm run build:package
+npm run build --prefix packages/ui
+npm pack ./packages/ui
+```
+
+Copy `neoncite-ui-0.3.0.tgz` into your app root, run `npm install ./neoncite-ui-0.3.0.tgz` and follow the [Tailwind setup](packages/ui/README.md#design-tokens).
+
+### Published release (v0.2.0)
+
+For a new project using the public registry, pin the public CLI and specify the registry explicitly.
+
+```bash
+npx neoncite@0.2.0 init -y --registry https://neoncite-ui.thorus.workers.dev/r
+npx neoncite@0.2.0 add button card dialog
+```
+
+Initialization creates `neoncite.json`, scaffolds the shared `cn()` utility when missing, installs utility dependencies and imports the Neoncite theme from a detected global Tailwind v4 stylesheet. With the default configuration, installed components live in `src/components/neoncite/`. The CLI uses relative paths for internal imports.
+
+For package imports, follow the [UI package instructions](packages/ui/README.md) for your version. Import Tailwind before the token layer to include your app utilities.
 
 ## Usage
 
@@ -131,19 +163,9 @@ Otherwise, import from the component path relative to your application source as
 
 ## CLI
 
-Current npm release: 0.2.0. Source version: 0.3.0.
+The published v0.2.0 CLI supports `init`, `add`, `list`, `diff` and `--version`. For the public catalog, use `npx neoncite@0.2.0 list --registry https://neoncite-ui.thorus.workers.dev/r`.
 
-```text
-neoncite init [-y|--yes]
-neoncite add <component...>
-neoncite list
-neoncite diff <component>
-neoncite --version
-```
-
-Run `npx neoncite --help` for command options. Only implemented commands are documented as available.
-
-Registry source files include a SHA-256 integrity value. The CLI verifies each downloaded source file before writing it and aborts installation if the digest does not match the registry metadata.
+The v0.3.0 source CLI adds project-aware search (`list [query] --type ui|block|theme --json`), `init --update-theme` and SHA-256 integrity checks. It verifies each downloaded file against its registry metadata before writing or comparing the file. The published v0.2.0 CLI does not perform that integrity check. Always use a trusted registry.
 
 ## Registry and generated artifacts
 

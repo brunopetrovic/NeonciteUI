@@ -1,3 +1,4 @@
+import { SiteMain } from "@/components/site/SiteMain";
 import {
   Outlet,
   Link,
@@ -6,7 +7,7 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import type React from "react";
+import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 
@@ -17,7 +18,7 @@ const ORIGIN = "https://neoncite-ui.thorus.workers.dev";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <SiteMain className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <p className="font-mono text-[11px] uppercase tracking-[0.22em] neon-pink">Signal lost</p>
         <h1 className="mt-3 font-mono text-7xl font-bold tracking-tighter neon-white">404</h1>
@@ -32,7 +33,7 @@ function NotFoundComponent() {
           </Link>
         </div>
       </div>
-    </div>
+    </SiteMain>
   );
 }
 
@@ -40,7 +41,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   console.error(error);
   const router = useRouter();
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <SiteMain className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <p className="font-mono text-[11px] uppercase tracking-[0.22em] neon-red">Runtime fault</p>
         <h1 className="mt-3 text-xl font-semibold tracking-tight text-foreground">
@@ -68,7 +69,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
           </a>
         </div>
       </div>
-    </div>
+    </SiteMain>
   );
 }
 
@@ -119,7 +120,7 @@ export const Route = createRootRoute({
   errorComponent: ErrorComponent,
 });
 
-function RootShell({ children }: { children: React.ReactNode }) {
+function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>
@@ -140,11 +141,32 @@ function RootShell({ children }: { children: React.ReactNode }) {
 }
 
 function RootComponent() {
+  const router = useRouter();
+  useEffect(() => {
+    // Pair focus with the same history entry TanStack uses for scroll restoration.
+    const targets = new Map<string, string>();
+    const save = router.subscribe("onBeforeLoad", ({ fromLocation, pathChanged }) => {
+      const key = fromLocation?.state.__TSR_key;
+      if (!key || !pathChanged || !/^\/components(?:\/|$)/.test(fromLocation.pathname)) return;
+      const active = document.activeElement;
+      targets.set(key, active?.closest("main") && active.id ? active.id : "main-content");
+    });
+    const restore = router.subscribe("onRendered", ({ toLocation }) => {
+      const key = toLocation.state.__TSR_key;
+      const target = key && targets.get(key);
+      if (!target) return;
+      targets.delete(key);
+      document.getElementById(target)?.focus({ preventScroll: true });
+    });
+    return () => {
+      save();
+      restore();
+    };
+  }, [router]);
+
   return (
     <CommandPaletteProvider>
-      <div id="main-content">
-        <Outlet />
-      </div>
+      <Outlet />
       <Toaster />
     </CommandPaletteProvider>
   );

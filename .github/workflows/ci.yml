@@ -52,6 +52,9 @@ jobs:
       - name: 7 · Build UI package
         run: npm run build --prefix packages/ui
 
+      - name: Test CLI setup and isolated npm consumer
+        run: node --test tests/cli-setup.mjs tests/package-smoke.mjs
+
       - name: 8 · Analyze production bundle
         run: npm run build:analyze
 

@@ -1,3 +1,4 @@
+import { SiteMain } from "@/components/site/SiteMain";
 import { createFileRoute, useRouterState, useHydrated } from "@tanstack/react-router";
 import { useState } from "react";
 import { BlockTile } from "@/components/site/BlockTile";
@@ -65,7 +66,7 @@ function BlocksPage() {
   return (
     <div className="min-h-screen bg-black">
       <SiteHeader />
-      <main className="mx-auto max-w-[1280px] px-5 pt-12 sm:px-10 sm:pt-16">
+      <SiteMain className="mx-auto max-w-[1280px] px-5 pt-12 sm:px-10 sm:pt-16">
         <header className="mb-9 flex flex-wrap items-end justify-between gap-6">
           <div>
             <h1 className="flex items-start gap-3 text-5xl font-semibold tracking-[-.055em] sm:text-6xl">
@@ -189,7 +190,7 @@ function BlocksPage() {
             )}
           </div>
         )}
-      </main>
+      </SiteMain>
       <SiteFooter />
     </div>
   );

@@ -1,3 +1,4 @@
+import { SiteMain } from "@/components/site/SiteMain";
 import { MotionShelf } from "@/components/site/MotionShelf";
 import { Button } from "@/registry/ui/button";
 import { RollingNumber } from "@/registry/ui/rolling-number";
@@ -191,13 +192,13 @@ function Appearance() {
   );
 }
 function Landing() {
-  const { command } = useRegistrySetup();
+  const { command, recommendStarter } = useRegistrySetup();
   const [playing, setPlaying] = useState(true);
   const { setOpen } = useCommandPalette();
   return (
     <div className="min-h-screen bg-black">
       <SiteHeader />
-      <main>
+      <SiteMain>
         <section className="relative isolate overflow-hidden border-b border-hairline">
           <HeroGrid playing={playing} />
           <div className="mx-auto grid max-w-[1280px] items-center px-6 sm:px-10 lg:grid-cols-[1.05fr_1fr]">
@@ -238,18 +239,29 @@ function Landing() {
                   Browse components
                 </Link>
               </div>
-              <div className="mt-5 flex items-center gap-2 text-zinc-400">
-                <Terminal aria-hidden size={15} className="hidden sm:block" />
-                <code className="min-w-0 max-w-[390px] [overflow-wrap:anywhere] font-mono text-[11px] leading-5 sm:text-xs">
-                  {command}
-                </code>
-                <CopyButton
-                  className="h-7 border-0 bg-transparent px-1.5 text-zinc-400 shadow-none hover:bg-surface-2 hover:text-white"
-                  value={command}
-                  idleLabel="Copy install command"
-                  iconOnly
-                />
-              </div>
+              {recommendStarter ? (
+                <a
+                  href="/starters/button.zip"
+                  download="neoncite-button.zip"
+                  className="mt-5 inline-flex items-center gap-2 font-mono text-xs leading-5 text-zinc-400 hover:text-neon-cyan"
+                >
+                  <ArrowUpRight aria-hidden size={15} /> Download Button starter ZIP with preview
+                  theme
+                </a>
+              ) : (
+                <div className="mt-5 flex items-center gap-2 text-zinc-400">
+                  <Terminal aria-hidden size={15} className="hidden sm:block" />
+                  <code className="min-w-0 max-w-[390px] [overflow-wrap:anywhere] font-mono text-[11px] leading-5 sm:text-xs">
+                    {command}
+                  </code>
+                  <CopyButton
+                    className="h-7 border-0 bg-transparent px-1.5 text-zinc-400 shadow-none hover:bg-surface-2 hover:text-white"
+                    value={command}
+                    idleLabel="Copy install command"
+                    iconOnly
+                  />
+                </div>
+              )}
             </div>
             <div className="relative -mx-4 -my-3 sm:mx-auto sm:w-[70%] lg:-mx-8 lg:my-0 lg:w-[114%]">
               <HeroStack playing={playing} onPlayingChange={setPlaying} />
@@ -297,13 +309,13 @@ function Landing() {
             <button
               type="button"
               className="demo-panel flex items-center justify-between hover:border-zinc-500"
-              onClick={() => setOpen(true)}
+              onClick={(event) => setOpen(true, event.currentTarget)}
             >
               Search the library <Command size={16} />
             </button>
           </nav>
         </section>
-      </main>
+      </SiteMain>
       <SiteFooter />
     </div>
   );

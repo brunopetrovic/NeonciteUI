@@ -2,8 +2,9 @@ import { FileText, Folder } from "lucide-react";
 import { TreeView } from "@/registry/ui/tree-view";
 export function Preview() {
   return (
-    <div className="w-72">
+    <div className="w-72 max-w-full">
       <TreeView
+        aria-label="Project files"
         defaultExpanded={["src"]}
         nodes={[
           {
@@ -29,8 +30,9 @@ import { TreeView } from "@/components/neoncite/tree-view";
 
 export function Demo() {
   return (
-    <div className="w-72">
+    <div className="w-72 max-w-full">
       <TreeView
+        aria-label="Project files"
         defaultExpanded={["src"]}
         nodes={[
           {

@@ -1,3 +1,5 @@
+import { useRegistrySetup } from "@/hooks/use-registry-setup";
+import { SiteMain } from "@/components/site/SiteMain";
 import { SegmentedControl } from "@/registry/ui/segmented-control";
 import { RadialBreakdown } from "@/registry/ui/radial-breakdown";
 import { createFileRoute, useHydrated } from "@tanstack/react-router";
@@ -54,6 +56,7 @@ function downloadText(filename: string, content: string, type = "text/plain") {
 
 function ThemesPage() {
   const theme = useThemeBuilder();
+  const { cli } = useRegistrySetup();
   const fileInput = useRef<HTMLInputElement>(null);
   const [themeName, setThemeName] = useState("");
   const [demo, setDemo] = useState("controls");
@@ -94,7 +97,7 @@ function ThemesPage() {
   return (
     <div className="min-h-screen flex flex-col bg-[color:var(--surface-0)]">
       <SiteHeader />
-      <main className="flex-1 mx-auto w-full max-w-[1400px] px-4 md:px-8 py-12 md:py-16">
+      <SiteMain className="flex-1 mx-auto w-full max-w-[1400px] px-4 md:px-8 py-12 md:py-16">
         <header className="mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-widest text-accent mb-3">
@@ -139,7 +142,7 @@ function ThemesPage() {
 
         {notice && (
           <div
-            className="fixed bottom-5 right-5 z-50 rounded-[10px] border border-[color:var(--hairline)] bg-[color:var(--surface-2)] px-4 py-2 font-mono text-[11px] text-foreground shadow-[var(--machined-shadow)]"
+            className="fixed bottom-5 right-5 z-50 max-w-[calc(100%-2.5rem)] break-words rounded-[10px] border border-[color:var(--hairline)] bg-[color:var(--surface-2)] px-4 py-2 font-mono text-[11px] text-foreground shadow-[var(--machined-shadow)]"
             role="status"
           >
             {notice}
@@ -187,7 +190,7 @@ function ThemesPage() {
                   {preset.name}
                 </div>
                 <code className="mt-2 block truncate font-mono text-[9px] text-muted-foreground">
-                  npx neoncite add {preset.slug}
+                  {cli} add {preset.slug}
                 </code>
               </button>
             ))}
@@ -334,7 +337,13 @@ function ThemesPage() {
                       setThemeName("");
                       flash("Named theme saved");
                     } catch (error) {
-                      flash(error instanceof Error ? error.message : "Unable to save theme");
+                      flash(
+                        error instanceof DOMException
+                          ? "Could not save this theme. Check browser storage or export it instead."
+                          : error instanceof Error
+                            ? error.message
+                            : "Unable to save theme",
+                      );
                     }
                   }}
                 >
@@ -356,8 +365,15 @@ function ThemesPage() {
                       </button>
                       <button
                         aria-label={`Delete ${saved.name}`}
-                        className="text-muted-foreground hover:text-[color:var(--neon-red)]"
-                        onClick={() => theme.deleteSavedTheme(saved.name)}
+                        className="grid size-8 place-items-center text-muted-foreground hover:text-[color:var(--neon-red)]"
+                        onClick={() => {
+                          try {
+                            theme.deleteSavedTheme(saved.name);
+                            flash("Theme removed");
+                          } catch {
+                            flash("Could not remove this theme. Check browser storage.");
+                          }
+                        }}
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
@@ -368,7 +384,18 @@ function ThemesPage() {
             </section>
 
             <div className="flex flex-wrap gap-2">
-              <Button variant="outline" size="sm" onClick={theme.resetToDefaults}>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => {
+                  try {
+                    theme.resetToDefaults();
+                    flash("Default theme restored");
+                  } catch {
+                    flash("Could not reset the theme. Check browser storage.");
+                  }
+                }}
+              >
                 <RotateCcw className="h-3.5 w-3.5" /> Reset
               </Button>
               <Button
@@ -451,7 +478,7 @@ function ThemesPage() {
                       </CardHeader>
                       <CardContent className="space-y-3">
                         <Progress value={64} />
-                        <div className="grid grid-cols-2 gap-3">
+                        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,7.25rem),1fr))] gap-3">
                           <KpiCard
                             label="Requests"
                             value="14.2K"
@@ -532,8 +559,8 @@ function ThemesPage() {
 
             <pre
               aria-label="Generated CSS"
-              tabIndex={-1}
-              className="max-h-[300px] overflow-auto rounded-[16px] border border-[color:var(--hairline)] bg-[color:var(--recessed-bg)] p-4"
+              tabIndex={0}
+              className="max-h-[300px] focus-visible:outline-2 focus-visible:outline-ring overflow-auto rounded-[16px] border border-[color:var(--hairline)] bg-[color:var(--recessed-bg)] p-4"
             >
               <code className="whitespace-pre font-mono text-[10px] leading-relaxed text-foreground">
                 {theme.generateCSS()}
@@ -541,7 +568,7 @@ function ThemesPage() {
             </pre>
           </aside>
         </div>
-      </main>
+      </SiteMain>
       <SiteFooter />
     </div>
   );

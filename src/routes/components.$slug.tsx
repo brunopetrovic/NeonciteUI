@@ -1,3 +1,4 @@
+import { SiteMain } from "@/components/site/SiteMain";
 import { StarterLink } from "@/components/docs/StarterLink";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site/SiteHeader";
@@ -36,7 +37,7 @@ export const Route = createFileRoute("/components/$slug")({
   },
   component: ComponentPage,
   notFoundComponent: () => (
-    <div className="min-h-screen flex items-center justify-center bg-[color:var(--surface-0)]">
+    <SiteMain className="min-h-screen flex items-center justify-center bg-[color:var(--surface-0)]">
       <div className="text-center">
         <h1 className="text-2xl font-mono font-bold neon-white">Component not found</h1>
         <Link
@@ -46,7 +47,7 @@ export const Route = createFileRoute("/components/$slug")({
           ← Back to all components
         </Link>
       </div>
-    </div>
+    </SiteMain>
   ),
 });
 
@@ -84,7 +85,7 @@ function ComponentPage() {
   return (
     <div className="min-h-screen flex flex-col bg-[color:var(--surface-0)]">
       <SiteHeader />
-      <main className="flex-1 mx-auto w-full max-w-[1100px] px-4 md:px-8 py-10 md:py-14">
+      <SiteMain className="flex-1 mx-auto w-full max-w-[1100px] px-4 md:px-8 py-10 md:py-14">
         <Link
           to="/components"
           className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-widest text-muted-foreground hover:text-foreground mb-6 transition-colors"
@@ -355,7 +356,7 @@ function ComponentPage() {
             <div />
           )}
         </nav>
-      </main>
+      </SiteMain>
       <SiteFooter />
     </div>
   );

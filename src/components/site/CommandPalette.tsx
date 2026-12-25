@@ -4,7 +4,7 @@ import * as React from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { cn } from "@/lib/utils";
 
-type Ctx = { open: boolean; setOpen: (v: boolean) => void };
+type Ctx = { open: boolean; setOpen: (open: boolean, trigger?: HTMLElement) => void };
 const PaletteCtx = React.createContext<Ctx | null>(null);
 
 export function useCommandPalette() {
@@ -13,20 +13,52 @@ export function useCommandPalette() {
   return ctx;
 }
 
+// Mobile browsers often resize only the visual viewport for the software keyboard.
+function fitPalette(dialog: HTMLDivElement | null) {
+  if (!dialog) return;
+  const viewport = window.visualViewport;
+  const resize = () => {
+    const height = viewport?.height ?? window.innerHeight;
+    const inset = Math.min(height * 0.2, Math.max(8, (height - 400) / 2));
+    dialog.style.top = `${(viewport?.offsetTop ?? 0) + inset}px`;
+    dialog.style.maxHeight = `${height - inset - 8}px`;
+    dialog.style.setProperty("--palette-footer", height < 220 ? "none" : "flex");
+    dialog.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: "nearest" });
+  };
+  resize();
+  const target = viewport ?? window;
+  target.addEventListener("resize", resize);
+  viewport?.addEventListener("scroll", resize);
+  return () => {
+    target.removeEventListener("resize", resize);
+    viewport?.removeEventListener("scroll", resize);
+  };
+}
+
 const PaletteResults = React.lazy(() => import("./PaletteResults"));
 export function CommandPaletteProvider({ children }: { children: React.ReactNode }) {
-  const [open, setOpen] = React.useState(false);
+  const [open, setVisible] = React.useState(false);
+  const invoker = React.useRef<HTMLElement | null>(null);
+  const setOpen = React.useCallback((next: boolean, trigger?: HTMLElement) => {
+    if (next) {
+      const current = trigger ?? document.activeElement;
+      if (current instanceof HTMLElement && !current.closest("[cmdk-root]")) {
+        invoker.current = current;
+      }
+    }
+    setVisible(next);
+  }, []);
 
   React.useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.key === "k" || e.key === "K") && (e.metaKey || e.ctrlKey)) {
         e.preventDefault();
-        setOpen((v) => !v);
+        if (!e.repeat) setOpen(!open);
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  }, [open, setOpen]);
 
   return (
     <PaletteCtx.Provider value={{ open, setOpen }}>
@@ -36,16 +68,22 @@ export function CommandPaletteProvider({ children }: { children: React.ReactNode
           <DialogPrimitive.Overlay
             className={cn(
               "fixed inset-0 z-50 bg-black/70 backdrop-blur-sm",
-              "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0",
+              "motion-safe:data-[state=open]:animate-in motion-safe:data-[state=closed]:animate-out motion-safe:data-[state=open]:fade-in-0 motion-safe:data-[state=closed]:fade-out-0",
             )}
           />
           <DialogPrimitive.Content
+            ref={fitPalette}
+            onCloseAutoFocus={(event) => {
+              event.preventDefault();
+              invoker.current?.focus({ preventScroll: true });
+              invoker.current = null;
+            }}
             className={cn(
-              "fixed left-1/2 top-[20%] z-50 w-[calc(100%-2rem)] max-w-[560px] -translate-x-1/2",
+              "fixed left-1/2 z-50 flex flex-col w-[calc(100%-2rem)] max-w-[560px] -translate-x-1/2",
               "rounded-[14px] border border-[color:var(--hairline)] bg-[color:var(--surface-2)]",
               "shadow-[0_32px_80px_rgba(0,0,0,0.7),0_0_0_1px_rgba(255,42,157,0.15),0_0_64px_rgba(255,42,157,0.12)]",
-              "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0",
-              "data-[state=open]:zoom-in-95 data-[state=closed]:zoom-out-95",
+              "motion-safe:data-[state=open]:animate-in motion-safe:data-[state=closed]:animate-out motion-safe:data-[state=open]:fade-in-0 motion-safe:data-[state=closed]:fade-out-0",
+              "motion-safe:data-[state=open]:zoom-in-95 motion-safe:data-[state=closed]:zoom-out-95",
             )}
           >
             <DialogPrimitive.Title className="sr-only">Command palette</DialogPrimitive.Title>
@@ -59,7 +97,12 @@ export function CommandPaletteProvider({ children }: { children: React.ReactNode
                 </div>
               }
             >
-              <PaletteResults setOpen={setOpen} />
+              <PaletteResults
+                onNavigate={() => {
+                  invoker.current = null;
+                  setOpen(false);
+                }}
+              />
             </React.Suspense>
           </DialogPrimitive.Content>
         </DialogPrimitive.Portal>
@@ -74,7 +117,7 @@ export function CommandPaletteTrigger({ className }: { className?: string }) {
   return (
     <button
       type="button"
-      onClick={() => setOpen(true)}
+      onClick={(event) => setOpen(true, event.currentTarget)}
       className={cn(
         "group inline-flex h-8 items-center gap-2 rounded-[10px] border border-[color:var(--hairline)] bg-[color:var(--surface-2)]/60 px-2.5 text-muted-foreground hover:text-foreground hover:border-white/10 transition-colors",
         className,
