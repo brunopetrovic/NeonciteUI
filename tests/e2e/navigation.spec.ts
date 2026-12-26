@@ -93,6 +93,14 @@ test("landscape menus scroll and the active search result follows the visible vi
     if (touch) await menuButton.tap();
     else await menuButton.click();
     await expect(menu).toBeVisible();
+    const close = menu.getByRole("button", { name: "Close" });
+    await expect(close).toBeFocused();
+    // A fling can continue after touchEnd. Finish the gesture before testing keyboard focus.
+    const scroll = await menu.evaluateHandle((el) => ({
+      done: new Promise<void>((resolve) =>
+        el.addEventListener("scrollend", () => resolve(), { once: true }),
+      ),
+    }));
     if (touch) {
       for (let y = height - 20; y > 10; y -= 25) {
         await touch.send("Input.dispatchTouchEvent", {
@@ -106,10 +114,16 @@ test("landscape menus scroll and the active search result follows the visible vi
       await page.mouse.wheel(0, 500);
     }
     await expect.poll(() => menu.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
+    await scroll.evaluate(({ done }) => done);
+    await scroll.dispose();
     for (const link of await menu.getByRole("link").all()) {
-      await link.focus();
+      await page.keyboard.press("Tab");
+      await expect(link).toBeFocused();
       await expect(link).toBeInViewport({ ratio: 0.99 });
     }
+    await page.keyboard.press("Tab");
+    await expect(close).toBeFocused();
+    await expect(close).toBeInViewport({ ratio: 0.99 });
     await page.keyboard.press("Escape");
     await expect(menuButton).toBeFocused();
     await button.click();

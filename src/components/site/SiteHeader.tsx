@@ -71,7 +71,13 @@ export function SiteHeader({ action }: { action?: ReactNode }) {
             </SheetTrigger>
             <SheetContent
               side="left"
-              className="max-h-dvh w-[280px] overflow-y-auto overscroll-contain bg-[color:var(--surface-0)] p-0 sm:max-w-[320px]"
+              className="max-h-dvh w-[280px] scroll-py-2 overflow-y-auto overscroll-contain bg-[color:var(--surface-0)] p-0 sm:max-w-[320px]"
+              onFocus={(event) => {
+                // Radix wraps focus with preventScroll, which can hide the next link after a swipe.
+                if (event.target.matches(":focus-visible")) {
+                  event.target.scrollIntoView({ block: "nearest", inline: "nearest" });
+                }
+              }}
             >
               <SheetTitle className="sr-only">Navigation</SheetTitle>
               <SheetDescription className="sr-only">
