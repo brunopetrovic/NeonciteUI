@@ -6,13 +6,13 @@ Neoncite/UI is a dark-only, source-first React component system for technical pr
 
 ## Install
 
-This guide covers the v0.3.0 source package. [Build it from the matching checkout](https://github.com/brunopetrovic/NeonciteUI#installation), copy the tarball into your project and run the following in your app.
+In an existing React project with Tailwind CSS v4, install the package from npm.
 
 ```bash
-npm install ./neoncite-ui-0.3.0.tgz
+npm install @neoncite/ui
 ```
 
-For the [v0.2.0 release](https://github.com/brunopetrovic/NeonciteUI/releases/tag/v0.2.0), run `npm install @neoncite/ui@0.2.0`. That version has a smaller component catalog, an earlier token stylesheet and direct dependencies on Framer Motion and Recharts.
+For a development checkout ahead of npm, [build the matching tarball](https://github.com/brunopetrovic/NeonciteUI#installation) and install that local file instead.
 
 Requirements:
 
@@ -74,7 +74,7 @@ For the complete live inventory and component documentation, use the Neoncite do
 
 ## Source-first installation
 
-For editable component files, follow the [installation guide](https://github.com/brunopetrovic/NeonciteUI#installation) for the corresponding release. The v0.3.0 source CLI verifies registry file digests. The v0.2.0 CLI lacks this check and bundles the older theme.
+For editable component files, follow the [CLI installation guide](https://neoncite-ui.thorus.workers.dev/docs/installation). Use the CLI version that matches your registry snapshot and theme.
 
 ## License
 

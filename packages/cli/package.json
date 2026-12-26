@@ -2,6 +2,12 @@
   "name": "neoncite",
   "version": "0.3.0",
   "description": "CLI for the Neoncite UI design system",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brunopetrovic/NeonciteUI.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://neoncite-ui.thorus.workers.dev/docs/cli",
   "type": "module",
   "bin": {
     "neoncite": "dist/index.js"

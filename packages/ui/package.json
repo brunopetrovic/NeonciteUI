@@ -6,8 +6,10 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/brunopetrovic/NeonciteUI"
+    "url": "git+https://github.com/brunopetrovic/NeonciteUI.git",
+    "directory": "packages/ui"
   },
+  "homepage": "https://neoncite-ui.thorus.workers.dev/",
   "keywords": [
     "ui",
     "design-system",
