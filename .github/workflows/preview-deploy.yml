@@ -16,8 +16,6 @@ jobs:
   preview:
     if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
-    env:
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
 
     steps:
       - name: Checkout
@@ -36,22 +34,21 @@ jobs:
       - name: Use the lockfile npm version
         run: npm install --global npm@11.9.0
 
+      - name: Block critical advisories in build dependencies
+        run: npm run audit:deploy
+
       - name: Install dependencies
         run: |
           npm ci
           npm ci --prefix packages/cli
           npm ci --prefix packages/ui
 
-      - name: Approve blocked postinstall scripts
-        run: |
-          npx npm-install-scripts approve esbuild 2>/dev/null \
-            || npx install-scripts approve esbuild 2>/dev/null \
-            || true
-
       - name: Build
         run: npm run build
 
       - name: Deploy preview Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
           npx wrangler deploy --config wrangler.deploy.jsonc \
             --name neoncite-ui-pr-${{ github.event.pull_request.number }}
