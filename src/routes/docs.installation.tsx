@@ -127,7 +127,7 @@ function InstallationPage() {
       </section>
       <section className="mb-10">
         <h2 className="text-xl font-mono font-bold mb-3">Using the UI package</h2>
-        {recommendStarter && (
+        {recommendStarter ? (
           <div className="mb-4 space-y-3 text-sm leading-6 text-zinc-300">
             <p>
               To use imports from <code>@neoncite/ui</code>, build the package in the matching
@@ -150,6 +150,12 @@ function InstallationPage() {
               filename="Your app"
             />
           </div>
+        ) : (
+          <CodeBlock
+            code={`npm install @neoncite/ui@${PUBLIC_VERSION}`}
+            language="bash"
+            filename="Your app"
+          />
         )}
         <p className="mb-4 text-sm leading-6 text-zinc-300">
           For the v{SOURCE_VERSION} package{recommendStarter ? " built from source" : ""}, import

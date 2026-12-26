@@ -81,8 +81,7 @@ function ChangelogPage() {
           Changelog
         </h1>
         <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-muted-foreground">
-          Published releases and the next coordinated Neoncite/UI release across the CLI, package,
-          registry, and documentation.
+          Release notes for the CLI, UI package, registry and documentation.
         </p>
 
         <Timeline

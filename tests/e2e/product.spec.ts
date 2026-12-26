@@ -64,6 +64,17 @@ test("published surfaces match canonical release state", async ({ page }) => {
         new RegExp(`Source currently targets v${SOURCE_VERSION.replaceAll(".", "\\.")}`),
       ),
     ).toBeVisible();
+  } else {
+    await expect(page.getByText(/Source currently targets/i)).toHaveCount(0);
+    await page.goto("/docs/installation");
+    const examples = page.locator("pre");
+    await expect(
+      examples.filter({ hasText: `npx neoncite@${PUBLIC_VERSION} init -y --registry` }),
+    ).toBeVisible();
+    await expect(
+      examples.filter({ hasText: `npm install @neoncite/ui@${PUBLIC_VERSION}` }),
+    ).toBeVisible();
+    await expect(examples.filter({ hasText: /\.tgz|--no-install/ })).toHaveCount(0);
   }
 });
 
