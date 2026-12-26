@@ -22,7 +22,7 @@ export function PreviewRegistry({ slug }: { slug?: string }) {
                 .
               </>
             ) : (
-              "Use the starter ZIP for this preview."
+              "Use a starter ZIP for the current catalog."
             )}
           </strong>{" "}
           It includes the matching source and theme. The published v{PUBLIC_VERSION} CLI bundles an

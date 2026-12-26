@@ -66,11 +66,17 @@ export function HeroBrutal() {
         >
           {panel === "install" ? (
             <>
-              <h3 className="font-medium">Initialize a React and Tailwind v4 project</h3>
+              <h3 className="font-medium">Add components to React and Tailwind v4</h3>
               <p className="text-xs text-muted-foreground my-2">
-                From the project directory, run these commands in order.
+                Follow the{" "}
+                <a
+                  className="text-foreground underline underline-offset-2 focus-visible:outline-ring"
+                  href="https://neoncite-ui.thorus.workers.dev/docs/installation"
+                >
+                  installation guide
+                </a>{" "}
+                to install the matching CLI and initialize your app. Then run this in your project.
               </p>
-              <code className="block text-neon-cyan">npx neoncite@latest init</code>
               <code className="block text-neon-cyan">npx neoncite add button card dialog</code>
             </>
           ) : panel === "components" ? (

@@ -7,7 +7,25 @@ Neoncite releases coordinate four public surfaces:
 3. the GitHub release/tag,
 4. the documentation site and registry.
 
-A release is not complete until all four agree on the same public version.
+Cloudflare deploys the current site and source registry independently of npm. Merging to `main` does not publish packages or create a release tag. Keep the last published version visible while the site offers newer source and matching starter ZIPs.
+
+## Cloudflare deployment
+
+The **Preview Deploy** workflow deploys same-repository pull requests to `https://neoncite-ui-pr-<number>.thorus.workers.dev/`. A push to `main` triggers **Deploy to Cloudflare Workers** for [production](https://neoncite-ui.thorus.workers.dev/). Both workflows audit the root, CLI and UI lockfiles, including development dependencies. An advisory rated moderate or higher blocks deployment. Only the Wrangler deployment step receives `CLOUDFLARE_API_TOKEN`.
+
+Check CI and the relevant deployment workflow for the same commit. They run independently. From a clean checkout of that commit, build the site and compare production files with the local output. Use the preview origin to check a pull request.
+
+```bash
+set -e
+site=https://neoncite-ui.thorus.workers.dev
+check_dir=$(mktemp -d)
+for file in r/index.json r/button.json neoncite.schema.json starters/button.zip; do
+  curl -fsSL "$site/$file" -o "$check_dir/${file##*/}"
+  cmp ".output/public/$file" "$check_dir/${file##*/}"
+done
+```
+
+In a browser, open a component, navigate its demo with the keyboard, check the Theme Builder with the Ocean preset, and verify Motion Lab with reduced motion enabled. Check the registry URL shown in **Docs → Installation**. It should use the deployed origin followed by `/r`.
 
 ## Canonical version state
 
@@ -66,24 +84,33 @@ Update `CHANGELOG.md` using an `## X.Y.Z (unreleased)` heading.
 
 ### 2. Validate the release branch
 
-Run the full repository gate:
+Use the Node and npm versions from [CI](.github/workflows/ci.yml) and run these checks from a clean checkout. Use separate commands for each package because each has its own lockfile.
 
 ```bash
+npm run audit:deploy
+npm ci
+npm ci --prefix packages/cli
+npm ci --prefix packages/ui
+npx playwright install --with-deps chromium
 npm run validate
-node scripts/validate-version-parity.mjs
+npm run build --prefix packages/cli
+npm run build --prefix packages/ui
+node --test tests/cli-setup.mjs tests/package-smoke.mjs
+node tests/cli-smoke.mjs
+git diff --exit-code
 ```
 
-The publish workflow repeats audit, browser installation, full validation, package builds, and package packing so a manual release cannot skip the release gate.
+The [publish workflow](.github/workflows/npm-publish.yml) also runs the validation and distribution checks before packaging. The isolated consumers install the packed files to catch missing dependencies, import errors and missing Tailwind utilities that a shared checkout can hide.
 
 ### 3. Dry-run publication
 
-From GitHub Actions, run **Publish to npm** with `dry_run=true`.
+From GitHub Actions, run **Publish to npm** with `dry_run=true` (the default).
 
 The dry run must:
 
-- pass `npm audit --audit-level=moderate`,
+- pass `npm audit --audit-level=moderate` for the root and both packages,
 - pass the full `npm run validate` chain,
-- build both packages,
+- build both packages and pass the isolated consumer checks,
 - pack both packages,
 - perform no npm publish and create no GitHub release.
 
@@ -102,17 +129,17 @@ After npm and GitHub verification:
 - set `PUBLIC_VERSION` equal to `SOURCE_VERSION`,
 - set `SOURCE_IS_PUBLIC=true`,
 - change `## X.Y.Z (unreleased)` to `## X.Y.Z` in `CHANGELOG.md`,
-- update README release wording if needed,
+- update installation examples in both READMEs and `public/llms.txt` for the newly published version,
 - run `npm run validate` and `node scripts/validate-version-parity.mjs`,
 - merge the finalization PR to `main`,
 - verify the production Cloudflare deployment succeeds.
 
 ### 6. Clean-room verification
 
-In a fresh application, verify the released public packages and registry rather than local source:
+In a fresh React and Tailwind v4 application, replace `X.Y.Z` with the published version. Use the registry snapshot from its release tag so newer deployments cannot change the test inputs.
 
 ```bash
-npx neoncite@X.Y.Z init -y
+npx neoncite@X.Y.Z init -y --registry https://raw.githubusercontent.com/brunopetrovic/NeonciteUI/vX.Y.Z/public/r
 npx neoncite@X.Y.Z add button card dialog
 npm install @neoncite/ui@X.Y.Z
 ```

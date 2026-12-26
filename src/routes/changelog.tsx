@@ -19,6 +19,8 @@ export const Route = createFileRoute("/changelog")({
   component: ChangelogPage,
 });
 
+// Keep the historical entry distinct when the new packages become public.
+const previousVersion = SOURCE_IS_PUBLIC ? "0.2.0" : PUBLIC_VERSION;
 const releases = [
   {
     version: `Neoncite/UI ${SOURCE_VERSION}`,
@@ -29,17 +31,19 @@ const releases = [
     changes: [
       "Added Motion Lab with editable spring curves, a timeline scrubber and copyable React and CSS examples.",
       "Added motion to sortable tables, sprint cards and release timelines with support for reduced motion.",
-      "Centralized the neon palette and glow effects into canonical design tokens; registry components no longer hardcode raw color values.",
+      "Added downloadable starter projects for components and blocks, with source and styles from the same revision.",
+      "Labeled the Theme Builder radius control and improved the contrast of the Visual heading.",
+      "Centralized the neon palette and glow effects in shared design tokens.",
       "Registry generation embeds SHA-256 integrity digests, and the CLI verifies each digest before writing files.",
       "Added Vitest + React Testing Library coverage for Button, Input, Dialog, Select, Command, Sonner, Data Table, and Form foundations.",
       "Enabled stricter TypeScript flags (noUnusedLocals, noUnusedParameters, verbatimModuleSyntax) across source and tests.",
       "Enforced a core bundle size budget in CI and kept framer-motion and chart peers optional for tree-shaking.",
       "Added Renovate weekly updates, CODEOWNERS, structured issue templates, a pull request checklist, accessibility guidance docs, and Theme Builder compatibility documentation.",
-      "Hardened the build toolchain and Cloudflare deployment path while removing vulnerable transitive dependencies.",
+      "Patched CVE-2026-102989 in the site’s TanStack Start dependencies. Cloudflare deployments now check the site, CLI and UI lockfiles before installation.",
     ],
   },
   {
-    version: `Neoncite/UI ${PUBLIC_VERSION}`,
+    version: `Neoncite/UI ${previousVersion}`,
     status: SOURCE_IS_PUBLIC ? "previous release" : "current public release",
     textAccent: "neon-pink",
     dotAccent: "bg-[color:var(--neon-pink)]",
@@ -47,10 +51,10 @@ const releases = [
     changes: [
       "Expanded the registry with the Neoncite Signature family for technical products.",
       "Published 18 application-grade Blocks and five installable dark themes.",
-      `Published neoncite@${PUBLIC_VERSION} and @neoncite/ui@${PUBLIC_VERSION} to npm with root and component subpath exports.`,
+      `Published neoncite@${previousVersion} and @neoncite/ui@${previousVersion} to npm with root and component subpath exports.`,
       "CLI init, add, list, and diff workflows now resolve registry dependencies and rewrite internal imports for consuming projects.",
       "Documentation now covers live previews, installation, APIs, states, accessibility, keyboard behavior, tokens, SSR, RTL, and canonical source.",
-      "Read-only CI validates registry integrity, generated parity, TypeScript, tests, builds, clean-room installation, accessibility, and visual regression before Cloudflare deployment.",
+      "Added CI checks for registry integrity, generated files, TypeScript, package builds, accessibility and visual regressions.",
     ],
   },
   {

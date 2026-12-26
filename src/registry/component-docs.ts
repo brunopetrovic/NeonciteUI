@@ -3797,7 +3797,7 @@ export function getComponentDocs(item: RegistryItem): ComponentDocs {
             "For custom animation, observeMotion(node, (visible, reduced) => …) tracks the viewport, document visibility and system preference. Call the returned cleanup function on unmount.",
           ]
         : []),
-      `Install with \`npx neoncite add ${item.slug}\`; registry dependencies are resolved recursively.`,
+      `After setup, use the CLI command in the installation section to add ${item.slug} and its registry dependencies.`,
       item.registryDeps.length
         ? `Composes Neoncite primitives: ${item.registryDeps.join(", ")}. Customize those primitives rather than duplicating their behavior.`
         : "Can be composed with other Neoncite primitives without a private styling runtime.",

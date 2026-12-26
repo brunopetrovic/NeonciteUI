@@ -45,12 +45,15 @@ function InstallationPage() {
       {recommendStarter && (
         <section className="mb-10 space-y-4 text-sm leading-6 text-zinc-300">
           <h2 className="text-xl font-mono font-bold text-foreground">
-            Use the preview in an existing app
+            Use the current source in an existing app
           </h2>
           <p>
-            This preview targets v{SOURCE_VERSION}. The published v{PUBLIC_VERSION} CLI copies an
-            older theme even if you change the registry. Build the matching CLI from the same
-            NeonciteUI source revision as this preview. Run these commands in the repository root.
+            This catalog uses v{SOURCE_VERSION} source. The published v{PUBLIC_VERSION} CLI copies
+            an older theme even if you change the registry. Build the matching CLI from the same{" "}
+            <a className="underline" href="https://github.com/brunopetrovic/NeonciteUI">
+              NeonciteUI revision
+            </a>{" "}
+            as this site. Run these commands in the repository root.
           </p>
           <CodeBlock
             code={
@@ -127,8 +130,8 @@ function InstallationPage() {
         {recommendStarter && (
           <div className="mb-4 space-y-3 text-sm leading-6 text-zinc-300">
             <p>
-              To use imports from <code>@neoncite/ui</code>, build the preview package in the
-              matching NeonciteUI checkout.
+              To use imports from <code>@neoncite/ui</code>, build the package in the matching
+              NeonciteUI checkout.
             </p>
             <CodeBlock
               code={

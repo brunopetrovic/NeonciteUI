@@ -40,6 +40,7 @@
 - Documented contrast ratios for all nine neon accents on OLED black and corrected bright accent foregrounds.
 - Added `prefers-contrast: more` treatment for stronger hairlines/muted text and reduced decorative glow noise.
 - Added accessible names to icon-only pagination controls and improved Form control ARIA forwarding.
+- Labeled the Theme Builder radius slider and improved the contrast of the Visual section heading.
 - Added the `/docs/accessibility` accessibility-constraint documentation and a `/theme-builder` compatibility route.
 
 ### Type safety and testing
@@ -55,18 +56,20 @@
 - The CLI verifies each digest before writing files and aborts on mismatch.
 - Removed the unused Gemini server capability declaration after auditing the Worker implementation.
 - GitHub Actions are pinned to immutable action SHAs.
-- Upgraded the TanStack/Lovable build integration, removed the vulnerable Miniflare/Undici dependency chain, aligned workflows with the lockfile runtime, and moved Cloudflare deployment to generated Nitro Worker output.
+- Patched [CVE-2026-102989](https://github.com/TanStack/router/security/advisories/GHSA-qx66-fv34-fjm8) in TanStack Start on the documentation site.
+- Updated the build dependencies and moved Cloudflare deployments to generated Nitro Worker output. Both Workers workflows check all three lockfiles for moderate or higher advisories before installing dependencies.
 
 ### Repository operations
 
 - Added deterministic npm lockfiles and Node/npm engine requirements.
 - Added CODEOWNERS, branch-protection guidance, Renovate configuration, structured issue forms, and a pull-request checklist.
 - CI uses the full validation gate and retains Playwright diagnostics on failure.
-- Added a manual npm publish workflow with provenance, environment gating, dry-run support, idempotent version checks, and post-publish verification.
+- The manual npm workflow defaults to a dry run and verifies the CLI and UI tarballs in isolated consumer apps before publication.
 
 ### Migration from v0.2.x
 
-- `Button` and `Badge` motion is now opt-in. Add `animated={true}` for hover and press feedback. These controls no longer require Framer Motion.
+- The primary Button animates by default. Pass `animated={false}` to disable the effect. Other Button variants and Badge opt in with `animated={true}`. These controls no longer require Framer Motion.
+- The v0.2.0 CLI bundles an older theme. Follow the [source installation instructions](README.md#installation) for the matching CLI and use `init -y --update-theme` to add missing defaults to an existing project.
 - Consumers of Recharts-backed chart registry items must make `recharts >=2` available; the Neoncite CLI installs it automatically for those items.
 - Code that imported types as runtime values may need `import type { ... }` under `verbatimModuleSyntax`.
 - Custom themes should override the canonical `--neon-*`, semantic surface, and glow/shadow tokens rather than relying on former hardcoded component colors.

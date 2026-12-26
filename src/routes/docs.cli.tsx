@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PreviewRegistry } from "@/components/docs/PreviewRegistry";
-import { PUBLIC_CLI, PUBLIC_REGISTRY, useRegistrySetup } from "@/hooks/use-registry-setup";
+import { PUBLIC_CLI, useRegistrySetup } from "@/hooks/use-registry-setup";
 import { PUBLIC_VERSION, SOURCE_VERSION } from "@/lib/release-status";
 import { CodeBlock } from "@/components/docs/CodeBlock";
 
@@ -20,6 +20,7 @@ export const Route = createFileRoute("/docs/cli")({
 
 function CliPage() {
   const { cli, command, recommendStarter } = useRegistrySetup();
+  const releaseRegistry = `https://raw.githubusercontent.com/brunopetrovic/NeonciteUI/v${PUBLIC_VERSION}/public/r`;
   const commands = [
     {
       cmd: "init",
@@ -74,13 +75,14 @@ function CliPage() {
             Using the published v{PUBLIC_VERSION} CLI
           </summary>
           <p className="my-3">
-            For a new project on the public release, specify the public registry for both
-            <code> init</code> and <code>list</code>. This version supports add and diff. The v
+            The published CLI defaults to an old Worker address. Use the registry from its Git tag
+            for <code>init</code> and <code>list</code>. In an existing project, change the{" "}
+            <code>registry</code> field in <code>neoncite.json</code> directly. The v
             {SOURCE_VERSION} source CLI adds SHA-256 integrity checks, search filters, JSON output
             and <code>--update-theme</code>.
           </p>
           <CodeBlock
-            code={`${PUBLIC_CLI} init -y --registry ${PUBLIC_REGISTRY}\n${PUBLIC_CLI} list --registry ${PUBLIC_REGISTRY}\n${PUBLIC_CLI} add button\n${PUBLIC_CLI} diff button`}
+            code={`${PUBLIC_CLI} init -y --registry ${releaseRegistry}\n${PUBLIC_CLI} list --registry ${releaseRegistry}\n${PUBLIC_CLI} add button\n${PUBLIC_CLI} diff button`}
             language="bash"
           />
         </details>

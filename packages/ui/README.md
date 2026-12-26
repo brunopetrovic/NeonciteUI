@@ -2,17 +2,17 @@
 
 Neoncite/UI is a dark-only, source-first React component system for technical products, built with Radix UI foundations and Tailwind CSS v4.
 
-> For a preview, download the starter ZIP on a component or block page to get source and styles from the same revision. This package supports versioned imports.
+> To try the current catalog, download a starter ZIP from a [component](https://neoncite-ui.thorus.workers.dev/components) or [block](https://neoncite-ui.thorus.workers.dev/blocks) page. Each archive includes source and styles from the same revision.
 
 ## Install
 
-For the public npm release, run the following in your app.
+This guide covers the v0.3.0 source package. [Build it from the matching checkout](https://github.com/brunopetrovic/NeonciteUI#installation), copy the tarball into your project and run the following in your app.
 
 ```bash
-npm install @neoncite/ui
+npm install ./neoncite-ui-0.3.0.tgz
 ```
 
-For the v0.3.0 preview, [build the matching package from source](https://github.com/brunopetrovic/NeonciteUI#installation) and install the local tarball with `npm install ./neoncite-ui-0.3.0.tgz`.
+For the [v0.2.0 release](https://github.com/brunopetrovic/NeonciteUI/releases/tag/v0.2.0), run `npm install @neoncite/ui@0.2.0`. That version has a smaller component catalog, an earlier token stylesheet and direct dependencies on Framer Motion and Recharts.
 
 Requirements:
 
@@ -20,7 +20,7 @@ Requirements:
 - React DOM 18+
 - Tailwind CSS v4
 
-Framer Motion and Recharts are optional peers. For charts, install `recharts` and use the chart subpath. Chart exports are intentionally separate from the root module so server rendering a Button works without Recharts.
+Starting with v0.3.0, Framer Motion and Recharts are optional peers. For charts, install `recharts` and use the chart subpath. Chart exports are separate from the root module so server rendering a Button works without Recharts.
 
 ```tsx
 import { ChartContainer } from "@neoncite/ui/chart";

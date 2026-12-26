@@ -10,9 +10,7 @@ Neoncite/UI is an opinionated, dark-mode-only React component system built aroun
 
 Neoncite/UI v0.2.0 is the current public release. Source currently targets v0.3.0, which has not yet been published to npm or tagged as a GitHub release. Browse the [generated registry](public/r/index.json) for the current inventory of UI components, blocks, and themes. APIs and installation behavior remain under active development.
 
-> **Accessibility constraint:** Neoncite/UI is intentionally dark-mode only. It does not support light mode. Projects with accessibility requirements for light interfaces or high-contrast modes should evaluate whether this constraint is compatible with their needs. `prefers-contrast: more` is partially supported through increased glow intensity.
->
-> The current high-contrast implementation also strengthens hairlines and muted text and suppresses decorative glows where they would add visual noise. See `/docs/accessibility` for the complete support contract.
+> Neoncite/UI is intentionally dark-mode only. The current source responds to `prefers-contrast: more` by strengthening hairlines and muted text and reducing decorative glows. Check the [accessibility guide](https://neoncite-ui.thorus.workers.dev/docs/accessibility) if your project requires light mode or a dedicated high-contrast theme.
 
 ## Design principles
 
@@ -41,7 +39,7 @@ The direct-consumption package and registry use peers to keep framework and heav
 - Button and Badge use CSS for optional press feedback and respect reduced motion without a JavaScript animation dependency.
 - `recharts >=2.0.0` — required only when installing chart components that actually import Recharts. Registry metadata installs it automatically for those items.
 
-Framer Motion and Recharts are optional peers of `@neoncite/ui`. Import chart components from `@neoncite/ui/chart` with Recharts installed. The root entry supports Button and other core imports without either package.
+Starting with v0.3.0, Framer Motion and Recharts are optional peers of `@neoncite/ui`. Import chart components from `@neoncite/ui/chart` with Recharts installed. The root entry supports Button and other core imports without either package. The v0.2.0 package installs both dependencies.
 
 ## Browser Support
 
@@ -78,11 +76,11 @@ Use the gallery below the editor to test and install individual components. Cont
 
 ## Installation
 
-### Preview source (v0.3.0)
+### Current source (v0.3.0)
 
-**Use the starter ZIP on the preview component or block page** for a complete project with matching source and theme. The npm CLI v0.2.0 bundles an older theme even when you point it at a preview registry.
+**Use the starter ZIP on any component or block page** for a complete project with matching source and theme. The [live registry](https://neoncite-ui.thorus.workers.dev/r/index.json) tracks deployments of `main`. npm releases have their own schedule. The published v0.2.0 CLI bundles an older theme even when you point it at the live registry.
 
-For an existing app, build the matching CLI in the NeonciteUI checkout for the preview revision.
+For an existing app, build the CLI from the same NeonciteUI revision as the site you are using. Run these commands in the repository root.
 
 ```bash
 npm ci --prefix packages/cli
@@ -90,15 +88,15 @@ npm run build --prefix packages/cli
 npm pack ./packages/cli
 ```
 
-Copy `neoncite-0.3.0.tgz` to your app root. Run the following in your app, using the exact registry URL shown on the preview’s **Docs → Installation** page in place of `<preview-origin>/r`.
+Copy `neoncite-0.3.0.tgz` to your app root. Run the following in your app. For a pull request preview, use the registry URL shown on that preview’s **Docs → Installation** page.
 
 ```bash
 npm install --save-dev ./neoncite-0.3.0.tgz
-npx --no-install neoncite@0.3.0 init -y --registry "<preview-origin>/r"
+npx --no-install neoncite@0.3.0 init -y --registry https://neoncite-ui.thorus.workers.dev/r
 npx --no-install neoncite@0.3.0 add button card dialog
 ```
 
-For a project with an existing `neoncite.json`, edit its `registry` field to select the preview. The source CLI stops on a conflicting URL or invalid config. New configs point to the [project schema](public/neoncite.schema.json). To upgrade an older theme after installing the matching CLI, run the following in place of the init step above.
+For a project with an existing `neoncite.json`, set its `registry` field to the same URL. The source CLI stops on a conflicting URL or invalid config. New configs point to the [project schema](public/neoncite.schema.json). To upgrade an older theme after installing the matching CLI, run the following in place of the init step above.
 
 ```bash
 npx --no-install neoncite@0.3.0 init -y --update-theme
@@ -121,16 +119,16 @@ Copy `neoncite-ui-0.3.0.tgz` into your app root, run `npm install ./neoncite-ui-
 
 ### Published release (v0.2.0)
 
-For a new project using the public registry, pin the public CLI and specify the registry explicitly.
+For the [v0.2.0 release](https://github.com/brunopetrovic/NeonciteUI/releases/tag/v0.2.0), pair the published CLI with the registry from that Git tag. Its built-in default points to an old Worker address. If `neoncite.json` already exists, change its `registry` field directly.
 
 ```bash
-npx neoncite@0.2.0 init -y --registry https://neoncite-ui.thorus.workers.dev/r
+npx neoncite@0.2.0 init -y --registry https://raw.githubusercontent.com/brunopetrovic/NeonciteUI/v0.2.0/public/r
 npx neoncite@0.2.0 add button card dialog
 ```
 
 Initialization creates `neoncite.json`, scaffolds the shared `cn()` utility when missing, installs utility dependencies and imports the Neoncite theme from a detected global Tailwind v4 stylesheet. With the default configuration, installed components live in `src/components/neoncite/`. The CLI uses relative paths for internal imports.
 
-For package imports, follow the [UI package instructions](packages/ui/README.md) for your version. Import Tailwind before the token layer to include your app utilities.
+For a versioned dependency, run `npm install @neoncite/ui@0.2.0` and follow the [v0.2.0 package instructions](https://github.com/brunopetrovic/NeonciteUI/blob/v0.2.0/packages/ui/README.md).
 
 ## Usage
 
@@ -163,7 +161,7 @@ Otherwise, import from the component path relative to your application source as
 
 ## CLI
 
-The published v0.2.0 CLI supports `init`, `add`, `list`, `diff` and `--version`. For the public catalog, use `npx neoncite@0.2.0 list --registry https://neoncite-ui.thorus.workers.dev/r`.
+The published v0.2.0 CLI supports `init`, `add`, `list`, `diff` and `--version`. To inspect that release, use `npx neoncite@0.2.0 list --registry https://raw.githubusercontent.com/brunopetrovic/NeonciteUI/v0.2.0/public/r`.
 
 The v0.3.0 source CLI adds project-aware search (`list [query] --type ui|block|theme --json`), `init --update-theme` and SHA-256 integrity checks. It verifies each downloaded file against its registry metadata before writing or comparing the file. The published v0.2.0 CLI does not perform that integrity check. Always use a trusted registry.
 
@@ -211,7 +209,7 @@ public/r/               Generated public registry JSON
 
 ## Contributing and security
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for development guidance and [SECURITY.md](SECURITY.md) for vulnerability reporting. General support guidance is in [SUPPORT.md](SUPPORT.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md) for development guidance and [SECURITY.md](SECURITY.md) for vulnerability reporting. [RELEASING.md](RELEASING.md) covers Cloudflare deployment, package verification and publication. General support guidance is in [SUPPORT.md](SUPPORT.md).
 
 ## License
 
