@@ -37,8 +37,17 @@ test("a packed UI consumer can SSR Button and build host and package Tailwind ut
     "react-dom@19",
     "tailwindcss@4",
     "@tailwindcss/vite@4",
-    "vite@7",
+    "vite@^7.3.8",
   );
+  const packageDir = path.join(cwd, "node_modules/@neoncite/ui");
+  const { exports } = readJson(path.join(packageDir, "package.json"));
+  const declarationPaths = [
+    exports["."].types,
+    ...slugs.map((slug) => exports["./*"].types.replace("*", slug)),
+  ];
+  for (const file of declarationPaths) {
+    assert.ok(fs.existsSync(path.join(packageDir, file)), `Missing packed declaration ${file}`);
+  }
   run(`
     import assert from "node:assert/strict";
     import {createElement} from "react";

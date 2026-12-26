@@ -36,6 +36,7 @@ function evaluatesPublishCondition(name, dryRun) {
 }
 
 test("dry_run skips every npm publish step", () => {
+  assert.match(workflow, /dry_run:\n(?: +[^\n]+\n)*? +default: true\n/);
   for (const name of publishStepNames) {
     assert.equal(evaluatesPublishCondition(name, true), false, name);
   }
@@ -69,6 +70,23 @@ test("release job audits every package graph and fully validates before packagin
   );
   assert.match(stepBlock("Install Chromium"), /playwright install --with-deps chromium/);
   assert.match(stepBlock("Run full validation gate"), /npm run validate/);
+  const validation = workflow.indexOf(stepBlock("Run full validation gate"));
+  for (const step of [
+    "Install root dependencies",
+    "Install CLI dependencies",
+    "Install UI package dependencies",
+    "Audit release dependency graph",
+    "Audit CLI package graph",
+    "Audit UI package graph",
+  ]) {
+    assert.ok(workflow.indexOf(stepBlock(step)) < validation, `${step} must precede validation`);
+  }
+  const consumer = stepBlock("Test CLI setup and isolated npm consumer");
+  assert.match(consumer, /node --test tests\/cli-setup\.mjs tests\/package-smoke\.mjs/);
+  assert.ok(consumer.includes("node tests/cli-smoke.mjs"));
+  assert.ok(workflow.indexOf(consumer) > workflow.indexOf(stepBlock("Build CLI package")));
+  assert.ok(workflow.indexOf(consumer) > workflow.indexOf(stepBlock("Build @neoncite/ui package")));
+  assert.ok(workflow.indexOf(consumer) < workflow.indexOf(stepBlock("Pack CLI")));
   assert.ok(
     workflow.indexOf(stepBlock("Run full validation gate")) <
       workflow.indexOf(stepBlock("Pack CLI")),
@@ -151,7 +169,8 @@ test("real publish verifies npm and creates an idempotent GitHub release", () =>
 test("release workflow is OIDC-ready and uses a compatible runtime", () => {
   assert.match(workflow, /contents: write/);
   assert.match(workflow, /id-token: write/);
-  assert.match(workflow, /node-version: 22\.14\.0/);
+  assert.ok(workflow.includes("node-version-file: .nvmrc"));
+  assert.equal(readFileSync(path.join(rootDir, ".nvmrc"), "utf8").trim(), "22.24.0");
   assert.match(workflow, /package-manager-cache: false/);
   assert.match(workflow, /npm install --global npm@11\.15\.0/);
 });

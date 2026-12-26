@@ -24,7 +24,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6 as of 2026-08-21
         with:
-          node-version: 22.13.0
+          node-version-file: .nvmrc
           cache: npm
           cache-dependency-path: |
             package-lock.json
@@ -34,7 +34,7 @@ jobs:
       - name: Use the lockfile npm version
         run: npm install --global npm@11.9.0
 
-      - name: Block critical advisories in build dependencies
+      - name: Block moderate or higher advisories in build dependencies
         run: npm run audit:deploy
 
       - name: Install dependencies
@@ -50,5 +50,5 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
-          npx wrangler deploy --config wrangler.deploy.jsonc \
+          npm exec --no -- wrangler deploy --config wrangler.deploy.jsonc \
             --name neoncite-ui-pr-${{ github.event.pull_request.number }}
