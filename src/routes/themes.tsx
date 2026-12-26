@@ -1,4 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { useRegistrySetup } from "@/hooks/use-registry-setup";
+import { SiteMain } from "@/components/site/SiteMain";
+import { SegmentedControl } from "@/registry/ui/segmented-control";
+import { RadialBreakdown } from "@/registry/ui/radial-breakdown";
+import { createFileRoute, useHydrated } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { Button } from "@/registry/ui/button";
@@ -24,7 +28,7 @@ import {
   Trash2,
   Upload,
 } from "lucide-react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export const Route = createFileRoute("/themes")({
   head: () => ({
@@ -52,18 +56,30 @@ function downloadText(filename: string, content: string, type = "text/plain") {
 
 function ThemesPage() {
   const theme = useThemeBuilder();
+  const { cli } = useRegistrySetup();
   const fileInput = useRef<HTMLInputElement>(null);
   const [themeName, setThemeName] = useState("");
+  const [demo, setDemo] = useState("controls");
+  const [connected, setConnected] = useState(false);
+  const [deployed, setDeployed] = useState(false);
   const [notice, setNotice] = useState("");
+  const hydrated = useHydrated();
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
 
   const flash = (message: string) => {
     setNotice(message);
-    window.setTimeout(() => setNotice(""), 1800);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setNotice(""), 2400);
   };
 
   const copy = async (value: string, message: string) => {
-    await navigator.clipboard.writeText(value);
-    flash(message);
+    try {
+      await navigator.clipboard.writeText(value);
+      flash(message);
+    } catch {
+      flash("Clipboard unavailable. Allow clipboard access and try again.");
+    }
   };
 
   const importFile = async (file?: File) => {
@@ -81,10 +97,10 @@ function ThemesPage() {
   return (
     <div className="min-h-screen flex flex-col bg-[color:var(--surface-0)]">
       <SiteHeader />
-      <main className="flex-1 mx-auto w-full max-w-[1400px] px-4 md:px-8 py-12 md:py-16">
+      <SiteMain className="flex-1 mx-auto w-full max-w-[1400px] px-4 md:px-8 py-12 md:py-16">
         <header className="mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-widest neon-purple mb-3">
+            <p className="font-mono text-[11px] uppercase tracking-widest text-accent mb-3">
               Visual
             </p>
             <h1 className="text-[40px] md:text-[56px] font-mono font-bold tracking-tighter neon-white mb-3">
@@ -126,7 +142,7 @@ function ThemesPage() {
 
         {notice && (
           <div
-            className="fixed bottom-5 right-5 z-50 rounded-[10px] border border-[color:var(--hairline)] bg-[color:var(--surface-2)] px-4 py-2 font-mono text-[11px] text-foreground shadow-[var(--machined-shadow)]"
+            className="fixed bottom-5 right-5 z-50 max-w-[calc(100%-2.5rem)] break-words rounded-[10px] border border-[color:var(--hairline)] bg-[color:var(--surface-2)] px-4 py-2 font-mono text-[11px] text-foreground shadow-[var(--machined-shadow)]"
             role="status"
           >
             {notice}
@@ -152,8 +168,10 @@ function ThemesPage() {
               <button
                 key={preset.slug}
                 type="button"
+                disabled={!hydrated}
+                aria-pressed={theme.activePreset === preset.name}
                 onClick={() => theme.applyPreset(preset)}
-                className={`group relative rounded-[14px] border p-4 text-left transition-all ${
+                className={`group relative rounded-[14px] border p-4 text-left motion-safe:transition-colors motion-safe:active:scale-[.99] ${
                   theme.activePreset === preset.name
                     ? "border-white/20 bg-white/[0.06] shadow-[0_0_20px_rgba(255,255,255,.05)]"
                     : "border-[color:var(--hairline)] bg-[color:var(--surface-1)] hover:border-white/10"
@@ -172,7 +190,7 @@ function ThemesPage() {
                   {preset.name}
                 </div>
                 <code className="mt-2 block truncate font-mono text-[9px] text-muted-foreground">
-                  npx neoncite add {preset.slug}
+                  {cli} add {preset.slug}
                 </code>
               </button>
             ))}
@@ -197,12 +215,14 @@ function ThemesPage() {
                         <button
                           key={color.name}
                           type="button"
+                          disabled={!hydrated}
+                          aria-pressed={field.value === color.value}
                           aria-label={`${field.label}: ${color.name}`}
                           onClick={() => {
                             field.set(color.value);
                             theme.setActivePreset("Custom");
                           }}
-                          className={`h-8 w-8 rounded-full border-2 transition-transform ${field.value === color.value ? "scale-110 border-white" : "border-transparent hover:scale-105"}`}
+                          className={`h-8 w-8 rounded-full border-2 motion-safe:transition-transform motion-safe:duration-(--motion-fast) motion-safe:active:scale-95 ${field.value === color.value ? "motion-safe:scale-110 border-white" : "border-transparent motion-safe:hover:scale-105"}`}
                           style={{
                             backgroundColor: color.value,
                             boxShadow:
@@ -258,6 +278,7 @@ function ThemesPage() {
                   <span>{theme.radius[0]}rem</span>
                 </div>
                 <Slider
+                  aria-label="Corner radius"
                   value={theme.radius}
                   onValueChange={(value) => {
                     theme.setRadius(value);
@@ -316,7 +337,13 @@ function ThemesPage() {
                       setThemeName("");
                       flash("Named theme saved");
                     } catch (error) {
-                      flash(error instanceof Error ? error.message : "Unable to save theme");
+                      flash(
+                        error instanceof DOMException
+                          ? "Could not save this theme. Check browser storage or export it instead."
+                          : error instanceof Error
+                            ? error.message
+                            : "Unable to save theme",
+                      );
                     }
                   }}
                 >
@@ -338,8 +365,15 @@ function ThemesPage() {
                       </button>
                       <button
                         aria-label={`Delete ${saved.name}`}
-                        className="text-muted-foreground hover:text-[color:var(--neon-red)]"
-                        onClick={() => theme.deleteSavedTheme(saved.name)}
+                        className="grid size-8 place-items-center text-muted-foreground hover:text-[color:var(--neon-red)]"
+                        onClick={() => {
+                          try {
+                            theme.deleteSavedTheme(saved.name);
+                            flash("Theme removed");
+                          } catch {
+                            flash("Could not remove this theme. Check browser storage.");
+                          }
+                        }}
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
@@ -350,10 +384,32 @@ function ThemesPage() {
             </section>
 
             <div className="flex flex-wrap gap-2">
-              <Button variant="outline" size="sm" onClick={theme.resetToDefaults}>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => {
+                  try {
+                    theme.resetToDefaults();
+                    flash("Default theme restored");
+                  } catch {
+                    flash("Could not reset the theme. Check browser storage.");
+                  }
+                }}
+              >
                 <RotateCcw className="h-3.5 w-3.5" /> Reset
               </Button>
-              <Button variant="outline" size="sm" onClick={theme.saveTheme}>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => {
+                  try {
+                    theme.saveTheme();
+                    flash("Active theme saved");
+                  } catch {
+                    flash("Unable to save. Check your browser storage settings.");
+                  }
+                }}
+              >
                 <Check className="h-3.5 w-3.5" /> Persist active
               </Button>
             </div>
@@ -367,61 +423,95 @@ function ThemesPage() {
                 </span>
               </div>
               <div className="p-5 space-y-5 bg-[color:var(--surface-0)]">
-                <div className="flex flex-wrap gap-2">
-                  <Button variant="primary" size="sm">
-                    Deploy
-                  </Button>
-                  <Button variant="neon" size="sm">
-                    Connect
-                  </Button>
-                  <Button variant="default" size="sm">
-                    Settings
-                  </Button>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  <Badge variant="green">Online</Badge>
-                  <Badge variant="yellow">Degraded</Badge>
-                  <Badge variant="red">Down</Badge>
-                </div>
-                <Card>
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-[14px]">Cluster Status</CardTitle>
-                    <CardDescription>Demo telemetry preview</CardDescription>
-                  </CardHeader>
-                  <CardContent className="space-y-3">
-                    <Progress value={64} />
-                    <div className="grid grid-cols-2 gap-3">
-                      <KpiCard
-                        label="Requests"
-                        value="14.2K"
-                        delta="+12.3%"
-                        trend="up"
-                        accent="green"
-                      />
-                      <KpiCard
-                        label="Latency"
-                        value="84ms"
-                        delta="-4ms"
-                        trend="down"
-                        accent="cyan"
-                      />
+                <SegmentedControl
+                  label="Theme preview"
+                  value={demo}
+                  onValueChange={setDemo}
+                  options={[
+                    { label: "Controls", value: "controls" },
+                    { label: "Data", value: "data" },
+                  ]}
+                />
+                {demo === "data" ? (
+                  <RadialBreakdown
+                    label="Samples"
+                    className="rounded-[var(--radius)]"
+                    data={[
+                      { label: "Primary", value: 104, color: "var(--primary)" },
+                      { label: "Accent", value: 61, color: "var(--accent)" },
+                      { label: "Neutral", value: 35, color: "var(--muted-foreground)" },
+                    ]}
+                  />
+                ) : (
+                  <>
+                    <div className="flex flex-wrap gap-2">
+                      <Button
+                        variant="primary"
+                        size="sm"
+                        className="rounded-[var(--radius)] border-primary bg-primary text-black shadow-none hover:shadow-none"
+                        onClick={() => setDeployed(!deployed)}
+                      >
+                        {deployed ? "Roll back" : "Deploy"}
+                      </Button>
+                      <Button
+                        variant="neon"
+                        size="sm"
+                        className="rounded-[var(--radius)] border-accent text-accent"
+                        aria-pressed={connected}
+                        onClick={() => setConnected(!connected)}
+                      >
+                        {connected ? "Disconnect" : "Connect"}
+                      </Button>
                     </div>
-                  </CardContent>
-                </Card>
-                <div className="space-y-3">
-                  <div className="space-y-1.5">
-                    <Label htmlFor="theme-host">Hostname</Label>
-                    <Input id="theme-host" placeholder="cluster-01.local" />
-                  </div>
-                  <div className="flex items-center gap-5 text-[12px]">
-                    <label className="flex items-center gap-2">
-                      <Checkbox defaultChecked /> Telemetry
-                    </label>
-                    <label className="flex items-center gap-2">
-                      <Switch defaultChecked /> Restart
-                    </label>
-                  </div>
-                </div>
+                    <div className="flex flex-wrap gap-2">
+                      <Badge variant="green">Online</Badge>
+                      <Badge variant="yellow">Degraded</Badge>
+                      <Badge variant="red">Down</Badge>
+                    </div>
+                    <Card>
+                      <CardHeader className="pb-2">
+                        <CardTitle className="text-[14px]">Cluster Status</CardTitle>
+                        <CardDescription>
+                          {deployed ? "Demo deployment ready" : "Demo telemetry preview"}
+                          {connected ? " · Connected" : ""}
+                        </CardDescription>
+                      </CardHeader>
+                      <CardContent className="space-y-3">
+                        <Progress value={64} />
+                        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,7.25rem),1fr))] gap-3">
+                          <KpiCard
+                            label="Requests"
+                            value="14.2K"
+                            delta="+12.3%"
+                            trend="up"
+                            accent="green"
+                          />
+                          <KpiCard
+                            label="Latency"
+                            value="84ms"
+                            delta="-4ms"
+                            trend="down"
+                            accent="cyan"
+                          />
+                        </div>
+                      </CardContent>
+                    </Card>
+                    <div className="space-y-3">
+                      <div className="space-y-1.5">
+                        <Label htmlFor="theme-host">Hostname</Label>
+                        <Input id="theme-host" placeholder="cluster-01.local" />
+                      </div>
+                      <div className="flex items-center gap-5 text-[12px]">
+                        <label className="flex items-center gap-2">
+                          <Checkbox defaultChecked /> Telemetry
+                        </label>
+                        <label className="flex items-center gap-2">
+                          <Switch defaultChecked /> Restart
+                        </label>
+                      </div>
+                    </div>
+                  </>
+                )}
               </div>
             </div>
 
@@ -469,8 +559,8 @@ function ThemesPage() {
 
             <pre
               aria-label="Generated CSS"
-              tabIndex={-1}
-              className="max-h-[300px] overflow-auto rounded-[16px] border border-[color:var(--hairline)] bg-[color:var(--recessed-bg)] p-4"
+              tabIndex={0}
+              className="max-h-[300px] focus-visible:outline-2 focus-visible:outline-ring overflow-auto rounded-[16px] border border-[color:var(--hairline)] bg-[color:var(--recessed-bg)] p-4"
             >
               <code className="whitespace-pre font-mono text-[10px] leading-relaxed text-foreground">
                 {theme.generateCSS()}
@@ -478,7 +568,7 @@ function ThemesPage() {
             </pre>
           </aside>
         </div>
-      </main>
+      </SiteMain>
       <SiteFooter />
     </div>
   );

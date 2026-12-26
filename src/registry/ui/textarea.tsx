@@ -12,7 +12,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
         "border border-[color:var(--hairline)] shadow-[var(--recessed-shadow)]",
         "placeholder:text-muted-foreground/60 resize-y",
         "focus-visible:outline-none focus-visible:border-[color:var(--ring)]/60 focus-visible:shadow-[var(--recessed-shadow)] focus-visible:ring-[3px] focus-visible:ring-[color:var(--ring)]/15",
-        "transition-all disabled:cursor-not-allowed disabled:opacity-40",
+        "motion-safe:transition-all disabled:cursor-not-allowed disabled:opacity-40",
         className,
       )}
       {...props}

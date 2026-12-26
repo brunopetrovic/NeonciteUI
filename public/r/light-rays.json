@@ -1,0 +1,20 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "light-rays",
+  "type": "registry:ui",
+  "description": "Directional shafts of light from a movable source.",
+  "dependencies": [],
+  "registryDependencies": [
+    "motion-control"
+  ],
+  "integrity": "sha256-vRC/fmIGy1XJF9aGbEDvgAiII1WqpnblxUmFWx3//Xk=",
+  "files": [
+    {
+      "path": "components/neoncite/light-rays.tsx",
+      "content": "\"use client\";\nimport { useMotionLayers } from \"@/registry/ui/motion-control\";\nimport { cn } from \"@/lib/utils\";\n\nconst palettes = {\n  polar: [\"var(--neon-blue)\", \"var(--neon-purple)\", \"var(--neon-cyan)\"],\n  sunset: [\"var(--neon-pink)\", \"var(--neon-orange)\", \"var(--neon-yellow)\"],\n  mint: [\"var(--neon-cyan)\", \"var(--neon-green)\", \"var(--neon-lime)\"],\n};\n\nconst movements = [\n  {\n    frames: [{ transform: \"scale(1)\" }, { transform: \"scale(1.16)\", opacity: 0.75 }],\n    period: 5200,\n  },\n  { frames: [{ transform: \"rotate(0deg)\" }, { transform: \"rotate(13deg)\" }], period: 9200 },\n  { frames: [{ transform: \"rotate(0deg)\" }, { transform: \"rotate(-8deg)\" }], period: 6300 },\n];\n\nexport function LightRays({\n  origin = \"center\",\n  animated = false,\n  speed = 1,\n  variant = \"polar\",\n  intensity = 1,\n  className,\n}: {\n  animated?: boolean;\n  speed?: number;\n  variant?: keyof typeof palettes;\n  intensity?: number;\n  className?: string;\n  origin?: \"center\" | \"left\" | \"right\";\n}) {\n  const container = useMotionLayers(movements, animated, speed);\n  const [a, b, c] = palettes[variant];\n  const x = { left: \"24.67%\", center: \"50%\", right: \"75.33%\" }[origin];\n  const source = x + \" 10.67%\";\n  // Repeating wedges share a focal point just above the frame. The elliptical mask\n  // fades the beam ends independently of the size and aspect ratio of the parent.\n  const rayStyle = {\n    transformOrigin: source,\n    maskImage: \"radial-gradient(ellipse 56% 65% at \" + source + \",black 12%,transparent 99%)\",\n  };\n  return (\n    <div\n      aria-hidden\n      ref={container}\n      className={cn(\n        \"pointer-events-none absolute inset-0 isolate overflow-hidden [contain:paint]\",\n        className,\n      )}\n      style={{ opacity: Number.isFinite(intensity) ? Math.max(0, Math.min(1, intensity)) : 1 }}\n    >\n      <div\n        className=\"absolute -inset-1/4\"\n        style={{\n          transformOrigin: source,\n          background:\n            \"radial-gradient(ellipse 50% 65% at \" +\n            source +\n            \",var(--foreground) 2%, \" +\n            c +\n            \" 9%, \" +\n            a +\n            \" 23%,transparent 65%)\",\n        }}\n      />\n      <div\n        className=\"absolute -inset-1/4 mix-blend-screen\"\n        style={{\n          ...rayStyle,\n          background:\n            \"repeating-conic-gradient(from 6deg at \" +\n            source +\n            \",transparent 0deg, \" +\n            b +\n            \" 9deg,transparent 16deg 18deg,\" +\n            a +\n            \" 24deg,transparent 33deg 45deg)\",\n        }}\n      />\n      <div\n        className=\"absolute -inset-1/4 mix-blend-screen\"\n        style={{\n          ...rayStyle,\n          background:\n            \"repeating-conic-gradient(from 1deg at \" +\n            source +\n            \",transparent 0deg 6deg,\" +\n            c +\n            \" 9.5deg,transparent 11deg 17deg,\" +\n            a +\n            \" 18deg,transparent 21deg 24deg)\",\n        }}\n      />\n    </div>\n  );\n}\n",
+      "integrity": "sha256-vRC/fmIGy1XJF9aGbEDvgAiII1WqpnblxUmFWx3//Xk=",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ]
+}

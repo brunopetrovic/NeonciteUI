@@ -1,0 +1,18 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "dot-matrix",
+  "type": "registry:ui",
+  "description": "A field of pin lights that follows the pointer.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "integrity": "sha256-1QNi64ugCzVQyxQvROSBduh45jOlpwzEx1dhX6XHXFw=",
+  "files": [
+    {
+      "path": "components/neoncite/dot-matrix.tsx",
+      "content": "\"use client\";\nimport { cn } from \"@/lib/utils\";\nimport type { ReactNode } from \"react\";\nexport function DotMatrix({\n  children,\n  spacing = 15,\n  radius = 130,\n  className,\n}: {\n  children?: ReactNode;\n  spacing?: number;\n  radius?: number;\n  className?: string;\n}) {\n  const size = Math.min(48, Math.max(6, spacing)) + \"px\";\n  const dots = {\n    backgroundSize: size + \" \" + size,\n    backgroundImage: \"radial-gradient(circle,currentColor 1.2px,transparent 1.5px)\",\n  };\n  return (\n    <div\n      className={cn(\"relative isolate overflow-hidden text-neon-cyan\", className)}\n      onPointerMove={(e) => {\n        const rect = e.currentTarget.getBoundingClientRect();\n        e.currentTarget.style.setProperty(\n          \"--dot-position\",\n          e.clientX - rect.x + \"px \" + (e.clientY - rect.y) + \"px\",\n        );\n      }}\n      onPointerLeave={(e) => e.currentTarget.style.removeProperty(\"--dot-position\")}\n    >\n      <div\n        aria-hidden\n        className=\"pointer-events-none absolute inset-0 -z-10 opacity-20\"\n        style={dots}\n      />\n      <div\n        aria-hidden\n        className=\"pointer-events-none absolute inset-0 -z-10 motion-reduce:[--dot-position:50%_50%]!\"\n        style={{\n          ...dots,\n          maskImage:\n            \"radial-gradient(circle \" +\n            Math.max(12, radius) +\n            \"px at var(--dot-position,50% 50%),black,transparent)\",\n        }}\n      />\n      {children}\n    </div>\n  );\n}\n",
+      "integrity": "sha256-1QNi64ugCzVQyxQvROSBduh45jOlpwzEx1dhX6XHXFw=",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ]
+}

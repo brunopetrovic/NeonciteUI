@@ -1,6 +1,6 @@
-import * as React from "react";
+import { CopyButton } from "@/registry/ui/copy-button";
 import { Highlight, type PrismTheme } from "prism-react-renderer";
-import { Check, Copy } from "lucide-react";
+
 import { cn } from "@/lib/utils";
 
 /** Neoncite Prism theme — maps token colors to the neon palette. */
@@ -12,7 +12,7 @@ const neonciteTheme: PrismTheme = {
   styles: [
     {
       types: ["comment", "prolog", "doctype", "cdata"],
-      style: { color: "#636366", fontStyle: "italic" as const },
+      style: { color: "#9898a5", fontStyle: "italic" as const },
     },
     { types: ["punctuation"], style: { color: "#8e8e93" } },
     { types: ["namespace"], style: { opacity: 0.7 } },
@@ -23,7 +23,7 @@ const neonciteTheme: PrismTheme = {
       style: { color: "#00ff66" },
     }, // neon-green
     { types: ["operator", "entity", "url", "variable"], style: { color: "#00f0ff" } }, // neon-cyan
-    { types: ["atrule", "attr-value", "keyword"], style: { color: "#b829ff" } }, // neon-purple
+    { types: ["atrule", "attr-value", "keyword"], style: { color: "#c770ff" } },
     { types: ["function", "class-name"], style: { color: "#3399ff" } }, // neon-blue
     { types: ["regex", "important"], style: { color: "#ff6600" } }, // neon-orange
     { types: ["deleted"], style: { color: "#ff003c" } }, // neon-red
@@ -40,14 +40,6 @@ interface CodeBlockProps {
 }
 
 export function CodeBlock({ code, language = "tsx", filename, className }: CodeBlockProps) {
-  const [copied, setCopied] = React.useState(false);
-
-  const onCopy = () => {
-    navigator.clipboard.writeText(code);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1600);
-  };
-
   // Map language aliases for Prism compatibility
   const prismLang = language === "sh" ? "bash" : language;
 
@@ -66,14 +58,11 @@ export function CodeBlock({ code, language = "tsx", filename, className }: CodeB
           </span>
           <span className="text-muted-foreground">{filename ?? language}</span>
         </div>
-        <button
-          onClick={onCopy}
-          className="flex items-center gap-1.5 h-7 px-2.5 rounded-[8px] text-[11px] font-mono uppercase tracking-wider text-muted-foreground hover:text-foreground hover:bg-white/5 transition-colors"
+        <CopyButton
+          value={code}
           aria-label="Copy code"
-        >
-          {copied ? <Check size={12} className="neon-green" /> : <Copy size={12} />}
-          {copied ? "Copied" : "Copy"}
-        </button>
+          className="h-7 border-0 bg-transparent text-muted-foreground shadow-none hover:bg-white/5 hover:text-foreground"
+        />
       </div>
       <Highlight theme={neonciteTheme} code={code.trim()} language={prismLang}>
         {({ className: hlClass, style, tokens, getLineProps, getTokenProps }) => (

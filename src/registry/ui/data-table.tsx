@@ -1,7 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { cn } from "@/lib/utils";
+import { useLayoutMotion } from "@/registry/ui/motion-control";
+import { Table, TableHeader, TableBody, TableHead, TableRow, TableCell } from "@/registry/ui/table";
 import {
   type Column,
   type ColumnDef,
@@ -14,85 +15,7 @@ import {
   getPaginationRowModel,
   useReactTable,
 } from "@tanstack/react-table";
-import { ArrowUpDown, ChevronLeft, ChevronRight } from "lucide-react";
-
-/* ─── Primitives ─── */
-
-const Table = React.forwardRef<HTMLTableElement, React.HTMLAttributes<HTMLTableElement>>(
-  ({ className, ...props }, ref) => (
-    <div className="relative w-full overflow-auto rounded-[14px] border border-[color:var(--hairline)]">
-      <table ref={ref} className={cn("w-full caption-bottom text-[13px]", className)} {...props} />
-    </div>
-  ),
-);
-Table.displayName = "Table";
-
-const TableHeader = React.forwardRef<
-  HTMLTableSectionElement,
-  React.HTMLAttributes<HTMLTableSectionElement>
->(({ className, ...props }, ref) => (
-  <thead
-    ref={ref}
-    className={cn(
-      "bg-[color:var(--surface-1)] [&_tr]:border-b [&_tr]:border-[color:var(--hairline)]",
-      className,
-    )}
-    {...props}
-  />
-));
-TableHeader.displayName = "TableHeader";
-
-const TableBody = React.forwardRef<
-  HTMLTableSectionElement,
-  React.HTMLAttributes<HTMLTableSectionElement>
->(({ className, ...props }, ref) => (
-  <tbody ref={ref} className={cn("[&_tr:last-child]:border-0", className)} {...props} />
-));
-TableBody.displayName = "TableBody";
-
-const TableRow = React.forwardRef<HTMLTableRowElement, React.HTMLAttributes<HTMLTableRowElement>>(
-  ({ className, ...props }, ref) => (
-    <tr
-      ref={ref}
-      className={cn(
-        "border-b border-[color:var(--hairline)] transition-colors hover:bg-white/[0.02] data-[state=selected]:bg-white/[0.04]",
-        className,
-      )}
-      {...props}
-    />
-  ),
-);
-TableRow.displayName = "TableRow";
-
-const TableHead = React.forwardRef<
-  HTMLTableCellElement,
-  React.ThHTMLAttributes<HTMLTableCellElement>
->(({ className, ...props }, ref) => (
-  <th
-    ref={ref}
-    className={cn(
-      "h-10 px-4 text-left align-middle font-mono text-[11px] uppercase tracking-widest text-muted-foreground [&:has([role=checkbox])]:pr-0",
-      className,
-    )}
-    {...props}
-  />
-));
-TableHead.displayName = "TableHead";
-
-const TableCell = React.forwardRef<
-  HTMLTableCellElement,
-  React.TdHTMLAttributes<HTMLTableCellElement>
->(({ className, ...props }, ref) => (
-  <td
-    ref={ref}
-    className={cn(
-      "px-4 py-3 align-middle text-foreground [&:has([role=checkbox])]:pr-0",
-      className,
-    )}
-    {...props}
-  />
-));
-TableCell.displayName = "TableCell";
+import { ArrowUpDown, ArrowUp, ArrowDown, ChevronLeft, ChevronRight } from "lucide-react";
 
 /* ─── Composite DataTable ─── */
 
@@ -102,6 +25,14 @@ interface DataTableProps<TData, TValue> {
   searchKey?: string;
   searchPlaceholder?: string;
   pageSize?: number;
+  label?: string;
+  getRowId?: (row: TData, index: number) => string;
+  /** Track row positions while sorting a short page. */
+  animateRows?: boolean;
+  selectable?: boolean;
+  columnPicker?: boolean;
+  renderSelection?: (rows: TData[]) => React.ReactNode;
+  emptyMessage?: string;
 }
 
 function DataTable<TData, TValue>({
@@ -110,40 +41,130 @@ function DataTable<TData, TValue>({
   searchKey,
   searchPlaceholder = "Filter…",
   pageSize = 8,
+  label = "Data",
+  getRowId,
+  animateRows = true,
+  selectable = false,
+  columnPicker = false,
+  renderSelection,
+  emptyMessage = "No results.",
 }: DataTableProps<TData, TValue>) {
   const [sorting, setSorting] = React.useState<SortingState>([]);
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>([]);
 
+  const rows = useLayoutMotion<HTMLTableSectionElement>(sorting, "data-row-id", animateRows);
+
+  const displayColumns = React.useMemo<ColumnDef<TData, TValue>[]>(
+    () =>
+      selectable
+        ? [
+            {
+              id: "__select",
+              enableHiding: false,
+              enableSorting: false,
+              header: ({ table }) => (
+                <input
+                  type="checkbox"
+                  className="size-4 accent-primary"
+                  aria-label="Select this page"
+                  checked={table.getIsAllPageRowsSelected()}
+                  disabled={!table.getRowModel().rows.length}
+                  ref={(node) => {
+                    if (node)
+                      node.indeterminate =
+                        table.getIsSomePageRowsSelected() && !table.getIsAllPageRowsSelected();
+                  }}
+                  onChange={table.getToggleAllPageRowsSelectedHandler()}
+                />
+              ),
+              cell: ({ row }) => (
+                <input
+                  type="checkbox"
+                  className="size-4 accent-primary"
+                  aria-label={`Select row ${row.id}`}
+                  checked={row.getIsSelected()}
+                  onChange={row.getToggleSelectedHandler()}
+                />
+              ),
+            },
+            ...columns,
+          ]
+        : columns,
+    [columns, selectable],
+  );
   const table = useReactTable({
     data,
-    columns,
+    getRowId,
+    columns: displayColumns,
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
     getFilteredRowModel: getFilteredRowModel(),
     getPaginationRowModel: getPaginationRowModel(),
-    onSortingChange: setSorting,
+    onSortingChange: (update) => {
+      rows.capture();
+      setSorting(update);
+    },
     onColumnFiltersChange: setColumnFilters,
     state: { sorting, columnFilters },
-    initialState: { pagination: { pageSize } },
+    initialState: { pagination: { pageSize: Math.max(1, Math.floor(pageSize) || 1) } },
   });
 
+  const selected = selectable ? table.getSelectedRowModel().rows.map((row) => row.original) : [];
   return (
-    <div className="space-y-3">
-      {searchKey && (
-        <input
-          aria-label={searchPlaceholder}
-          placeholder={searchPlaceholder}
-          value={(table.getColumn(searchKey)?.getFilterValue() as string) ?? ""}
-          onChange={(e) => table.getColumn(searchKey)?.setFilterValue(e.target.value)}
-          className="h-9 w-full max-w-[260px] rounded-[10px] border border-[color:var(--hairline)] bg-[color:var(--surface-1)] px-3 text-[13px] text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[color:var(--ring)] focus:ring-offset-0 transition-shadow"
-        />
+    <div className="min-w-0 space-y-3">
+      {(searchKey || columnPicker) && (
+        <div className="flex flex-wrap items-start justify-between gap-2">
+          {searchKey && (
+            <input
+              aria-label={searchPlaceholder}
+              placeholder={searchPlaceholder}
+              value={(table.getColumn(searchKey)?.getFilterValue() as string) ?? ""}
+              onChange={(e) => table.getColumn(searchKey)?.setFilterValue(e.target.value)}
+              className="h-9 w-full max-w-[260px] rounded-[10px] border border-[color:var(--hairline)] bg-[color:var(--surface-1)] px-3 text-[13px] text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[color:var(--ring)] focus:ring-offset-0 motion-safe:transition-shadow"
+            />
+          )}
+          {columnPicker && (
+            <details className="rounded-lg border border-hairline bg-surface-1 px-3 text-xs">
+              <summary className="cursor-pointer py-2.5">Columns</summary>
+              {table
+                .getAllLeafColumns()
+                .filter((c) => c.getCanHide())
+                .map((c) => (
+                  <label key={c.id} className="flex items-center gap-2 pb-2">
+                    <input
+                      type="checkbox"
+                      className="accent-primary"
+                      checked={c.getIsVisible()}
+                      disabled={
+                        c.getIsVisible() &&
+                        table.getVisibleLeafColumns().filter((col) => col.id !== "__select")
+                          .length === 1
+                      }
+                      onChange={c.getToggleVisibilityHandler()}
+                    />
+                    {typeof c.columnDef.header === "string" ? c.columnDef.header : c.id}
+                  </label>
+                ))}
+            </details>
+          )}
+        </div>
       )}
-      <Table>
+      <Table aria-label={label}>
         <TableHeader>
           {table.getHeaderGroups().map((hg) => (
             <TableRow key={hg.id}>
               {hg.headers.map((header) => (
-                <TableHead key={header.id}>
+                <TableHead
+                  key={header.id}
+                  colSpan={header.colSpan}
+                  aria-sort={
+                    header.column.getIsSorted() === "asc"
+                      ? "ascending"
+                      : header.column.getIsSorted() === "desc"
+                        ? "descending"
+                        : undefined
+                  }
+                >
                   {header.isPlaceholder
                     ? null
                     : flexRender(header.column.columnDef.header, header.getContext())}
@@ -152,10 +173,14 @@ function DataTable<TData, TValue>({
             </TableRow>
           ))}
         </TableHeader>
-        <TableBody>
+        <TableBody ref={rows.ref}>
           {table.getRowModel().rows.length ? (
             table.getRowModel().rows.map((row) => (
-              <TableRow key={row.id} data-state={row.getIsSelected() && "selected"}>
+              <TableRow
+                key={row.id}
+                data-row-id={row.id}
+                data-state={row.getIsSelected() && "selected"}
+              >
                 {row.getVisibleCells().map((cell) => (
                   <TableCell key={cell.id}>
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
@@ -166,15 +191,34 @@ function DataTable<TData, TValue>({
           ) : (
             <TableRow>
               <TableCell
-                colSpan={columns.length}
+                colSpan={table.getVisibleLeafColumns().length}
                 className="h-24 text-center text-muted-foreground"
               >
-                No results.
+                {emptyMessage}
               </TableCell>
             </TableRow>
           )}
         </TableBody>
       </Table>
+      {selectable && (
+        <div className="flex flex-wrap items-center gap-3 text-xs">
+          <span role="status" className="text-muted-foreground">
+            {selected.length} selected
+          </span>
+          {selected.length > 0 && (
+            <>
+              <button
+                type="button"
+                className="text-neon-cyan hover:underline"
+                onClick={() => table.resetRowSelection()}
+              >
+                Clear selection
+              </button>
+              {renderSelection?.(selected)}
+            </>
+          )}
+        </div>
+      )}
       {table.getPageCount() > 1 && (
         <div className="flex items-center justify-between px-1">
           <span className="text-[11px] font-mono text-muted-foreground">
@@ -186,7 +230,7 @@ function DataTable<TData, TValue>({
               aria-label="Previous page"
               onClick={() => table.previousPage()}
               disabled={!table.getCanPreviousPage()}
-              className="h-7 w-7 flex items-center justify-center rounded-[8px] border border-[color:var(--hairline)] text-muted-foreground hover:text-foreground hover:bg-white/5 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+              className="h-7 w-7 flex items-center justify-center rounded-[8px] border border-[color:var(--hairline)] text-muted-foreground hover:text-foreground hover:bg-white/5 motion-safe:transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
             >
               <ChevronLeft size={14} aria-hidden="true" />
             </button>
@@ -195,7 +239,7 @@ function DataTable<TData, TValue>({
               aria-label="Next page"
               onClick={() => table.nextPage()}
               disabled={!table.getCanNextPage()}
-              className="h-7 w-7 flex items-center justify-center rounded-[8px] border border-[color:var(--hairline)] text-muted-foreground hover:text-foreground hover:bg-white/5 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+              className="h-7 w-7 flex items-center justify-center rounded-[8px] border border-[color:var(--hairline)] text-muted-foreground hover:text-foreground hover:bg-white/5 motion-safe:transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
             >
               <ChevronRight size={14} aria-hidden="true" />
             </button>
@@ -217,11 +261,17 @@ function SortableHeader<TData, TValue>({
   return (
     <button
       type="button"
-      className="flex items-center gap-1 hover:text-foreground transition-colors"
+      className="flex items-center gap-1 hover:text-foreground motion-safe:transition-colors"
       onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
     >
       {children}
-      <ArrowUpDown size={12} aria-hidden="true" />
+      {column.getIsSorted() === "asc" ? (
+        <ArrowUp size={12} aria-hidden />
+      ) : column.getIsSorted() === "desc" ? (
+        <ArrowDown size={12} aria-hidden />
+      ) : (
+        <ArrowUpDown size={12} aria-hidden />
+      )}
     </button>
   );
 }

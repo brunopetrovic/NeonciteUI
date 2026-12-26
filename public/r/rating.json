@@ -1,0 +1,20 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "rating",
+  "type": "registry:ui",
+  "description": "A native rating group with preview and star or heart marks.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "integrity": "sha256-bIUw8Z6ZW1crtO62TEpIuhsgrV6Rb270zsiUhihhuSw=",
+  "files": [
+    {
+      "path": "components/neoncite/rating.tsx",
+      "content": "\"use client\";\nimport { cn } from \"@/lib/utils\";\nimport { useId, useState } from \"react\";\nimport { Star, Heart } from \"lucide-react\";\nexport function Rating({\n  label,\n  value,\n  onValueChange,\n  max = 5,\n  name,\n  variant = \"star\",\n  disabled,\n  className,\n}: {\n  label: string;\n  value: number;\n  onValueChange: (rating: number) => void;\n  max?: number;\n  name?: string;\n  variant?: \"star\" | \"heart\";\n  disabled?: boolean;\n  className?: string;\n}) {\n  const id = useId();\n  const [preview, setPreview] = useState<number>();\n  const count = Math.floor(Math.max(1, Math.min(10, max)));\n  const Icon = variant === \"star\" ? Star : Heart;\n  return (\n    <fieldset\n      disabled={disabled}\n      onPointerLeave={() => setPreview(undefined)}\n      className={cn(\n        \"inline-flex min-w-0 items-center disabled:opacity-50\",\n        variant === \"star\" ? \"text-neon-yellow\" : \"text-neon-pink\",\n        className,\n      )}\n    >\n      <legend className=\"sr-only\">{label}</legend>\n      {Array.from({ length: count }, (_, i) => (\n        <label\n          className=\"min-w-0 cursor-pointer p-1\"\n          key={i}\n          onPointerEnter={(e) => {\n            if (!disabled && e.pointerType === \"mouse\") setPreview(i + 1);\n          }}\n        >\n          <input\n            type=\"radio\"\n            name={name ?? id}\n            aria-label={i + 1 + \" of \" + count}\n            className=\"peer sr-only\"\n            value={i + 1}\n            checked={value === i + 1}\n            onChange={() => onValueChange(i + 1)}\n          />\n          <Icon\n            aria-hidden\n            className={cn(\n              \"size-7 max-w-full rounded-sm peer-focus-visible:ring-2 peer-focus-visible:ring-ring motion-safe:transition-colors\",\n              i < (preview ?? value) ? \"fill-current\" : \"text-muted-foreground\",\n            )}\n          />\n        </label>\n      ))}\n    </fieldset>\n  );\n}\n",
+      "integrity": "sha256-bIUw8Z6ZW1crtO62TEpIuhsgrV6Rb270zsiUhihhuSw=",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ]
+}

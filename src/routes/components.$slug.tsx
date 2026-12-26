@@ -1,17 +1,36 @@
+import { lazy, Suspense } from "react";
+import { SiteMain } from "@/components/site/SiteMain";
+import { StarterLink } from "@/components/docs/StarterLink";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { ComponentPreview } from "@/components/docs/ComponentPreview";
 import { CodeBlock } from "@/components/docs/CodeBlock";
+import { SourceDisclosure } from "@/components/docs/SourceDisclosure";
 import { InstallTabs } from "@/components/docs/InstallTabs";
 import { getRegistryItem, REGISTRY } from "@/registry";
 import { getComponentDocs } from "@/registry/component-docs";
 import { useComponentShowcase } from "@/registry/showcase-loader";
-import { ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+
+// Only the two notification demos need a toast host.
+const Toaster = lazy(() =>
+  import("@/registry/ui/sonner").then(({ Toaster }) => ({ default: Toaster })),
+);
 
 export const Route = createFileRoute("/components/$slug")({
-  head: ({ params }) => {
-    const item = getRegistryItem(params.slug);
+  validateSearch: (q: Record<string, unknown>): { customize?: boolean } => ({
+    customize: q.customize === true ? true : undefined,
+  }),
+  loader: async ({ params }) => {
+    const catalog = await import("@/registry");
+    const item = catalog.getRegistryItem(params.slug);
+    if (!item) throw notFound();
+    // Only return serializable data — the icon ComponentType contains Symbols
+    // that Seroval cannot serialize during SSR.
+    return { slug: item.slug, name: item.name, description: item.description };
+  },
+  head: ({ loaderData: item }) => {
     if (!item) return { meta: [{ title: "Not found" }] };
     return {
       meta: [
@@ -22,16 +41,9 @@ export const Route = createFileRoute("/components/$slug")({
       ],
     };
   },
-  loader: ({ params }) => {
-    const item = getRegistryItem(params.slug);
-    if (!item) throw notFound();
-    // Only return serializable data — the icon ComponentType contains Symbols
-    // that Seroval cannot serialize during SSR.
-    return { slug: item.slug };
-  },
   component: ComponentPage,
   notFoundComponent: () => (
-    <div className="min-h-screen flex items-center justify-center bg-[color:var(--surface-0)]">
+    <SiteMain className="min-h-screen flex items-center justify-center bg-[color:var(--surface-0)]">
       <div className="text-center">
         <h1 className="text-2xl font-mono font-bold neon-white">Component not found</h1>
         <Link
@@ -41,7 +53,7 @@ export const Route = createFileRoute("/components/$slug")({
           ← Back to all components
         </Link>
       </div>
-    </div>
+    </SiteMain>
   ),
 });
 
@@ -70,6 +82,7 @@ function ComponentPage() {
   const { slug } = Route.useLoaderData() as { slug: string };
   const item = getRegistryItem(slug)!;
   const showcase = useComponentShowcase(slug);
+  const { customize } = Route.useSearch();
   const docs = getComponentDocs(item);
   const idx = REGISTRY.findIndex((registryItem) => registryItem.slug === item.slug);
   const prev = idx > 0 ? REGISTRY[idx - 1] : null;
@@ -78,7 +91,7 @@ function ComponentPage() {
   return (
     <div className="min-h-screen flex flex-col bg-[color:var(--surface-0)]">
       <SiteHeader />
-      <main className="flex-1 mx-auto w-full max-w-[1100px] px-4 md:px-8 py-10 md:py-14">
+      <SiteMain className="flex-1 mx-auto w-full max-w-[1100px] px-4 md:px-8 py-10 md:py-14">
         <Link
           to="/components"
           className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-widest text-muted-foreground hover:text-foreground mb-6 transition-colors"
@@ -86,34 +99,43 @@ function ComponentPage() {
           <ChevronLeft size={12} /> All components
         </Link>
 
-        <header className="mb-10 pb-8 border-b border-[color:var(--hairline)]">
+        <header className="mb-7 pb-6 border-b border-[color:var(--hairline)]">
           <div className="flex items-center gap-2 mb-3">
             <item.icon size={16} className={item.accent} strokeWidth={2.5} />
             <span className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
               {item.category}
             </span>
           </div>
-          <h1 className="text-[40px] md:text-[56px] font-mono font-bold tracking-tighter neon-white mb-3">
-            {item.name}
+          <h1 className="text-[36px] md:text-[52px] font-semibold leading-tight tracking-[-.05em] text-white mb-3">
+            <span style={{ viewTransitionName: "component-" + item.slug }} className="inline-block">
+              {item.name}
+            </span>
           </h1>
           <p className="text-[15px] text-muted-foreground max-w-2xl leading-relaxed">
             {item.description}
           </p>
-          <a
-            href={`https://github.com/brunopetrovic/NeonciteUI/blob/main/src/registry/ui/${item.slug}.tsx`}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-4 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-muted-foreground hover:text-foreground"
-          >
-            Canonical source <ExternalLink className="h-3 w-3" />
-          </a>
+          <div className="mt-5 flex flex-wrap items-center gap-4">
+            <StarterLink slug={item.slug} />
+            <a href="#install" className="text-sm text-zinc-300 hover:text-neon-cyan">
+              Install
+            </a>
+            <a href="#api" className="text-sm text-zinc-300 hover:text-neon-cyan">
+              API
+            </a>
+            <a href="#accessibility" className="text-sm text-zinc-300 hover:text-neon-cyan">
+              Accessibility
+            </a>
+          </div>
+          <SourceDisclosure key={item.slug} slug={item.slug} />
         </header>
 
         {showcase ? (
           <section className="mb-12">
-            <SectionTitle>Preview</SectionTitle>
             <ComponentPreview
-              preview={showcase.preview}
+              key={item.slug + String(customize)}
+              customize={customize}
+              slug={item.slug}
+              preview={<showcase.Preview />}
               code={showcase.usage}
               filename={`${item.slug}-demo.tsx`}
             />
@@ -121,15 +143,25 @@ function ComponentPage() {
         ) : (
           <section className="mb-12 rounded-[16px] border border-[color:var(--hairline)] bg-[color:var(--surface-1)] p-6">
             <SectionTitle>Preview</SectionTitle>
-            <p className="text-sm text-muted-foreground">
-              This newly registered component is fully installable and documented. Its dedicated
-              interactive showcase is generated in the extended preview pass; use the canonical
-              source and API contract below in the meantime.
-            </p>
+            {showcase === null ? (
+              <div
+                role="status"
+                className="grid min-h-64 place-items-center text-sm text-muted-foreground"
+              >
+                Loading preview…
+              </div>
+            ) : (
+              <p role="alert">
+                Preview unavailable.{" "}
+                <button className="underline" onClick={() => window.location.reload()}>
+                  Reload
+                </button>
+              </p>
+            )}
           </section>
         )}
 
-        {showcase?.variations?.map((variation) => (
+        {showcase?.Preview.variations?.map((variation) => (
           <section key={variation.name} className="mb-12">
             <h2 className="font-mono text-[12px] uppercase tracking-widest mb-4 text-muted-foreground">
               {variation.name}
@@ -142,7 +174,7 @@ function ComponentPage() {
           </section>
         ))}
 
-        <section className="mb-12">
+        <section id="install" className="mb-12">
           <SectionTitle tone="pink">Installation</SectionTitle>
           <InstallTabs slug={item.slug} />
         </section>
@@ -180,7 +212,7 @@ function ComponentPage() {
           </section>
         )}
 
-        <section className="mb-12">
+        <section id="api" className="mb-12">
           <SectionTitle tone="purple">API Reference</SectionTitle>
           <div
             className="overflow-x-auto rounded-[14px] border border-[color:var(--hairline)]"
@@ -217,7 +249,7 @@ function ComponentPage() {
           </div>
         </section>
 
-        <section className="mb-12 grid gap-6 md:grid-cols-2">
+        <section id="accessibility" className="mb-12 grid gap-6 md:grid-cols-2">
           <div className="rounded-[14px] border border-[color:var(--hairline)] bg-[color:var(--surface-1)] p-5">
             <SectionTitle>States</SectionTitle>
             <ul className="space-y-2 text-sm text-muted-foreground">
@@ -330,8 +362,13 @@ function ComponentPage() {
             <div />
           )}
         </nav>
-      </main>
+      </SiteMain>
       <SiteFooter />
+      {(slug === "sonner" || slug === "toast") && (
+        <Suspense fallback={null}>
+          <Toaster />
+        </Suspense>
+      )}
     </div>
   );
 }

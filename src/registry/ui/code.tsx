@@ -17,14 +17,4 @@ export function Code({ className, ...props }: React.HTMLAttributes<HTMLElement>)
   return <code className={cn("font-mono text-[13px] text-foreground", className)} {...props} />;
 }
 
-export function CodeBlock({ className, ...props }: React.HTMLAttributes<HTMLPreElement>) {
-  return (
-    <pre
-      className={cn(
-        "overflow-x-auto rounded-[14px] border border-[color:var(--hairline)] bg-[color:var(--recessed-bg)] p-4 font-mono text-[12px] leading-relaxed text-foreground shadow-[var(--recessed-shadow)]",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
+export { CodeBlock } from "@/registry/ui/code-block";

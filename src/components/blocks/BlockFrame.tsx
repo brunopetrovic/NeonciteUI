@@ -1,7 +1,10 @@
 "use client";
 
-import { Check, Copy, ExternalLink } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { Link } from "@tanstack/react-router";
+import { useRegistrySetup } from "@/hooks/use-registry-setup";
+import { CopyButton } from "@/registry/ui/copy-button";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
+import { type ReactNode } from "react";
 
 export function BlockFrame({
   label,
@@ -12,40 +15,24 @@ export function BlockFrame({
   slug: string;
   children: ReactNode;
 }) {
-  const [copied, setCopied] = useState(false);
-  const command = `npx neoncite add ${slug}`;
-
-  const copy = async () => {
-    await navigator.clipboard.writeText(command);
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1500);
-  };
+  const { cli } = useRegistrySetup();
+  const command = `${cli} add ${slug}`;
 
   return (
     <section id={slug} className="scroll-mt-24">
       <div className="mb-4 flex flex-wrap items-center gap-3">
-        <a
-          href={`#${slug}`}
-          className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground hover:text-foreground"
+        <Link
+          to="/blocks/$slug"
+          params={{ slug }}
+          className="inline-flex items-center gap-2 text-base font-semibold tracking-tight hover:text-neon-cyan"
         >
-          {label}
-        </a>
+          {label} <ArrowUpRight size={16} />
+        </Link>
         <div className="h-px min-w-10 flex-1 bg-[color:var(--hairline)]" />
         <code className="hidden font-mono text-[10px] text-muted-foreground sm:block">
           {command}
         </code>
-        <button
-          type="button"
-          onClick={copy}
-          className="inline-flex h-7 items-center gap-1.5 rounded-[8px] border border-[color:var(--hairline)] px-2.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground hover:bg-white/5 hover:text-foreground"
-        >
-          {copied ? (
-            <Check className="h-3 w-3 text-[color:var(--neon-green)]" />
-          ) : (
-            <Copy className="h-3 w-3" />
-          )}
-          {copied ? "Copied" : "Install"}
-        </button>
+        <CopyButton value={command} idleLabel="Copy install" className="h-7 px-2.5 text-[10px]" />
         <a
           href={`/r/${slug}.json`}
           target="_blank"
@@ -56,10 +43,7 @@ export function BlockFrame({
           <ExternalLink className="h-3 w-3" />
         </a>
       </div>
-      <div className="relative">
-        <div className="pointer-events-none absolute left-3 top-3 z-10 rounded-[6px] border border-[color:var(--hairline)] bg-black/70 px-2 py-1 font-mono text-[9px] uppercase tracking-widest text-muted-foreground backdrop-blur">
-          Demo content
-        </div>
+      <div className="overflow-hidden rounded-[18px] border border-hairline bg-surface-1">
         {children}
       </div>
     </section>

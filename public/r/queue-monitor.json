@@ -1,0 +1,22 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "queue-monitor",
+  "type": "registry:block",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button",
+    "progress"
+  ],
+  "integrity": "sha256-Hunoa097aJpkkUrRTUgIw5VKYUfurZEr34ZQ/qi0+TA=",
+  "files": [
+    {
+      "path": "components/neoncite/blocks/queue-monitor.tsx",
+      "content": "\"use client\";\nimport { useState } from \"react\";\nimport { ListRestart, Play, RotateCcw } from \"lucide-react\";\nimport { Button } from \"@/registry/ui/button\";\nimport { Progress } from \"@/registry/ui/progress\";\n\nconst pending = [\n  { id: \"A91\", task: \"Transcode preview\", seconds: 32 },\n  { id: \"A92\", task: \"Scale thumbnail\", seconds: 8 },\n  { id: \"A93\", task: \"Extract metadata\", seconds: 12 },\n  { id: \"A94\", task: \"Prepare archive\", seconds: 62 },\n];\nexport function QueueMonitor() {\n  const [jobs, setJobs] = useState(pending);\n  const [done, setDone] = useState(0);\n  const next = jobs[0];\n  return (\n    <section className=\"@container overflow-hidden rounded-2xl border border-hairline bg-surface-0 text-sm text-foreground\">\n      <div className=\"space-y-5 p-4 @lg:p-7\">\n        <div className=\"flex flex-wrap items-center justify-between gap-3\">\n          <h2 className=\"flex items-center gap-2 text-xl font-semibold tracking-tight\">\n            <ListRestart className=\"text-neon-pink\" aria-hidden />\n            Media queue\n          </h2>\n          <span className=\"rounded-full border border-hairline bg-surface-2 px-2.5 py-1 font-mono text-[11px] text-muted-foreground\">\n            Worker demo\n          </span>\n        </div>\n        <div className=\"rounded-xl border border-neon-cyan/20 bg-gradient-to-br from-neon-cyan/10 via-surface-1 to-surface-1 p-5\">\n          <div className=\"flex flex-wrap items-center justify-between gap-3\">\n            <div>\n              <p className=\"text-xs leading-relaxed text-muted-foreground\">Remaining work</p>\n              <p className=\"font-mono text-3xl tracking-tight tabular-nums\">\n                {jobs.reduce((sum, j) => sum + j.seconds, 0)}s\n              </p>\n            </div>\n            <div role=\"status\" className=\"font-mono text-xs tracking-wide text-neon-cyan\">\n              {done} / {pending.length} complete\n            </div>\n          </div>\n          <Progress\n            className=\"mt-4\"\n            aria-label=\"Queue processed\"\n            value={(100 * done) / pending.length}\n          />\n        </div>\n        <ol className=\"divide-y divide-hairline\">\n          {jobs.map((j, i) => (\n            <li className=\"flex flex-wrap items-center justify-between gap-2 py-3\" key={j.id}>\n              <div>\n                <p>{j.task}</p>\n                <p className=\"text-xs leading-relaxed text-muted-foreground\">\n                  #{j.id} · {j.seconds}s\n                </p>\n              </div>\n              {i ? (\n                <Button\n                  type=\"button\"\n                  variant=\"outline\"\n                  size=\"sm\"\n                  aria-label={\"Prioritize \" + j.task}\n                  onClick={() => setJobs([j, ...jobs.filter((other) => other !== j)])}\n                >\n                  Prioritize\n                </Button>\n              ) : (\n                <span className=\"font-mono text-xs tracking-wide text-neon-cyan\">Up next</span>\n              )}\n            </li>\n          ))}\n        </ol>\n        <div className=\"flex flex-wrap items-center justify-between gap-3\">\n          <Button\n            type=\"button\"\n            size=\"sm\"\n            onClick={() => {\n              setJobs(pending);\n              setDone(0);\n            }}\n          >\n            <RotateCcw />\n            Reset\n          </Button>\n          <Button\n            type=\"button\"\n            disabled={!next}\n            variant=\"primary\"\n            size=\"sm\"\n            onClick={() => {\n              setJobs(jobs.slice(1));\n              setDone(done + 1);\n            }}\n          >\n            <Play />\n            Process next\n          </Button>\n        </div>\n      </div>\n    </section>\n  );\n}\n",
+      "integrity": "sha256-Hunoa097aJpkkUrRTUgIw5VKYUfurZEr34ZQ/qi0+TA=",
+      "type": "registry:block",
+      "target": ""
+    }
+  ]
+}

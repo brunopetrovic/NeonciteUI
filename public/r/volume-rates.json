@@ -1,0 +1,19 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "volume-rates",
+  "type": "registry:block",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "integrity": "sha256-42Vil6IqTclyRLc5id3GW++LBw/Q7OkOUXEWXbsr5fA=",
+  "files": [
+    {
+      "path": "components/neoncite/blocks/volume-rates.tsx",
+      "content": "\"use client\";\nimport { useState } from \"react\";\nimport { Layers } from \"lucide-react\";\nconst bands = [\n  { from: 0, to: 10, rate: 2 },\n  { from: 10, to: 50, rate: 1.2 },\n  { from: 50, to: 100, rate: 0.6 },\n];\nexport function VolumeRates() {\n  const [volume, setVolume] = useState(36);\n  const lines = bands.map((b) => ({ ...b, units: Math.max(0, Math.min(volume, b.to) - b.from) }));\n  const total = lines.reduce((sum, b) => sum + b.rate * b.units, 0);\n  return (\n    <section className=\"@container rounded-2xl border border-hairline bg-surface-1 text-sm text-foreground [overflow-wrap:anywhere]\">\n      <div className=\"p-5 @lg:p-8\">\n        <div className=\"flex flex-wrap items-center justify-between gap-3\">\n          <div>\n            <p className=\"font-mono text-[11px] uppercase tracking-[.15em] text-neon-cyan\">\n              Graduated pricing · Demo USD\n            </p>\n            <h2 className=\"text-2xl font-semibold tracking-tight\">Event volume</h2>\n          </div>\n          <Layers className=\"text-neon-cyan\" />\n        </div>\n        <label className=\"my-6 grid gap-3\">\n          <span className=\"flex flex-wrap items-center justify-between gap-3\">\n            Monthly events\n            <strong className=\"font-mono\">{(volume * 1000).toLocaleString(\"en-US\")}</strong>\n          </span>\n          <input\n            type=\"range\"\n            aria-label=\"Monthly events\"\n            aria-valuetext={`${(volume * 1000).toLocaleString(\"en-US\")} events`}\n            min={1}\n            max={100}\n            value={volume}\n            onChange={(e) => setVolume(+e.target.value)}\n            className=\"w-full cursor-pointer accent-neon-cyan focus-visible:outline-ring\"\n          />\n        </label>\n        <div className=\"grid gap-3 @xl:grid-cols-3\">\n          {lines.map((line) => (\n            <div key={line.from} className=\"rounded-xl border border-hairline bg-surface-0 p-4\">\n              <p className=\"text-xs text-muted-foreground\">\n                {line.from}k–{line.to}k · ${line.rate.toFixed(2)}/k\n              </p>\n              <p className=\"my-3 text-lg\">\n                {line.units}k · ${(line.units * line.rate).toFixed(2)}\n              </p>\n              <div className=\"h-1 rounded bg-surface-3\">\n                <div\n                  className=\"h-full rounded bg-neon-cyan\"\n                  style={{ width: `${(100 * line.units) / (line.to - line.from)}%` }}\n                />\n              </div>\n            </div>\n          ))}\n        </div>\n        <div\n          className=\"flex flex-wrap items-center justify-between gap-3 border-t border-hairline pt-4 mt-6\"\n          role=\"status\"\n        >\n          <p className=\"text-sm text-muted-foreground\">\n            Blended rate · ${(total / volume).toFixed(2)}/k\n          </p>\n          <p className=\"text-xl font-medium\">${total.toFixed(2)} / month</p>\n        </div>\n      </div>\n    </section>\n  );\n}\n",
+      "integrity": "sha256-42Vil6IqTclyRLc5id3GW++LBw/Q7OkOUXEWXbsr5fA=",
+      "type": "registry:block",
+      "target": ""
+    }
+  ]
+}

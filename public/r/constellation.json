@@ -1,0 +1,20 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "constellation",
+  "type": "registry:ui",
+  "description": "Deterministic star maps with fine links and pulsing nodes.",
+  "dependencies": [],
+  "registryDependencies": [
+    "motion-control"
+  ],
+  "integrity": "sha256-0p4bK0nUDbm4RiOh/ZfY4XZpU978djDgaYupa/odV8U=",
+  "files": [
+    {
+      "path": "components/neoncite/constellation.tsx",
+      "content": "\"use client\";\nimport { useMotionLayers } from \"@/registry/ui/motion-control\";\nimport { cn } from \"@/lib/utils\";\n// Animate three groups rather than promoting every star to its own layer.\nconst pulses = [2100, 3200, 2700].map((period, index) => ({\n  period,\n  frames: index === 1 ? [{ opacity: 0.42 }, { opacity: 1 }] : [{ opacity: 1 }, { opacity: 0.45 }],\n}));\n\nexport function Constellation({\n  seed = 17,\n  count = 46,\n  animated = false,\n  className,\n}: {\n  seed?: number;\n  count?: number;\n  animated?: boolean;\n  className?: string;\n}) {\n  const ref = useMotionLayers<SVGGElement>(pulses, animated);\n  // A local integer generator keeps server and client coordinates identical.\n  let state = seed | 0;\n  function sample() {\n    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;\n    return state / 4294967296;\n  }\n  const points = Array.from({ length: Math.min(80, Math.max(4, count)) }, () => ({\n    x: Math.round(sample() * 500),\n    y: Math.round(sample() * 280),\n    r: 1 + Math.round(sample() * 2),\n  }));\n  const paths = points\n    .map(({ x, y }, i) =>\n      points\n        .slice(0, i)\n        .filter((p) => (p.x - x) ** 2 + (p.y - y) ** 2 < 72 ** 2)\n        .slice(-3)\n        .map((p) => \"M\" + x + \" \" + y + \"L\" + p.x + \" \" + p.y)\n        .join(\"\"),\n    )\n    .join(\"\");\n  return (\n    <svg\n      aria-hidden\n      viewBox=\"0 0 500 280\"\n      preserveAspectRatio=\"xMidYMid slice\"\n      className={cn(\"pointer-events-none absolute inset-0 size-full text-neon-cyan\", className)}\n    >\n      <path d={paths} fill=\"none\" stroke=\"currentColor\" opacity=\".27\" />\n      <g ref={ref}>\n        {pulses.map(({ period }, phase) => (\n          <g key={period}>\n            {points.map(\n              ({ x, y, r }, i) =>\n                i % pulses.length === phase && (\n                  <g key={i}>\n                    {r === 3 && <circle cx={x} cy={y} r={10} fill=\"currentColor\" opacity=\".12\" />}\n                    <circle cx={x} cy={y} r={r} fill=\"currentColor\" />\n                  </g>\n                ),\n            )}\n          </g>\n        ))}\n      </g>\n    </svg>\n  );\n}\n",
+      "integrity": "sha256-0p4bK0nUDbm4RiOh/ZfY4XZpU978djDgaYupa/odV8U=",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ]
+}

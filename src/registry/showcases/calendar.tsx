@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Calendar } from "@/registry/ui/calendar";
 
 export const usage = `import { Calendar } from "@/components/neoncite/calendar"
@@ -8,13 +9,17 @@ export function Demo() {
   return <Calendar mode="single" selected={date} onSelect={setDate} />
 }`;
 
-export const preview = (
-  <div className="rounded-[14px] border border-[color:var(--hairline)] bg-[color:var(--surface-1)] inline-block">
-    <Calendar
-      mode="single"
-      defaultMonth={new Date(2026, 6, 1)}
-      today={new Date(2026, 6, 31)}
-      selected={new Date(2026, 6, 31)}
-    />
-  </div>
-);
+export function Preview() {
+  const [selected, setSelected] = useState<Date | undefined>(() => new Date(2026, 6, 31));
+  return (
+    <div className="rounded-[14px] border border-[color:var(--hairline)] bg-[color:var(--surface-1)] inline-block max-w-full">
+      <Calendar
+        mode="single"
+        defaultMonth={new Date(2026, 6, 1)}
+        today={new Date(2026, 6, 31)}
+        selected={selected}
+        onSelect={setSelected}
+      />
+    </div>
+  );
+}

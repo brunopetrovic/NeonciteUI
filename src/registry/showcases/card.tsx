@@ -24,17 +24,19 @@ export function Demo() {
   )
 }`;
 
-export const preview = (
-  <Card className="w-[320px]">
-    <CardHeader>
-      <CardTitle>Cluster Status</CardTitle>
-      <CardDescription>3 nodes online · uptime 99.98%</CardDescription>
-    </CardHeader>
-    <CardContent className="text-[13px] text-muted-foreground">All systems nominal.</CardContent>
-    <CardFooter className="justify-end">
-      <Button variant="primary" size="sm">
-        Inspect
-      </Button>
-    </CardFooter>
-  </Card>
-);
+export function Preview() {
+  return (
+    <Card className="w-[320px]">
+      <CardHeader>
+        <CardTitle>Cluster Status</CardTitle>
+        <CardDescription>3 nodes online · uptime 99.98%</CardDescription>
+      </CardHeader>
+      <CardContent className="text-[13px] text-muted-foreground">All systems nominal.</CardContent>
+      <CardFooter className="justify-end">
+        <Button variant="primary" size="sm">
+          Inspect
+        </Button>
+      </CardFooter>
+    </Card>
+  );
+}

@@ -1,3 +1,5 @@
+import { docSections } from "@/components/site/navigation";
+import { SiteMain } from "@/components/site/SiteMain";
 import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
@@ -9,54 +11,27 @@ export const Route = createFileRoute("/docs")({
   component: DocsLayout,
 });
 
-const sections = [
-  {
-    label: "Getting started",
-    items: [
-      { to: "/docs/", label: "Overview" },
-      { to: "/docs/installation", label: "Installation" },
-      { to: "/docs/cli", label: "CLI" },
-    ],
-  },
-  {
-    label: "Foundations",
-    items: [
-      { to: "/docs/theming", label: "Theming" },
-      { to: "/docs/motion", label: "Motion Lab" },
-      { to: "/docs/dark-mode", label: "Dark-only design" },
-      { to: "/docs/accessibility", label: "Accessibility" },
-    ],
-  },
-  {
-    label: "Project",
-    items: [
-      { to: "/docs/roadmap", label: "Roadmap" },
-      { to: "/changelog", label: "Changelog" },
-    ],
-  },
-];
-
 function SidebarContent({ path, onNavigate }: { path: string; onNavigate?: () => void }) {
   return (
     <>
-      {sections.map((section) => (
+      {docSections.map((section) => (
         <div key={section.label} className="mb-6">
           <h4 className="mb-2 px-3 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
             {section.label}
           </h4>
           <nav className="flex flex-col gap-0.5" aria-label={`${section.label} documentation`}>
             {section.items.map((item) => {
-              const active =
-                item.to === "/docs/" ? path === "/docs" || path === "/docs/" : path === item.to;
+              const active = path.replace(/\/$/, "") === item.to;
               return (
                 <Link
                   key={item.to}
                   to={item.to}
                   onClick={onNavigate}
+                  activeOptions={{ exact: true, includeSearch: false }}
                   className={cn(
-                    "rounded-[8px] border px-3 py-1.5 text-[13px] transition-colors",
+                    "rounded-[8px] border px-3 py-1.5 text-[13px] motion-safe:transition-colors",
                     active
-                      ? "border-[color:var(--hairline)] bg-white/[0.06] text-foreground"
+                      ? "border-[color:var(--hairline)] bg-white/[0.06] text-foreground border-s-neon-cyan"
                       : "border-transparent text-muted-foreground hover:bg-white/[0.03] hover:text-foreground",
                   )}
                 >
@@ -74,6 +49,16 @@ function SidebarContent({ path, onNavigate }: { path: string; onNavigate?: () =>
 function DocsLayout() {
   const path = useRouterState({ select: (state) => state.location.pathname });
   const [sidebarOpen, setSidebarOpen] = React.useState(false);
+  if (path.replace(/\/$/, "") === "/docs/motion")
+    return (
+      <>
+        <SiteHeader />
+        <SiteMain>
+          <Outlet />
+        </SiteMain>
+        <SiteFooter />
+      </>
+    );
 
   return (
     <div className="min-h-screen flex flex-col bg-[color:var(--surface-0)]">
@@ -108,9 +93,9 @@ function DocsLayout() {
           </div>
         )}
 
-        <main className="min-w-0">
+        <SiteMain className="min-w-0">
           <Outlet />
-        </main>
+        </SiteMain>
       </div>
       <SiteFooter />
     </div>

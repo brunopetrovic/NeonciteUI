@@ -38,7 +38,7 @@ NavigationMenuList.displayName = "NavigationMenuList";
 export const NavigationMenuItem = NavigationMenuPrimitive.Item;
 
 export const navigationMenuTriggerStyle = cva(
-  "group inline-flex h-9 w-max items-center justify-center rounded-[8px] bg-transparent px-4 py-2 font-mono text-[12px] font-medium text-muted-foreground transition-colors hover:bg-white/5 hover:text-foreground focus:bg-white/5 focus:text-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-white/[0.06] data-[state=open]:bg-white/[0.06]",
+  "group relative inline-flex h-9 w-max items-center justify-center rounded-[8px] bg-transparent px-4 py-2 font-mono text-[12px] font-medium text-muted-foreground motion-safe:transition-colors hover:bg-white/5 hover:text-foreground focus:bg-white/5 focus:text-foreground focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2 after:absolute after:inset-x-4 after:bottom-0.5 after:h-0.5 after:rounded-full after:bg-neon-cyan after:origin-right rtl:after:origin-left after:scale-x-0 motion-safe:after:transition-transform motion-safe:after:duration-(--motion-fast) hover:after:origin-left rtl:hover:after:origin-right hover:after:scale-x-100 focus-visible:after:scale-x-100 data-[active]:after:scale-x-100 data-[state=open]:after:scale-x-100 disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-white/[0.06] data-[state=open]:bg-white/[0.06]",
 );
 
 export const NavigationMenuTrigger = React.forwardRef<
@@ -52,7 +52,7 @@ export const NavigationMenuTrigger = React.forwardRef<
   >
     {children}
     <ChevronDown
-      className="relative top-px ml-1 h-3 w-3 transition duration-200 group-data-[state=open]:rotate-180"
+      className="relative top-px ml-1 h-3 w-3 motion-safe:transition motion-safe:duration-(--motion-base) group-data-[state=open]:rotate-180"
       aria-hidden="true"
     />
   </NavigationMenuPrimitive.Trigger>
@@ -66,7 +66,7 @@ export const NavigationMenuContent = React.forwardRef<
   <NavigationMenuPrimitive.Content
     ref={ref}
     className={cn(
-      "left-0 top-0 w-full data-[motion^=from-]:animate-in data-[motion^=to-]:animate-out data-[motion^=from-]:fade-in data-[motion^=to-]:fade-out md:absolute md:w-auto",
+      "left-0 top-0 w-full motion-safe:data-[motion^=from-]:animate-in motion-safe:data-[motion^=to-]:animate-out motion-safe:data-[motion^=from-]:fade-in motion-safe:data-[motion^=to-]:fade-out md:absolute md:w-auto",
       className,
     )}
     {...props}
@@ -85,7 +85,7 @@ export const NavigationMenuViewport = React.forwardRef<
     <NavigationMenuPrimitive.Viewport
       ref={ref}
       className={cn(
-        "relative mt-2 h-[var(--radix-navigation-menu-viewport-height)] w-full origin-[top_center] overflow-hidden rounded-[14px] border border-[color:var(--hairline)] bg-[color:var(--surface-2)] text-foreground shadow-[var(--shadow-floating)] data-[state=open]:animate-in data-[state=closed]:animate-out md:w-[var(--radix-navigation-menu-viewport-width)]",
+        "relative mt-2 h-[var(--radix-navigation-menu-viewport-height)] w-full origin-[top_center] overflow-hidden rounded-[14px] border border-[color:var(--hairline)] bg-[color:var(--surface-2)] text-foreground shadow-[var(--shadow-floating)] motion-safe:data-[state=open]:animate-in motion-safe:data-[state=closed]:animate-out md:w-[var(--radix-navigation-menu-viewport-width)]",
         className,
       )}
       {...props}

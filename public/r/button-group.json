@@ -5,12 +5,12 @@
   "description": "Visually joins adjacent buttons into one control cluster.",
   "dependencies": [],
   "registryDependencies": [],
-  "integrity": "sha256-l6woBbU6PYGgH2glkGm6HabNYn3zigF9osDDGlc/kgM=",
+  "integrity": "sha256-p+3rmLZ698BxWp3mZpcqiLwyXgktqQs/Hvv14/2e9dc=",
   "files": [
     {
       "path": "components/neoncite/button-group.tsx",
-      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport function ButtonGroup({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {\n  return (\n    <div\n      role=\"group\"\n      className={cn(\n        \"inline-flex items-center [&>*:not(:first-child)]:-ml-px [&>*:not(:first-child)]:rounded-l-none [&>*:not(:last-child)]:rounded-r-none\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n",
-      "integrity": "sha256-l6woBbU6PYGgH2glkGm6HabNYn3zigF9osDDGlc/kgM=",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport function ButtonGroup({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {\n  return (\n    <div\n      role=\"group\"\n      className={cn(\n        \"inline-flex items-center [&>*:not(:first-child)]:-ml-px [&>*:not(:first-child)]:rounded-l-none [&>*:not(:last-child)]:rounded-r-none\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function ButtonGroupText({ className, ...props }: React.ComponentPropsWithoutRef<\"span\">) {\n  return (\n    <span\n      className={cn(\n        \"inline-flex h-10 items-center rounded-md border border-hairline bg-surface-2 px-3 text-sm\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function ButtonGroupSeparator({\n  className,\n  ...props\n}: React.ComponentPropsWithoutRef<\"span\">) {\n  return <span className={cn(\"h-6 w-px bg-hairline\", className)} {...props} />;\n}\n",
+      "integrity": "sha256-p+3rmLZ698BxWp3mZpcqiLwyXgktqQs/Hvv14/2e9dc=",
       "type": "registry:ui",
       "target": ""
     }

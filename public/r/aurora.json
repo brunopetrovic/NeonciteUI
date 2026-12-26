@@ -1,0 +1,20 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "aurora",
+  "type": "registry:ui",
+  "description": "Layered curtains of colored light with three palettes.",
+  "dependencies": [],
+  "registryDependencies": [
+    "motion-control"
+  ],
+  "integrity": "sha256-pQF/2lVbg3iYfQYe3iAWcXGfAhzOTA/SJm3/2uSiUrE=",
+  "files": [
+    {
+      "path": "components/neoncite/aurora.tsx",
+      "content": "\"use client\";\nimport { useMotionLayers } from \"@/registry/ui/motion-control\";\nimport { cn } from \"@/lib/utils\";\nconst curtains = [7200, 9600, 6200].map((period, i) => ({\n  period,\n  frames: [\n    { transform: \"rotate(\" + (-20 + 12 * i) + \"deg)\", opacity: 0.8 },\n    {\n      transform: \"translate(\" + (i % 2 ? \"-6%\" : \"6%\") + \",3%) rotate(\" + (-28 + 12 * i) + \"deg)\",\n      opacity: 1,\n    },\n  ],\n}));\n\nexport function Aurora({\n  variant = \"polar\",\n  animated = false,\n  className,\n}: {\n  variant?: \"polar\" | \"sunset\" | \"mint\";\n  animated?: boolean;\n  className?: string;\n}) {\n  const ref = useMotionLayers(curtains, animated);\n  const colors = {\n    polar: [\"purple\", \"blue\", \"cyan\"],\n    sunset: [\"purple\", \"pink\", \"orange\"],\n    mint: [\"cyan\", \"green\", \"lime\"],\n  }[variant];\n  return (\n    <div\n      ref={ref}\n      aria-hidden\n      className={cn(\"pointer-events-none absolute inset-0 isolate overflow-hidden\", className)}\n    >\n      {colors.map((color, i) => (\n        <div\n          key={i}\n          className=\"absolute -inset-x-1/4 -inset-y-1/3 mix-blend-screen\"\n          style={{\n            transform: \"rotate(\" + (-20 + 12 * i) + \"deg)\",\n            background:\n              \"radial-gradient(ellipse 45% 32% at \" +\n              (30 + i * 20) +\n              \"% \" +\n              (55 - i * 6) +\n              \"%, var(--neon-\" +\n              color +\n              \") 9%,transparent 73%)\",\n            maskImage: \"linear-gradient(180deg,transparent 24%,black 51%,transparent 70%)\",\n          }}\n        />\n      ))}\n    </div>\n  );\n}\n",
+      "integrity": "sha256-pQF/2lVbg3iYfQYe3iAWcXGfAhzOTA/SJm3/2uSiUrE=",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ]
+}

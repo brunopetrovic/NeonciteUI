@@ -19,7 +19,7 @@ on:
       dry_run:
         description: "Dry run (validate, build and pack; do not publish)"
         type: boolean
-        default: false
+        default: true
 
 permissions:
   contents: write # create the coordinated GitHub release after npm verification
@@ -48,7 +48,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6 as of 2026-08-21
         with:
-          node-version: 22.14.0
+          node-version-file: .nvmrc
           registry-url: https://registry.npmjs.org/
           package-manager-cache: false
 
@@ -60,12 +60,6 @@ jobs:
 
       - name: Audit release dependency graph
         run: npm audit --audit-level=moderate
-
-      - name: Install Chromium
-        run: npx playwright install --with-deps chromium
-
-      - name: Run full validation gate
-        run: npm run validate
 
       - name: Install CLI dependencies
         run: npm ci --prefix packages/cli --no-audit --no-fund
@@ -79,6 +73,12 @@ jobs:
       - name: Audit UI package graph
         run: npm audit --prefix packages/ui --audit-level=moderate
 
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run full validation gate
+        run: npm run validate
+
       - name: Validate version and release parity
         run: node scripts/validate-version-parity.mjs
 
@@ -87,6 +87,14 @@ jobs:
 
       - name: Build CLI package
         run: npm run build --prefix packages/cli
+
+      - name: Test CLI setup and isolated npm consumer
+        run: |
+          node --test tests/cli-setup.mjs tests/package-smoke.mjs
+          node tests/cli-smoke.mjs
+
+      - name: Verify generated worktree is clean
+        run: git diff --exit-code
 
       - name: Pack CLI
         working-directory: packages/cli

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "developer-quickstart",
+  "type": "registry:block",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button",
+    "segmented-control"
+  ],
+  "integrity": "sha256-+ZzZjqhMeVjnnV1tcXYjdwdnHBhuY1S3lazEm4dHpT4=",
+  "files": [
+    {
+      "path": "components/neoncite/blocks/developer-quickstart.tsx",
+      "content": "\"use client\";\nimport { useState } from \"react\";\nimport { Copy, Terminal } from \"lucide-react\";\nimport { Button } from \"@/registry/ui/button\";\nimport { SegmentedControl } from \"@/registry/ui/segmented-control\";\nconst examples = [\n  { name: \"cURL\", body: \"curl -s https://example.com/events\" },\n  {\n    name: \"Node\",\n    body: 'const response = await fetch(\"https://example.com/events\")\\nconsole.log(await response.text())',\n  },\n  {\n    name: \"Python\",\n    body: 'from urllib.request import urlopen\\nwith urlopen(\"https://example.com/events\") as response:\\n    print(response.read())',\n  },\n];\nexport function DeveloperQuickstart() {\n  const [language, setLanguage] = useState(\"cURL\");\n  const [message, setMessage] = useState(\"\");\n  const snippet = examples.find((e) => e.name === language)!.body;\n  async function copy() {\n    try {\n      await navigator.clipboard.writeText(snippet);\n      setMessage(`Copied ${language}`);\n    } catch {\n      setMessage(\"Select the snippet and copy it manually.\");\n    }\n  }\n  return (\n    <section className=\"@container rounded-2xl border border-hairline bg-surface-1 text-sm text-foreground [overflow-wrap:anywhere] overflow-hidden\">\n      <div className=\"p-5 @lg:p-8 grid items-center gap-6 @3xl:grid-cols-[1fr_1.5fr]\">\n        <div>\n          <Terminal size={36} className=\"mb-6 text-neon-cyan\" />\n          <p className=\"font-mono text-[11px] uppercase tracking-[.15em] text-neon-cyan\">\n            Quickstart · Example\n          </p>\n          <h2 className=\"text-2xl font-semibold tracking-tight my-2\">Read an event stream</h2>\n          <p className=\"text-sm text-muted-foreground\">\n            Pick a client and copy the request. Replace the sample URL with your own read endpoint\n            before running it.\n          </p>\n        </div>\n        <div className=\"min-w-0 overflow-hidden rounded-xl border border-hairline bg-surface-0\">\n          <div className=\"flex flex-wrap items-center justify-between gap-3 border-b border-hairline p-3\">\n            <SegmentedControl\n              label=\"Client\"\n              value={language}\n              onValueChange={(value) => {\n                setLanguage(value);\n                setMessage(\"\");\n              }}\n              options={examples.map((e) => ({ label: e.name, value: e.name }))}\n            />\n            <Button type=\"button\" size=\"sm\" onClick={copy}>\n              <Copy />\n              Copy\n            </Button>\n          </div>\n          <pre\n            tabIndex={0}\n            className=\"min-h-32 overflow-auto p-4 text-xs leading-6 text-neon-green\"\n          >\n            <code>{snippet}</code>\n          </pre>\n          <p role=\"status\" className=\"text-xs text-muted-foreground border-t border-hairline p-3\">\n            {message || \"GET /events\"}\n          </p>\n        </div>\n      </div>\n    </section>\n  );\n}\n",
+      "integrity": "sha256-+ZzZjqhMeVjnnV1tcXYjdwdnHBhuY1S3lazEm4dHpT4=",
+      "type": "registry:block",
+      "target": ""
+    }
+  ]
+}

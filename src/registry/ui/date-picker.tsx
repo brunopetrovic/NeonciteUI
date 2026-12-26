@@ -52,10 +52,19 @@ export function DatePicker({
           {selected ? format(selected, "PPP") : placeholder}
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-auto p-0" align="start">
+      <PopoverContent
+        aria-label="Choose a date"
+        className="w-auto max-w-[calc(100vw-1rem)] p-0"
+        align="start"
+      >
         <Calendar
           mode="single"
           selected={selected}
+          defaultMonth={selected}
+          disabled={[
+            ...(fromDate ? [{ before: fromDate }] : []),
+            ...(toDate ? [{ after: toDate }] : []),
+          ]}
           onSelect={select}
           startMonth={fromDate}
           endMonth={toDate}

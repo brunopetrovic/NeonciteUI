@@ -1,0 +1,20 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "color-picker",
+  "type": "registry:ui",
+  "description": "Native custom color selection with quick swatches and a hex readout.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "integrity": "sha256-QSPH338TtKhRHoKAxfWkBNRamPiiP0SSw8j3YupDbs8=",
+  "files": [
+    {
+      "path": "components/neoncite/color-picker.tsx",
+      "content": "\"use client\";\nimport { cn } from \"@/lib/utils\";\nimport { Check } from \"lucide-react\";\nexport function ColorPicker({\n  label,\n  value,\n  onValueChange,\n  swatches = [],\n  name,\n  disabled,\n  className,\n}: {\n  label: string;\n  value: string;\n  onValueChange: (color: string) => void;\n  swatches?: string[];\n  name?: string;\n  disabled?: boolean;\n  className?: string;\n}) {\n  return (\n    <fieldset\n      disabled={disabled}\n      className={cn(\n        \"min-w-0 space-y-3 rounded-xl border border-hairline bg-surface-1 p-4 disabled:opacity-50\",\n        className,\n      )}\n    >\n      <legend className=\"sr-only\">{label}</legend>\n      <label className=\"flex items-center gap-3 text-sm\">\n        <input\n          aria-label={label}\n          type=\"color\"\n          value={value}\n          name={name}\n          onChange={(e) => onValueChange(e.target.value)}\n          className=\"size-9 cursor-pointer rounded-lg border border-hairline bg-surface-2 p-1\"\n        />\n        <span>{label}</span>\n        <span className=\"ms-auto font-mono text-xs uppercase\">{value}</span>\n      </label>\n      {swatches.length > 0 && (\n        <div className=\"flex flex-wrap gap-2\">\n          {swatches.map((color) => {\n            const selected = color.toLowerCase() === value.toLowerCase();\n            return (\n              <button\n                type=\"button\"\n                key={color}\n                aria-label={color}\n                aria-pressed={selected}\n                style={{ backgroundColor: color }}\n                onClick={() => onValueChange(color)}\n                className=\"grid size-8 place-items-center rounded-full border border-hairline aria-pressed:ring-1 aria-pressed:ring-foreground aria-pressed:ring-offset-2 aria-pressed:ring-offset-surface-1\"\n              >\n                {selected && (\n                  <Check size={17} className=\"rounded-full bg-surface-0 p-0.5 text-foreground\" />\n                )}\n              </button>\n            );\n          })}\n        </div>\n      )}\n    </fieldset>\n  );\n}\n",
+      "integrity": "sha256-QSPH338TtKhRHoKAxfWkBNRamPiiP0SSw8j3YupDbs8=",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ]
+}

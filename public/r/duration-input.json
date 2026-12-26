@@ -1,0 +1,18 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "duration-input",
+  "type": "registry:ui",
+  "description": "Three native number fields that combine into elapsed seconds.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "integrity": "sha256-JOOhzyk8k28lmtowRrrd8DywMHJZhHUzX4pjnQQL23E=",
+  "files": [
+    {
+      "path": "components/neoncite/duration-input.tsx",
+      "content": "\"use client\";\nimport { cn } from \"@/lib/utils\";\nexport function DurationInput({\n  label,\n  value,\n  onValueChange,\n  name,\n  disabled,\n  className,\n}: {\n  label: string;\n  value: number;\n  onValueChange: (seconds: number) => void;\n  name?: string;\n  disabled?: boolean;\n  className?: string;\n}) {\n  const seconds = Math.min(359999, Math.max(0, Math.floor(value)));\n  const units = [3600, 60, 1];\n  return (\n    <fieldset\n      disabled={disabled}\n      className={cn(\"grid grid-cols-3 gap-2 disabled:opacity-50\", className)}\n    >\n      <legend className=\"mb-3 text-sm\">{label}</legend>\n      {name && <input type=\"hidden\" name={name} value={seconds} />}\n      {[\"Hours\", \"Minutes\", \"Seconds\"].map((unit, i) => {\n        const max = i === 0 ? 99 : 59;\n        const part = Math.floor(seconds / units[i]) % (max + 1);\n        return (\n          <label\n            key={unit}\n            className=\"grid min-w-0 gap-1.5 text-center text-xs text-muted-foreground\"\n          >\n            <input\n              aria-label={unit}\n              type=\"number\"\n              min={0}\n              max={max}\n              value={part}\n              onChange={(e) => {\n                const next = Math.max(0, Math.min(max, Math.floor(Number(e.target.value))));\n                onValueChange(seconds + (next - part) * units[i]);\n              }}\n              className=\"w-full rounded-xl border border-hairline bg-surface-1 px-1 py-3 text-center font-mono text-xl text-neon-cyan\"\n            />\n            {unit}\n          </label>\n        );\n      })}\n    </fieldset>\n  );\n}\n",
+      "integrity": "sha256-JOOhzyk8k28lmtowRrrd8DywMHJZhHUzX4pjnQQL23E=",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ]
+}

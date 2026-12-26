@@ -105,12 +105,51 @@ function assertDarkTheme(config: ThemeConfig) {
   }
 }
 
+// Accept the token tree produced by this builder alongside the flat theme format.
+const colorToken = z
+  .object({ $type: z.literal("color"), $value: HexColorSchema })
+  .transform((token) => token.$value);
+const exportedTokens = z
+  .object({
+    neoncite: z.object({
+      color: z.object({
+        primary: colorToken,
+        accent: colorToken,
+        foreground: colorToken,
+        "muted-foreground": colorToken,
+        hairline: colorToken,
+        surface: z.object({ "0": colorToken, "1": colorToken, "2": colorToken, "3": colorToken }),
+      }),
+      radius: z.object({
+        base: z.object({
+          $type: z.literal("dimension"),
+          $value: z.object({ unit: z.literal("rem"), value: z.number() }),
+        }),
+      }),
+    }),
+  })
+  .transform(({ neoncite: { color, radius } }) => ({
+    primary: color.primary,
+    accent: color.accent,
+    foreground: color.foreground,
+    mutedFg: color["muted-foreground"],
+    hairline: color.hairline,
+    surface0: color.surface[0],
+    surface1: color.surface[1],
+    surface2: color.surface[2],
+    surface3: color.surface[3],
+    radius: radius.base.$value.value,
+  }));
 function normalizeImportedTheme(value: unknown): ThemeConfig {
   const candidate =
     typeof value === "object" && value !== null && "tokens" in value
       ? (value as { tokens: unknown }).tokens
       : value;
-  const config = ThemeConfigSchema.parse(candidate);
+  const config = ThemeConfigSchema.parse(
+    typeof candidate === "object" && candidate && "neoncite" in candidate
+      ? exportedTokens.parse(candidate)
+      : candidate,
+  );
   assertDarkTheme(config);
   return config;
 }
@@ -230,20 +269,35 @@ export function useThemeBuilder() {
         const parsed = z
           .array(z.object({ name: z.string(), config: ThemeConfigSchema }))
           .parse(JSON.parse(savedNamed));
+        parsed.forEach(({ config }) => assertDarkTheme(config));
         setSavedThemes(parsed);
       }
+    } catch {
+      // Storage may be blocked or from an older build. Shared URLs still work.
+    }
 
-      const params = new URLSearchParams(window.location.search);
-      const sharedTheme = params.get("theme");
-      if (sharedTheme) {
-        applyConfig(normalizeImportedTheme(JSON.parse(sharedTheme)), "Shared");
+    const shared = new URLSearchParams(window.location.search).get("theme");
+    if (shared) {
+      try {
+        applyConfig(normalizeImportedTheme(JSON.parse(shared)), "Shared");
         return;
+      } catch {
+        // An invalid link must not mask a valid active theme.
       }
+    }
 
+    try {
       const saved = localStorage.getItem(ACTIVE_THEME_KEY);
-      if (saved) applyConfig(normalizeImportedTheme(JSON.parse(saved)), "Custom");
-    } catch (error) {
-      console.error("Failed to hydrate Neoncite theme state", error);
+      if (saved) {
+        const config = normalizeImportedTheme(JSON.parse(saved));
+        const keys = Object.keys(ThemeConfigSchema.shape) as (keyof ThemeConfig)[];
+        const preset = THEME_PRESETS.find((candidate) =>
+          keys.every((key) => candidate[key] === config[key]),
+        );
+        applyConfig(config, preset?.name);
+      }
+    } catch {
+      // Keep the built-in preset. Loading the builder never writes to storage.
     }
   }, [applyConfig]);
 
@@ -299,9 +353,18 @@ export function useThemeBuilder() {
         ...savedThemes.filter((theme) => theme.name.toLowerCase() !== trimmed.toLowerCase()),
         { name: trimmed, config: currentConfig },
       ].sort((a, b) => a.name.localeCompare(b.name));
-      setSavedThemes(next);
-      localStorage.setItem(SAVED_THEMES_KEY, JSON.stringify(next));
+      // Preserve the existing two-key format. Publish the React state only
+      // after both writes succeed, restoring the old active theme on failure.
+      const previous = localStorage.getItem(ACTIVE_THEME_KEY);
       localStorage.setItem(ACTIVE_THEME_KEY, JSON.stringify(currentConfig));
+      try {
+        localStorage.setItem(SAVED_THEMES_KEY, JSON.stringify(next));
+      } catch (error) {
+        if (previous === null) localStorage.removeItem(ACTIVE_THEME_KEY);
+        else localStorage.setItem(ACTIVE_THEME_KEY, previous);
+        throw error;
+      }
+      setSavedThemes(next);
       setActivePreset(trimmed);
     },
     [currentConfig, savedThemes],
@@ -310,10 +373,11 @@ export function useThemeBuilder() {
   const deleteSavedTheme = useCallback(
     (name: string) => {
       const next = savedThemes.filter((theme) => theme.name !== name);
-      setSavedThemes(next);
       localStorage.setItem(SAVED_THEMES_KEY, JSON.stringify(next));
+      setSavedThemes(next);
+      if (activePreset === name) setActivePreset("Custom");
     },
-    [savedThemes],
+    [activePreset, savedThemes],
   );
 
   const loadSavedTheme = useCallback(

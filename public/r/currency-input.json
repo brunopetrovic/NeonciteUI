@@ -1,0 +1,18 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "currency-input",
+  "type": "registry:ui",
+  "description": "Edit decimal strings with an ISO currency label and localized preview.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "integrity": "sha256-Yjm4FUOKW0PQYPhG8rCh+7MzKyXKNUsIgCmVys4Q9Ew=",
+  "files": [
+    {
+      "path": "components/neoncite/currency-input.tsx",
+      "content": "\"use client\";\nimport { cn } from \"@/lib/utils\";\nexport function CurrencyInput({\n  label,\n  value,\n  onValueChange,\n  name,\n  currency = \"USD\",\n  locale = \"en-US\",\n  disabled,\n  className,\n}: {\n  label: string;\n  value: string;\n  onValueChange: (amount: string) => void;\n  name?: string;\n  currency?: string;\n  locale?: string;\n  disabled?: boolean;\n  className?: string;\n}) {\n  const formatter = new Intl.NumberFormat(locale, { style: \"currency\", currency });\n  const digits = formatter.resolvedOptions().maximumFractionDigits ?? 2;\n  const valid = new RegExp(\"^\\\\d{0,12}\" + (digits ? \"(?:\\\\.\\\\d{0,\" + digits + \"})?\" : \"\") + \"$\");\n  return (\n    <label className={cn(\"grid gap-2 text-sm\", disabled && \"opacity-50\", className)}>\n      <span>{label}</span>\n      <span className=\"flex items-center rounded-xl border border-hairline bg-surface-1 px-3 focus-within:border-neon-green\">\n        <span\n          aria-hidden\n          className=\"border-e border-hairline pe-3 font-mono text-xs text-neon-green\"\n        >\n          {currency}\n        </span>\n        <input\n          type=\"text\"\n          inputMode=\"decimal\"\n          aria-label={label + \" (\" + currency + \")\"}\n          name={name}\n          disabled={disabled}\n          value={value}\n          onChange={(e) => {\n            const raw = e.target.value.replace(\",\", \".\").replace(/^\\./, \"0.\");\n            if (valid.test(raw)) onValueChange(raw);\n          }}\n          className=\"min-w-0 flex-1 bg-transparent py-3 ps-3 font-mono text-lg outline-none\"\n          placeholder=\"0\"\n        />\n      </span>\n      <span className=\"text-end font-mono text-xs text-muted-foreground\">\n        {value ? formatter.format(Number(value)) : \"—\"}\n      </span>\n    </label>\n  );\n}\n",
+      "integrity": "sha256-Yjm4FUOKW0PQYPhG8rCh+7MzKyXKNUsIgCmVys4Q9Ew=",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ]
+}

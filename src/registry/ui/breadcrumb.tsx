@@ -35,7 +35,7 @@ export const BreadcrumbLink = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <a
     ref={ref}
-    className={cn("transition-colors hover:text-[color:var(--neon-pink)]", className)}
+    className={cn("motion-safe:transition-colors hover:text-[color:var(--neon-pink)]", className)}
     {...props}
   />
 ));

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "typography",
+  "type": "registry:ui",
+  "description": "A semantic type scale for headings, prose, lists and code.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "integrity": "sha256-760GnXwOV87NC6yLVxevTPD9zmJOJZhJmjtM7MV5B8M=",
+  "files": [
+    {
+      "path": "components/neoncite/typography.tsx",
+      "content": "import type * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\nconst styles = {\n  h1: \"text-4xl font-semibold tracking-tight text-balance sm:text-5xl\",\n  h2: \"text-3xl font-semibold tracking-tight\",\n  h3: \"text-2xl font-semibold tracking-tight\",\n  h4: \"text-lg font-semibold\",\n  p: \"leading-7\",\n  blockquote: \"border-s-2 border-primary ps-4 italic text-muted-foreground\",\n  code: \"rounded-md bg-surface-2 px-1.5 py-1 font-mono text-sm text-neon-cyan\",\n  ul: \"list-disc space-y-1 ps-6 marker:text-primary\",\n  ol: \"list-decimal space-y-1 ps-6 marker:text-primary\",\n  small: \"text-xs text-muted-foreground\",\n  span: \"font-mono text-xs uppercase tracking-widest text-primary\",\n};\nexport function Typography({\n  as: Tag = \"p\",\n  className,\n  ...props\n}: React.HTMLAttributes<HTMLElement> & { as?: keyof typeof styles }) {\n  return (\n    <Tag\n      className={cn(\"scroll-mt-24 [overflow-wrap:anywhere]\", styles[Tag], className)}\n      {...props}\n    />\n  );\n}\n",
+      "integrity": "sha256-760GnXwOV87NC6yLVxevTPD9zmJOJZhJmjtM7MV5B8M=",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ]
+}

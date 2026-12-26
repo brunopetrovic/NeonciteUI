@@ -1,0 +1,22 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "code-verification",
+  "type": "registry:block",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button",
+    "input-otp"
+  ],
+  "integrity": "sha256-vOP9FEO0Yof3yCkj9XoXmfFXT7D/0wPPhv+h2/dY/Ro=",
+  "files": [
+    {
+      "path": "components/neoncite/blocks/code-verification.tsx",
+      "content": "\"use client\";\nimport { useId, useState } from \"react\";\nimport { KeyRound, ShieldCheck } from \"lucide-react\";\nimport { Button } from \"@/registry/ui/button\";\nimport { InputOTP, InputOTPGroup, InputOTPSlot } from \"@/registry/ui/input-otp\";\nconst sample = \"482916\";\nexport function CodeVerification() {\n  const [value, setValue] = useState(\"\");\n  const [state, setState] = useState<\"idle\" | \"error\" | \"verified\">(\"idle\");\n  const hint = useId();\n  return (\n    <section className=\"@container rounded-2xl border border-hairline bg-surface-1 text-sm text-foreground [overflow-wrap:anywhere]\">\n      <div className=\"p-5 @lg:p-8 mx-auto max-w-md text-center\">\n        <div className=\"mx-auto mb-6 grid size-16 place-items-center rounded-2xl border border-neon-cyan/30 bg-neon-cyan/5 text-neon-cyan\">\n          {state === \"verified\" ? <ShieldCheck size={30} /> : <KeyRound size={30} />}\n        </div>\n        <p className=\"font-mono text-[11px] uppercase tracking-[.15em] text-neon-cyan\">\n          Authentication demo\n        </p>\n        <h2 className=\"text-2xl font-semibold tracking-tight\">Verify a code</h2>\n        <p id={hint} className=\"text-sm text-muted-foreground my-4\">\n          Enter the sample code <strong className=\"font-mono text-foreground\">{sample}</strong>.\n          This local exercise does not sign you in.\n        </p>\n        <form\n          className=\"grid justify-items-center gap-5\"\n          onSubmit={(e) => {\n            e.preventDefault();\n            setState(value === sample ? \"verified\" : \"error\");\n          }}\n        >\n          <InputOTP\n            maxLength={6}\n            value={value}\n            inputMode=\"numeric\"\n            pattern=\"[0-9]*\"\n            autoComplete=\"off\"\n            aria-label=\"Sample verification code\"\n            aria-invalid={state === \"error\"}\n            aria-describedby={hint}\n            onChange={(next) => {\n              setState(\"idle\");\n              setValue(next);\n            }}\n          >\n            <InputOTPGroup>\n              {Array.from({ length: 6 }, (_, i) => (\n                <InputOTPSlot key={i} index={i} className=\"w-8 @sm:w-10\" />\n              ))}\n            </InputOTPGroup>\n          </InputOTP>\n          <p role=\"status\" className=\"min-h-5\">\n            {state === \"error\"\n              ? \"Code does not match. Try again.\"\n              : state === \"verified\"\n                ? \"Sample code verified.\"\n                : \"Six digits required\"}\n          </p>\n          <div className=\"flex flex-wrap items-center gap-3\">\n            <Button\n              type=\"button\"\n              variant=\"ghost\"\n              onClick={() => {\n                setValue(\"\");\n                setState(\"idle\");\n              }}\n            >\n              Clear\n            </Button>\n            <Button\n              type=\"submit\"\n              variant=\"neon\"\n              disabled={value.length !== 6 || state === \"verified\"}\n            >\n              Verify\n            </Button>\n          </div>\n        </form>\n      </div>\n    </section>\n  );\n}\n",
+      "integrity": "sha256-vOP9FEO0Yof3yCkj9XoXmfFXT7D/0wPPhv+h2/dY/Ro=",
+      "type": "registry:block",
+      "target": ""
+    }
+  ]
+}

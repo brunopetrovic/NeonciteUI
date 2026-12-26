@@ -1,0 +1,22 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "waveform-hero",
+  "type": "registry:block",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button",
+    "segmented-control"
+  ],
+  "integrity": "sha256-9mKegzIxJtYlLAuamRX2/yeqBARRqLuzW6Hkqqvz+tA=",
+  "files": [
+    {
+      "path": "components/neoncite/blocks/waveform-hero.tsx",
+      "content": "\"use client\";\nimport { useState } from \"react\";\nimport { AudioWaveform, RotateCcw } from \"lucide-react\";\nimport { Button } from \"@/registry/ui/button\";\nimport { SegmentedControl } from \"@/registry/ui/segmented-control\";\nexport function WaveformHero() {\n  const [frequency, setFrequency] = useState(3);\n  const [shape, setShape] = useState(\"Sine\");\n  // Draw one 100-unit period. Scaling its repetitions avoids resampling hundreds\n  // of points for each line on every slider event.\n  const cycle =\n    shape === \"Sine\"\n      ? \"c8.33 -36.65 16.67 -70 25 -70s16.67 33.35 25 70s16.67 70 25 70s16.67 -33.35 25 -70\"\n      : shape === \"Triangle\"\n        ? \"l25 -70 50 140 25 -70\"\n        : \"v-70h50v140h50v-70\";\n  const path = \"M0 0\" + cycle.repeat(frequency);\n  return (\n    <section className=\"@container rounded-2xl border border-hairline bg-surface-1 text-sm text-foreground [overflow-wrap:anywhere] overflow-hidden\">\n      <div className=\"bg-linear-to-b from-neon-cyan/10 to-surface-0 px-5 pt-10 text-center\">\n        <p className=\"font-mono text-[11px] uppercase tracking-[.15em] text-neon-cyan inline-flex items-center gap-2\">\n          <AudioWaveform />\n          Oscillator lab · Interactive demo\n        </p>\n        <h2 className=\"text-[clamp(2rem,7cqw,5rem)] font-semibold tracking-[-.055em] leading-none mx-auto my-6 max-w-3xl\">\n          See the shape\n          <br />\n          of a signal.\n        </h2>\n        <p className=\"text-sm text-muted-foreground\">\n          Change the waveform and tune one second of output.\n        </p>\n        <svg\n          viewBox=\"0 0 720 200\"\n          role=\"img\"\n          aria-label={`${shape} wave at ${frequency} hertz`}\n          className=\"mt-4 w-full text-neon-cyan\"\n        >\n          {Array.from({ length: 13 }, (_, i) => (\n            <path key={i} d={`M${i * 60} 0v200`} stroke=\"currentColor\" opacity=\".12\" />\n          ))}\n          <path d=\"M0 100H720\" stroke=\"currentColor\" opacity=\".45\" strokeDasharray=\"3 4\" />\n          {[0.4, 0.7, 1].map((scale) => (\n            <path\n              key={scale}\n              d={path}\n              transform={`translate(0 100) scale(${7.2 / frequency} ${scale})`}\n              vectorEffect=\"non-scaling-stroke\"\n              stroke=\"currentColor\"\n              strokeWidth=\"2\"\n              fill=\"none\"\n              opacity={scale ** 3}\n            />\n          ))}\n        </svg>\n      </div>\n      <div className=\"flex flex-wrap items-center justify-between gap-3 border-t border-hairline p-5\">\n        <SegmentedControl\n          label=\"Waveform\"\n          value={shape}\n          onValueChange={setShape}\n          options={[\"Sine\", \"Triangle\", \"Pulse\"].map((value) => ({ value, label: value }))}\n        />\n        <label className=\"flex flex-wrap items-center gap-3\">\n          Frequency{\" \"}\n          <input\n            type=\"range\"\n            aria-label=\"Frequency\"\n            aria-valuetext={`${frequency} Hz`}\n            min={1}\n            max={10}\n            value={frequency}\n            onChange={(e) => setFrequency(+e.target.value)}\n            className=\"w-28 accent-neon-cyan\"\n          />{\" \"}\n          <span className=\"font-mono\">{frequency} Hz</span>\n        </label>\n        <Button\n          type=\"button\"\n          size=\"sm\"\n          onClick={() => {\n            setShape(\"Sine\");\n            setFrequency(3);\n          }}\n        >\n          <RotateCcw />\n          Reset\n        </Button>\n      </div>\n    </section>\n  );\n}\n",
+      "integrity": "sha256-9mKegzIxJtYlLAuamRX2/yeqBARRqLuzW6Hkqqvz+tA=",
+      "type": "registry:block",
+      "target": ""
+    }
+  ]
+}

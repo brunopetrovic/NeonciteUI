@@ -4,10 +4,13 @@ Thanks for helping improve Neoncite/UI. Contributions should preserve the projec
 
 ## Development
 
-Use the production-pinned Node.js 22 release and install the root dependencies:
+Use Node.js 22.22.0 or later with npm 11. Run `nvm use` to select the Node version from [`.nvmrc`](.nvmrc). [CI](.github/workflows/ci.yml) also pins the npm version. Install the root dependencies and both package dependency trees.
 
 ```bash
 npm ci
+npm ci --prefix packages/cli
+npm ci --prefix packages/ui
+npx playwright install --with-deps chromium
 npm run dev
 ```
 
@@ -21,13 +24,18 @@ npm run validate:registry
 npm run validate:generated
 ```
 
-Before opening a pull request, run:
+Before opening a pull request, stop the development server and run the release checks.
 
 ```bash
+npm run audit:deploy
 npm run validate
 npm run build --prefix packages/cli
 npm run build --prefix packages/ui
+node --test tests/cli-setup.mjs tests/package-smoke.mjs
+node tests/cli-smoke.mjs
 ```
+
+See [RELEASING.md](RELEASING.md) for Cloudflare preview verification and the separate npm publication process.
 
 ## Registry workflow
 

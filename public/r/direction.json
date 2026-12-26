@@ -1,0 +1,20 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "direction",
+  "type": "registry:ui",
+  "description": "Synchronize text flow and Radix controls across writing directions.",
+  "dependencies": [
+    "@radix-ui/react-direction"
+  ],
+  "registryDependencies": [],
+  "integrity": "sha256-Uxg7RyByKQc0wEdWyjOxO0RIZYJrPOgFoel2y3etbRI=",
+  "files": [
+    {
+      "path": "components/neoncite/direction.tsx",
+      "content": "\"use client\";\nimport type * as React from \"react\";\nimport { DirectionProvider as RadixDirection } from \"@radix-ui/react-direction\";\n\nexport function DirectionProvider({\n  dir,\n  children,\n  ...props\n}: Omit<React.ComponentPropsWithoutRef<\"div\">, \"dir\"> & { dir: \"ltr\" | \"rtl\" }) {\n  return (\n    <RadixDirection dir={dir}>\n      <div dir={dir} {...props}>\n        {children}\n      </div>\n    </RadixDirection>\n  );\n}\nexport { useDirection } from \"@radix-ui/react-direction\";\n",
+      "integrity": "sha256-Uxg7RyByKQc0wEdWyjOxO0RIZYJrPOgFoel2y3etbRI=",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ]
+}

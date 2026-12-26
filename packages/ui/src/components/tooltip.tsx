@@ -18,7 +18,7 @@ export const TooltipContent = React.forwardRef<
       "z-50 overflow-hidden rounded-[8px] border border-[color:var(--hairline)] bg-[color:var(--surface-3)]",
       "px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-wider text-foreground",
       "shadow-[var(--shadow-floating)]",
-      "data-[state=delayed-open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=delayed-open]:fade-in-0",
+      "motion-safe:data-[state=delayed-open]:animate-in motion-safe:data-[state=closed]:animate-out motion-safe:data-[state=closed]:fade-out-0 motion-safe:data-[state=delayed-open]:fade-in-0",
       className,
     )}
     {...props}

@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { spawn, spawnSync } from "node:child_process";
+import { execFileSync, spawn, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -44,17 +44,56 @@ try {
     cwd: appDir,
   });
 
+  fs.writeFileSync(
+    path.join(appDir, "vite.config.ts"),
+    `import {defineConfig} from "vite"
+import react from "@vitejs/plugin-react"
+import tailwind from "@tailwindcss/vite"
+export default defineConfig({plugins:[react(),tailwind()]})
+`,
+  );
   const cssPath = path.join(appDir, "src/index.css");
   fs.writeFileSync(cssPath, '@import "tailwindcss";\n');
 
   const cli = path.join(root, "packages/cli/dist/index.js");
   run(process.execPath, [cli, "init", "-y", "--registry", registryUrl], { cwd: appDir });
+  const matches = JSON.parse(
+    execFileSync(
+      process.execPath,
+      [cli, "list", "analytics-workspace", "--type", "block", "--json"],
+      {
+        cwd: appDir,
+        encoding: "utf8",
+      },
+    ),
+  );
+  if (matches.length !== 1 || matches[0].name !== "analytics-workspace") {
+    throw new Error("CLI search did not return the expected block from the configured registry.");
+  }
   run(
     process.execPath,
     [
       cli,
       "add",
       "button",
+      "badge",
+      "field",
+      "native-select",
+      "direction",
+      "empty",
+      "item",
+      "table",
+      "typography",
+      "code-block",
+      "attachment",
+      "bubble",
+      "marker",
+      "message",
+      "message-scroller",
+      "trace",
+      "questionnaire",
+      "sidebar",
+      "toast",
       "data-table",
       "dialog",
       "form",
@@ -63,6 +102,9 @@ try {
       "terminal",
       "server-card",
       "telemetry-dashboard",
+      "sprint-studio",
+      "rating",
+      "aurora",
       "theme-neoncite",
       "-y",
     ],
@@ -72,12 +114,16 @@ try {
   fs.writeFileSync(
     path.join(appDir, "src/App.tsx"),
     `import "./styles/theme-neoncite.css";
+import { CodeBlock } from "./components/neoncite/code-block";
+import { NativeSelect } from "./components/neoncite/native-select";
 import { Button } from "./components/neoncite/button";
 import { Combobox } from "./components/neoncite/combobox";
 import { DatePicker } from "./components/neoncite/date-picker";
 import { Terminal, TerminalLine } from "./components/neoncite/terminal";
 import { ServerCard } from "./components/neoncite/server-card";
 import { TelemetryDashboard } from "./components/neoncite/blocks/telemetry-dashboard";
+import { SprintStudio } from "./components/neoncite/blocks/sprint-studio";
+import { Aurora } from "./components/neoncite/aurora";
 
 export default function App() {
   return (
@@ -88,9 +134,13 @@ export default function App() {
           <Combobox options={[{ value: "iad", label: "iad-1" }, { value: "fra", label: "fra-1" }]} />
           <DatePicker />
         </div>
+        <NativeSelect aria-label="Region"><option>Paris</option></NativeSelect>
+        <CodeBlock code="npm run build" lineNumbers />
         <Terminal><TerminalLine>neoncite doctor</TerminalLine></Terminal>
         <ServerCard name="edge-01" region="fra" cpu={34} memory={61} storage={48} />
         <TelemetryDashboard />
+        <SprintStudio />
+        <div className="relative h-40"><Aurora variant="polar" /></div>
       </div>
     </main>
   );
@@ -99,7 +149,13 @@ export default function App() {
   );
 
   run("npm", ["run", "build"], { cwd: appDir });
-  run("npx", ["tsc", "--noEmit"], { cwd: appDir });
+  // Verify the selective build first so a full install cannot mask missing dependencies.
+  run(process.execPath, [cli, "add", "--all", "-y"], { cwd: appDir });
+  const blocks = JSON.parse(fs.readFileSync(path.join(root, "src/registry/blocks.json"), "utf8"));
+  run(process.execPath, [cli, "add", ...blocks.map((block) => block.slug), "-y"], {
+    cwd: appDir,
+  });
+  run("npx", ["tsc", "--noEmit", "-p", "tsconfig.app.json"], { cwd: appDir });
   console.log(`[clean-room] passed at ${appDir}`);
 } finally {
   server?.kill();

@@ -37,13 +37,11 @@ function AccessibilityPage() {
         <p className="mt-3 text-sm leading-relaxed text-foreground">
           Neoncite/UI is intentionally dark-mode only. It does not support light mode. Projects with
           accessibility requirements for light interfaces or high-contrast modes should evaluate
-          whether this constraint is compatible with their needs. prefers-contrast: more is
-          partially supported through increased glow intensity.
+          whether this constraint is compatible with their needs.
         </p>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          In the current token implementation, high-contrast preference strengthens hairlines and
-          muted text while reducing non-essential glows to limit visual noise. The sentence above is
-          retained verbatim as the public compatibility notice requested for the project.
+          With <code>prefers-contrast: more</code>, the token stylesheet strengthens hairlines and
+          muted text and reduces decorative glows.
         </p>
       </section>
 

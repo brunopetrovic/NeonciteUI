@@ -1,0 +1,21 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "invoice-ledger",
+  "type": "registry:block",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "segmented-control"
+  ],
+  "integrity": "sha256-wHGNSu1GEZYnKLtHSxgbl5/wERHeBoPz7zvaCAxQpr4=",
+  "files": [
+    {
+      "path": "components/neoncite/blocks/invoice-ledger.tsx",
+      "content": "\"use client\";\nimport { useState } from \"react\";\nimport { ReceiptText } from \"lucide-react\";\nimport { SegmentedControl } from \"@/registry/ui/segmented-control\";\nconst invoices = [\n  { id: \"INV-031\", date: \"Apr 03\", title: \"Lab equipment\", amount: 648, status: \"Open\" },\n  { id: \"INV-029\", date: \"Mar 28\", title: \"Equipment servicing\", amount: 192, status: \"Paid\" },\n  { id: \"INV-022\", date: \"Mar 14\", title: \"Prototype supplies\", amount: 216, status: \"Open\" },\n  { id: \"INV-015\", date: \"Feb 26\", title: \"Workshop rental\", amount: 370, status: \"Paid\" },\n];\nexport function InvoiceLedger() {\n  const [status, setStatus] = useState(\"All\");\n  const [sort, setSort] = useState(\"Newest\");\n  const visible = invoices.filter((i) => status === \"All\" || i.status === status);\n  if (sort !== \"Newest\") visible.sort((a, b) => b.amount - a.amount);\n  return (\n    <section className=\"@container rounded-2xl border border-hairline bg-surface-1 text-sm text-foreground [overflow-wrap:anywhere]\">\n      <div className=\"p-5 @lg:p-8\">\n        <p className=\"font-mono text-[11px] uppercase tracking-[.15em] text-neon-cyan\">\n          Demo ledger · USD\n        </p>\n        <div className=\"flex flex-wrap items-center justify-between gap-3\">\n          <h2 className=\"text-2xl font-semibold tracking-tight\">Invoices</h2>\n          <select\n            className=\"h-10 rounded-lg border border-hairline bg-surface-0 px-3 text-sm text-foreground focus-visible:outline-ring\"\n            aria-label=\"Sort invoices\"\n            value={sort}\n            onChange={(e) => setSort(e.target.value)}\n          >\n            <option>Newest</option>\n            <option>Largest amount</option>\n          </select>\n        </div>\n        <div className=\"flex flex-wrap items-center justify-between gap-3 my-5\">\n          <SegmentedControl\n            label=\"Payment state\"\n            value={status}\n            onValueChange={setStatus}\n            options={[\"All\", \"Open\", \"Paid\"].map((value) => ({ value, label: value }))}\n          />\n          <p role=\"status\" className=\"font-mono\">\n            {visible.length} invoices · ${visible.reduce((sum, i) => sum + i.amount, 0)}\n          </p>\n        </div>\n        <ul className=\"divide-y divide-hairline\">\n          {visible.map((i) => (\n            <li key={i.id} className=\"flex flex-wrap items-center justify-between gap-3 py-4\">\n              <div className=\"flex flex-wrap items-center gap-3\">\n                <ReceiptText className=\"text-muted-foreground\" />\n                <div>\n                  <h3>{i.title}</h3>\n                  <p className=\"text-xs text-muted-foreground mt-1 font-mono\">\n                    {i.id} / {i.date}\n                  </p>\n                </div>\n              </div>\n              <div className=\"flex flex-wrap items-center gap-3\">\n                <span className={i.status === \"Open\" ? \"text-neon-yellow\" : \"text-neon-green\"}>\n                  {i.status}\n                </span>\n                <strong className=\"w-16 text-end font-mono\">${i.amount}</strong>\n              </div>\n            </li>\n          ))}\n        </ul>\n      </div>\n    </section>\n  );\n}\n",
+      "integrity": "sha256-wHGNSu1GEZYnKLtHSxgbl5/wERHeBoPz7zvaCAxQpr4=",
+      "type": "registry:block",
+      "target": ""
+    }
+  ]
+}

@@ -1,4 +1,208 @@
+@import "tailwindcss" source(none);
 @import "../packages/ui/tokens.css";
 
 @source "./**/*.{ts,tsx,html}";
-@source "../packages/ui/src/**/*.{ts,tsx}";
+
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2")
+    format("woff2");
+}
+:where(a, button, input, textarea, select, summary):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+:where(button:not(:disabled), summary) {
+  cursor: pointer;
+}
+:where(section[id]) {
+  scroll-margin-block-start: 5rem;
+}
+/* Move the grid on its own layer instead of repainting the hero every frame. */
+@keyframes home-grid-pan {
+  to {
+    transform: translate3d(64px, 64px, 0);
+  }
+}
+.home-grid {
+  inset: -64px 0 0 -64px;
+  animation-name: home-grid-pan;
+  background-image:
+    linear-gradient(to right, #ffffff0b 1px, transparent 1px),
+    linear-gradient(#ffffff0b 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(to right, transparent, black 62%, transparent);
+}
+.demo-panel {
+  background: linear-gradient(125deg, #151518, #0c0c0f 70%);
+  box-shadow: inset 0 1px 0 #ffffff0d;
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  min-width: 0;
+  padding: 1.35rem;
+}
+
+.hero-assembly {
+  --offset: 0px;
+}
+.hero-assembly[data-open="false"] {
+  --offset: 8%;
+}
+.hero-base {
+  transform: translate3d(calc(-1 * var(--dx, 0px)), calc(-1 * var(--dy, 0px) - var(--offset)), 0);
+}
+.hero-cap {
+  transform: translate3d(var(--dx, 0px), calc(var(--dy, 0px) + var(--offset)), 0);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-assembly {
+    transition: filter 450ms ease;
+  }
+  .hero-base,
+  .hero-cap {
+    transition: transform 480ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+
+/* Keep chrome stationary and carry named catalog titles into their detail pages. */
+@media (prefers-reduced-motion: no-preference) {
+  .site-bar {
+    view-transition-name: site-bar;
+  }
+  ::view-transition-group(*) {
+    animation-duration: var(--motion-base, 220ms);
+    animation-timing-function: var(--motion-ease, ease-out);
+  }
+  ::view-transition-old(root) {
+    animation: depart var(--motion-fast, 140ms) ease-in both;
+  }
+  ::view-transition-new(root) {
+    animation: arrive var(--motion-base, 220ms) var(--motion-ease, ease-out) both;
+  }
+}
+@keyframes depart {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translate(
+      calc(var(--route-x, 0px) * var(--route-direction, 1)),
+      var(--route-y, 5px)
+    );
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* Draw from the leading edge and retract toward the trailing edge. The current
+   page owns the line even after the pointer leaves the navigation. */
+.site-line {
+  position: absolute;
+  inset-inline: 0.75rem;
+  bottom: 0.1rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--neon-cyan);
+  box-shadow: 0 1px 9px color-mix(in srgb, var(--neon-cyan) 50%, transparent);
+  transform: scaleX(0);
+  transform-origin: right;
+}
+.site-link:dir(rtl) .site-line {
+  transform-origin: left;
+}
+.site-link:is([aria-current], :hover, :focus-visible) .site-line {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.site-link:dir(rtl):is([aria-current], :hover, :focus-visible) .site-line {
+  transform-origin: right;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-line {
+    transition: transform var(--motion-fast) var(--motion-ease);
+  }
+  .site-link[aria-current] .site-line {
+    view-transition-name: page-marker;
+  }
+  /* Kept separate from the header snapshot so only the thin line travels. */
+  ::view-transition-group(page-marker) {
+    animation-duration: var(--motion-base);
+    animation-timing-function: cubic-bezier(0.18, 0.85, 0.25, 1);
+    z-index: 1;
+  }
+  :root:active-view-transition-type(detail) {
+    --route-x: 12px;
+    --route-y: 0px;
+  }
+  :root:active-view-transition-type(catalog) {
+    --route-x: -12px;
+    --route-y: 0px;
+  }
+  :root:dir(rtl) {
+    --route-direction: -1;
+  }
+  ::view-transition {
+    pointer-events: none;
+  }
+}
+
+.home-grid {
+  animation-play-state: paused;
+}
+.hero-assembly[data-playing="false"] {
+  --dx: 0px !important;
+  --dy: 0px !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-assembly {
+    --dx: 0px !important;
+    --dy: 0px !important;
+  }
+}
+@keyframes lift-layer {
+  from {
+    opacity: 0.4;
+    translate: 0 7%;
+  }
+}
+@keyframes settle-chart {
+  from {
+    opacity: 0.62;
+    transform: scaleY(0.86);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-base,
+  .hero-core,
+  .hero-cap {
+    animation: lift-layer 520ms var(--motion-ease) backwards;
+  }
+  .hero-core {
+    animation-delay: 50ms;
+  }
+  .hero-cap {
+    animation-delay: 100ms;
+  }
+  .traffic-plot {
+    transform-origin: bottom;
+    animation: settle-chart var(--motion-base) var(--motion-ease) both;
+  }
+}

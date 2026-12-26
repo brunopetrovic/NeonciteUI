@@ -1,0 +1,22 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "experiment-results",
+  "type": "registry:block",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "native-select",
+    "switch"
+  ],
+  "integrity": "sha256-QgdfH6BtfYFU4Tw9js28DrsjI7mvtNDGrcT8tBtwv0w=",
+  "files": [
+    {
+      "path": "components/neoncite/blocks/experiment-results.tsx",
+      "content": "\"use client\";\nimport { useState } from \"react\";\nimport { FlaskConical } from \"lucide-react\";\nimport { NativeSelect } from \"@/registry/ui/native-select\";\nimport { Switch } from \"@/registry/ui/switch\";\n\nconst variants = [\n  { name: \"Control\", people: 2280, converted: 274 },\n  { name: \"Short form\", people: 2340, converted: 351 },\n  { name: \"Guided setup\", people: 2200, converted: 332 },\n];\nexport function ExperimentResults() {\n  const [baseline, setBaseline] = useState(0);\n  const [relative, setRelative] = useState(false);\n  const base = variants[baseline].converted / variants[baseline].people;\n  return (\n    <section className=\"@container overflow-hidden rounded-2xl border border-hairline bg-surface-0 text-sm text-foreground\">\n      <div className=\"space-y-5 p-4 @lg:p-7\">\n        <div className=\"flex flex-wrap items-center justify-between gap-3\">\n          <h2 className=\"flex items-center gap-2 text-xl font-semibold tracking-tight\">\n            <FlaskConical aria-hidden className=\"text-neon-yellow\" />\n            Signup test\n          </h2>\n          <span className=\"rounded-full border border-hairline bg-surface-2 px-2.5 py-1 font-mono text-[11px] text-muted-foreground\">\n            Demo · EXP-18\n          </span>\n        </div>\n        <div className=\"flex flex-wrap items-center justify-between gap-3\">\n          <label className=\"grid gap-2 text-xs text-muted-foreground\">\n            Compare against\n            <NativeSelect value={baseline} onChange={(e) => setBaseline(+e.target.value)}>\n              {variants.map((v, i) => (\n                <option value={i} key={v.name}>\n                  {v.name}\n                </option>\n              ))}\n            </NativeSelect>\n          </label>\n          <label className=\"flex flex-wrap items-center gap-2\">\n            <Switch checked={relative} onCheckedChange={setRelative} />\n            Relative lift\n          </label>\n        </div>\n        <div className=\"grid gap-3 @2xl:grid-cols-3\">\n          {variants.map(({ name, people, converted }, i) => {\n            const rate = converted / people;\n            const delta = (100 * (rate - base)) / (relative ? base : 1);\n            return (\n              <article className=\"rounded-xl border border-hairline bg-surface-1 p-4\" key={name}>\n                <h3 className=\"text-base font-medium tracking-tight\">{name}</h3>\n                <p className=\"my-4 font-mono text-2xl\">{(100 * rate).toFixed(2)}%</p>\n                <div className=\"h-2 overflow-hidden rounded-full bg-surface-3\">\n                  <div\n                    className=\"h-full rounded-full bg-gradient-to-r from-neon-pink via-neon-purple to-neon-cyan motion-safe:transition-[width]\"\n                    style={{ width: 100 * rate + \"%\" }}\n                  />\n                </div>\n                <p className=\"my-3 text-xs text-muted-foreground\">\n                  {converted} / {people} converted\n                </p>\n                <p className={delta < 0 ? \"text-neon-yellow\" : \"text-neon-cyan\"}>\n                  {baseline === i\n                    ? \"Baseline\"\n                    : (delta > 0 ? \"+\" : \"\") + delta.toFixed(2) + (relative ? \"%\" : \" pp\")}\n                </p>\n              </article>\n            );\n          })}\n        </div>\n        <p className=\"text-xs leading-relaxed text-muted-foreground\">\n          Observed rates only. Differences are shown in{\" \"}\n          {relative ? \"percent relative to the baseline\" : \"percentage points (pp)\"}.\n        </p>\n      </div>\n    </section>\n  );\n}\n",
+      "integrity": "sha256-QgdfH6BtfYFU4Tw9js28DrsjI7mvtNDGrcT8tBtwv0w=",
+      "type": "registry:block",
+      "target": ""
+    }
+  ]
+}

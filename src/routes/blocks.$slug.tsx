@@ -1,14 +1,25 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { Check, ChevronLeft, Copy, ExternalLink, Monitor, Smartphone, Tablet } from "lucide-react";
+import { SiteMain } from "@/components/site/SiteMain";
+import { StarterLink } from "@/components/docs/StarterLink";
+import { createFileRoute, Link, notFound, useHydrated } from "@tanstack/react-router";
+import { ChevronLeft, ExternalLink, Monitor, Smartphone, Tablet } from "lucide-react";
+import { useRegistrySetup } from "@/hooks/use-registry-setup";
+import { SourceDisclosure } from "@/components/docs/SourceDisclosure";
+import { PreviewRegistry } from "@/components/docs/PreviewRegistry";
 import * as React from "react";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
-import { Button } from "@/registry/ui/button";
-import { BLOCKS, getBlock, useBlockPreview } from "@/registry/block-loader";
+import { CopyButton } from "@/registry/ui/copy-button";
+import { BLOCKS, type BlockMetadata } from "@/registry/block-index";
 
 export const Route = createFileRoute("/blocks/$slug")({
-  head: ({ params }) => {
+  loader: async ({ params }) => {
+    const { getBlock } = await import("@/registry/block-index");
     const block = getBlock(params.slug);
+    if (!block) throw notFound();
+    return { block };
+  },
+  head: ({ loaderData }) => {
+    const block = loaderData?.block;
     return {
       meta: [
         { title: block ? `${block.name} Block — Neoncite/UI` : "Block not found — Neoncite/UI" },
@@ -21,11 +32,6 @@ export const Route = createFileRoute("/blocks/$slug")({
       ],
     };
   },
-  loader: ({ params }) => {
-    const block = getBlock(params.slug);
-    if (!block) throw notFound();
-    return { block };
-  },
   component: BlockDetailPage,
 });
 
@@ -37,26 +43,62 @@ const widths: Record<Viewport, string> = {
   mobile: "390px",
 };
 
+// Keep a single browsing context so media queries respond to the frame width
+// without losing drafts, selections or scroll state when changing devices.
+function BlockViewport({ block, viewport }: { block: BlockMetadata; viewport: Viewport }) {
+  const frame = React.useRef<HTMLIFrameElement>(null);
+
+  React.useEffect(() => {
+    const node = frame.current;
+    if (!node || typeof ResizeObserver === "undefined") return;
+    let observer: ResizeObserver | undefined;
+    function measure() {
+      observer?.disconnect();
+      const main = node?.contentDocument?.querySelector("main");
+      if (!node || !main) return;
+      const resize = () => {
+        node.style.height = Math.ceil(main.getBoundingClientRect().height) + "px";
+      };
+      observer = new ResizeObserver(resize);
+      observer.observe(main);
+      resize();
+    }
+    node.addEventListener("load", measure);
+    measure();
+    return () => {
+      node.removeEventListener("load", measure);
+      observer?.disconnect();
+    };
+  }, []);
+
+  return (
+    <div className="bg-surface-1 max-sm:-mx-4 sm:rounded-[18px] sm:border sm:border-hairline sm:p-3 md:p-5">
+      <iframe
+        ref={frame}
+        title={block.name + " " + viewport + " preview"}
+        className="mx-auto block h-[75vh] min-h-48 max-w-full border-0 bg-surface-0 motion-safe:transition-[width] motion-safe:duration-200 sm:rounded-[14px]"
+        style={{ width: widths[viewport] }}
+        src={`/preview/${block.slug}`}
+      />
+    </div>
+  );
+}
+
 function BlockDetailPage() {
-  const { block } = Route.useLoaderData() as { block: ReturnType<typeof getBlock> & object };
-  const Preview = useBlockPreview(block.slug);
+  const { block } = Route.useLoaderData() as { block: BlockMetadata };
+
   const [viewport, setViewport] = React.useState<Viewport>("desktop");
-  const [copied, setCopied] = React.useState(false);
-  const command = `npx neoncite add ${block.slug}`;
+  const hydrated = useHydrated();
+  const { cli } = useRegistrySetup();
+  const command = `${cli} add ${block.slug}`;
   const currentIndex = BLOCKS.findIndex((item) => item.slug === block.slug);
   const previous = currentIndex > 0 ? BLOCKS[currentIndex - 1] : null;
   const next = currentIndex < BLOCKS.length - 1 ? BLOCKS[currentIndex + 1] : null;
 
-  const copy = async () => {
-    await navigator.clipboard.writeText(command);
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1500);
-  };
-
   return (
     <div className="min-h-screen flex flex-col bg-[color:var(--surface-0)]">
       <SiteHeader />
-      <main className="flex-1 mx-auto w-full max-w-[1400px] px-4 md:px-8 py-10 md:py-14">
+      <SiteMain className="flex-1 mx-auto w-full max-w-[1400px] px-4 md:px-8 py-10 md:py-14">
         <Link
           to="/blocks"
           className="mb-6 inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-widest text-muted-foreground hover:text-foreground"
@@ -64,50 +106,42 @@ function BlockDetailPage() {
           <ChevronLeft className="h-3 w-3" /> All Blocks
         </Link>
 
-        <header className="mb-8 flex flex-col gap-5 border-b border-[color:var(--hairline)] pb-8 lg:flex-row lg:items-end lg:justify-between">
+        <header className="mb-6 flex flex-col gap-5 border-b border-[color:var(--hairline)] pb-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-[.2em] neon-cyan">
-              registry:block
+              {block.category} · Sample data
             </p>
-            <h1 className="mt-2 font-mono text-[36px] font-bold tracking-tighter neon-white md:text-[52px]">
-              {block.name}
+            <h1 className="mt-2 font-mono text-[36px] font-semibold leading-tight tracking-[-.05em] text-white md:text-[48px]">
+              <span className="inline-block" style={{ viewTransitionName: "block-" + block.slug }}>
+                {block.name}
+              </span>
             </h1>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-              Installable source Block composed from public Neoncite primitives. Preview data is
-              illustrative and should be replaced with your product content.
+              Try the demo or download the React project. Replace sample data with your own
+              services.
             </p>
           </div>
-          <div className="flex flex-wrap gap-2">
-            <Button variant="outline" size="sm" onClick={copy}>
-              {copied ? (
-                <Check className="h-3.5 w-3.5 text-[color:var(--neon-green)]" />
-              ) : (
-                <Copy className="h-3.5 w-3.5" />
-              )}
-              {copied ? "Copied" : "Copy install"}
-            </Button>
-            <a
-              href={`/r/${block.slug}.json`}
+          <div className="flex flex-wrap items-center gap-2">
+            <StarterLink slug={block.slug} />
+            <CopyButton value={command} idleLabel="Copy install" />
+            <Link
+              to="/preview/$slug"
+              params={{ slug: block.slug }}
               target="_blank"
               rel="noreferrer"
               className="inline-flex h-8 items-center gap-1.5 rounded-[8px] border border-[color:var(--hairline)] px-3 font-mono text-[10px] uppercase tracking-wider text-muted-foreground hover:bg-white/5 hover:text-foreground"
             >
-              Registry JSON <ExternalLink className="h-3 w-3" />
-            </a>
-            <a
-              href={`https://github.com/brunopetrovic/NeonciteUI/blob/main/src/components/blocks/${block.source}`}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex h-8 items-center gap-1.5 rounded-[8px] border border-[color:var(--hairline)] px-3 font-mono text-[10px] uppercase tracking-wider text-muted-foreground hover:bg-white/5 hover:text-foreground"
-            >
-              Source <ExternalLink className="h-3 w-3" />
-            </a>
+              Full screen <ExternalLink className="h-3 w-3" />
+            </Link>
           </div>
         </header>
 
+        <PreviewRegistry />
         <section className="mb-8">
           <div className="mb-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <code className="font-mono text-[11px] text-muted-foreground">{command}</code>
+            <code className="min-w-0 break-words font-mono text-[11px] text-muted-foreground">
+              {command}
+            </code>
             <div className="inline-flex self-start rounded-[9px] border border-[color:var(--hairline)] bg-[color:var(--surface-1)] p-1">
               {(
                 [
@@ -118,6 +152,7 @@ function BlockDetailPage() {
               ).map(([id, Icon, label]) => (
                 <button
                   key={id}
+                  disabled={!hydrated}
                   type="button"
                   onClick={() => setViewport(id)}
                   aria-pressed={viewport === id}
@@ -133,25 +168,8 @@ function BlockDetailPage() {
             </div>
           </div>
 
-          <div className="overflow-x-auto rounded-[18px] border border-[color:var(--hairline)] bg-[color:var(--surface-1)] p-3 md:p-5">
-            <div
-              className="mx-auto overflow-hidden rounded-[14px] border border-[color:var(--hairline)] bg-[color:var(--surface-0)] transition-[width] duration-200 motion-reduce:transition-none"
-              style={{ width: widths[viewport], maxWidth: "100%" }}
-            >
-              {Preview ? (
-                <div className="relative">
-                  <div className="pointer-events-none absolute left-3 top-3 z-20 rounded-[6px] border border-[color:var(--hairline)] bg-black/70 px-2 py-1 font-mono text-[9px] uppercase tracking-widest text-muted-foreground backdrop-blur">
-                    Demo content
-                  </div>
-                  <Preview />
-                </div>
-              ) : (
-                <div className="flex min-h-[320px] items-center justify-center font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
-                  Loading preview…
-                </div>
-              )}
-            </div>
-          </div>
+          <BlockViewport key={"frame-" + block.slug} block={block} viewport={viewport} />
+          <SourceDisclosure key={block.slug} slug={block.slug} />
         </section>
 
         <nav className="grid grid-cols-2 gap-3 border-t border-[color:var(--hairline)] pt-8">
@@ -184,7 +202,7 @@ function BlockDetailPage() {
             <div />
           )}
         </nav>
-      </main>
+      </SiteMain>
       <SiteFooter />
     </div>
   );

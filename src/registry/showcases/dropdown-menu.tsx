@@ -22,17 +22,19 @@ export function Demo() {
   )
 }`;
 
-export const preview = (
-  <DropdownMenu>
-    <DropdownMenuTrigger asChild>
-      <Button variant="default">Actions</Button>
-    </DropdownMenuTrigger>
-    <DropdownMenuContent>
-      <DropdownMenuLabel>Cluster</DropdownMenuLabel>
-      <DropdownMenuItem>Restart</DropdownMenuItem>
-      <DropdownMenuItem>Drain node</DropdownMenuItem>
-      <DropdownMenuSeparator />
-      <DropdownMenuItem>Logs</DropdownMenuItem>
-    </DropdownMenuContent>
-  </DropdownMenu>
-);
+export function Preview() {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="default">Actions</Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent>
+        <DropdownMenuLabel>Cluster</DropdownMenuLabel>
+        <DropdownMenuItem>Restart</DropdownMenuItem>
+        <DropdownMenuItem>Drain node</DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem>Logs</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}

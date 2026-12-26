@@ -1,45 +1,68 @@
-import { Badge } from "@/registry/ui/badge";
+"use client";
+import { useState } from "react";
+import { Copy, ArrowUpRight } from "lucide-react";
 import { Button } from "@/registry/ui/button";
-
+import { SegmentedControl } from "@/registry/ui/segmented-control";
+import { Badge } from "@/registry/ui/badge";
+const managers = [
+  { name: "npm", runner: "npx" },
+  { name: "pnpm", runner: "pnpm dlx" },
+  { name: "yarn", runner: "yarn dlx" },
+];
 export function CtaBanner() {
+  const [manager, setManager] = useState("npm");
+  const [message, setMessage] = useState("");
+  const command = `${managers.find((m) => m.name === manager)!.runner} neoncite add button card dialog`;
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(command);
+      setMessage(`Copied the ${manager} command.`);
+    } catch {
+      setMessage("Copy the command above manually.");
+    }
+  }
   return (
-    <div className="relative overflow-hidden rounded-[20px] border border-[color:var(--hairline)] bg-[color:var(--surface-1)] p-10 md:p-16">
-      <div className="absolute inset-0 bg-grid opacity-40" />
-      <div
-        className="absolute -inset-px opacity-60 pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(600px 200px at 80% 0%, color-mix(in oklab, var(--neon-pink) 18%, transparent), transparent 60%), radial-gradient(500px 180px at 0% 100%, color-mix(in oklab, var(--neon-cyan) 14%, transparent), transparent 60%)",
-        }}
-      />
-      <div className="relative flex flex-col md:flex-row md:items-center md:justify-between gap-8">
-        <div className="max-w-xl">
-          <Badge variant="pink" className="mb-4">
-            Ready when you are
-          </Badge>
-          <h2 className="text-[32px] md:text-[44px] font-mono font-bold tracking-tighter neon-white leading-tight mb-3">
-            Build the interface
+    <section className="@container rounded-2xl border border-hairline bg-surface-1 text-sm text-foreground [overflow-wrap:anywhere] overflow-hidden">
+      <div className="grid items-center gap-8 bg-linear-to-br from-neon-pink/10 via-transparent to-neon-cyan/5 p-6 @xl:p-10 @3xl:grid-cols-2">
+        <div>
+          <Badge variant="pink">Source install</Badge>
+          <h2 className="my-4 text-[clamp(1.65rem,4cqw,3rem)] font-semibold leading-tight tracking-tight">
+            Start with a button.
             <br />
-            you actually want.
+            Build a dialog.
           </h2>
-          <p className="text-[14px] text-muted-foreground">
-            One CLI command. Plain TSX into your project. No runtime, no lock-in, no apologies.
+          <p className="text-sm text-muted-foreground mb-5">
+            Add the components to an initialized project. Edit the TSX files alongside your
+            application code.
           </p>
+          <Button type="button" asChild variant="outline" size="sm">
+            <a href="https://neoncite-ui.thorus.workers.dev/docs/installation">
+              Setup guide <ArrowUpRight />
+            </a>
+          </Button>
         </div>
-        <div className="flex flex-col gap-3 md:items-end">
-          <div className="flex flex-wrap gap-3">
-            <Button variant="primary" size="lg">
-              Get started
+        <div className="rounded-xl border border-hairline bg-surface-0 p-4">
+          <SegmentedControl
+            label="Package manager"
+            options={managers.map((m) => ({ value: m.name, label: m.name }))}
+            value={manager}
+            onValueChange={(name) => {
+              setManager(name);
+              setMessage("");
+            }}
+          />
+          <code className="my-6 block select-all text-neon-cyan">{command}</code>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-hairline pt-4">
+            <Button type="button" variant="neon" size="sm" onClick={copy}>
+              <Copy />
+              Copy command
             </Button>
-            <Button variant="ghost" size="lg">
-              Read docs →
-            </Button>
+            <span className="text-xs text-muted-foreground" role="status">
+              {message}
+            </span>
           </div>
-          <code className="font-mono text-[11px] text-muted-foreground bg-[color:var(--surface-2)] border border-[color:var(--hairline)] rounded-[8px] px-3 py-1.5">
-            npx neoncite add button
-          </code>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

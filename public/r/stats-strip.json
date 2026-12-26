@@ -2,16 +2,19 @@
   "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
   "name": "stats-strip",
   "type": "registry:block",
-  "dependencies": [],
-  "registryDependencies": [
-    "kpi-card"
+  "dependencies": [
+    "lucide-react"
   ],
-  "integrity": "sha256-9y2svR02ocy4toYaWl1rO12rbXKI4+wiy3rigtzanUo=",
+  "registryDependencies": [
+    "kpi-card",
+    "segmented-control"
+  ],
+  "integrity": "sha256-KGjthZMFeDBBQaecuQ8d5OGrLq5WPwHAf6gaafBqq+M=",
   "files": [
     {
       "path": "components/neoncite/blocks/stats-strip.tsx",
-      "content": "import { KpiCard } from \"@/registry/ui/kpi-card\";\n\nexport function StatsStrip() {\n  return (\n    <div className=\"grid sm:grid-cols-2 lg:grid-cols-4 gap-3\">\n      <KpiCard label=\"Requests\" value=\"14.2K\" delta=\"+12.3%\" trend=\"up\" accent=\"green\" />\n      <KpiCard label=\"Latency\" value=\"84ms\" delta=\"-4ms\" trend=\"down\" accent=\"cyan\" />\n      <KpiCard label=\"Errors\" value=\"0.02%\" delta=\"-0.1%\" trend=\"down\" accent=\"yellow\" />\n      <KpiCard label=\"Uptime\" value=\"99.98%\" delta=\"30d\" trend=\"flat\" accent=\"purple\" />\n    </div>\n  );\n}\n",
-      "integrity": "sha256-9y2svR02ocy4toYaWl1rO12rbXKI4+wiy3rigtzanUo=",
+      "content": "\"use client\";\nimport { useState } from \"react\";\nimport { Activity } from \"lucide-react\";\nimport { SegmentedControl } from \"@/registry/ui/segmented-control\";\nimport { KpiCard } from \"@/registry/ui/kpi-card\";\nconst samples = [\n  { period: \"1h\", requests: \"14.2K\", latency: \"84 ms\", errors: \"0.02%\", uptime: \"99.98%\" },\n  { period: \"24h\", requests: \"326K\", latency: \"97 ms\", errors: \"0.04%\", uptime: \"99.96%\" },\n  { period: \"7d\", requests: \"2.3M\", latency: \"91 ms\", errors: \"0.03%\", uptime: \"99.99%\" },\n];\nexport function StatsStrip() {\n  const [period, setPeriod] = useState(\"1h\");\n  const sample = samples.find((item) => item.period === period)!;\n  return (\n    <section className=\"@container text-foreground\">\n      <div className=\"flex flex-wrap items-center justify-between gap-3 mb-4\">\n        <h2 className=\"flex flex-wrap items-center gap-3 text-base font-semibold\">\n          <Activity size={18} className=\"text-neon-cyan\" />\n          Edge traffic{\" \"}\n          <span className=\"rounded-full border border-hairline bg-surface-2 px-3 py-1 font-mono text-xs\">\n            Demo\n          </span>\n        </h2>\n        <SegmentedControl\n          label=\"Measurement window\"\n          value={period}\n          onValueChange={setPeriod}\n          options={samples.map((s) => ({ value: s.period, label: s.period }))}\n        />\n      </div>\n      <div aria-live=\"polite\" className=\"grid gap-3 @sm:grid-cols-2 @3xl:grid-cols-4\">\n        <KpiCard label=\"Requests\" value={sample.requests} accent=\"green\" />\n        <KpiCard label=\"P95 latency\" value={sample.latency} accent=\"cyan\" />\n        <KpiCard label=\"Errors\" value={sample.errors} accent=\"yellow\" />\n        <KpiCard label=\"Uptime\" value={sample.uptime} accent=\"pink\" />\n      </div>\n    </section>\n  );\n}\n",
+      "integrity": "sha256-KGjthZMFeDBBQaecuQ8d5OGrLq5WPwHAf6gaafBqq+M=",
       "type": "registry:block",
       "target": ""
     }

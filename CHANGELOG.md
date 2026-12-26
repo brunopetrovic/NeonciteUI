@@ -2,9 +2,34 @@
 
 ## 0.3.0 (unreleased)
 
+### Neoncite Motion
+
+- Added held-state and keyboard feedback to Pressed surface. State morph checks a registry artifact and supports a simulated failure and retry. Copy Button reports real clipboard outcomes.
+- Added a directional navigation marker, a one-shot highlight on primary actions and a masked headline reveal. The landing page includes a live typography playground.
+- Added scroll progress to Timeline, the changelog and Release Timeline. Small tables and Sprint Studio now animate repositioned records while preserving keyboard focus.
+- Added Motion Control with shared visibility, playback and layout helpers. Ambient effects pause offscreen and in hidden tabs.
+- Added a searchable Motion Lab with shareable spring settings, a live curve, playback controls and synchronized React, CSS and prompt output.
+- Added Magnetic Button, Sliding Tabs, Split Text, Rolling Number, Kinetic Text, Fluid Gradient, Light Rays, Particle Field and Distortion Grid.
+- Added native page and shared title transitions in supporting browsers, with instant navigation for reduced motion.
+- Fixed the Motion Lab hydration mismatch and stale preference indicator. Dialog zoom, portal transitions and ongoing effects now follow changes to the system preference.
+
+### Component catalog and documentation
+
+- Added example controls, generated TSX and downloadable Vite starters for components. Block pages also offer standalone starters.
+- Added a searchable gallery with live previews and five multi-section templates for project planning, customer support, launches, events and commerce.
+- Added grouped multi-select to Combobox, row selection and column visibility to Data Table, plus form controls, motion effects and data visualizations.
+- Updated the homepage with interactive layers, color controls and template previews. Expanded keyboard and accessibility guidance for individual components.
+- Added the Studio collection, interactive landing and application blocks, in-page source browsing and viewport previews. See the [design research](docs/ui-landscape.md).
+- Added shareable install selections, CLI registry search, theme token import and live chart previews.
+- Added Attachment, Bubble, Code Block, Direction, Empty, Field, Item, Marker, Message, Message Scroller, Native Select, Questionnaire, Sidebar, Table, Toast, Trace and Typography. See the [catalog audit](docs/catalog-audit.md) for the comparison and scope.
+- Added range sliders, keyboard controls for each thumb and new group components for fields, buttons and inputs.
+- Added searchable grid and list views, individual demo modules, a homepage playground and block navigation from the command palette.
+- Fixed standalone block pages, restored the name of saved theme presets and removed a docs-only import from Dashboard Activity.
+- Added TypeScript checks for every primary usage example and expanded the fresh-app check to install every UI component and block.
+
 ### Dependency boundaries and bundle health
 
-- Button and Badge now render native elements by default and lazily load Framer Motion only when `animated={true}` is requested.
+- Button and Badge now use CSS for optional press feedback and respect reduced motion.
 - Framer Motion and Recharts are optional peer dependencies of the direct-consumption UI package rather than covert heavyweight core dependencies.
 - Chart registry items that actually import Recharts declare the peer explicitly so the CLI installs it only when required.
 - Added a <20 KiB gzipped core Button + Input + utils bundle budget and a production bundle-analysis command.
@@ -15,6 +40,7 @@
 - Documented contrast ratios for all nine neon accents on OLED black and corrected bright accent foregrounds.
 - Added `prefers-contrast: more` treatment for stronger hairlines/muted text and reduced decorative glow noise.
 - Added accessible names to icon-only pagination controls and improved Form control ARIA forwarding.
+- Labeled the Theme Builder radius slider and improved the contrast of the Visual section heading.
 - Added the `/docs/accessibility` accessibility-constraint documentation and a `/theme-builder` compatibility route.
 
 ### Type safety and testing
@@ -30,18 +56,20 @@
 - The CLI verifies each digest before writing files and aborts on mismatch.
 - Removed the unused Gemini server capability declaration after auditing the Worker implementation.
 - GitHub Actions are pinned to immutable action SHAs.
-- Upgraded the TanStack/Lovable build integration, removed the vulnerable Miniflare/Undici dependency chain, aligned workflows with the lockfile runtime, and moved Cloudflare deployment to generated Nitro Worker output.
+- Patched [CVE-2026-102989](https://github.com/TanStack/router/security/advisories/GHSA-qx66-fv34-fjm8) in TanStack Start on the documentation site.
+- Updated the build dependencies and moved Cloudflare deployments to generated Nitro Worker output. Both Workers workflows check all three lockfiles for moderate or higher advisories before installing dependencies.
 
 ### Repository operations
 
 - Added deterministic npm lockfiles and Node/npm engine requirements.
 - Added CODEOWNERS, branch-protection guidance, Renovate configuration, structured issue forms, and a pull-request checklist.
 - CI uses the full validation gate and retains Playwright diagnostics on failure.
-- Added a manual npm publish workflow with provenance, environment gating, dry-run support, idempotent version checks, and post-publish verification.
+- The manual npm workflow defaults to a dry run and verifies the CLI and UI tarballs in isolated consumer apps before publication.
 
 ### Migration from v0.2.x
 
-- `Button` and `Badge` motion is now opt-in. Add `animated={true}` where hover/tap scale animation is desired and ensure `framer-motion >=10` is installed in that application.
+- The primary Button animates by default. Pass `animated={false}` to disable the effect. Other Button variants and Badge opt in with `animated={true}`. These controls no longer require Framer Motion.
+- The v0.2.0 CLI bundles an older theme. Follow the [source installation instructions](README.md#installation) for the matching CLI and use `init -y --update-theme` to add missing defaults to an existing project.
 - Consumers of Recharts-backed chart registry items must make `recharts >=2` available; the Neoncite CLI installs it automatically for those items.
 - Code that imported types as runtime values may need `import type { ... }` under `verbatimModuleSyntax`.
 - Custom themes should override the canonical `--neon-*`, semantic surface, and glow/shadow tokens rather than relying on former hardcoded component colors.

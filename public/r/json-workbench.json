@@ -1,0 +1,24 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "json-workbench",
+  "type": "registry:block",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button",
+    "copy-button",
+    "segmented-control",
+    "textarea"
+  ],
+  "integrity": "sha256-XyCuhmSh2GHkQ/AgMDdooU8GJAp1Vr2hlFGSfaRS2A0=",
+  "files": [
+    {
+      "path": "components/neoncite/blocks/json-workbench.tsx",
+      "content": "\"use client\";\nimport { useState } from \"react\";\nimport { Braces, Check, TriangleAlert } from \"lucide-react\";\nimport { Button } from \"@/registry/ui/button\";\nimport { Textarea } from \"@/registry/ui/textarea\";\nimport { CopyButton } from \"@/registry/ui/copy-button\";\nimport { SegmentedControl } from \"@/registry/ui/segmented-control\";\n\nconst sample = '{\"service\":\"orbit\",\"regions\":[\"fra\",\"sin\"],\"ready\":true}';\nfunction format(source: string, style: string) {\n  try {\n    const parsed: unknown = JSON.parse(source);\n    return { value: JSON.stringify(parsed, null, style === \"Pretty\" ? 2 : 0), error: \"\" };\n  } catch (error) {\n    return { value: \"\", error: error instanceof Error ? error.message : \"Invalid JSON\" };\n  }\n}\nexport function JsonWorkbench() {\n  const [source, setSource] = useState(sample);\n  const [style, setStyle] = useState(\"Pretty\");\n  const { value, error } = format(source, style);\n  return (\n    <section className=\"@container overflow-hidden rounded-2xl border border-hairline bg-surface-0 text-sm text-foreground\">\n      <div className=\"space-y-5 p-4 @lg:p-7\">\n        <div className=\"flex flex-wrap items-center justify-between gap-3\">\n          <h2 className=\"flex items-center gap-2 text-xl font-semibold tracking-tight\">\n            <Braces className=\"text-neon-yellow\" aria-hidden />\n            JSON workbench\n          </h2>\n          <SegmentedControl\n            options={[\"Pretty\", \"Compact\"].map((value) => ({ value, label: value }))}\n            label=\"Formatting\"\n            value={style}\n            onValueChange={setStyle}\n          />\n        </div>\n        <div className=\"grid gap-5 @2xl:grid-cols-2\">\n          <div className=\"space-y-4\">\n            <div className=\"flex flex-wrap items-center justify-between gap-3\">\n              <span className=\"inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[.15em] text-neon-pink\">\n                Input\n              </span>\n              <Button type=\"button\" variant=\"ghost\" size=\"sm\" onClick={() => setSource(sample)}>\n                Load sample\n              </Button>\n            </div>\n            <Textarea\n              aria-invalid={!!error}\n              aria-label=\"JSON source\"\n              spellCheck={false}\n              maxLength={20000}\n              value={source}\n              onChange={(e) => setSource(e.target.value)}\n              className=\"min-h-52 font-mono leading-6\"\n            />\n          </div>\n          <div className=\"space-y-4\">\n            <div className=\"flex flex-wrap items-center justify-between gap-3\">\n              <span className=\"font-mono text-xs tracking-wide text-neon-cyan\">Output</span>\n              <CopyButton disabled={!!error} value={value} />\n            </div>\n            <pre className=\"max-h-80 min-h-52 overflow-auto rounded-xl border border-hairline bg-surface-1 p-4 font-mono text-xs leading-6 whitespace-pre-wrap [overflow-wrap:anywhere] text-neon-cyan\">\n              {error ? \"Waiting for valid JSON…\" : value}\n            </pre>\n          </div>\n        </div>\n        <div role=\"status\" className=\"flex items-start gap-2 text-xs [overflow-wrap:anywhere]\">\n          {error ? (\n            <>\n              <TriangleAlert size={16} aria-hidden className=\"shrink-0 text-neon-yellow\" />\n              {error}\n            </>\n          ) : (\n            <>\n              <Check aria-hidden className=\"text-neon-green\" size={16} />\n              Valid · {new TextEncoder().encode(value).length} bytes\n            </>\n          )}\n        </div>\n        <p className=\"text-xs leading-relaxed text-muted-foreground\">\n          Local JavaScript parser. Duplicate keys collapse and large integers may lose precision.\n        </p>\n      </div>\n    </section>\n  );\n}\n",
+      "integrity": "sha256-XyCuhmSh2GHkQ/AgMDdooU8GJAp1Vr2hlFGSfaRS2A0=",
+      "type": "registry:block",
+      "target": ""
+    }
+  ]
+}

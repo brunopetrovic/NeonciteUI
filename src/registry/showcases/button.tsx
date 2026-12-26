@@ -4,7 +4,7 @@ export const usage = `import { Button } from "@/components/neoncite/button"
 
 export function Demo() {
   return (
-    <div className="flex gap-3">
+    <div className="flex flex-wrap justify-center gap-3">
       <Button variant="primary">Deploy</Button>
       <Button variant="neon">Connect</Button>
       <Button variant="default">Settings</Button>
@@ -13,23 +13,27 @@ export function Demo() {
   )
 }`;
 
-export const preview = (
-  <div className="flex flex-wrap items-center justify-center gap-3">
-    <Button variant="primary">Deploy</Button>
-    <Button variant="neon">Connect</Button>
-    <Button variant="default">Settings</Button>
-    <Button variant="ghost">Cancel</Button>
-  </div>
-);
+export function Preview() {
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-3">
+      <Button variant="primary">Deploy</Button>
+      <Button variant="neon">Connect</Button>
+      <Button variant="default">Settings</Button>
+      <Button variant="ghost">Cancel</Button>
+    </div>
+  );
+}
 
-export const variations = [
+Preview.variations = [
   {
     name: "Sizes",
-    usage: `<Button size="sm">Small</Button>
-<Button size="md">Medium</Button>
-<Button size="lg">Large</Button>`,
+    usage: `<div className="flex flex-wrap items-center justify-center gap-1 sm:gap-3">
+  <Button size="sm">Small</Button>
+  <Button size="md">Medium</Button>
+  <Button size="lg">Large</Button>
+</div>`,
     preview: (
-      <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center justify-center gap-1 sm:gap-3">
         <Button size="sm">Small</Button>
         <Button size="md">Medium</Button>
         <Button size="lg">Large</Button>

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "character-counter",
+  "type": "registry:ui",
+  "description": "A text area with a grapheme count, progress line and overflow warning.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "integrity": "sha256-nEDW47ml83uB6ouqMIvRqt7oF1ElQzppSi6XKeGqw9c=",
+  "files": [
+    {
+      "path": "components/neoncite/character-counter.tsx",
+      "content": "\"use client\";\nimport { cn } from \"@/lib/utils\";\nimport { useId } from \"react\";\nexport function CharacterCounter({\n  label,\n  value,\n  onValueChange,\n  limit = 140,\n  rows = 3,\n  name,\n  disabled,\n  className,\n}: {\n  label: string;\n  value: string;\n  onValueChange: (text: string) => void;\n  limit?: number;\n  rows?: number;\n  name?: string;\n  disabled?: boolean;\n  className?: string;\n}) {\n  const id = useId();\n  const length =\n    typeof Intl.Segmenter === \"function\"\n      ? Array.from(new Intl.Segmenter().segment(value)).length\n      : Array.from(value).length;\n  const over = length > limit;\n  return (\n    <div className={cn(\"grid gap-2 text-sm\", disabled && \"opacity-50\", className)}>\n      <div className=\"flex justify-between gap-2\">\n        <label htmlFor={id}>{label}</label>\n        <span\n          id={id + \"-count\"}\n          className={cn(\"font-mono text-xs\", over ? \"text-neon-orange\" : \"text-muted-foreground\")}\n        >\n          {over ? \"Over limit · \" : \"\"}\n          {length} / {limit}\n        </span>\n      </div>\n      <textarea\n        id={id}\n        aria-describedby={id + \"-count\"}\n        aria-invalid={over}\n        name={name}\n        value={value}\n        onChange={(e) => onValueChange(e.target.value)}\n        disabled={disabled}\n        rows={rows}\n        className=\"resize-y rounded-xl border border-hairline bg-surface-1 p-3 aria-invalid:border-neon-orange\"\n      />\n      <div aria-hidden className=\"h-1 overflow-hidden rounded-full bg-surface-3\">\n        <div\n          className={cn(\n            \"h-full rounded-full motion-safe:transition-[width]\",\n            over ? \"bg-neon-orange\" : \"bg-neon-cyan\",\n          )}\n          style={{ width: Math.min(100, (length / Math.max(1, limit)) * 100) + \"%\" }}\n        />\n      </div>\n    </div>\n  );\n}\n",
+      "integrity": "sha256-nEDW47ml83uB6ouqMIvRqt7oF1ElQzppSi6XKeGqw9c=",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "toast",
+  "type": "registry:ui",
+  "description": "Trigger temporary notifications, errors and undo actions via Sonner.",
+  "dependencies": [],
+  "registryDependencies": [
+    "sonner"
+  ],
+  "integrity": "sha256-Fsq/nV3lqWmFpy+tM36s5guHCUyjViywV53cYdTtIoU=",
+  "files": [
+    {
+      "path": "components/neoncite/toast.tsx",
+      "content": "\"use client\";\nimport { toast } from \"@/registry/ui/sonner\";\nexport { Toaster, toast } from \"@/registry/ui/sonner\";\n\nexport function useToast() {\n  return {\n    toast: ({\n      title,\n      description,\n      variant = \"default\",\n      duration,\n      action,\n    }: {\n      title: string;\n      description?: string;\n      variant?: \"default\" | \"destructive\" | \"success\";\n      duration?: number;\n      action?: { label: string; onClick: () => void };\n    }) => {\n      const notify =\n        variant === \"destructive\" ? toast.error : variant === \"success\" ? toast.success : toast;\n      return notify(title, { description, duration, action });\n    },\n    dismiss: toast.dismiss,\n  };\n}\n",
+      "integrity": "sha256-Fsq/nV3lqWmFpy+tM36s5guHCUyjViywV53cYdTtIoU=",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ]
+}

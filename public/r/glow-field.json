@@ -1,0 +1,18 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "glow-field",
+  "type": "registry:ui",
+  "description": "Layered spectral waves and soft light for headers and panels.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "integrity": "sha256-Du/yskmarkZF90tJsoBqYQGZ88dNIX99mo23Kb0Dbqk=",
+  "files": [
+    {
+      "path": "components/neoncite/glow-field.tsx",
+      "content": "import { useId } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport function GlowField({\n  className,\n  density = 22,\n  variant = \"spectrum\",\n}: {\n  className?: string;\n  density?: number;\n  variant?: \"spectrum\" | \"ice\" | \"ember\";\n}) {\n  const id = useId().replace(/:/g, \"\");\n  const count = Number.isFinite(density) ? Math.max(4, Math.min(64, Math.round(density))) : 22;\n  const palette = {\n    spectrum: [\"var(--neon-pink)\", \"var(--neon-purple)\", \"var(--neon-cyan)\"],\n    ice: [\"var(--neon-blue)\", \"var(--neon-cyan)\", \"var(--neon-green)\"],\n    ember: [\"var(--neon-pink)\", \"var(--neon-orange)\", \"var(--neon-yellow)\"],\n  }[variant];\n  return (\n    <svg\n      aria-hidden=\"true\"\n      focusable=\"false\"\n      viewBox=\"0 0 640 300\"\n      preserveAspectRatio=\"none\"\n      className={cn(\"pointer-events-none absolute inset-0 size-full select-none\", className)}\n    >\n      <defs>\n        <linearGradient id={id + \"wave\"}>\n          {palette.map((color, i) => (\n            <stop key={color} offset={i / 2} stopColor={color} />\n          ))}\n        </linearGradient>\n        {palette.map((color, i) => (\n          <radialGradient id={id + \"haze\" + i} key={color}>\n            <stop stopColor={color} stopOpacity=\".33\" />\n            <stop offset=\"1\" stopColor={color} stopOpacity=\"0\" />\n          </radialGradient>\n        ))}\n      </defs>\n      {[0, 1, 2].map((i) => (\n        <ellipse\n          key={i}\n          cx={100 + i * 240}\n          cy={[185, 85, 205][i]}\n          rx=\"235\"\n          ry=\"172\"\n          fill={`url(#${id}haze${i})`}\n        />\n      ))}\n      <g fill=\"none\" stroke={`url(#${id}wave)`}>\n        {Array.from({ length: count }, (_, i) => {\n          const f = i / (count - 1);\n          return (\n            <path\n              key={i}\n              strokeOpacity={0.13 + 0.68 * f * f}\n              strokeWidth={i === count - 1 ? 2 : 1}\n              d={`M-8 ${55 + 182 * f} C 156 ${470 - 340 * f}, 238 ${-178 + 278 * f}, 375 ${135 - 44 * f} S 513 ${350 - 48 * f}, 648 ${36 + 154 * f}`}\n            />\n          );\n        })}\n      </g>\n    </svg>\n  );\n}\n",
+      "integrity": "sha256-Du/yskmarkZF90tJsoBqYQGZ88dNIX99mo23Kb0Dbqk=",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ]
+}

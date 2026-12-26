@@ -1,0 +1,18 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "countdown",
+  "type": "registry:ui",
+  "description": "A deadline timer with drift correction and a completion callback.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "integrity": "sha256-b4SvG6BGDOV+NtomBTdfLfnL0DOzwxDX+pPIPLdjBFY=",
+  "files": [
+    {
+      "path": "components/neoncite/countdown.tsx",
+      "content": "\"use client\";\nimport { cn } from \"@/lib/utils\";\nimport { useEffect, useRef, useState } from \"react\";\nexport function Countdown({\n  target,\n  label,\n  onComplete,\n  compact = false,\n  className,\n}: {\n  target: number;\n  label: string;\n  onComplete?: () => void;\n  compact?: boolean;\n  className?: string;\n}) {\n  const [now, setNow] = useState<number>();\n  const callback = useRef(onComplete);\n  const completed = useRef<number | undefined>(undefined);\n  useEffect(() => {\n    callback.current = onComplete;\n  }, [onComplete]);\n  useEffect(() => {\n    let id: ReturnType<typeof setTimeout>;\n    function tick() {\n      const current = Date.now();\n      setNow(current);\n      const delay = target - current;\n      if (delay > 0) id = setTimeout(tick, ((delay - 1) % 1000) + 1);\n      else if (completed.current !== target) {\n        completed.current = target;\n        callback.current?.();\n      }\n    }\n    tick();\n    return () => clearTimeout(id);\n  }, [target]);\n  const total = now === undefined ? undefined : Math.max(0, Math.ceil((target - now) / 1000));\n  const remaining = total ?? 0;\n  const fields = [\n    Math.floor(remaining / 86400),\n    Math.floor(remaining / 3600) % 24,\n    Math.floor(remaining / 60) % 60,\n    remaining % 60,\n  ];\n  const units = [\"days\", \"hours\", \"minutes\", \"seconds\"];\n  return (\n    <div className={cn(\"inline-grid gap-2 text-center\", className)}>\n      <div className=\"text-sm\">{label}</div>\n      <div role=\"timer\" aria-label={label} className=\"flex gap-2\">\n        {fields.map((n, i) => (\n          <div key={i} className=\"grid min-w-0 flex-1 gap-1\">\n            <span className=\"rounded-xl border border-hairline bg-surface-1 px-2 py-3 font-mono text-2xl tabular-nums text-neon-yellow\">\n              {total === undefined ? \"--\" : String(n).padStart(2, \"0\")}\n            </span>\n            <span\n              className={\n                compact ? \"sr-only\" : \"text-[10px] uppercase tracking-wide text-muted-foreground\"\n              }\n            >\n              {units[i]}\n            </span>\n          </div>\n        ))}\n      </div>\n      <span role=\"status\" className=\"sr-only\">\n        {total === 0 ? label + \" complete\" : \"\"}\n      </span>\n    </div>\n  );\n}\n",
+      "integrity": "sha256-b4SvG6BGDOV+NtomBTdfLfnL0DOzwxDX+pPIPLdjBFY=",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ]
+}

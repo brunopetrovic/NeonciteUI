@@ -1,22 +1,10 @@
 "use client";
+import { useHydrated } from "@tanstack/react-router";
 import * as React from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { useNavigate } from "@tanstack/react-router";
-import {
-  Command,
-  CommandEmpty,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-  CommandSeparator,
-  CommandShortcut,
-} from "@/registry/ui/command";
-import { REGISTRY } from "@/registry";
-import { BookOpen, Layers, Palette, Sparkles, Terminal, Home } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-type Ctx = { open: boolean; setOpen: (v: boolean) => void };
+type Ctx = { open: boolean; setOpen: (open: boolean, trigger?: HTMLElement) => void };
 const PaletteCtx = React.createContext<Ctx | null>(null);
 
 export function useCommandPalette() {
@@ -25,39 +13,52 @@ export function useCommandPalette() {
   return ctx;
 }
 
-const PAGES = [
-  { to: "/", label: "Home", icon: Home },
-  { to: "/components", label: "Components", icon: Layers },
-  { to: "/blocks", label: "Blocks", icon: Sparkles },
-  { to: "/themes", label: "Themes", icon: Palette },
-  { to: "/docs/installation", label: "Installation", icon: BookOpen },
-  { to: "/docs/cli", label: "CLI", icon: Terminal },
-  { to: "/docs/theming", label: "Theming", icon: Palette },
-  { to: "/docs/motion", label: "Motion Lab", icon: Sparkles },
-] as const;
+// Mobile browsers often resize only the visual viewport for the software keyboard.
+function fitPalette(dialog: HTMLDivElement | null) {
+  if (!dialog) return;
+  const viewport = window.visualViewport;
+  const resize = () => {
+    const height = viewport?.height ?? window.innerHeight;
+    const inset = Math.min(height * 0.2, Math.max(8, (height - 400) / 2));
+    dialog.style.top = `${(viewport?.offsetTop ?? 0) + inset}px`;
+    dialog.style.maxHeight = `${height - inset - 8}px`;
+    dialog.style.setProperty("--palette-footer", height < 220 ? "none" : "flex");
+    dialog.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: "nearest" });
+  };
+  resize();
+  const target = viewport ?? window;
+  target.addEventListener("resize", resize);
+  viewport?.addEventListener("scroll", resize);
+  return () => {
+    target.removeEventListener("resize", resize);
+    viewport?.removeEventListener("scroll", resize);
+  };
+}
 
+const PaletteResults = React.lazy(() => import("./PaletteResults"));
 export function CommandPaletteProvider({ children }: { children: React.ReactNode }) {
-  const [open, setOpen] = React.useState(false);
-  const navigate = useNavigate();
+  const [open, setVisible] = React.useState(false);
+  const invoker = React.useRef<HTMLElement | null>(null);
+  const setOpen = React.useCallback((next: boolean, trigger?: HTMLElement) => {
+    if (next) {
+      const current = trigger ?? document.activeElement;
+      if (current instanceof HTMLElement && !current.closest("[cmdk-root]")) {
+        invoker.current = current;
+      }
+    }
+    setVisible(next);
+  }, []);
 
   React.useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.key === "k" || e.key === "K") && (e.metaKey || e.ctrlKey)) {
         e.preventDefault();
-        setOpen((v) => !v);
+        if (!e.repeat) setOpen(!open);
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
-
-  const go = React.useCallback(
-    (to: string, params?: Record<string, string>) => {
-      setOpen(false);
-      navigate({ to, params } as never);
-    },
-    [navigate],
-  );
+  }, [open, setOpen]);
 
   return (
     <PaletteCtx.Provider value={{ open, setOpen }}>
@@ -67,59 +68,42 @@ export function CommandPaletteProvider({ children }: { children: React.ReactNode
           <DialogPrimitive.Overlay
             className={cn(
               "fixed inset-0 z-50 bg-black/70 backdrop-blur-sm",
-              "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0",
+              "motion-safe:data-[state=open]:animate-in motion-safe:data-[state=closed]:animate-out motion-safe:data-[state=open]:fade-in-0 motion-safe:data-[state=closed]:fade-out-0",
             )}
           />
           <DialogPrimitive.Content
+            ref={fitPalette}
+            onCloseAutoFocus={(event) => {
+              event.preventDefault();
+              invoker.current?.focus({ preventScroll: true });
+              invoker.current = null;
+            }}
             className={cn(
-              "fixed left-1/2 top-[20%] z-50 w-[calc(100%-2rem)] max-w-[560px] -translate-x-1/2",
+              "fixed left-1/2 z-50 flex flex-col w-[calc(100%-2rem)] max-w-[560px] -translate-x-1/2",
               "rounded-[14px] border border-[color:var(--hairline)] bg-[color:var(--surface-2)]",
               "shadow-[0_32px_80px_rgba(0,0,0,0.7),0_0_0_1px_rgba(255,42,157,0.15),0_0_64px_rgba(255,42,157,0.12)]",
-              "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0",
-              "data-[state=open]:zoom-in-95 data-[state=closed]:zoom-out-95",
+              "motion-safe:data-[state=open]:animate-in motion-safe:data-[state=closed]:animate-out motion-safe:data-[state=open]:fade-in-0 motion-safe:data-[state=closed]:fade-out-0",
+              "motion-safe:data-[state=open]:zoom-in-95 motion-safe:data-[state=closed]:zoom-out-95",
             )}
           >
             <DialogPrimitive.Title className="sr-only">Command palette</DialogPrimitive.Title>
             <DialogPrimitive.Description className="sr-only">
               Search components, pages, and documentation.
             </DialogPrimitive.Description>
-            <Command className="border-0 bg-transparent">
-              <CommandInput placeholder="Search components, pages, docs…" />
-              <CommandList>
-                <CommandEmpty>No results.</CommandEmpty>
-                <CommandGroup heading="Pages">
-                  {PAGES.map((p) => (
-                    <CommandItem key={p.to} value={`page ${p.label}`} onSelect={() => go(p.to)}>
-                      <p.icon size={14} className="text-muted-foreground" />
-                      {p.label}
-                    </CommandItem>
-                  ))}
-                </CommandGroup>
-                <CommandSeparator />
-                <CommandGroup heading="Components">
-                  {REGISTRY.map((item) => (
-                    <CommandItem
-                      key={item.slug}
-                      value={`component ${item.name} ${item.description}`}
-                      onSelect={() => go("/components/$slug", { slug: item.slug })}
-                    >
-                      <item.icon size={14} className={item.accent} strokeWidth={2.5} />
-                      {item.name}
-                      <CommandShortcut>{item.category}</CommandShortcut>
-                    </CommandItem>
-                  ))}
-                </CommandGroup>
-              </CommandList>
-              <div className="flex items-center justify-between border-t border-[color:var(--hairline)] px-3 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-                <span>Neoncite/UI</span>
-                <span className="flex items-center gap-1">
-                  <kbd className="rounded border border-[color:var(--hairline)] bg-[color:var(--surface-3)] px-1.5 py-0.5">
-                    ↵
-                  </kbd>
-                  to open
-                </span>
-              </div>
-            </Command>
+            <React.Suspense
+              fallback={
+                <div role="status" className="p-5 text-sm text-muted-foreground">
+                  Loading search…
+                </div>
+              }
+            >
+              <PaletteResults
+                onNavigate={() => {
+                  invoker.current = null;
+                  setOpen(false);
+                }}
+              />
+            </React.Suspense>
           </DialogPrimitive.Content>
         </DialogPrimitive.Portal>
       </DialogPrimitive.Root>
@@ -129,14 +113,16 @@ export function CommandPaletteProvider({ children }: { children: React.ReactNode
 
 export function CommandPaletteTrigger({ className }: { className?: string }) {
   const { setOpen } = useCommandPalette();
+  const hydrated = useHydrated();
   return (
     <button
       type="button"
-      onClick={() => setOpen(true)}
+      onClick={(event) => setOpen(true, event.currentTarget)}
       className={cn(
         "group inline-flex h-8 items-center gap-2 rounded-[10px] border border-[color:var(--hairline)] bg-[color:var(--surface-2)]/60 px-2.5 text-muted-foreground hover:text-foreground hover:border-white/10 transition-colors",
         className,
       )}
+      disabled={!hydrated}
       aria-label="Open command palette"
     >
       <svg

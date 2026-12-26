@@ -23,7 +23,12 @@ const ItemSchema = z.object({
   targetPath: z.string(),
   description: z.string().optional(),
 });
-const BlockSchema = z.object({ slug: z.string(), source: z.string(), name: z.string() });
+const BlockSchema = z.object({
+  slug: z.string(),
+  source: z.string(),
+  name: z.string(),
+  category: z.string(),
+});
 const ThemeSchema = z.object({
   slug: z.string(),
   name: z.string(),
@@ -46,6 +51,21 @@ const THEMES = z.array(ThemeSchema).parse(readJson(THEMES_PATH));
 const ITEM_SLUGS = new Set(ITEMS.map((item) => item.slug));
 
 fs.mkdirSync(OUT, { recursive: true });
+
+// Keep the full registry, icon map and demo loaders off the landing page.
+const summary =
+  JSON.stringify(
+    {
+      components: ITEMS.length,
+      blocks: BLOCKS.length,
+      templates: BLOCKS.filter((item) => item.category === "Template"),
+    },
+    null,
+    2,
+  ) + "\n";
+const summaryPath = path.join(ROOT, "src/registry/landing.json");
+if (!fs.existsSync(summaryPath) || fs.readFileSync(summaryPath, "utf8") !== summary)
+  fs.writeFileSync(summaryPath, summary);
 
 function integrity(content) {
   return `sha256-${createHash("sha256").update(content, "utf8").digest("base64")}`;
@@ -75,8 +95,9 @@ function blockDependencies(content, slug) {
       continue;
     }
     if (specifier === "react" || specifier.startsWith("react/")) continue;
+    if (specifier === "@/lib/utils") continue;
     if (specifier.startsWith("@/") || specifier.startsWith(".") || specifier.startsWith("/"))
-      continue;
+      throw new Error(`[registry] block ${slug} imports non-installable module ${specifier}`);
     dependencies.add(packageName(specifier));
   }
   return {

@@ -3,10 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { PUBLIC_VERSION, SOURCE_IS_PUBLIC, SOURCE_VERSION } from "../../src/lib/release-status";
 
 async function expectNoSeriousA11yViolations(page: import("@playwright/test").Page) {
-  const results = await new AxeBuilder({ page })
-    .exclude("[data-preview-container]") // Component previews are demo content
-    .exclude("pre") // Code blocks have technical coloring
-    .analyze();
+  const results = await new AxeBuilder({ page }).analyze();
   const serious = results.violations.filter((violation) =>
     ["serious", "critical"].includes(violation.impact ?? ""),
   );
@@ -85,10 +82,11 @@ test("home hero has no pre-release pill and uses solid white heading text", asyn
       backgroundImage: getComputedStyle(segment).backgroundImage,
     })),
   );
-  expect(segmentColors).toEqual([
-    { color: "rgb(255, 255, 255)", backgroundImage: "none" },
-    { color: "rgb(255, 255, 255)", backgroundImage: "none" },
-  ]);
+  // Check every word and wrapper, including the complete accessible phrase.
+  expect(segmentColors.length).toBeGreaterThan(2);
+  for (const style of segmentColors) {
+    expect(style).toEqual({ color: "rgb(255, 255, 255)", backgroundImage: "none" });
+  }
 });
 
 test("home is accessible and visually stable", async ({ page }, testInfo) => {
@@ -140,13 +138,15 @@ test("Theme Builder persists, shares, and remains accessible", async ({ page }, 
   await expect(page.getByRole("heading", { name: "Theme Builder" })).toBeVisible({
     timeout: 30_000,
   });
-  await page.getByRole("button", { name: /Ocean/ }).first().click();
+  const ocean = page.getByRole("button", { name: /Ocean/ });
+  await ocean.click();
+  await expect(ocean).toHaveAttribute("aria-pressed", "true");
   await page
     .getByRole("button", { name: /Persist active/ })
     .first()
     .click();
   await page.reload();
-  await expect(page.getByText(/Active:/).first()).toBeVisible({ timeout: 10_000 });
+  await expect(ocean).toHaveAttribute("aria-pressed", "true", { timeout: 30_000 });
   await expectNoSeriousA11yViolations(page);
   if (testInfo.project.name === "chromium-desktop") {
     await expect(page).toHaveScreenshot("theme-builder-desktop.png", { fullPage: true });

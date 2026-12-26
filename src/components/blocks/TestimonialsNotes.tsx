@@ -1,62 +1,62 @@
-import { Avatar, AvatarFallback } from "@/registry/ui/avatar";
-import { Badge } from "@/registry/ui/badge";
-import { Card, CardContent } from "@/registry/ui/card";
-
-export function TestimonialsNotes() {
-  const testimonials = [
-    {
-      name: "Alex Chen",
-      role: "Example customer · Platform",
-      quote: "The interface stays readable even when the dashboard gets dense and operational.",
-      initials: "AC",
-      accent: "pink" as const,
-    },
-    {
-      name: "Jordan Lee",
-      role: "Example customer · Design",
-      quote:
-        "The machined surfaces give technical tools a strong identity without sacrificing clarity.",
-      initials: "JL",
-      accent: "cyan" as const,
-    },
-    {
-      name: "Sam Rivera",
-      role: "Example customer · Engineering",
-      quote:
-        "Source ownership makes it straightforward to compose the primitives around product needs.",
-      initials: "SR",
-      accent: "green" as const,
-    },
-  ];
-
+"use client";
+import { useState } from "react";
+import { Quote } from "lucide-react";
+import { Switch } from "@/registry/ui/switch";
+type Note = { quote: string; name: string; role: string };
+const placeholders: Note[] = [
+  {
+    name: "Contributor name",
+    role: "Platform",
+    quote: "Describe a workflow that changed after a specific tool or feature was introduced.",
+  },
+  {
+    name: "Contributor name",
+    role: "Design",
+    quote: "Describe one design decision and its effect on the people using the interface.",
+  },
+  {
+    name: "Contributor name",
+    role: "Engineering",
+    quote: "Explain how a component fit into an existing project and where it needed adaptation.",
+  },
+];
+export function TestimonialsNotes({ notes }: { notes?: readonly Note[] } = {}) {
+  const [compact, setCompact] = useState(false);
+  const entries = notes ?? placeholders;
   return (
-    <div className="space-y-3">
-      <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-        Demo content · fictional names and quotes for layout preview only
-      </p>
-      <div className="grid md:grid-cols-3 gap-3">
-        {testimonials.map((t) => (
-          <Card key={t.name}>
-            <CardContent className="pt-6 space-y-4">
-              <p className="text-[13.5px] text-foreground leading-relaxed">"{t.quote}"</p>
-              <div className="flex items-center gap-3">
-                <Avatar>
-                  <AvatarFallback>{t.initials}</AvatarFallback>
-                </Avatar>
-                <div>
-                  <div className="text-[13px] font-semibold neon-white">{t.name}</div>
-                  <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                    {t.role}
-                  </div>
-                </div>
-                <Badge variant={t.accent} className="ml-auto">
-                  demo
-                </Badge>
-              </div>
-            </CardContent>
-          </Card>
+    <section className="@container text-foreground">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div>
+          <p className="font-mono text-[11px] uppercase tracking-[.15em] text-neon-cyan">
+            {notes ? "Contributor notes" : "Layout demo · Writing prompts"}
+          </p>
+          <h2 className="text-2xl font-semibold tracking-tight">
+            {notes ? "From the team" : "Testimonial placeholders"}
+          </h2>
+        </div>
+        <label className="flex flex-wrap items-center gap-3 text-sm">
+          Compact layout
+          <Switch checked={compact} onCheckedChange={setCompact} />
+        </label>
+      </div>
+      <div className={compact ? "grid gap-2" : "grid gap-4 @3xl:grid-cols-3"}>
+        {entries.map((note, index) => (
+          <figure
+            key={index}
+            className={`grid gap-4 rounded-xl border border-hairline bg-surface-1 p-5 ${compact ? "@xl:grid-cols-[auto_1fr_10rem] @xl:items-center" : "grid-rows-[auto_1fr_auto]"}`}
+          >
+            <Quote className="text-neon-pink" size={compact ? 16 : 24} />
+            <blockquote className="text-sm leading-6">{note.quote}</blockquote>
+            <figcaption className={compact ? "" : "border-t border-hairline pt-4"}>
+              <span className="block text-sm font-medium">{note.name}</span>
+              <span className="text-xs text-muted-foreground">{note.role}</span>
+            </figcaption>
+          </figure>
         ))}
       </div>
-    </div>
+      {entries.length === 0 && (
+        <p className="text-sm text-muted-foreground">No notes to display.</p>
+      )}
+    </section>
   );
 }

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "native-select",
+  "type": "registry:ui",
+  "description": "A native picker with platform keyboard search and mobile menus.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "integrity": "sha256-+HB/zmVZY3m9yZH11tdFZidkQvlLDBdW/orvA7ZfROU=",
+  "files": [
+    {
+      "path": "components/neoncite/native-select.tsx",
+      "content": "import * as React from \"react\";\nimport { ChevronDown } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nexport const NativeSelect = React.forwardRef<\n  HTMLSelectElement,\n  React.ComponentPropsWithoutRef<\"select\">\n>(({ className, multiple, size, ...props }, ref) => {\n  const list = multiple || (size ?? 0) > 1;\n  return (\n    <div className=\"relative min-w-0\">\n      <select\n        ref={ref}\n        multiple={multiple}\n        size={size}\n        className={cn(\n          \"w-full rounded-[10px] border border-hairline bg-surface-1 px-3 text-sm text-foreground shadow-[var(--recessed-shadow)] focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-50 aria-invalid:border-neon-red [color-scheme:dark]\",\n          list ? \"py-2\" : \"h-10 appearance-none pe-10\",\n          className,\n        )}\n        {...props}\n      />\n      {!list && (\n        <ChevronDown\n          aria-hidden\n          className=\"pointer-events-none absolute end-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground\"\n        />\n      )}\n    </div>\n  );\n});\nNativeSelect.displayName = \"NativeSelect\";\nexport function NativeSelectOption(props: React.ComponentPropsWithoutRef<\"option\">) {\n  return <option {...props} />;\n}\nexport function NativeSelectOptGroup(props: React.ComponentPropsWithoutRef<\"optgroup\">) {\n  return <optgroup {...props} />;\n}\n",
+      "integrity": "sha256-+HB/zmVZY3m9yZH11tdFZidkQvlLDBdW/orvA7ZfROU=",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ]
+}

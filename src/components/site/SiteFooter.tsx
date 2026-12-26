@@ -22,9 +22,9 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <h4 className="mb-3 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
+          <h2 className="mb-3 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
             Resources
-          </h4>
+          </h2>
           <ul className="space-y-2 text-[13px]">
             <li>
               <Link to="/docs" className="text-foreground transition-colors hover:neon-cyan">
@@ -53,9 +53,9 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <h4 className="mb-3 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
+          <h2 className="mb-3 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
             Project
-          </h4>
+          </h2>
           <ul className="space-y-2 text-[13px]">
             <li>
               <Link to="/blocks" className="text-foreground transition-colors hover:neon-cyan">

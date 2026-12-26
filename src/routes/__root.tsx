@@ -1,27 +1,24 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { SiteMain } from "@/components/site/SiteMain";
 import {
   type ErrorComponentProps,
   Outlet,
   Link,
-  createRootRouteWithContext,
+  createRootRoute,
   useRouter,
-  useLocation,
   HeadContent,
   Scripts,
-  ScrollRestoration,
 } from "@tanstack/react-router";
-import React from "react";
+import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import "../styles.css";
-import { Toaster } from "@/registry/ui/sonner";
+
 import { CommandPaletteProvider } from "@/components/site/CommandPalette";
 
 const ORIGIN = "https://neoncite-ui.thorus.workers.dev";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <SiteMain className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <p className="font-mono text-[11px] uppercase tracking-[0.22em] neon-pink">Signal lost</p>
         <h1 className="mt-3 font-mono text-7xl font-bold tracking-tighter neon-white">404</h1>
@@ -36,7 +33,7 @@ function NotFoundComponent() {
           </Link>
         </div>
       </div>
-    </div>
+    </SiteMain>
   );
 }
 
@@ -44,7 +41,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <SiteMain className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <p className="font-mono text-[11px] uppercase tracking-[0.22em] neon-red">Runtime fault</p>
         <h1 className="mt-3 text-xl font-semibold tracking-tight text-foreground">
@@ -60,7 +57,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-[10px] bg-[color:var(--neon-pink)] px-4 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+            className="inline-flex items-center justify-center rounded-[10px] bg-[color:var(--neon-pink)] px-4 py-2 text-sm font-semibold text-black transition-opacity hover:opacity-90"
           >
             Try again
           </button>
@@ -72,11 +69,11 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
           </a>
         </div>
       </div>
-    </div>
+    </SiteMain>
   );
 }
 
-export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -113,13 +110,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap",
-      },
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/neoncite.svg", type: "image/svg+xml" },
       { rel: "manifest", href: "/site.webmanifest" },
     ],
   }),
@@ -129,7 +120,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
-function RootShell({ children }: { children: React.ReactNode }) {
+function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>
@@ -138,7 +129,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
       <body>
         <a
           href="#main-content"
-          className="sr-only fixed left-4 top-4 z-[100] rounded-[10px] bg-[color:var(--neon-pink)] px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider text-white focus:not-sr-only"
+          className="sr-only fixed left-4 top-4 z-[100] rounded-[10px] bg-[color:var(--neon-pink)] px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider text-black focus:not-sr-only"
         >
           Skip to content
         </a>
@@ -150,20 +141,32 @@ function RootShell({ children }: { children: React.ReactNode }) {
 }
 
 function RootComponent() {
-  const { queryClient } = Route.useRouteContext();
-  const location = useLocation();
-  React.useEffect(() => {
-    if (typeof window !== "undefined") window.scrollTo(0, 0);
-  }, [location.pathname]);
+  const router = useRouter();
+  useEffect(() => {
+    // Pair focus with the same history entry TanStack uses for scroll restoration.
+    const targets = new Map<string, string>();
+    const save = router.subscribe("onBeforeLoad", ({ fromLocation, pathChanged }) => {
+      const key = fromLocation?.state.__TSR_key;
+      if (!key || !pathChanged || !/^\/components(?:\/|$)/.test(fromLocation.pathname)) return;
+      const active = document.activeElement;
+      targets.set(key, active?.closest("main") && active.id ? active.id : "main-content");
+    });
+    const restore = router.subscribe("onRendered", ({ toLocation }) => {
+      const key = toLocation.state.__TSR_key;
+      const target = key && targets.get(key);
+      if (!target) return;
+      targets.delete(key);
+      document.getElementById(target)?.focus({ preventScroll: true });
+    });
+    return () => {
+      save();
+      restore();
+    };
+  }, [router]);
+
   return (
-    <QueryClientProvider client={queryClient}>
-      <CommandPaletteProvider>
-        <ScrollRestoration />
-        <div id="main-content">
-          <Outlet />
-        </div>
-        <Toaster />
-      </CommandPaletteProvider>
-    </QueryClientProvider>
+    <CommandPaletteProvider>
+      <Outlet />
+    </CommandPaletteProvider>
   );
 }

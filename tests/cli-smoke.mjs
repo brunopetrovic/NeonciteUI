@@ -6,7 +6,7 @@ import os from "node:os";
 import path from "node:path";
 
 const root = process.cwd();
-const cli = path.join(root, "packages/cli/dist/index.js");
+const cliDir = path.join(root, "packages/cli");
 const registryDir = path.join(root, "public/r");
 
 function run(command, args, cwd) {
@@ -57,6 +57,10 @@ const temp = await fs.mkdtemp(path.join(os.tmpdir(), "neoncite-vite-"));
 const { server, registry } = await registryServer();
 
 try {
+  // Use only the published file set so checkout-only dependencies cannot mask packaging errors.
+  await run("npm", ["pack", cliDir, "--silent"], temp);
+  const [tarball] = (await fs.readdir(temp)).filter((file) => file.endsWith(".tgz"));
+  assert.ok(tarball, "CLI tarball missing");
   await fs.mkdir(path.join(temp, "src"), { recursive: true });
 
   await fs.writeFile(
@@ -74,9 +78,10 @@ try {
           "react-dom": "^19.2.0",
           tailwindcss: "^4.2.1",
           typescript: "^5.8.3",
-          vite: "^7.3.1",
+          vite: "^7.3.8",
         },
         devDependencies: {
+          neoncite: `file:./${tarball}`,
           "@types/react": "^19.2.0",
           "@types/react-dom": "^19.2.0",
         },
@@ -134,12 +139,19 @@ try {
   );
 
   await run("npm", ["install", "--no-audit", "--no-fund"], temp);
+  const cli = path.join(temp, "node_modules/neoncite/dist/index.js");
   await run("node", [cli, "init", "-y", "--registry", registry], temp);
-  await run("node", [cli, "add", "button", "data-table", "dialog", "-y"], temp);
+  await run("node", [cli, "add", "button", "data-table", "dialog", "stats-strip", "-y"], temp);
 
   await fs.writeFile(
     path.join(temp, "src/App.tsx"),
-    `import { Button } from "./components/neoncite/button";\n\nexport default function App() { return <main className="min-h-screen bg-black p-8"><Button variant="primary">Neoncite ready</Button></main>; }\n`,
+    `import { Button } from "./components/neoncite/button";
+import { StatsStrip } from "./components/neoncite/blocks/stats-strip";
+
+export default function App() {
+  return <main className="min-h-screen bg-black p-8"><Button variant="primary">Neoncite ready</Button><StatsStrip /></main>;
+}
+`,
   );
 
   const button = await fs.readFile(path.join(temp, "src/components/neoncite/button.tsx"), "utf8");
@@ -149,10 +161,16 @@ try {
     "utf8",
   );
 
-  assert.doesNotMatch(button, /@\/lib\/utils/);
-  assert.doesNotMatch(dialog, /@\/registry\/ui\//);
-  assert.doesNotMatch(dataTable, /@\/lib\/utils/);
-  assert.match(dialog, /from "\.\/button"/);
+  const stats = await fs.readFile(
+    path.join(temp, "src/components/neoncite/blocks/stats-strip.tsx"),
+    "utf8",
+  );
+  for (const source of [button, dialog, dataTable, stats]) {
+    assert.doesNotMatch(source, /@\/(?:lib\/utils|registry\/ui\/)/);
+  }
+  assert.match(dialog, /from "\.\.\/\.\.\/lib\/utils"/);
+  assert.match(dataTable, /from "\.\/table"/);
+  assert.match(stats, /from "\.\.\/kpi-card"/);
 
   await run("npm", ["run", "build"], temp);
   console.log(`[clean-room] Vite project passed at ${temp}`);

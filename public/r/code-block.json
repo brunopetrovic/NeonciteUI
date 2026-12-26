@@ -1,0 +1,20 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "code-block",
+  "type": "registry:ui",
+  "description": "Copyable snippets with line numbers, highlights and wrapping.",
+  "dependencies": [],
+  "registryDependencies": [
+    "copy-button"
+  ],
+  "integrity": "sha256-nyLsPL3nwRm6BaI9Ut4lb2K3xTHlXF3d3B59RaZuShU=",
+  "files": [
+    {
+      "path": "components/neoncite/code-block.tsx",
+      "content": "import type * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\nimport { CopyButton } from \"@/registry/ui/copy-button\";\n\nexport function CodeBlock({\n  code,\n  filename,\n  lineNumbers = false,\n  startLine = 1,\n  highlight = [],\n  wrap,\n  copyable = true,\n  children,\n  className,\n  ...props\n}: React.ComponentPropsWithoutRef<\"pre\"> & {\n  code?: string;\n  filename?: string;\n  lineNumbers?: boolean;\n  startLine?: number;\n  highlight?: number[];\n  wrap?: boolean;\n  copyable?: boolean;\n}) {\n  const style = cn(\n    \"overflow-x-auto bg-[var(--recessed-bg)] p-4 font-mono text-xs leading-relaxed text-foreground\",\n    wrap && \"whitespace-pre-wrap break-words\",\n    className,\n  );\n  if (code === undefined)\n    return (\n      <pre className={cn(\"rounded-xl border border-hairline\", style)} {...props}>\n        {children}\n      </pre>\n    );\n  return (\n    <div className=\"min-w-0 overflow-hidden rounded-xl border border-hairline bg-surface-1\">\n      {(filename || copyable) && (\n        <div className=\"flex items-center justify-between gap-3 border-b border-hairline px-3 py-2 font-mono text-xs text-muted-foreground\">\n          <span className=\"truncate\">{filename ?? \"Code\"}</span>\n          {copyable && <CopyButton value={code} />}\n        </div>\n      )}\n      <pre dir=\"ltr\" tabIndex={0} aria-label={filename ?? \"Code\"} className={style} {...props}>\n        <code>\n          {code.split(\"\\n\").map((line, i) => (\n            <span\n              key={i}\n              className={cn(\n                \"block min-h-[1lh]\",\n                highlight.includes(i + startLine) && \"bg-neon-cyan/10 text-neon-cyan\",\n              )}\n            >\n              {lineNumbers && (\n                <span\n                  aria-hidden\n                  className=\"me-4 inline-block min-w-4 select-none text-end text-muted-foreground\"\n                >\n                  {i + startLine}\n                </span>\n              )}\n              {line}\n            </span>\n          ))}\n        </code>\n      </pre>\n    </div>\n  );\n}\n",
+      "integrity": "sha256-nyLsPL3nwRm6BaI9Ut4lb2K3xTHlXF3d3B59RaZuShU=",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ]
+}

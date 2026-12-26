@@ -20,7 +20,7 @@ export const RadioGroupItem = React.forwardRef<
     ref={ref}
     className={cn(
       "aspect-square h-4 w-4 rounded-full border border-[color:var(--hairline)] bg-[color:var(--recessed-bg)]",
-      "shadow-[var(--shadow-recessed-compact)] transition-all",
+      "shadow-[var(--shadow-recessed-compact)] motion-safe:transition-all",
       "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--surface-1)]",
       "disabled:cursor-not-allowed disabled:opacity-40",
       "data-[state=checked]:border-[color:var(--neon-pink)] data-[state=checked]:shadow-[var(--glow-pink)]",

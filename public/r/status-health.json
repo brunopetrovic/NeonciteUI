@@ -2,18 +2,19 @@
   "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
   "name": "status-health",
   "type": "registry:block",
-  "dependencies": [],
+  "dependencies": [
+    "lucide-react"
+  ],
   "registryDependencies": [
     "badge",
-    "card",
-    "progress"
+    "button"
   ],
-  "integrity": "sha256-3rsMyRm/A3BKB1wxHpvDKG1Jz8ERtxqyJ5+4K03XFHM=",
+  "integrity": "sha256-E+mlVJcDeoY3+2kLjgQDt+cR69mMRy/Hpp7wbT9l9zE=",
   "files": [
     {
       "path": "components/neoncite/blocks/status-health.tsx",
-      "content": "import { Badge } from \"@/registry/ui/badge\";\nimport { Card, CardHeader, CardTitle, CardDescription, CardContent } from \"@/registry/ui/card\";\nimport { Progress } from \"@/registry/ui/progress\";\n\nexport function StatusHealth() {\n  const services = [\n    { name: \"API\", pct: 99, color: \"green\" as const },\n    { name: \"Database\", pct: 96, color: \"cyan\" as const },\n    { name: \"CDN\", pct: 78, color: \"yellow\" as const },\n    { name: \"Workers\", pct: 100, color: \"green\" as const },\n  ];\n\n  return (\n    <Card>\n      <CardHeader>\n        <div className=\"flex items-center justify-between\">\n          <CardTitle>System Status</CardTitle>\n          <Badge variant=\"green\">All Operational</Badge>\n        </div>\n        <CardDescription>Updated 14 seconds ago</CardDescription>\n      </CardHeader>\n      <CardContent className=\"space-y-4\">\n        {services.map((s) => (\n          <div key={s.name} className=\"space-y-1.5\">\n            <div className=\"flex items-center justify-between font-mono text-[11px] uppercase tracking-wider\">\n              <span className=\"text-foreground\">{s.name}</span>\n              <span className=\"text-muted-foreground tabular-nums\">{s.pct}%</span>\n            </div>\n            <Progress value={s.pct} />\n          </div>\n        ))}\n      </CardContent>\n    </Card>\n  );\n}\n",
-      "integrity": "sha256-3rsMyRm/A3BKB1wxHpvDKG1Jz8ERtxqyJ5+4K03XFHM=",
+      "content": "\"use client\";\nimport { useState } from \"react\";\nimport { Activity, RotateCcw } from \"lucide-react\";\nimport { Button } from \"@/registry/ui/button\";\nimport { Badge } from \"@/registry/ui/badge\";\nconst services = [\n  { name: \"API\", passes: 100, resolved: 100 },\n  { name: \"Database\", passes: 96, resolved: 99 },\n  { name: \"CDN\", passes: 78, resolved: 100 },\n  { name: \"Workers\", passes: 100, resolved: 100 },\n];\nexport function StatusHealth() {\n  const [resolved, setResolved] = useState(false);\n  const checks = services.map((s) => ({ name: s.name, rate: resolved ? s.resolved : s.passes }));\n  const degraded = checks.filter((c) => c.rate < 95);\n  return (\n    <section className=\"@container rounded-2xl border border-hairline bg-surface-1 text-sm text-foreground [overflow-wrap:anywhere]\">\n      <div className=\"p-5 @lg:p-8\">\n        <div className=\"flex flex-wrap items-center justify-between gap-3\">\n          <h2 className=\"flex flex-wrap items-center gap-3 text-xl font-medium\">\n            <Activity size={20} />\n            System health\n          </h2>\n          <Badge variant={degraded.length ? \"yellow\" : \"green\"}>\n            {degraded.length ? \"Degraded\" : \"Healthy\"}\n          </Badge>\n        </div>\n        <p className=\"text-sm text-muted-foreground mt-2\">\n          Demo checks · Healthy at 95 or more passes per 100 probes\n        </p>\n        <ul className=\"my-7 space-y-5\">\n          {checks.map((c) => (\n            <li key={c.name}>\n              <div className=\"flex flex-wrap items-center justify-between gap-3 mb-2 font-mono text-xs\">\n                <span>{c.name}</span>\n                <span>\n                  {c.rate < 95 ? \"Degraded · \" : \"\"}\n                  {c.rate}/100\n                </span>\n              </div>\n              <div className=\"h-2 overflow-hidden rounded-full bg-surface-3\">\n                <div\n                  className={`h-full rounded-full motion-safe:transition-[width] ${c.rate < 95 ? \"bg-neon-yellow\" : \"bg-neon-cyan\"}`}\n                  style={{ width: `${c.rate}%` }}\n                />\n              </div>\n            </li>\n          ))}\n        </ul>\n        <div className=\"flex flex-wrap items-center justify-between gap-3 border-t border-hairline pt-4\">\n          <p role=\"status\">\n            {degraded.length\n              ? `${degraded.map((c) => c.name).join(\", \")} below threshold`\n              : \"All checks above threshold\"}\n          </p>\n          <Button type=\"button\" size=\"sm\" onClick={() => setResolved(!resolved)}>\n            <RotateCcw />\n            {resolved ? \"Replay incident\" : \"Simulate recovery\"}\n          </Button>\n        </div>\n      </div>\n    </section>\n  );\n}\n",
+      "integrity": "sha256-E+mlVJcDeoY3+2kLjgQDt+cR69mMRy/Hpp7wbT9l9zE=",
       "type": "registry:block",
       "target": ""
     }

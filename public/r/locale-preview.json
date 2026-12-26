@@ -1,0 +1,21 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "locale-preview",
+  "type": "registry:block",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "switch"
+  ],
+  "integrity": "sha256-LD38N93TkupylR/pe4thaoOEVPodey1lTwN2UF48HZM=",
+  "files": [
+    {
+      "path": "components/neoncite/blocks/locale-preview.tsx",
+      "content": "\"use client\";\nimport { useState } from \"react\";\nimport { Globe2 } from \"lucide-react\";\nimport { Switch } from \"@/registry/ui/switch\";\nconst locales = [\n  [\"en-US\", \"English (US)\"],\n  [\"de-DE\", \"Deutsch\"],\n  [\"ja-JP\", \"日本語\"],\n  [\"ar-EG\", \"العربية\"],\n];\nconst stamp = new Date(\"2027-01-19T15:40:00Z\");\nexport function LocalePreview() {\n  const [locale, setLocale] = useState(\"en-US\");\n  const [hour12, setHour12] = useState(false);\n  const [zone, setZone] = useState(\"UTC\");\n  const examples = [\n    [\"Date\", new Intl.DateTimeFormat(locale, { dateStyle: \"long\", timeZone: zone }).format(stamp)],\n    [\n      \"Time\",\n      new Intl.DateTimeFormat(locale, { timeStyle: \"short\", hour12, timeZone: zone }).format(stamp),\n    ],\n    [\"Number\", new Intl.NumberFormat(locale).format(12345.67)],\n    [\n      \"Amount\",\n      new Intl.NumberFormat(locale, { style: \"currency\", currency: \"USD\" }).format(12345.67),\n    ],\n  ];\n  return (\n    <section className=\"@container rounded-2xl border border-hairline bg-surface-1 text-sm text-foreground [overflow-wrap:anywhere]\">\n      <div className=\"p-5 @lg:p-8 grid gap-6 @2xl:grid-cols-2\">\n        <div className=\"grid gap-5\">\n          <div>\n            <p className=\"font-mono text-[11px] uppercase tracking-[.15em] text-neon-cyan\">\n              Preferences · Demo\n            </p>\n            <h2 className=\"text-2xl font-semibold tracking-tight\">Regional formats</h2>\n          </div>\n          <label className=\"grid gap-2\">\n            Locale\n            <select\n              className=\"h-10 rounded-lg border border-hairline bg-surface-0 px-3 text-sm text-foreground focus-visible:outline-ring\"\n              value={locale}\n              onChange={(e) => setLocale(e.target.value)}\n            >\n              {locales.map(([key, name]) => (\n                <option key={key} value={key}>\n                  {name}\n                </option>\n              ))}\n            </select>\n          </label>\n          <label className=\"grid gap-2\">\n            Time zone\n            <select\n              className=\"h-10 rounded-lg border border-hairline bg-surface-0 px-3 text-sm text-foreground focus-visible:outline-ring\"\n              value={zone}\n              onChange={(e) => setZone(e.target.value)}\n            >\n              {[\"UTC\", \"America/Chicago\", \"Europe/Berlin\", \"Asia/Tokyo\"].map((z) => (\n                <option key={z}>{z}</option>\n              ))}\n            </select>\n          </label>\n          <label className=\"flex flex-wrap items-center justify-between gap-3\">\n            12-hour clock\n            <Switch checked={hour12} onCheckedChange={setHour12} />\n          </label>\n        </div>\n        <div className=\"rounded-xl border border-hairline bg-surface-0 p-4\">\n          <div className=\"flex flex-wrap items-center justify-between gap-3 mb-4\">\n            <Globe2 className=\"text-neon-cyan\" />\n            <span className=\"rounded-full border border-hairline bg-surface-2 px-3 py-1 font-mono text-xs\">\n              {locale}\n            </span>\n          </div>\n          <dl aria-live=\"polite\" className=\"divide-y divide-hairline\">\n            {examples.map(([label, value]) => (\n              <div key={label} className=\"flex flex-wrap items-center justify-between gap-3 py-3\">\n                <dt className=\"text-xs text-muted-foreground\">{label}</dt>\n                <dd lang={locale} dir={locale === \"ar-EG\" ? \"rtl\" : \"ltr\"}>\n                  {value}\n                </dd>\n              </div>\n            ))}\n          </dl>\n        </div>\n      </div>\n    </section>\n  );\n}\n",
+      "integrity": "sha256-LD38N93TkupylR/pe4thaoOEVPodey1lTwN2UF48HZM=",
+      "type": "registry:block",
+      "target": ""
+    }
+  ]
+}

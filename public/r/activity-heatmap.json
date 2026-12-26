@@ -1,0 +1,18 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "activity-heatmap",
+  "type": "registry:ui",
+  "description": "Compact activity history with keyboard navigation and a selected reading.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "integrity": "sha256-9M6CUa2tQoD8IAiJNGuF4yGlzbAb3OuyMBUEpp524uM=",
+  "files": [
+    {
+      "path": "components/neoncite/activity-heatmap.tsx",
+      "content": "\"use client\";\nimport { useState } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport function ActivityHeatmap({\n  data,\n  label,\n  className,\n  rows = 7,\n  onSelect,\n}: {\n  label: string;\n  data: ReadonlyArray<{ label: string; value: number }>;\n  className?: string;\n  rows?: number;\n  onSelect?: (index: number) => void;\n}) {\n  const [selected, setSelected] = useState<number>();\n  const index = Math.min(selected ?? data.length - 1, data.length - 1);\n  const current = data[index];\n  const height = Number.isFinite(rows) ? Math.max(1, Math.floor(rows)) : 7;\n  const max = data.reduce(\n    (peak, item) => (Number.isFinite(item.value) ? Math.max(peak, item.value) : peak),\n    1,\n  );\n  return (\n    <div\n      role=\"group\"\n      aria-label={label}\n      className={cn(\n        \"rounded-xl border border-hairline bg-surface-1 p-4 text-neon-green\",\n        className,\n      )}\n    >\n      <div className=\"mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-foreground\">\n        <span>{label}</span>\n        <span className=\"font-mono\" aria-live=\"polite\">\n          {current ? `${current.label} · ${current.value}` : \"No activity\"}\n        </span>\n      </div>\n      <div\n        dir=\"ltr\"\n        className=\"grid grid-flow-col auto-cols-fr gap-1 overflow-auto p-1\"\n        style={{ gridTemplateRows: `repeat(${height},auto)` }}\n      >\n        {data.map((point, i) => {\n          const level = point.value > 0 ? Math.ceil((point.value / max) * 4) : 0;\n          return (\n            <button\n              key={i}\n              type=\"button\"\n              tabIndex={i === index ? 0 : -1}\n              aria-label={`${point.label}, ${point.value}`}\n              aria-pressed={i === index}\n              className={cn(\n                \"relative aspect-square min-w-3 rounded-[3px] bg-surface-3 hover:outline hover:outline-current focus-visible:outline-2 focus-visible:outline-ring aria-pressed:ring-1 aria-pressed:ring-foreground aria-pressed:ring-offset-1 aria-pressed:ring-offset-background\",\n                [\"\", \"bg-current/20\", \"bg-current/40\", \"bg-current/70\", \"bg-current\"][level],\n              )}\n              onClick={() => {\n                setSelected(i);\n                onSelect?.(i);\n              }}\n              onKeyDown={(event) => {\n                const targets: Record<string, number> = {\n                  ArrowDown: i + 1,\n                  ArrowUp: i - 1,\n                  ArrowRight: i + height,\n                  ArrowLeft: i - height,\n                  Home: 0,\n                  End: data.length - 1,\n                };\n                const next = targets[event.key];\n                if (next === undefined) return;\n                event.preventDefault();\n                const target = event.currentTarget.parentElement?.children[next];\n                if (target instanceof HTMLButtonElement) target.focus();\n              }}\n            />\n          );\n        })}\n      </div>\n    </div>\n  );\n}\n",
+      "integrity": "sha256-9M6CUa2tQoD8IAiJNGuF4yGlzbAb3OuyMBUEpp524uM=",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ]
+}

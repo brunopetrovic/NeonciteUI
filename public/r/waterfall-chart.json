@@ -1,0 +1,18 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "waterfall-chart",
+  "type": "registry:ui",
+  "description": "Signed changes connected at the running balance.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "integrity": "sha256-csHsnYLaYmRV1A6Jdl2Sshslyq11WimNKP2gppD3d34=",
+  "files": [
+    {
+      "path": "components/neoncite/waterfall-chart.tsx",
+      "content": "import { cn } from \"@/lib/utils\";\nexport function WaterfallChart({\n  label,\n  data,\n  unit = \"\",\n  className,\n}: {\n  label: string;\n  data: { label: string; value: number }[];\n  unit?: string;\n  className?: string;\n}) {\n  let balance = 0,\n    min = 0,\n    max = 0;\n  const steps = data.map(({ label, value }) => {\n    const start = balance;\n    balance += value;\n    min = Math.min(min, balance);\n    max = Math.max(max, balance);\n    return { label, value, start, end: balance };\n  });\n  const scale = (value: number) => ((value - min) / (max - min || 1)) * 100 + \"%\";\n  return (\n    <figure className={cn(\"min-w-0 text-xs\", className)}>\n      <figcaption className=\"mb-4 flex justify-between\">\n        {label}\n        <span className=\"font-mono\">\n          Net {balance}\n          {unit}\n        </span>\n      </figcaption>\n      {!steps.length ? (\n        <p>No changes</p>\n      ) : (\n        <div\n          role=\"group\"\n          aria-label={label + \" values\"}\n          tabIndex={0}\n          className=\"flex overflow-x-auto focus-visible:outline-2 focus-visible:outline-ring\"\n        >\n          {steps.map(({ label, value, start, end }, i) => (\n            <div key={i} className=\"min-w-14 flex-1 text-center\">\n              <div aria-hidden className=\"relative h-24 border-y border-hairline\">\n                <div\n                  className=\"absolute inset-x-0 border-t border-muted-foreground/60\"\n                  style={{ bottom: scale(0) }}\n                />\n                {i < steps.length - 1 && (\n                  <div\n                    className=\"absolute start-1/2 w-full border-t border-dashed border-muted-foreground\"\n                    style={{ bottom: scale(end) }}\n                  />\n                )}\n                <div\n                  className={cn(\n                    \"absolute inset-x-[18%] min-h-px rounded-sm\",\n                    value < 0 ? \"bg-neon-pink\" : \"bg-neon-green\",\n                  )}\n                  style={{\n                    bottom: scale(Math.min(start, end)),\n                    height: (Math.abs(value) / (max - min || 1)) * 100 + \"%\",\n                  }}\n                />\n              </div>\n              <p className=\"mt-2 truncate text-muted-foreground\" title={label}>\n                {label}\n              </p>\n              <p className=\"font-mono\">\n                {value > 0 ? \"+\" : \"\"}\n                {value}\n                {unit}\n              </p>\n            </div>\n          ))}\n        </div>\n      )}\n    </figure>\n  );\n}\n",
+      "integrity": "sha256-csHsnYLaYmRV1A6Jdl2Sshslyq11WimNKP2gppD3d34=",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ]
+}

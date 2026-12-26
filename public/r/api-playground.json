@@ -1,0 +1,24 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "api-playground",
+  "type": "registry:block",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button",
+    "copy-button",
+    "native-select",
+    "segmented-control"
+  ],
+  "integrity": "sha256-WbGqXXBCalg0j8fEJDpGOOlrFJpNELTw7kpQ9GdCTmM=",
+  "files": [
+    {
+      "path": "components/neoncite/blocks/api-playground.tsx",
+      "content": "\"use client\";\nimport { useState } from \"react\";\nimport { Braces, Play } from \"lucide-react\";\nimport { Button } from \"@/registry/ui/button\";\nimport { NativeSelect } from \"@/registry/ui/native-select\";\nimport { CopyButton } from \"@/registry/ui/copy-button\";\nimport { SegmentedControl } from \"@/registry/ui/segmented-control\";\n\nconst routes = [\n  { path: \"/v1/regions\", body: [\"fra\", \"sin\", \"sfo\"] },\n  { path: \"/v1/status\", body: { online: true, version: \"2.4\" } },\n  { path: \"/v1/unknown\", body: { error: \"Route not found\" } },\n];\nexport function ApiPlayground() {\n  const [route, setRoute] = useState(0);\n  const [sent, setSent] = useState<number | null>(0);\n  const [tab, setTab] = useState(\"Body\");\n  const response =\n    sent === null\n      ? \"\"\n      : tab === \"Body\"\n        ? JSON.stringify(routes[sent].body, null, 2)\n        : \"Content-Type: application/json\\nCache-Control: no-store\";\n  return (\n    <section className=\"@container overflow-hidden rounded-2xl border border-hairline bg-surface-0 text-sm text-foreground\">\n      <div className=\"space-y-5 p-4 @lg:p-7\">\n        <div className=\"flex flex-wrap items-center justify-between gap-3\">\n          <h2 className=\"flex items-center gap-2 text-xl font-semibold tracking-tight\">\n            <Braces aria-hidden className=\"text-neon-pink\" />\n            API playground\n          </h2>\n          <span className=\"text-xs leading-relaxed text-muted-foreground\">\n            Mock server · Offline\n          </span>\n        </div>\n        <div className=\"flex flex-wrap items-center gap-3 rounded-xl border border-hairline bg-surface-1 p-3\">\n          <span className=\"font-mono text-sm text-neon-green\">GET</span>\n          <div className=\"min-w-0 flex-auto\">\n            <NativeSelect\n              aria-label=\"Endpoint\"\n              className=\"font-mono\"\n              value={route}\n              onChange={(e) => {\n                setRoute(+e.target.value);\n                setSent(null);\n              }}\n            >\n              {routes.map((r, i) => (\n                <option key={r.path} value={i}>\n                  {r.path}\n                </option>\n              ))}\n            </NativeSelect>\n          </div>\n          <Button type=\"button\" variant=\"primary\" onClick={() => setSent(route)}>\n            <Play />\n            Send\n          </Button>\n        </div>\n        <div className=\"flex flex-wrap items-center justify-between gap-3\">\n          <SegmentedControl\n            options={[\"Body\", \"Headers\"].map((value) => ({ value, label: value }))}\n            label=\"Response view\"\n            value={tab}\n            onValueChange={setTab}\n          />\n          <span role=\"status\" className={sent === 2 ? \"text-neon-yellow\" : \"text-neon-cyan\"}>\n            {sent === null ? \"Ready\" : sent === 2 ? \"404 Not Found\" : \"200 OK\"}\n          </span>\n        </div>\n        <div className=\"rounded-xl border border-hairline bg-surface-1 p-3\">\n          <div className=\"mb-3 flex justify-end\">\n            <CopyButton value={response} disabled={!response} />\n          </div>\n          <pre className=\"rounded-xl border border-hairline bg-surface-0 p-4 font-mono text-xs leading-6 whitespace-pre-wrap [overflow-wrap:anywhere] text-neon-cyan\">\n            {response || \"Send to inspect this endpoint.\"}\n          </pre>\n        </div>\n      </div>\n    </section>\n  );\n}\n",
+      "integrity": "sha256-WbGqXXBCalg0j8fEJDpGOOlrFJpNELTw7kpQ9GdCTmM=",
+      "type": "registry:block",
+      "target": ""
+    }
+  ]
+}

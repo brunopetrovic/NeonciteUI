@@ -3,11 +3,13 @@ import { Input } from "@/registry/ui/input";
 export const usage = `import { Input } from "@/components/neoncite/input"
 
 export function Demo() {
-  return <Input placeholder="hostname.local" />
+  return <Input aria-label="Hostname" placeholder="hostname.local" />
 }`;
 
-export const preview = (
-  <div className="w-[280px]">
-    <Input placeholder="hostname.local" />
-  </div>
-);
+export function Preview() {
+  return (
+    <div className="w-[280px]">
+      <Input aria-label="Hostname" placeholder="hostname.local" />
+    </div>
+  );
+}

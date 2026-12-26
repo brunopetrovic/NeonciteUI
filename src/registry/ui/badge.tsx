@@ -2,23 +2,8 @@ import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
-type LazyMotionSpanProps = React.HTMLAttributes<HTMLSpanElement> & {
-  whileHover?: { scale?: number; y?: number };
-  whileTap?: { scale?: number };
-};
-
-const LazyMotionSpan = React.lazy(async () => {
-  const { motion } = await import("framer-motion");
-  // Framer Motion redeclares native drag callbacks with gesture-specific event
-  // types. Runtime support is compatible with normal span attributes; this
-  // boundary keeps Badge's public API aligned with native HTML span props.
-  return {
-    default: motion.span as unknown as React.ComponentType<LazyMotionSpanProps>,
-  };
-});
-
 const badgeVariants = cva(
-  "inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-widest border transition-colors",
+  "inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-widest border motion-safe:transition-colors",
   {
     variants: {
       variant: {
@@ -39,27 +24,21 @@ const badgeVariants = cva(
 
 export interface BadgeProps
   extends React.HTMLAttributes<HTMLSpanElement>, VariantProps<typeof badgeVariants> {
-  /** Lazily loads Framer Motion and enables press/hover movement. */
+  /** Enables reduced-motion-aware press/hover movement. */
   animated?: boolean;
 }
 
 export function Badge({ className, variant, animated = false, ...props }: BadgeProps) {
-  const classes = cn(badgeVariants({ variant }), className);
-
-  if (!animated) {
-    return <span className={classes} {...props} />;
-  }
-
   return (
-    <React.Suspense fallback={<span className={classes} {...props} />}>
-      <LazyMotionSpan
-        whileHover={{ scale: 1.05, y: -1 }}
-        whileTap={{ scale: 0.95 }}
-        className={classes}
-        {...props}
-      />
-    </React.Suspense>
+    <span
+      className={cn(
+        badgeVariants({ variant }),
+        animated &&
+          "motion-safe:transition-transform motion-safe:hover:-translate-y-px motion-safe:hover:scale-105 motion-safe:active:scale-95",
+        className,
+      )}
+      {...props}
+    />
   );
 }
-
 export { badgeVariants };

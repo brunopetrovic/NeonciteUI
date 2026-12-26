@@ -1,100 +1,160 @@
-import { Badge } from "@/registry/ui/badge";
+"use client";
+import { useState } from "react";
+import { Columns2, ArrowRight } from "lucide-react";
 import { Button } from "@/registry/ui/button";
-import {
-  Card,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-  CardContent,
-  CardFooter,
-} from "@/registry/ui/card";
-import { Check } from "lucide-react";
-
+import { Switch } from "@/registry/ui/switch";
+const tiers = [
+  {
+    name: "Launch",
+    price: 0,
+    workspace: "1",
+    history: "7 days",
+    exports: "CSV",
+    roles: "Owner",
+    region: "US",
+  },
+  {
+    name: "Operate",
+    price: 29,
+    workspace: "5",
+    history: "30 days",
+    exports: "CSV",
+    roles: "Team",
+    region: "US / EU",
+  },
+  {
+    name: "Control",
+    price: 99,
+    workspace: "25",
+    history: "90 days",
+    exports: "CSV + API",
+    roles: "Custom",
+    region: "US / EU",
+  },
+];
+const rows = [
+  { key: "workspace", label: "Workspaces" },
+  { key: "history", label: "Log history" },
+  { key: "exports", label: "Exports" },
+  { key: "roles", label: "Roles" },
+  { key: "region", label: "Regions" },
+] as const;
 export function PricingTiersAlternative() {
-  const tiers = [
-    {
-      name: "Launch",
-      price: "$0",
-      tag: "starter",
-      accent: "default" as const,
-      desc: "A compact example tier for a new technical product.",
-      features: ["1 workspace", "Core metrics", "7-day history", "Community access"],
-      cta: "Start building",
-      variant: "ghost" as const,
-    },
-    {
-      name: "Operate",
-      price: "$29",
-      tag: "popular",
-      accent: "pink" as const,
-      desc: "Example team tier for production operations and collaboration.",
-      features: ["Unlimited workspaces", "Team roles", "90-day history", "Alert routing"],
-      cta: "Choose Operate",
-      variant: "primary" as const,
-    },
-    {
-      name: "Control",
-      price: "$99",
-      tag: "scale",
-      accent: "cyan" as const,
-      desc: "Example advanced tier for organizations with stricter controls.",
-      features: ["Advanced permissions", "Custom retention", "Audit exports", "Priority routing"],
-      cta: "Talk to sales",
-      variant: "neon" as const,
-    },
-  ];
-
+  const [from, setFrom] = useState(0);
+  const [to, setTo] = useState(1);
+  const [diff, setDiff] = useState(false);
+  const source = tiers[from];
+  const target = tiers[to];
+  const delta = target.price - source.price;
+  const visible = rows.filter((row) => !diff || source[row.key] !== target[row.key]);
   return (
-    <div className="space-y-3">
-      <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-        Demo pricing · example product copy, not Neoncite plans
-      </p>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {tiers.map((tier) => (
-          <Card
-            key={tier.name}
-            className={
-              tier.tag === "popular"
-                ? "ring-1 ring-[color:var(--neon-pink)]/40 shadow-[var(--glow-pink)]"
-                : ""
-            }
+    <section className="@container rounded-2xl border border-hairline bg-surface-1 text-sm text-foreground [overflow-wrap:anywhere]">
+      <div className="p-5 @lg:p-8">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[.15em] text-neon-cyan">
+              Comparison demo · USD
+            </p>
+            <h2 className="text-2xl font-semibold tracking-tight">Switch plans</h2>
+          </div>
+          <label className="flex flex-wrap items-center gap-3">
+            Differences only
+            <Switch checked={diff} onCheckedChange={setDiff} />
+          </label>
+        </div>
+        <div className="my-5 grid items-end gap-3 @sm:grid-cols-[1fr_auto_1fr]">
+          <label className="grid gap-2">
+            Current plan
+            <select
+              className="h-10 rounded-lg border border-hairline bg-surface-0 px-3 text-sm text-foreground focus-visible:outline-ring w-full"
+              value={from}
+              onChange={(e) => {
+                const next = +e.target.value;
+                if (next === to) setTo(from);
+                setFrom(next);
+              }}
+            >
+              {tiers.map((t, i) => (
+                <option value={i} key={t.name}>
+                  {t.name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <ArrowRight className="mb-2 hidden text-neon-cyan @sm:block rtl:rotate-180" />
+          <label className="grid gap-2">
+            Compare with
+            <select
+              className="h-10 rounded-lg border border-hairline bg-surface-0 px-3 text-sm text-foreground focus-visible:outline-ring w-full"
+              value={to}
+              onChange={(e) => {
+                const next = +e.target.value;
+                if (next === from) setFrom(to);
+                setTo(next);
+              }}
+            >
+              {tiers.map((t, i) => (
+                <option value={i} key={t.name}>
+                  {t.name}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+        <table className="w-full table-fixed text-xs @lg:text-sm">
+          <caption className="sr-only">Sample plan comparison</caption>
+          <thead>
+            <tr>
+              <th className="w-[36%] py-3 text-start font-medium">Feature</th>
+              <th className="font-medium">{source.name}</th>
+              <th className="rounded-t-lg bg-neon-cyan/5 font-medium text-neon-cyan">
+                {target.name}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {visible.map((row) => (
+              <tr key={row.key} className="border-t border-hairline">
+                <th scope="row" className="py-4 pe-2 text-start font-normal text-muted-foreground">
+                  {row.label}
+                </th>
+                <td className="px-1 text-center">{source[row.key]}</td>
+                <td className="bg-neon-cyan/5 px-1 text-center">{target[row.key]}</td>
+              </tr>
+            ))}
+          </tbody>
+          <tfoot>
+            <tr className="border-t border-hairline font-mono">
+              <th scope="row" className="py-4 text-start font-medium">
+                Monthly
+              </th>
+              <td className="text-center">${source.price}</td>
+              <td className="rounded-b-lg bg-neon-cyan/5 text-center text-neon-cyan">
+                ${target.price}
+              </td>
+            </tr>
+          </tfoot>
+        </table>
+        <div className="rounded-xl border border-hairline bg-surface-0 p-4 flex flex-wrap items-center justify-between gap-3 mt-5">
+          <p role="status">
+            <strong>
+              ${Math.abs(delta)} {delta < 0 ? "less" : "more"}
+            </strong>{" "}
+            per month with {target.name}
+          </p>
+          <Button
+            type="button"
+            size="sm"
+            onClick={() => {
+              setFrom(to);
+              setTo(from);
+            }}
           >
-            <CardHeader>
-              <div className="flex items-center justify-between mb-2">
-                <CardTitle className="text-[20px]">{tier.name}</CardTitle>
-                <Badge variant={tier.accent}>{tier.tag}</Badge>
-              </div>
-              <div className="flex items-baseline gap-1.5">
-                <span className="text-[40px] font-mono font-bold neon-white tracking-tighter leading-none">
-                  {tier.price}
-                </span>
-                <span className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
-                  /mo
-                </span>
-              </div>
-              <CardDescription className="mt-2">{tier.desc}</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <ul className="space-y-2.5">
-                {tier.features.map((f) => (
-                  <li key={f} className="flex items-start gap-2.5 text-[13px] text-foreground">
-                    <Check
-                      className="h-4 w-4 mt-0.5 shrink-0 text-[color:var(--neon-green)]"
-                      strokeWidth={2.5}
-                    />
-                    <span>{f}</span>
-                  </li>
-                ))}
-              </ul>
-            </CardContent>
-            <CardFooter>
-              <Button variant={tier.variant} className="w-full">
-                {tier.cta}
-              </Button>
-            </CardFooter>
-          </Card>
-        ))}
+            <Columns2 />
+            Swap
+          </Button>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

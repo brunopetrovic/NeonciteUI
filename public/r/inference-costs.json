@@ -1,0 +1,21 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "inference-costs",
+  "type": "registry:block",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "slider"
+  ],
+  "integrity": "sha256-ESDHLovZkeO8XfA3CCMCujkQdpsZ+bWhbmviLU5L0Lw=",
+  "files": [
+    {
+      "path": "components/neoncite/blocks/inference-costs.tsx",
+      "content": "\"use client\";\nimport { useState } from \"react\";\nimport { Coins } from \"lucide-react\";\nimport { Slider } from \"@/registry/ui/slider\";\n\nconst rates = [\n  { label: \"Light\", input: 0.15, output: 0.6 },\n  { label: \"Pro\", input: 2.5, output: 10 },\n];\nconst money = (n: number) => n.toLocaleString(\"en-US\", { style: \"currency\", currency: \"USD\" });\nexport function InferenceCosts() {\n  const [requests, setRequests] = useState(2500);\n  const [input, setInput] = useState(1200);\n  const [output, setOutput] = useState(400);\n  const controls = [\n    { label: \"Requests per day\", value: requests, set: setRequests, max: 10000 },\n    { label: \"Input tokens\", value: input, set: setInput, max: 8000 },\n    { label: \"Output tokens\", value: output, set: setOutput, max: 4000 },\n  ];\n  return (\n    <section className=\"@container overflow-hidden rounded-2xl border border-hairline bg-surface-0 text-sm text-foreground\">\n      <div className=\"space-y-5 p-4 @lg:p-7\">\n        <div className=\"flex flex-wrap items-center justify-between gap-3\">\n          <h2 className=\"flex items-center gap-2 text-xl font-semibold tracking-tight\">\n            <Coins aria-hidden className=\"text-neon-yellow\" />\n            Inference costs\n          </h2>\n          <span className=\"rounded-full border border-hairline bg-surface-2 px-2.5 py-1 font-mono text-[11px] text-muted-foreground\">\n            30 days · demo rates\n          </span>\n        </div>\n        <div className=\"grid gap-5 @2xl:grid-cols-[1.2fr_1fr]\">\n          <div className=\"space-y-8 py-3\">\n            {controls.map(({ label, value, set, max }) => (\n              <div key={label} className=\"space-y-4\">\n                <div className=\"flex flex-wrap items-center justify-between gap-3\">\n                  <span>{label}</span>\n                  <code>{value}</code>\n                </div>\n                <Slider\n                  aria-label={label}\n                  min={100}\n                  max={max}\n                  step={100}\n                  value={[value]}\n                  onValueChange={([n]) => set(n)}\n                />\n              </div>\n            ))}\n          </div>\n          <div className=\"space-y-4\">\n            {rates.map((r) => {\n              const prompt = r.input * input;\n              const reply = r.output * output;\n              return (\n                <div className=\"rounded-xl border border-hairline bg-surface-1 p-4\" key={r.label}>\n                  <div className=\"flex flex-wrap items-center justify-between gap-3\">\n                    <span className=\"font-mono text-xs tracking-wide text-neon-cyan\">\n                      {r.label}\n                    </span>\n                    <span className=\"font-mono text-xl tabular-nums\">\n                      {money((30 * requests * (prompt + reply)) / 1e6)}\n                    </span>\n                  </div>\n                  <div className=\"my-3 h-2 overflow-hidden rounded-full bg-neon-pink\" aria-hidden>\n                    <div\n                      className=\"h-full bg-neon-cyan\"\n                      style={{ width: (100 * prompt) / (prompt + reply) + \"%\" }}\n                    />\n                  </div>\n                  <p className=\"text-xs leading-relaxed text-muted-foreground\">\n                    <span className=\"text-neon-cyan\">In {money(r.input)}</span> ·{\" \"}\n                    <span className=\"text-neon-pink\">Out {money(r.output)}</span> per 1M\n                  </p>\n                </div>\n              );\n            })}\n          </div>\n        </div>\n      </div>\n    </section>\n  );\n}\n",
+      "integrity": "sha256-ESDHLovZkeO8XfA3CCMCujkQdpsZ+bWhbmviLU5L0Lw=",
+      "type": "registry:block",
+      "target": ""
+    }
+  ]
+}

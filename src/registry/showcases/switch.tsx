@@ -3,20 +3,22 @@ import { Switch } from "@/registry/ui/switch";
 export const usage = `import { Switch } from "@/components/neoncite/switch"
 
 export function Demo() {
-  return <Switch defaultChecked />
+  return (
+    <label className="flex items-center justify-between gap-6">
+      Notifications <Switch defaultChecked />
+    </label>
+  )
 }`;
 
-export const preview = (
-  <div className="flex items-center gap-6">
-    <div className="flex flex-col items-center gap-2">
-      <Switch defaultChecked />
-      <span className="font-mono text-[10px] uppercase tracking-widest neon-pink">On</span>
+export function Preview() {
+  return (
+    <div className="grid gap-4 text-sm">
+      <label className="flex items-center justify-between gap-6">
+        Notifications <Switch defaultChecked />
+      </label>
+      <label className="flex items-center justify-between gap-6">
+        Auto deploy <Switch />
+      </label>
     </div>
-    <div className="flex flex-col items-center gap-2">
-      <Switch />
-      <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-        Off
-      </span>
-    </div>
-  </div>
-);
+  );
+}

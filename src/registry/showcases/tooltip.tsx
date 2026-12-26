@@ -15,13 +15,15 @@ export function Demo() {
   )
 }`;
 
-export const preview = (
-  <TooltipProvider>
-    <Tooltip open>
-      <TooltipTrigger asChild>
-        <Button variant="ghost">Hover me</Button>
-      </TooltipTrigger>
-      <TooltipContent>System uptime</TooltipContent>
-    </Tooltip>
-  </TooltipProvider>
-);
+export function Preview() {
+  return (
+    <TooltipProvider>
+      <Tooltip open>
+        <TooltipTrigger asChild>
+          <Button variant="ghost">Hover me</Button>
+        </TooltipTrigger>
+        <TooltipContent>System uptime</TooltipContent>
+      </Tooltip>
+    </TooltipProvider>
+  );
+}

@@ -1,49 +1,23 @@
-import * as React from "react";
-import blocks from "./blocks.json";
+import { lazy, type ComponentType } from "react";
+import { BLOCKS } from "./block-index";
+const modules = import.meta.glob<Record<string, ComponentType>>([
+  "../components/blocks/*.tsx",
+  "!../components/blocks/Block{Frame,Preview}.tsx",
+]);
 
-export interface BlockMetadata {
-  slug: string;
-  source: string;
-  name: string;
-}
+// Keep the component identity stable across filter and viewport changes.
+const previews = new Map(
+  BLOCKS.map(({ slug, source }) => [
+    slug,
+    lazy(async () => {
+      const module = await modules[`../components/blocks/${source}`]();
+      const component = module[source.replace(/\.tsx$/, "")];
+      if (!component) throw new Error(`Missing preview for ${slug}`);
+      return { default: component };
+    }),
+  ]),
+);
 
-export const BLOCKS = blocks as BlockMetadata[];
-
-const blockModules = import.meta.glob("../components/blocks/*.tsx");
-
-export function getBlock(slug: string) {
-  return BLOCKS.find((block) => block.slug === slug);
-}
-
-export function useBlockPreview(slug: string) {
-  const [Preview, setPreview] = React.useState<React.ComponentType | null>(null);
-
-  React.useEffect(() => {
-    let active = true;
-    setPreview(null);
-    const block = getBlock(slug);
-    if (!block)
-      return () => {
-        active = false;
-      };
-    const loader = blockModules[`../components/blocks/${block.source}`];
-    if (!loader)
-      return () => {
-        active = false;
-      };
-
-    loader().then((module) => {
-      if (!active) return;
-      const component = Object.values(module as Record<string, unknown>).find(
-        (value): value is React.ComponentType => typeof value === "function",
-      );
-      if (component) setPreview(() => component);
-    });
-
-    return () => {
-      active = false;
-    };
-  }, [slug]);
-
-  return Preview;
+export function getBlockPreview(slug: string) {
+  return previews.get(slug);
 }

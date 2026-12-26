@@ -1,0 +1,18 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "trace",
+  "type": "registry:ui",
+  "description": "Expandable event details with a visible execution state.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "integrity": "sha256-b9ujzPyldqbP2Y6nVC3EYuxg9g+ECjMU7Atb30hZ+OY=",
+  "files": [
+    {
+      "path": "components/neoncite/trace.tsx",
+      "content": "import type * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\nconst states = {\n  pending: \"text-muted-foreground\",\n  running: \"text-neon-cyan\",\n  complete: \"text-neon-green\",\n  failed: \"text-neon-red\",\n};\nexport function Trace({\n  label,\n  status = \"pending\",\n  className,\n  children,\n  ...props\n}: React.ComponentPropsWithoutRef<\"details\"> & {\n  label: React.ReactNode;\n  status?: keyof typeof states;\n}) {\n  return (\n    <details\n      className={cn(\"rounded-lg border border-hairline bg-surface-1 text-sm\", className)}\n      {...props}\n    >\n      <summary className=\"cursor-pointer rounded-lg p-3 marker:text-muted-foreground focus-visible:outline-ring\">\n        <span\n          className={cn(\"float-end ms-3 font-mono text-xs uppercase leading-5\", states[status])}\n        >\n          {status}\n        </span>\n        {label}\n      </summary>\n      <div className=\"border-t border-hairline px-4 py-3 text-muted-foreground [overflow-wrap:anywhere]\">\n        {children}\n      </div>\n    </details>\n  );\n}\n\nexport function TraceGroup({ className, ...props }: React.ComponentPropsWithoutRef<\"div\">) {\n  return <div className={cn(\"grid gap-2\", className)} {...props} />;\n}\n\nexport function TraceLine({ className, ...props }: React.ComponentPropsWithoutRef<\"div\">) {\n  return <div className={cn(\"border-s border-hairline ps-3 text-sm\", className)} {...props} />;\n}\n",
+      "integrity": "sha256-b9ujzPyldqbP2Y6nVC3EYuxg9g+ECjMU7Atb30hZ+OY=",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ]
+}

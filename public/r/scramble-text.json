@@ -1,0 +1,18 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "scramble-text",
+  "type": "registry:ui",
+  "description": "Reveal a phrase through staggered glyph substitutions.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "integrity": "sha256-IFS7u4DuEmCuHFrWB/Z+bW2bMjPwwJs3ioSoby56aEc=",
+  "files": [
+    {
+      "path": "components/neoncite/scramble-text.tsx",
+      "content": "\"use client\";\nimport { cn } from \"@/lib/utils\";\nimport { useEffect, useRef } from \"react\";\nexport function ScrambleText({\n  text,\n  duration = 1100,\n  alphabet = \"0123456789ABCDEF\",\n  className,\n}: {\n  text: string;\n  duration?: number;\n  alphabet?: string;\n  className?: string;\n}) {\n  const ref = useRef<HTMLSpanElement>(null);\n  useEffect(() => {\n    const node = ref.current;\n    if (!node) return;\n    node.textContent = text;\n    const motion = window.matchMedia?.(\"(prefers-reduced-motion: reduce)\");\n    if (!text || !alphabet || duration <= 0 || motion?.matches) return;\n    function finish() {\n      clearInterval(id);\n      motion?.removeEventListener(\"change\", finish);\n      node!.textContent = text;\n    }\n    const letters = Array.from(text),\n      glyphs = Array.from(alphabet);\n    const start = performance.now();\n    function tick() {\n      const progress = (performance.now() - start) / Math.min(duration, 4000);\n      if (progress >= 1) {\n        finish();\n        return;\n      }\n      node!.textContent = letters\n        .map((c, i) =>\n          !c.trim() || i < progress * letters.length\n            ? c\n            : glyphs[Math.floor(Math.random() * glyphs.length)],\n        )\n        .join(\"\");\n    }\n    const id = setInterval(tick, 55);\n    motion?.addEventListener(\"change\", finish);\n    tick();\n    return finish;\n  }, [text, duration, alphabet]);\n  return (\n    <span className={cn(\"font-mono\", className)}>\n      <span className=\"sr-only\">{text}</span>\n      <span aria-hidden ref={ref}>\n        {text}\n      </span>\n    </span>\n  );\n}\n",
+      "integrity": "sha256-IFS7u4DuEmCuHFrWB/Z+bW2bMjPwwJs3ioSoby56aEc=",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ]
+}

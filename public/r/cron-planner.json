@@ -1,0 +1,23 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "cron-planner",
+  "type": "registry:block",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button",
+    "copy-button",
+    "native-select"
+  ],
+  "integrity": "sha256-HcugyQgU4Pzfxh3YAofErc2pq62kV2ZFZ9D5rB+htuo=",
+  "files": [
+    {
+      "path": "components/neoncite/blocks/cron-planner.tsx",
+      "content": "\"use client\";\nimport { useState } from \"react\";\nimport { CalendarClock } from \"lucide-react\";\nimport { Button } from \"@/registry/ui/button\";\nimport { NativeSelect } from \"@/registry/ui/native-select\";\nimport { CopyButton } from \"@/registry/ui/copy-button\";\n\nconst days = [\"Sun\", \"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\", \"Sat\"];\nexport function CronPlanner() {\n  const [selected, setSelected] = useState([1, 2, 3, 4, 5]);\n  const [hour, setHour] = useState(9);\n  const [minute, setMinute] = useState(15);\n  const cron = minute + \" \" + hour + \" * * \" + (selected.length === 7 ? \"*\" : selected.join(\",\"));\n  return (\n    <section className=\"@container overflow-hidden rounded-2xl border border-hairline bg-surface-0 text-sm text-foreground\">\n      <div className=\"space-y-5 p-4 @lg:p-7\">\n        <div className=\"flex flex-wrap items-center justify-between gap-3\">\n          <h2 className=\"flex items-center gap-2 text-xl font-semibold tracking-tight\">\n            <CalendarClock aria-hidden className=\"text-neon-cyan\" />\n            Recurring job\n          </h2>\n          <span className=\"rounded-full border border-hairline bg-surface-2 px-2.5 py-1 font-mono text-[11px] text-muted-foreground\">\n            UTC · 5 fields\n          </span>\n        </div>\n        <div className=\"flex flex-wrap items-center gap-2\">\n          {days.map((day, i) => (\n            <button\n              type=\"button\"\n              key={day}\n              className=\"rounded-lg border border-hairline bg-surface-1 px-3 py-2 text-xs hover:border-neon-cyan focus-visible:outline-ring aria-pressed:border-neon-cyan aria-pressed:bg-neon-cyan/10 aria-pressed:text-neon-cyan\"\n              aria-pressed={selected.includes(i)}\n              onClick={() =>\n                setSelected(\n                  selected.includes(i) ? selected.filter((v) => v !== i) : [...selected, i].sort(),\n                )\n              }\n            >\n              {day}\n            </button>\n          ))}\n        </div>\n        <div className=\"flex flex-wrap items-center gap-2\">\n          {[\n            { label: \"Hour\", value: hour, set: setHour, count: 24 },\n            { label: \"Minute\", value: minute, set: setMinute, count: 60 },\n          ].map(({ label, value, set, count }) => (\n            <label key={label} className=\"grid gap-2 text-xs text-muted-foreground\">\n              {label}\n              <NativeSelect value={value} onChange={(e) => set(+e.target.value)}>\n                {Array.from({ length: count }, (_, i) => (\n                  <option key={i} value={i}>\n                    {String(i).padStart(2, \"0\")}\n                  </option>\n                ))}\n              </NativeSelect>\n            </label>\n          ))}\n          <Button\n            type=\"button\"\n            className=\"self-end\"\n            variant=\"ghost\"\n            onClick={() => setSelected([0, 1, 2, 3, 4, 5, 6])}\n          >\n            Every day\n          </Button>\n        </div>\n        <div className=\"rounded-xl border border-neon-cyan/20 bg-gradient-to-br from-neon-cyan/10 via-surface-1 to-surface-1 p-5\">\n          <div className=\"flex flex-wrap items-center justify-between gap-3\">\n            <code className=\"font-mono text-xl tabular-nums\" role=\"status\">\n              {selected.length ? cron : \"Select a day\"}\n            </code>\n            <CopyButton value={cron} disabled={!selected.length} />\n          </div>\n          <p className=\"mt-4 text-xs text-muted-foreground\">\n            {selected.length} runs per week · {String(hour).padStart(2, \"0\")}:\n            {String(minute).padStart(2, \"0\")} UTC\n          </p>\n        </div>\n      </div>\n    </section>\n  );\n}\n",
+      "integrity": "sha256-HcugyQgU4Pzfxh3YAofErc2pq62kV2ZFZ9D5rB+htuo=",
+      "type": "registry:block",
+      "target": ""
+    }
+  ]
+}

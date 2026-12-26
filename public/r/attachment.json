@@ -1,0 +1,20 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "attachment",
+  "type": "registry:ui",
+  "description": "File metadata, upload progress, failure and removal in one row.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "integrity": "sha256-fKRYiJ9lsVEcPdCuDgzBIjs69C5BJVlyAwDCH+I5PYY=",
+  "files": [
+    {
+      "path": "components/neoncite/attachment.tsx",
+      "content": "import type * as React from \"react\";\nimport { File, X } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nexport function Attachment({\n  name,\n  media,\n  description,\n  progress,\n  error,\n  onRemove,\n  children,\n  className,\n  ...props\n}: React.ComponentPropsWithoutRef<\"div\"> & {\n  name: string;\n  media?: React.ReactNode;\n  description?: React.ReactNode;\n  progress?: number;\n  error?: string;\n  onRemove?: () => void;\n}) {\n  return (\n    <div\n      className={cn(\n        \"flex min-w-0 items-center gap-3 rounded-xl border border-hairline bg-surface-2 p-3\",\n        error && \"border-neon-red/60\",\n        className,\n      )}\n      {...props}\n    >\n      <div className=\"grid size-10 shrink-0 place-items-center overflow-hidden rounded-lg bg-surface-3 text-neon-cyan\">\n        {media ?? <File aria-hidden size={18} />}\n      </div>\n      <div className=\"min-w-0 flex-1\">\n        <p className=\"truncate text-sm font-medium\" title={name}>\n          {name}\n        </p>\n        {error ? (\n          <p role=\"alert\" className=\"text-xs text-neon-red\">\n            {error}\n          </p>\n        ) : progress != null ? (\n          <progress\n            aria-label={`Upload ${name}`}\n            className=\"block h-1.5 w-full accent-primary mt-2\"\n            max={100}\n            value={progress}\n          />\n        ) : (\n          <div className=\"text-xs text-muted-foreground\">{description}</div>\n        )}\n      </div>\n      {children}\n      {onRemove && (\n        <button\n          type=\"button\"\n          className=\"grid size-8 place-items-center rounded-lg hover:bg-surface-3 focus-visible:outline-ring\"\n          aria-label={`Remove ${name}`}\n          onClick={onRemove}\n        >\n          <X size={15} />\n        </button>\n      )}\n    </div>\n  );\n}\n\nexport function AttachmentGroup({ className, ...props }: React.ComponentPropsWithoutRef<\"div\">) {\n  return <div className={cn(\"flex flex-wrap gap-2\", className)} {...props} />;\n}\n",
+      "integrity": "sha256-fKRYiJ9lsVEcPdCuDgzBIjs69C5BJVlyAwDCH+I5PYY=",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ]
+}

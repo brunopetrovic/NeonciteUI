@@ -2,13 +2,17 @@
 
 Neoncite/UI is a dark-only, source-first React component system for technical products, built with Radix UI foundations and Tailwind CSS v4.
 
-> Most teams should prefer the **Neoncite CLI** (`npx neoncite add <component>`) because it copies source into your project so you can inspect, own, and customize it. This package exists for teams that prefer a versioned dependency.
+> To try the current catalog, download a starter ZIP from a [component](https://neoncite-ui.thorus.workers.dev/components) or [block](https://neoncite-ui.thorus.workers.dev/blocks) page. Each archive includes source and styles from the same revision.
 
 ## Install
 
+This guide covers the v0.3.0 source package. [Build it from the matching checkout](https://github.com/brunopetrovic/NeonciteUI#installation), copy the tarball into your project and run the following in your app.
+
 ```bash
-npm install @neoncite/ui
+npm install ./neoncite-ui-0.3.0.tgz
 ```
+
+For the [v0.2.0 release](https://github.com/brunopetrovic/NeonciteUI/releases/tag/v0.2.0), run `npm install @neoncite/ui@0.2.0`. That version has a smaller component catalog, an earlier token stylesheet and direct dependencies on Framer Motion and Recharts.
 
 Requirements:
 
@@ -16,15 +20,22 @@ Requirements:
 - React DOM 18+
 - Tailwind CSS v4
 
-Framer Motion and Recharts are optional peers. They are only needed by component paths that actually use them.
+Starting with v0.3.0, Framer Motion and Recharts are optional peers. For charts, install `recharts` and use the chart subpath. Chart exports are separate from the root module so server rendering a Button works without Recharts.
+
+```tsx
+import { ChartContainer } from "@neoncite/ui/chart";
+```
 
 ## Design tokens
 
-Import the canonical Neoncite token layer once from your global CSS:
+Use your application's Tailwind CSS v4 integration. Keep the Tailwind entry first in your global stylesheet so it scans your app. Then import the Neoncite tokens once.
 
 ```css
+@import "tailwindcss";
 @import "@neoncite/ui/tokens.css";
 ```
+
+The package registers its own component source with Tailwind. If your application uses `source(none)`, explicitly register your app directories using `@source`.
 
 The token layer includes the OLED surface hierarchy, nine neon accents, semantic foregrounds, hairlines, glows, shadows, reduced-motion behavior, contrast adjustments, and Tailwind v4 `@theme` mappings.
 
@@ -63,14 +74,7 @@ For the complete live inventory and component documentation, use the Neoncite do
 
 ## Source-first installation
 
-For copy-in source ownership instead of a package dependency:
-
-```bash
-npx neoncite@latest init -y
-npx neoncite add button card dialog
-```
-
-The CLI resolves registry dependencies, verifies SHA-256 integrity metadata, installs required npm dependencies, and rewrites Neoncite-internal imports for the consuming project.
+For editable component files, follow the [installation guide](https://github.com/brunopetrovic/NeonciteUI#installation) for the corresponding release. The v0.3.0 source CLI verifies registry file digests. The v0.2.0 CLI lacks this check and bundles the older theme.
 
 ## License
 

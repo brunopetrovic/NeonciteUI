@@ -1,0 +1,20 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "compare-slider",
+  "type": "registry:ui",
+  "description": "Drag or use the keyboard to compare two aligned visual layers.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "integrity": "sha256-Yofg4PTlVRIFyLXJdTwEAvoldHG6YD3drQHtIiFbrSA=",
+  "files": [
+    {
+      "path": "components/neoncite/compare-slider.tsx",
+      "content": "\"use client\";\nimport { useState, type ReactNode } from \"react\";\nimport { ChevronsLeftRight } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nexport function CompareSlider({\n  before,\n  after,\n  label,\n  className,\n  defaultValue = 50,\n  value,\n  onValueChange,\n  disabled,\n}: {\n  before: ReactNode;\n  after: ReactNode;\n  label: string;\n  className?: string;\n  defaultValue?: number;\n  value?: number;\n  onValueChange?: (position: number) => void;\n  disabled?: boolean;\n}) {\n  const [position, setPosition] = useState(defaultValue);\n  const percent = Math.max(0, Math.min(100, value ?? position));\n  return (\n    <div\n      dir=\"ltr\"\n      className={cn(\n        \"relative isolate aspect-video w-full select-none overflow-hidden rounded-xl border border-hairline bg-surface-1 focus-within:ring-2 focus-within:ring-ring\",\n        className,\n      )}\n    >\n      <div aria-hidden className=\"pointer-events-none absolute inset-0\">\n        {after}\n      </div>\n      <div\n        aria-hidden\n        className=\"pointer-events-none absolute inset-0\"\n        style={{ clipPath: `inset(0 ${100 - percent}% 0 0)` }}\n      >\n        {before}\n      </div>\n      <div\n        aria-hidden\n        className=\"pointer-events-none absolute inset-y-0 w-px bg-foreground shadow-[0_0_8px_var(--surface-0)]\"\n        style={{ left: `${percent}%` }}\n      >\n        <span className=\"absolute top-1/2 left-1/2 grid size-8 -translate-1/2 place-items-center rounded-full border border-foreground bg-surface-1 text-foreground\">\n          <ChevronsLeftRight size={16} />\n        </span>\n      </div>\n      <input\n        aria-label={label}\n        type=\"range\"\n        min={0}\n        max={100}\n        disabled={disabled}\n        value={percent}\n        aria-valuetext={`${percent}% before, ${100 - percent}% after`}\n        onChange={(event) => {\n          const next = event.currentTarget.valueAsNumber;\n          setPosition(next);\n          onValueChange?.(next);\n        }}\n        className=\"absolute inset-0 size-full cursor-ew-resize opacity-0 disabled:cursor-not-allowed\"\n      />\n    </div>\n  );\n}\n",
+      "integrity": "sha256-Yofg4PTlVRIFyLXJdTwEAvoldHG6YD3drQHtIiFbrSA=",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ]
+}

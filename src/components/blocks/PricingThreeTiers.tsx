@@ -1,85 +1,105 @@
-import { Badge } from "@/registry/ui/badge";
+"use client";
+import { useState } from "react";
+import { Check, Layers, Boxes, Network } from "lucide-react";
 import { Button } from "@/registry/ui/button";
-import {
-  Card,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-  CardContent,
-  CardFooter,
-} from "@/registry/ui/card";
-import { Separator } from "@/registry/ui/separator";
-import { Check } from "lucide-react";
-
+import { Switch } from "@/registry/ui/switch";
+const tiers = [
+  {
+    name: "Starter",
+    price: 0,
+    icon: Layers,
+    description: "A sandbox for individual work",
+    features: ["3 projects", "Basic analytics", "One editor"],
+  },
+  {
+    name: "Team",
+    price: 29,
+    icon: Boxes,
+    description: "Shared work across a small team",
+    features: ["24 projects", "Team roles", "Activity history"],
+  },
+  {
+    name: "Scale",
+    price: 99,
+    icon: Network,
+    description: "Multiple production environments",
+    features: ["80 projects", "Custom retention", "Routing rules"],
+  },
+];
 export function PricingThreeTiers() {
-  const tiers = [
-    {
-      name: "Starter",
-      price: "0",
-      tag: null,
-      cta: "Start free",
-      features: ["3 projects", "Core analytics", "Community workspace"],
-    },
-    {
-      name: "Team",
-      price: "29",
-      tag: "Popular",
-      cta: "Choose Team",
-      features: ["Unlimited projects", "Team roles", "Audit history"],
-    },
-    {
-      name: "Scale",
-      price: "99",
-      tag: null,
-      cta: "Contact sales",
-      features: ["Advanced controls", "Custom retention", "Priority routing"],
-    },
-  ];
-
+  const [selected, setSelected] = useState(tiers[1]);
+  const [annual, setAnnual] = useState(false);
   return (
-    <div className="space-y-3">
-      <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-        Demo pricing · example product copy, not Neoncite plans
-      </p>
-      <div className="grid md:grid-cols-3 gap-4">
-        {tiers.map((tier) => (
-          <Card
-            key={tier.name}
-            className={
-              tier.tag ? "border-[color:var(--neon-pink)]/40 shadow-[var(--glow-pink)]" : ""
-            }
-          >
-            <CardHeader>
-              <div className="flex items-center justify-between">
-                <CardTitle className="text-[18px]">{tier.name}</CardTitle>
-                {tier.tag && <Badge variant="pink">{tier.tag}</Badge>}
+    <section className="@container text-sm text-foreground">
+      <header className="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div>
+          <p className="font-mono text-[11px] uppercase tracking-[.15em] text-neon-cyan">
+            Sample pricing · USD
+          </p>
+          <h2 className="text-2xl font-semibold tracking-tight">Workspace plans</h2>
+        </div>
+        <label className="flex flex-wrap items-center gap-3">
+          Annual · 2 months off
+          <Switch checked={annual} onCheckedChange={setAnnual} />
+        </label>
+      </header>
+      <div className="grid gap-4 @3xl:grid-cols-3">
+        {tiers.map((tier) => {
+          const active = tier === selected;
+          return (
+            <article
+              key={tier.name}
+              className={`flex flex-col gap-5 rounded-2xl border bg-linear-to-b from-surface-2 to-surface-1 p-5 ${active ? "border-neon-pink/60 shadow-[var(--glow-pink)]" : "border-hairline"}`}
+            >
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h3 className="text-lg font-medium">{tier.name}</h3>
+                <tier.icon
+                  size={20}
+                  className={active ? "text-neon-pink" : "text-muted-foreground"}
+                />
               </div>
-              <CardDescription>
-                <span className="text-[36px] font-mono font-bold neon-white tabular-nums">
-                  ${tier.price}
+              <p className="text-sm text-muted-foreground min-h-10">{tier.description}</p>
+              <p>
+                <strong className="text-4xl font-semibold tracking-tight tabular-nums">
+                  ${tier.price * (annual ? 10 : 1)}
+                </strong>
+                <span className="text-sm text-muted-foreground">
+                  {" "}
+                  / {annual ? "year" : "month"}
                 </span>
-                <span className="text-muted-foreground"> /mo</span>
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Separator className="mb-4" />
-              <ul className="space-y-2">
-                {tier.features.map((f) => (
-                  <li key={f} className="flex items-center gap-2 text-[13px] text-muted-foreground">
-                    <Check size={14} className="text-[color:var(--neon-green)]" strokeWidth={3} />
-                    {f}
+              </p>
+              <ul className="border-t border-hairline pt-4 flex-1 space-y-3">
+                {tier.features.map((feature) => (
+                  <li key={feature} className="flex gap-2">
+                    <Check size={16} className="shrink-0 text-neon-green" />
+                    {feature}
                   </li>
                 ))}
               </ul>
-            </CardContent>
-            <CardFooter>
-              <Button variant={tier.tag ? "primary" : "outline"} className="w-full">
-                {tier.cta}
+              <Button
+                type="button"
+                aria-label={`Choose ${tier.name}`}
+                aria-pressed={active}
+                variant={active ? "primary" : "outline"}
+                onClick={() => setSelected(tier)}
+              >
+                {active ? (
+                  <>
+                    <Check />
+                    Selected
+                  </>
+                ) : (
+                  "Choose plan"
+                )}
               </Button>
-            </CardFooter>
-          </Card>
-        ))}
+            </article>
+          );
+        })}
       </div>
-    </div>
+      <p role="status" className="rounded-xl border border-hairline bg-surface-0 p-4 mt-5">
+        {selected.name} · ${selected.price * (annual ? 10 : 1)} {annual ? "yearly" : "monthly"} · $
+        {selected.price * (annual ? 10 : 12)} over 12 months. Preview only.
+      </p>
+    </section>
   );
 }

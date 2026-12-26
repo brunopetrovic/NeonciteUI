@@ -1,0 +1,21 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "budget-envelope",
+  "type": "registry:block",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button"
+  ],
+  "integrity": "sha256-SShKld7zMfHLj2/3m+9gPobiBB7VKI6HFNUWOuyPRO8=",
+  "files": [
+    {
+      "path": "components/neoncite/blocks/budget-envelope.tsx",
+      "content": "\"use client\";\nimport { useState } from \"react\";\nimport { Wallet } from \"lucide-react\";\nimport { Button } from \"@/registry/ui/button\";\nconst allocations = [\"Compute\", \"Storage\", \"Network\"];\nexport function BudgetEnvelope() {\n  const [amounts, setAmounts] = useState([220, 120, 60]);\n  const [limit, setLimit] = useState(500);\n  const total = amounts.reduce((a, b) => a + b, 0);\n  const remaining = limit - total;\n  return (\n    <section className=\"@container rounded-2xl border border-hairline bg-surface-1 text-sm text-foreground [overflow-wrap:anywhere]\">\n      <div className=\"p-5 @lg:p-8 grid gap-6 @xl:grid-cols-[1fr_1.2fr]\">\n        <div className=\"flex flex-col justify-between gap-6 rounded-xl border border-hairline bg-linear-to-br from-neon-cyan/10 to-surface-0 p-5\">\n          <Wallet className=\"text-neon-cyan\" />\n          <div>\n            <p className=\"font-mono text-[11px] uppercase tracking-[.15em] text-neon-cyan\">\n              Budget demo · USD\n            </p>\n            <h2 className=\"text-2xl font-semibold tracking-tight\">Monthly envelope</h2>\n          </div>\n          <div role=\"status\">\n            <p\n              className={`text-4xl font-semibold tracking-tight ${remaining < 0 ? \"text-neon-yellow\" : \"text-neon-cyan\"}`}\n            >\n              ${Math.abs(remaining)}\n            </p>\n            <p className=\"text-sm text-muted-foreground\">\n              {remaining < 0 ? \"over budget\" : \"unallocated\"}\n            </p>\n          </div>\n          <label className=\"grid gap-2\">\n            Spending limit\n            <select\n              className=\"h-10 rounded-lg border border-hairline bg-surface-0 px-3 text-sm text-foreground focus-visible:outline-ring\"\n              value={limit}\n              onChange={(e) => setLimit(+e.target.value)}\n            >\n              {[300, 500, 800].map((v) => (\n                <option key={v} value={v}>\n                  ${v}\n                </option>\n              ))}\n            </select>\n          </label>\n        </div>\n        <div className=\"grid content-center gap-6\">\n          {allocations.map((name, i) => (\n            <label className=\"grid gap-3\" key={name}>\n              <span className=\"flex flex-wrap items-center justify-between gap-3\">\n                {name}\n                <span className=\"font-mono\">${amounts[i]}</span>\n              </span>\n              <input\n                type=\"range\"\n                aria-label={name}\n                aria-valuetext={`${amounts[i]} USD`}\n                min={0}\n                max={500}\n                step={1}\n                value={amounts[i]}\n                className=\"w-full cursor-pointer accent-neon-cyan focus-visible:outline-ring\"\n                onChange={(e) => setAmounts(amounts.map((v, j) => (j === i ? +e.target.value : v)))}\n              />\n            </label>\n          ))}\n          <div className=\"flex flex-wrap items-center justify-between gap-3 border-t border-hairline pt-4\">\n            <span>Allocated · ${total}</span>\n            <Button\n              type=\"button\"\n              size=\"sm\"\n              onClick={() =>\n                setAmounts([\n                  Math.floor(limit / 3),\n                  Math.floor(limit / 3),\n                  limit - 2 * Math.floor(limit / 3),\n                ])\n              }\n            >\n              Split evenly\n            </Button>\n          </div>\n        </div>\n      </div>\n    </section>\n  );\n}\n",
+      "integrity": "sha256-SShKld7zMfHLj2/3m+9gPobiBB7VKI6HFNUWOuyPRO8=",
+      "type": "registry:block",
+      "target": ""
+    }
+  ]
+}

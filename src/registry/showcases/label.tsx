@@ -10,9 +10,11 @@ export function Demo() {
   )
 }`;
 
-export const preview = (
-  <div className="space-y-1.5 w-[260px]">
-    <Label htmlFor="h">Hostname</Label>
-    <Input id="h" placeholder="cluster-01" />
-  </div>
-);
+export function Preview() {
+  return (
+    <div className="space-y-1.5 w-[260px]">
+      <Label htmlFor="h">Hostname</Label>
+      <Input id="h" placeholder="cluster-01" />
+    </div>
+  );
+}

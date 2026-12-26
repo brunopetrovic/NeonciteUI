@@ -1,0 +1,18 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "empty",
+  "type": "registry:ui",
+  "description": "Compose a quiet empty state with guidance and a next step.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "integrity": "sha256-hnYigmVtzHHL/CSlK1bRxgSNGpmABWnwuVqXDnIs6is=",
+  "files": [
+    {
+      "path": "components/neoncite/empty.tsx",
+      "content": "import type * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport function Empty({ className, ...props }: React.ComponentPropsWithoutRef<\"div\">) {\n  return (\n    <div\n      className={cn(\n        \"flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-hairline bg-surface-1 p-6 text-center\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function EmptyHeader({ className, ...props }: React.ComponentPropsWithoutRef<\"div\">) {\n  return <div className={cn(\"flex max-w-sm flex-col items-center gap-2\", className)} {...props} />;\n}\n\nexport function EmptyMedia({ className, ...props }: React.ComponentPropsWithoutRef<\"div\">) {\n  return (\n    <div\n      className={cn(\n        \"grid size-11 place-items-center rounded-xl border border-primary/30 bg-primary/10 text-primary\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function EmptyTitle({ className, ...props }: React.ComponentPropsWithoutRef<\"h3\">) {\n  return <h3 className={cn(\"text-base font-semibold tracking-tight\", className)} {...props} />;\n}\n\nexport function EmptyDescription({ className, ...props }: React.ComponentPropsWithoutRef<\"p\">) {\n  return <p className={cn(\"text-sm text-muted-foreground\", className)} {...props} />;\n}\n\nexport function EmptyContent({ className, ...props }: React.ComponentPropsWithoutRef<\"div\">) {\n  return (\n    <div className={cn(\"flex flex-wrap items-center justify-center gap-2\", className)} {...props} />\n  );\n}\n",
+      "integrity": "sha256-hnYigmVtzHHL/CSlK1bRxgSNGpmABWnwuVqXDnIs6is=",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ]
+}

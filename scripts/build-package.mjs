@@ -54,7 +54,13 @@ const indexHeader = `// @neoncite/ui — barrel export for direct npm consumptio
 // is for teams that want to consume components as a versioned dependency.
 
 `;
-const exports = ITEMS.map((item) => `export * from "./components/${item.slug}";`).join("\n");
+// Node resolves every ESM re-export, even for an import of just Button.
+// Keep optional features available only via their dedicated subpaths.
+const exports = ITEMS.filter(
+  (item) => !item.dependencies.some((dep) => OPTIONAL_PEERS.has(stripVersion(dep))),
+)
+  .map((item) => `export * from "./components/${item.slug}";`)
+  .join("\n");
 fs.writeFileSync(
   path.join(ROOT, "packages/ui/src/index.ts"),
   `${indexHeader}${exports}\n\nexport { cn } from "./lib/utils";\n`,

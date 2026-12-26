@@ -1,0 +1,23 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "tool-permissions",
+  "type": "registry:block",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button",
+    "native-select",
+    "segmented-control"
+  ],
+  "integrity": "sha256-Y2AYFiOPIra5zYjavutXJNXpzoFUw2o1FB3GuMD4tP8=",
+  "files": [
+    {
+      "path": "components/neoncite/blocks/tool-permissions.tsx",
+      "content": "\"use client\";\nimport { useState } from \"react\";\nimport { ShieldCheck, FileSearch, Pencil, Send } from \"lucide-react\";\nimport { Button } from \"@/registry/ui/button\";\nimport { NativeSelect } from \"@/registry/ui/native-select\";\nimport { SegmentedControl } from \"@/registry/ui/segmented-control\";\n\nconst tools = [\n  {\n    key: \"read\",\n    label: \"Search docs\",\n    icon: FileSearch,\n    detail: \"Read the project knowledge base.\",\n  },\n  { key: \"write\", label: \"Edit draft\", icon: Pencil, detail: \"Update a local working copy.\" },\n  { key: \"send\", label: \"Publish\", icon: Send, detail: \"Share a reviewed draft outside the team.\" },\n];\nconst initial = [\"Allow\", \"Ask\", \"Deny\"];\nexport function ToolPermissions() {\n  const [policy, setPolicy] = useState(initial);\n  const [selected, setSelected] = useState(1);\n  const [result, setResult] = useState(\"\");\n  return (\n    <section className=\"@container overflow-hidden rounded-2xl border border-hairline bg-surface-0 text-sm text-foreground\">\n      <div className=\"space-y-5 p-4 @lg:p-7\">\n        <div className=\"flex flex-wrap items-center justify-between gap-3\">\n          <h2 className=\"flex items-center gap-2 text-xl font-semibold tracking-tight\">\n            <ShieldCheck aria-hidden className=\"text-neon-green\" />\n            Tool permissions\n          </h2>\n          <Button\n            type=\"button\"\n            size=\"sm\"\n            onClick={() => {\n              setPolicy(initial);\n              setResult(\"\");\n            }}\n          >\n            Reset\n          </Button>\n        </div>\n        <p className=\"text-xs leading-relaxed text-muted-foreground\">\n          Rule simulator · No tools run and no permissions change.\n        </p>\n        {tools.map(({ key, label, icon: Icon, detail }, i) => (\n          <div\n            key={key}\n            className=\"flex flex-wrap items-center justify-between gap-3 border-b border-hairline pb-4\"\n          >\n            <div>\n              <h3 className=\"flex flex-wrap items-center gap-2\">\n                <Icon className=\"text-neon-cyan\" aria-hidden size={16} />\n                {label}\n              </h3>\n              <p className=\"mt-1 text-xs text-muted-foreground\">{detail}</p>\n            </div>\n            <SegmentedControl\n              label={label + \" permission\"}\n              options={(key === \"send\" ? [\"Ask\", \"Deny\"] : [\"Allow\", \"Ask\", \"Deny\"]).map(\n                (value) => ({ value, label: value }),\n              )}\n              value={policy[i]}\n              onValueChange={(value) => {\n                setPolicy(policy.map((p, n) => (n === i ? value : p)));\n                setResult(\"\");\n              }}\n            />\n          </div>\n        ))}\n        <div className=\"flex flex-wrap items-center justify-between gap-3\">\n          <NativeSelect\n            aria-label=\"Tool to test\"\n            value={selected}\n            onChange={(e) => {\n              setSelected(+e.target.value);\n              setResult(\"\");\n            }}\n          >\n            {tools.map((t, i) => (\n              <option key={t.key} value={i}>\n                {t.label}\n              </option>\n            ))}\n          </NativeSelect>\n          <Button\n            type=\"button\"\n            size=\"sm\"\n            variant=\"neon\"\n            onClick={() =>\n              setResult(\n                policy[selected] === \"Allow\"\n                  ? \"Would run\"\n                  : policy[selected] === \"Ask\"\n                    ? \"Approval required\"\n                    : \"Blocked\",\n              )\n            }\n          >\n            Test rule\n          </Button>\n        </div>\n        <p className=\"font-mono text-xs tracking-wide text-neon-cyan\" role=\"status\">\n          {result || \"Publishing always requires review.\"}\n        </p>\n      </div>\n    </section>\n  );\n}\n",
+      "integrity": "sha256-Y2AYFiOPIra5zYjavutXJNXpzoFUw2o1FB3GuMD4tP8=",
+      "type": "registry:block",
+      "target": ""
+    }
+  ]
+}

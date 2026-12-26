@@ -1,0 +1,21 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "account-export",
+  "type": "registry:block",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button"
+  ],
+  "integrity": "sha256-0Zv9D0UFH5A0rBVKgkY0KM8HgTAji2GqgGGZG4WtSgY=",
+  "files": [
+    {
+      "path": "components/neoncite/blocks/account-export.tsx",
+      "content": "\"use client\";\nimport { useState } from \"react\";\nimport { Download, FileJson } from \"lucide-react\";\nimport { Button } from \"@/registry/ui/button\";\nconst sections = [\n  { title: \"Profile\", key: \"profile\", data: { name: \"Demo Operator\", locale: \"en-US\" } },\n  { title: \"Projects\", key: \"projects\", data: [\"trace-lab\", \"signal-kit\"] },\n  { title: \"Preferences\", key: \"preferences\", data: { digest: \"weekly\", motion: \"reduced\" } },\n];\nexport function AccountExport() {\n  const [keys, setKeys] = useState([\"profile\", \"preferences\"]);\n  const output = JSON.stringify(\n    Object.fromEntries(\n      sections.filter((item) => keys.includes(item.key)).map((item) => [item.key, item.data]),\n    ),\n    null,\n    2,\n  );\n  return (\n    <section className=\"@container rounded-2xl border border-hairline bg-surface-1 text-sm text-foreground [overflow-wrap:anywhere]\">\n      <div className=\"p-5 @lg:p-8 grid gap-6 @2xl:grid-cols-2\">\n        <div>\n          <FileJson className=\"mb-5 text-neon-cyan\" size={34} />\n          <p className=\"font-mono text-[11px] uppercase tracking-[.15em] text-neon-cyan\">\n            Data portability\n          </p>\n          <h2 className=\"text-2xl font-semibold tracking-tight\">Export sample data</h2>\n          <p className=\"text-sm text-muted-foreground mt-2\">\n            Select which demo records to include in a local JSON file.\n          </p>\n          <fieldset className=\"my-5 grid gap-3\">\n            <legend className=\"sr-only\">Export sections</legend>\n            {sections.map((s) => (\n              <label key={s.key} className=\"flex flex-wrap items-center gap-3\">\n                <input\n                  type=\"checkbox\"\n                  className=\"size-4 shrink-0 accent-neon-cyan focus-visible:outline-ring\"\n                  checked={keys.includes(s.key)}\n                  onChange={(e) =>\n                    setKeys(e.target.checked ? [...keys, s.key] : keys.filter((k) => k !== s.key))\n                  }\n                />\n                {s.title}\n              </label>\n            ))}\n          </fieldset>\n          {keys.length ? (\n            <Button type=\"button\" asChild variant=\"neon\">\n              <a\n                download=\"sample-account.json\"\n                href={`data:application/json;charset=utf-8,${encodeURIComponent(output)}`}\n              >\n                <Download />\n                Download JSON\n              </a>\n            </Button>\n          ) : (\n            <p role=\"status\">Choose at least one section.</p>\n          )}\n        </div>\n        <div className=\"rounded-xl border border-hairline bg-surface-0 p-4 min-w-0\">\n          <p className=\"flex flex-wrap items-center justify-between gap-3 text-xs text-muted-foreground mb-4\">\n            Preview<span role=\"status\">{keys.length} sections</span>\n          </p>\n          <pre tabIndex={0} className=\"overflow-auto font-mono text-xs leading-6 text-neon-green\">\n            <code>{output}</code>\n          </pre>\n        </div>\n      </div>\n    </section>\n  );\n}\n",
+      "integrity": "sha256-0Zv9D0UFH5A0rBVKgkY0KM8HgTAji2GqgGGZG4WtSgY=",
+      "type": "registry:block",
+      "target": ""
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://neoncite-ui.thorus.workers.dev/neoncite.schema.json",
+  "title": "Neoncite project configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["registry"],
+  "properties": {
+    "$schema": { "type": "string", "minLength": 1 },
+    "style": { "type": "string", "minLength": 1, "default": "neoncite" },
+    "registry": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://[^\\s?#]+$",
+      "default": "https://neoncite-ui.thorus.workers.dev/r"
+    },
+    "aliases": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "components": { "type": "string", "minLength": 1, "default": "@/components" },
+        "utils": { "type": "string", "minLength": 1, "default": "@/lib/utils" }
+      }
+    }
+  }
+}

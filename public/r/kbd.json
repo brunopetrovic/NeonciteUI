@@ -5,12 +5,12 @@
   "description": "Machined keyboard-key hint for shortcuts and command surfaces.",
   "dependencies": [],
   "registryDependencies": [],
-  "integrity": "sha256-2Ya5fnNDkZQBN4Sj8smQ21tHWKeP/QMi4TlPFqLrPtk=",
+  "integrity": "sha256-MzCMUOzY25iy6W2DMhP2AVTaOEYw/NuMuMcb6tjwG9g=",
   "files": [
     {
       "path": "components/neoncite/kbd.tsx",
-      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport function Kbd({ className, ...props }: React.HTMLAttributes<HTMLElement>) {\n  return (\n    <kbd\n      className={cn(\n        \"inline-flex min-h-6 items-center justify-center rounded-[6px] border border-[color:var(--hairline)] bg-gradient-to-b from-[color:var(--surface-3)] to-[color:var(--surface-1)] px-1.5 font-mono text-[10px] font-medium text-muted-foreground shadow-[var(--shadow-keycap)]\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n",
-      "integrity": "sha256-2Ya5fnNDkZQBN4Sj8smQ21tHWKeP/QMi4TlPFqLrPtk=",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport function Kbd({ className, ...props }: React.HTMLAttributes<HTMLElement>) {\n  return (\n    <kbd\n      className={cn(\n        \"inline-flex min-h-6 items-center justify-center rounded-[6px] border border-[color:var(--hairline)] bg-gradient-to-b from-[color:var(--surface-3)] to-[color:var(--surface-1)] px-1.5 font-mono text-[10px] font-medium text-muted-foreground shadow-[var(--shadow-keycap)]\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function KbdGroup({ className, ...props }: React.ComponentPropsWithoutRef<\"span\">) {\n  return <span className={cn(\"inline-flex items-center gap-1\", className)} {...props} />;\n}\n",
+      "integrity": "sha256-MzCMUOzY25iy6W2DMhP2AVTaOEYw/NuMuMcb6tjwG9g=",
       "type": "registry:ui",
       "target": ""
     }

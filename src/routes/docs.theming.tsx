@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CodeBlock } from "@/components/docs/CodeBlock";
-import { THEME_PRESETS } from "@/hooks/use-theme-builder";
+import { useRegistrySetup } from "@/hooks/use-registry-setup";
+import { CopyButton } from "@/registry/ui/copy-button";
+import { neonColors, THEME_PRESETS } from "@/hooks/use-theme-builder";
 
 export const Route = createFileRoute("/docs/theming")({
   head: () => ({
@@ -16,22 +18,11 @@ export const Route = createFileRoute("/docs/theming")({
   component: ThemingPage,
 });
 
-const palette = [
-  { name: "Neon Pink", hex: "#ff2a9d", cls: "neon-pink" },
-  { name: "Neon Cyan", hex: "#00f0ff", cls: "neon-cyan" },
-  { name: "Neon Blue", hex: "#3399ff", cls: "neon-blue" },
-  { name: "Neon Yellow", hex: "#ffcc00", cls: "neon-yellow" },
-  { name: "Neon Orange", hex: "#ff6600", cls: "neon-orange" },
-  { name: "Neon Green", hex: "#00ff66", cls: "neon-green" },
-  { name: "Neon Purple", hex: "#b829ff", cls: "neon-purple" },
-  { name: "Neon Red", hex: "#ff003c", cls: "neon-red" },
-  { name: "Neon Lime", hex: "#ccff00", cls: "neon-lime" },
-];
-
 function ThemingPage() {
+  const { cli } = useRegistrySetup();
   return (
     <article>
-      <p className="font-mono text-[11px] uppercase tracking-widest neon-purple mb-3">
+      <p className="font-mono text-[11px] uppercase tracking-widest text-purple-300 mb-3">
         Foundations
       </p>
       <h1 className="text-[40px] font-mono font-bold tracking-tighter neon-white mb-4">Theming</h1>
@@ -43,11 +34,11 @@ function ThemingPage() {
 
       <section className="mb-12">
         <h2 className="text-[20px] font-mono font-bold neon-cyan mb-4">Official dark presets</h2>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {THEME_PRESETS.map((preset) => (
             <div
               key={preset.slug}
-              className="rounded-[12px] border border-[color:var(--hairline)] bg-[color:var(--surface-1)] p-4"
+              className="min-w-0 space-y-3 rounded-[12px] border border-[color:var(--hairline)] bg-[color:var(--surface-1)] p-4"
             >
               <div className="flex items-center gap-3">
                 <div className="flex gap-1.5">
@@ -61,11 +52,7 @@ function ThemingPage() {
                 </div>
                 <strong className="font-mono text-[12px] text-foreground">{preset.name}</strong>
               </div>
-              <CodeBlock
-                language="bash"
-                filename="terminal"
-                code={`npx neoncite add ${preset.slug}`}
-              />
+              <CodeBlock language="bash" filename="terminal" code={`${cli} add ${preset.slug}`} />
             </div>
           ))}
         </div>
@@ -73,26 +60,36 @@ function ThemingPage() {
 
       <section className="mb-12">
         <h2 className="text-[20px] font-mono font-bold neon-cyan mb-4">Neon palette</h2>
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-          {palette.map((color) => (
-            <button
-              key={color.hex}
-              type="button"
-              onClick={() => navigator.clipboard.writeText(color.hex)}
-              className="group flex items-center gap-3 p-3 rounded-[12px] border border-[color:var(--hairline)] bg-[color:var(--surface-1)] hover:bg-[color:var(--surface-2)] transition-colors text-left"
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          {neonColors.map(({ name, value }) => (
+            <CopyButton
+              key={value}
+              value={value}
+              aria-label={`Copy Neon ${name} ${value}`}
+              className="group h-auto min-w-0 flex-col items-start justify-start gap-2 rounded-xl p-3 text-left whitespace-normal normal-case tracking-normal sm:flex-row sm:items-center"
             >
-              <div
-                className="h-10 w-10 rounded-[8px] shrink-0"
-                style={{
-                  background: color.hex,
-                  boxShadow: `0 0 16px ${color.hex}66, inset 0 1px 1px rgba(255,255,255,.15)`,
-                }}
+              <span
+                aria-hidden="true"
+                className="h-7 w-full shrink-0 rounded-lg border border-white/10 sm:size-9"
+                style={{ backgroundColor: value, boxShadow: `0 0 16px ${value}33` }}
               />
-              <div className="min-w-0">
-                <div className="text-[12px] font-semibold neon-white truncate">{color.name}</div>
-                <div className={`font-mono text-[11px] ${color.cls}`}>{color.hex}</div>
-              </div>
-            </button>
+              <span className="min-w-0">
+                <span className="block font-sans text-xs font-semibold text-foreground">
+                  Neon {name}
+                </span>
+                <span role="status" aria-atomic="true" className="block text-zinc-300">
+                  <span className="group-data-[copy-state=copied]:hidden group-data-[copy-state=failed]:hidden">
+                    {value}
+                  </span>
+                  <span className="hidden text-neon-green group-data-[copy-state=copied]:inline">
+                    Copied
+                  </span>
+                  <span className="hidden text-neon-yellow group-data-[copy-state=failed]:inline">
+                    Copy failed · Retry
+                  </span>
+                </span>
+              </span>
+            </CopyButton>
           ))}
         </div>
       </section>
@@ -124,7 +121,7 @@ function ThemingPage() {
         </div>
         <Link
           to="/themes"
-          className="mt-4 inline-flex rounded-[9px] border border-[color:var(--neon-purple)]/40 bg-[color:var(--neon-purple)]/10 px-3 py-2 font-mono text-[11px] uppercase tracking-wider neon-purple"
+          className="mt-4 inline-flex rounded-[9px] border border-[color:var(--neon-purple)]/40 bg-[color:var(--neon-purple)]/10 px-3 py-2 font-mono text-[11px] uppercase tracking-wider text-purple-300"
         >
           Open Theme Builder
         </Link>

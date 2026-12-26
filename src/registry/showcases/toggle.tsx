@@ -12,13 +12,15 @@ export function Demo() {
   )
 }`;
 
-export const preview = (
-  <div className="flex items-center gap-3">
-    <Toggle defaultPressed aria-label="Toggle bold">
-      <Bold size={14} /> Bold
-    </Toggle>
-    <Toggle aria-label="Toggle favorite">
-      <Star size={14} /> Favorite
-    </Toggle>
-  </div>
-);
+export function Preview() {
+  return (
+    <div className="flex items-center gap-3">
+      <Toggle defaultPressed aria-label="Toggle bold">
+        <Bold size={14} /> Bold
+      </Toggle>
+      <Toggle aria-label="Toggle favorite">
+        <Star size={14} /> Favorite
+      </Toggle>
+    </div>
+  );
+}

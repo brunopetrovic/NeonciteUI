@@ -1,0 +1,18 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "distribution-plot",
+  "type": "registry:ui",
+  "description": "A histogram with a median line and per-bin counts.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "integrity": "sha256-WZgmMDal0JWYjg0AOs9OXza1dcsu7HgnNeUc/zxMfaQ=",
+  "files": [
+    {
+      "path": "components/neoncite/distribution-plot.tsx",
+      "content": "import { cn } from \"@/lib/utils\";\nexport function DistributionPlot({\n  label,\n  samples,\n  bins = 16,\n  unit = \"\",\n  className,\n}: {\n  label: string;\n  samples: number[];\n  bins?: number;\n  unit?: string;\n  className?: string;\n}) {\n  const sorted = samples.filter(Number.isFinite).sort((a, b) => a - b);\n  if (!sorted.length) return <p className={className}>No samples</p>;\n  const low = sorted[0],\n    high = sorted[sorted.length - 1];\n  const mid = Math.floor(sorted.length / 2);\n  const median = sorted.length % 2 ? sorted[mid] : (sorted[mid] + sorted[mid - 1]) / 2;\n  const count = low === high ? 1 : Math.max(2, Math.min(48, Math.floor(bins)));\n  const totals = Array<number>(count).fill(0);\n  const ratio = (n: number) => (low === high ? 0.5 : (n - low) / (high - low));\n  for (const n of sorted) totals[Math.min(count - 1, Math.floor(ratio(n) * count))]++;\n  const peak = Math.max(...totals);\n  return (\n    <figure className={cn(\"grid gap-2 text-xs\", className)}>\n      <figcaption className=\"flex justify-between\">\n        {label}\n        <span className=\"font-mono text-neon-yellow\">\n          Median {median}\n          {unit}\n        </span>\n      </figcaption>\n      <div\n        dir=\"ltr\"\n        role=\"img\"\n        aria-label={label + \", counts from low to high: \" + totals.join(\", \")}\n        className=\"relative flex h-28 items-end justify-center gap-0.5 border-b border-hairline\"\n      >\n        {totals.map((n, i) => (\n          <div\n            key={i}\n            title={n + \" samples\"}\n            className=\"max-w-8 flex-1 rounded-t-sm bg-linear-to-t from-neon-blue/30 to-neon-cyan\"\n            style={{ height: (n / peak) * 100 + \"%\" }}\n          />\n        ))}\n        <div\n          className=\"absolute inset-y-0 border-s border-dashed border-neon-yellow\"\n          style={{ left: ratio(median) * 100 + \"%\" }}\n        />\n      </div>\n      <div dir=\"ltr\" className=\"flex justify-between font-mono text-muted-foreground\">\n        <span>\n          {low}\n          {unit}\n        </span>\n        <span>{sorted.length} samples</span>\n        <span>\n          {high}\n          {unit}\n        </span>\n      </div>\n    </figure>\n  );\n}\n",
+      "integrity": "sha256-WZgmMDal0JWYjg0AOs9OXza1dcsu7HgnNeUc/zxMfaQ=",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ]
+}

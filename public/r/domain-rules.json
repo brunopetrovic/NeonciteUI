@@ -1,0 +1,22 @@
+{
+  "$schema": "https://neoncite-ui.thorus.workers.dev/r/schema.json",
+  "name": "domain-rules",
+  "type": "registry:block",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button",
+    "input"
+  ],
+  "integrity": "sha256-3Exe0UP9Lzf28tv6BD+aJ1zK4V2X+8/M1FpBV5IqxO0=",
+  "files": [
+    {
+      "path": "components/neoncite/blocks/domain-rules.tsx",
+      "content": "\"use client\";\nimport { useState } from \"react\";\nimport { Globe, LockKeyhole, X } from \"lucide-react\";\nimport { Button } from \"@/registry/ui/button\";\nimport { Input } from \"@/registry/ui/input\";\nconst domainPattern = /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,63}$/;\nexport function DomainRules() {\n  const [domains, setDomains] = useState([\"example.com\", \"studio.example.org\"]);\n  const [value, setValue] = useState(\"\");\n  const [test, setTest] = useState(\"team@example.com\");\n  const key = value.toLowerCase().trim();\n  const invalid = key && !domainPattern.test(key);\n  const duplicate = domains.includes(key);\n  const domain = test.trim().toLowerCase().split(\"@\")[1];\n  const valid = /^[^@\\s]+@[^@\\s]+$/.test(test.trim()) && domainPattern.test(domain);\n  return (\n    <section className=\"@container rounded-2xl border border-hairline bg-surface-1 text-sm text-foreground [overflow-wrap:anywhere]\">\n      <div className=\"p-5 @lg:p-8\">\n        <p className=\"font-mono text-[11px] uppercase tracking-[.15em] text-neon-cyan\">\n          Policy sandbox · Local only\n        </p>\n        <h2 className=\"text-2xl font-semibold tracking-tight\">Invitation domains</h2>\n        <p className=\"text-sm text-muted-foreground my-3\">\n          Match exact hostnames. A subdomain needs its own entry.\n        </p>\n        <form\n          className=\"flex flex-wrap gap-2\"\n          onSubmit={(e) => {\n            e.preventDefault();\n            if (!key || invalid || duplicate) return;\n            setDomains([...domains, key]);\n            setValue(\"\");\n          }}\n        >\n          <Input\n            value={value}\n            className=\"min-w-36 flex-1\"\n            aria-label=\"Allowed hostname\"\n            aria-invalid={!!invalid || duplicate}\n            placeholder=\"example.org\"\n            onChange={(e) => setValue(e.target.value)}\n          />\n          <Button type=\"submit\" disabled={!key || !!invalid || duplicate}>\n            <Globe />\n            Add domain\n          </Button>\n        </form>\n        <p className=\"text-xs text-muted-foreground mt-2\" role=\"status\">\n          {invalid\n            ? \"Enter a hostname without a protocol or path.\"\n            : duplicate\n              ? \"Domain already listed.\"\n              : `${domains.length} domains allowed`}\n        </p>\n        <ul className=\"flex flex-wrap items-center gap-3 my-4\">\n          {domains.map((d) => (\n            <li\n              key={d}\n              className=\"flex max-w-full items-center gap-2 rounded-lg border border-hairline bg-surface-2 ps-3 font-mono text-xs\"\n            >\n              {d}\n              <Button\n                type=\"button\"\n                variant=\"ghost\"\n                size=\"icon\"\n                aria-label={`Remove ${d}`}\n                onClick={() => setDomains(domains.filter((item) => item !== d))}\n              >\n                <X />\n              </Button>\n            </li>\n          ))}\n        </ul>\n        <div className=\"rounded-xl border border-hairline bg-surface-0 p-4 grid gap-3\">\n          <label className=\"grid gap-2\">\n            Test a sample address\n            <Input\n              value={test}\n              type=\"email\"\n              autoComplete=\"off\"\n              onChange={(e) => setTest(e.target.value)}\n            />\n          </label>\n          <p role=\"status\" className=\"flex flex-wrap items-center gap-3\">\n            <LockKeyhole className=\"text-neon-cyan\" size={16} />\n            {!valid\n              ? \"Enter a valid address\"\n              : domains.includes(domain)\n                ? \"Matches allowed domain\"\n                : \"No matching domain\"}\n          </p>\n        </div>\n      </div>\n    </section>\n  );\n}\n",
+      "integrity": "sha256-3Exe0UP9Lzf28tv6BD+aJ1zK4V2X+8/M1FpBV5IqxO0=",
+      "type": "registry:block",
+      "target": ""
+    }
+  ]
+}
