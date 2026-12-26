@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { SiteMain } from "@/components/site/SiteMain";
 import { StarterLink } from "@/components/docs/StarterLink";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
@@ -11,6 +12,11 @@ import { getRegistryItem, REGISTRY } from "@/registry";
 import { getComponentDocs } from "@/registry/component-docs";
 import { useComponentShowcase } from "@/registry/showcase-loader";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+
+// Only the two notification demos need a toast host.
+const Toaster = lazy(() =>
+  import("@/registry/ui/sonner").then(({ Toaster }) => ({ default: Toaster })),
+);
 
 export const Route = createFileRoute("/components/$slug")({
   validateSearch: (q: Record<string, unknown>): { customize?: boolean } => ({
@@ -358,6 +364,11 @@ function ComponentPage() {
         </nav>
       </SiteMain>
       <SiteFooter />
+      {(slug === "sonner" || slug === "toast") && (
+        <Suspense fallback={null}>
+          <Toaster />
+        </Suspense>
+      )}
     </div>
   );
 }

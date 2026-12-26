@@ -1,6 +1,19 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
+test("notification demos display one toast after the host loads", async ({ page }) => {
+  for (const [slug, message] of [
+    ["sonner", "Deployed"],
+    ["toast", "Settings saved"],
+  ]) {
+    await page.goto(`/components/${slug}`);
+    await page.getByRole("button", { name: "Show toast", exact: true }).click();
+    const toast = page.locator("[data-sonner-toast]");
+    await expect(toast).toHaveCount(1);
+    await expect(toast).toContainText(message);
+  }
+});
+
 test("offscreen spring edits and preference changes respect playback intent", async ({ page }) => {
   test.setTimeout(60_000);
   await page.setViewportSize({ width: 390, height: 667 });

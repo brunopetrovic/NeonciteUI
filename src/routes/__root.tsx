@@ -12,7 +12,6 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 
-import { Toaster } from "@/registry/ui/sonner";
 import { CommandPaletteProvider } from "@/components/site/CommandPalette";
 
 const ORIGIN = "https://neoncite-ui.thorus.workers.dev";
@@ -168,7 +167,6 @@ function RootComponent() {
   return (
     <CommandPaletteProvider>
       <Outlet />
-      <Toaster />
     </CommandPaletteProvider>
   );
 }
