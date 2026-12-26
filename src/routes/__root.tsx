@@ -1,5 +1,6 @@
 import { SiteMain } from "@/components/site/SiteMain";
 import {
+  type ErrorComponentProps,
   Outlet,
   Link,
   createRootRoute,
@@ -37,7 +38,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
   return (
