@@ -1,4 +1,4 @@
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, rmSync } from "node:fs";
 import path from "node:path";
@@ -164,6 +164,33 @@ test("real publish verifies npm and creates an idempotent GitHub release", () =>
   assert.match(githubRelease, /gh release view "v\$\{V\}"/);
   assert.match(githubRelease, /gh release create "v\$\{V\}"/);
   assert.match(githubRelease, /--target "\$GITHUB_SHA"/);
+});
+
+test("registry verification waits for both packages and fails if one stays unavailable", () => {
+  const script = stepBlock("Verify published versions").split("        run: |\n")[1];
+  // Exercise the real workflow loop with a delayed registry and no network or wall-clock wait.
+  const simulate = (delay) =>
+    spawnSync(
+      "bash",
+      [
+        "-ec",
+        `elapsed=0
+         sleep() { elapsed=$((elapsed + $1)); }
+         npm() {
+           [[ "$1" == view ]] || exit 1
+           if [[ "$2" == @neoncite/ui@* && $elapsed -lt ${delay} ]]; then return 1; fi
+           echo "$V"
+         }
+         ${script}`,
+      ],
+      { cwd: rootDir, encoding: "utf8", timeout: 5000 },
+    );
+  const delayed = simulate(20);
+  assert.equal(delayed.status, 0, delayed.stderr);
+  assert.match(delayed.stdout, /@neoncite\/ui=pending/);
+  const missing = simulate(3600);
+  assert.equal(missing.status, 1, missing.stderr);
+  assert.match(missing.stdout, /::error::npm did not confirm both packages/);
 });
 
 test("release workflow is OIDC-ready and uses a compatible runtime", () => {

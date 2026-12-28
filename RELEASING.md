@@ -118,7 +118,9 @@ The dry run must:
 
 Run **Publish to npm** with `dry_run=false` through the protected `npm` GitHub Environment.
 
-The workflow is idempotent. It publishes only versions that are not already live, verifies both packages with `npm view`, and then creates the matching GitHub Release/tag if it does not already exist.
+The workflow skips versions that are already live. npm can accept an upload before the public registry lists it. The verification step checks both packages every 20 seconds for up to 31 attempts. Once both are visible, the workflow creates the matching GitHub release and tag if they are missing.
+
+If verification times out after npm accepted both uploads, check each version with `npm view neoncite@X.Y.Z version --prefer-online` and `npm view @neoncite/ui@X.Y.Z version --prefer-online`. When both resolve, rerun the original job on the same commit. It will skip the existing versions and finish the release.
 
 Do not mark the source version public before that workflow succeeds.
 

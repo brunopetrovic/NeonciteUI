@@ -33,6 +33,12 @@ test("published surfaces match canonical release state", async ({ page }) => {
     page.getByText(`v${PUBLIC_VERSION} · Current public release`, { exact: true }),
   ).toBeVisible();
   await expect(page.getByText(/pre-1\.0/i)).toHaveCount(0);
+  if (SOURCE_IS_PUBLIC) {
+    await expect(page.getByRole("button", { name: "Copy install command" })).toBeVisible();
+    await expect(
+      page.locator("code").filter({ hasText: `npx neoncite@${PUBLIC_VERSION} init -y --registry` }),
+    ).toBeVisible();
+  }
 
   await page.goto("/changelog");
   await expect(
@@ -58,12 +64,31 @@ test("published surfaces match canonical release state", async ({ page }) => {
       ),
     ),
   ).toBeVisible();
+  await expect(page.getByRole("link", { name: "CLI on npm", exact: true })).toHaveAttribute(
+    "href",
+    `https://www.npmjs.com/package/neoncite/v/${PUBLIC_VERSION}`,
+  );
+  await expect(page.getByRole("link", { name: "UI package on npm", exact: true })).toHaveAttribute(
+    "href",
+    `https://www.npmjs.com/package/@neoncite/ui/v/${PUBLIC_VERSION}`,
+  );
   if (!SOURCE_IS_PUBLIC) {
     await expect(
       page.getByText(
         new RegExp(`Source currently targets v${SOURCE_VERSION.replaceAll(".", "\\.")}`),
       ),
     ).toBeVisible();
+  } else {
+    await expect(page.getByText(/Source currently targets/i)).toHaveCount(0);
+    await page.goto("/docs/installation");
+    const examples = page.locator("pre");
+    await expect(
+      examples.filter({ hasText: `npx neoncite@${PUBLIC_VERSION} init -y --registry` }),
+    ).toBeVisible();
+    await expect(
+      examples.filter({ hasText: `npm install @neoncite/ui@${PUBLIC_VERSION}` }),
+    ).toBeVisible();
+    await expect(examples.filter({ hasText: /\.tgz|--no-install/ })).toHaveCount(0);
   }
 });
 

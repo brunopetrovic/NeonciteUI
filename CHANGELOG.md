@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.0 (unreleased)
+## 0.3.0
 
 ### Neoncite Motion
 
@@ -69,7 +69,7 @@
 ### Migration from v0.2.x
 
 - The primary Button animates by default. Pass `animated={false}` to disable the effect. Other Button variants and Badge opt in with `animated={true}`. These controls no longer require Framer Motion.
-- The v0.2.0 CLI bundles an older theme. Follow the [source installation instructions](README.md#installation) for the matching CLI and use `init -y --update-theme` to add missing defaults to an existing project.
+- For the live catalog, set `registry` in `neoncite.json` to `https://neoncite-ui.thorus.workers.dev/r`. Run `npx neoncite@0.3.0 init -y --update-theme` to load the new defaults before your existing customizations. For a fixed snapshot, see the [installation guide](README.md#installation).
 - Consumers of Recharts-backed chart registry items must make `recharts >=2` available; the Neoncite CLI installs it automatically for those items.
 - Code that imported types as runtime values may need `import type { ... }` under `verbatimModuleSyntax`.
 - Custom themes should override the canonical `--neon-*`, semantic surface, and glow/shadow tokens rather than relying on former hardcoded component colors.

@@ -9,10 +9,10 @@ Neoncite/UI is a dark-only, source-first React component system for technical pr
 In an existing React project with Tailwind CSS v4, install the package from npm.
 
 ```bash
-npm install @neoncite/ui
+npm install @neoncite/ui@0.3.0
 ```
 
-For a development checkout ahead of npm, [build the matching tarball](https://github.com/brunopetrovic/NeonciteUI#installation) and install that local file instead.
+See the [v0.3.0 release notes](https://github.com/brunopetrovic/NeonciteUI/releases/tag/v0.3.0) for migration guidance. For a development checkout ahead of npm, [build the matching tarball](https://github.com/brunopetrovic/NeonciteUI#installation).
 
 Requirements:
 
