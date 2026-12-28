@@ -132,11 +132,21 @@ jobs:
 
       - name: Verify published versions
         if: ${{ !inputs.dry_run }}
+        timeout-minutes: 12
         run: |
           V=$(node -p "require('./packages/cli/package.json').version")
-          test "$(npm view neoncite@${V} version)" = "${V}"
-          test "$(npm view @neoncite/ui@${V} version)" = "${V}"
-          echo "✓ both npm packages live at ${V}"
+          # npm can accept both uploads minutes before its public index updates.
+          for attempt in {1..31}; do
+            if (( attempt > 1 )); then sleep 20; fi
+            cli=$(npm view neoncite@${V} version --prefer-online --fetch-retries=0 --silent) || cli=pending
+            ui=$(npm view @neoncite/ui@${V} version --prefer-online --fetch-retries=0 --silent) || ui=pending
+            echo "Registry check ${attempt}: neoncite=${cli}, @neoncite/ui=${ui}"
+            if [[ "$cli" == "$V" && "$ui" == "$V" ]]; then
+              exit 0
+            fi
+          done
+          echo "::error::npm did not confirm both packages at ${V}. Check the registry before retrying."
+          exit 1
 
       - name: Create coordinated GitHub release
         if: ${{ !inputs.dry_run }}
