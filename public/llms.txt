@@ -24,21 +24,18 @@ Repository: https://github.com/brunopetrovic/NeonciteUI
 
 ## Distribution
 
-The live site and registry track main. Use the starter ZIP on a component or block page for a runnable example with matching styles. For existing apps, follow the installation guide to build the matching v0.3.0 source CLI or UI package. The v0.2.0 npm CLI includes an older theme and defaults to an old Worker address.
+Neoncite/UI v0.3.0 is the current public release. Use the starter ZIP on a component or block page for a runnable example with matching styles.
 
-After installing the v0.3.0 CLI tarball locally, use these commands in the app.
+To install editable source in an existing React and Tailwind CSS v4 app, use the CLI.
 
-npx --no-install neoncite@0.3.0 init -y --registry https://neoncite-ui.thorus.workers.dev/r
-npx --no-install neoncite@0.3.0 add button combobox terminal
-npx --no-install neoncite@0.3.0 add telemetry-dashboard
-npx --no-install neoncite@0.3.0 add theme-ocean
+npx neoncite@0.3.0 init -y
+npx neoncite@0.3.0 add button combobox terminal
+npx neoncite@0.3.0 add telemetry-dashboard
+npx neoncite@0.3.0 add theme-ocean
 
-For versioned v0.3.0 imports, install the locally built UI tarball. Import "tailwindcss" before "@neoncite/ui/tokens.css" in the app stylesheet. Import Button from "@neoncite/ui" or "@neoncite/ui/button". Import ChartContainer from "@neoncite/ui/chart" with Recharts installed.
+The live registry tracks main. To pin the release snapshot, use --registry https://raw.githubusercontent.com/brunopetrovic/NeonciteUI/v0.3.0/public/r with init. In an existing neoncite.json, edit the registry field.
 
-For the published v0.2.0 CLI, use the matching Git tag snapshot.
-
-npx neoncite@0.2.0 init -y --registry https://raw.githubusercontent.com/brunopetrovic/NeonciteUI/v0.2.0/public/r
-npx neoncite@0.2.0 add button card dialog
+For versioned imports, run npm install @neoncite/ui@0.3.0. Import "tailwindcss" before "@neoncite/ui/tokens.css" in the app stylesheet. Import Button from "@neoncite/ui" or "@neoncite/ui/button". Import ChartContainer from "@neoncite/ui/chart" with Recharts installed.
 
 Registry item types include registry:ui, registry:block, and registry:theme.
 Official dark theme presets: Neoncite, Ocean, Ember, Forest, Ultraviolet.
