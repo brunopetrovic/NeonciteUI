@@ -14,8 +14,10 @@ export function Demo() {
   return (
     <Command>
       <CommandInput placeholder="Type a command…" />
-      <CommandList>
+      <div role="status">
         <CommandEmpty>No results.</CommandEmpty>
+      </div>
+      <CommandList>
         <CommandGroup heading="Actions">
           <CommandItem>Deploy</CommandItem>\n          <CommandItem>Restart</CommandItem>
         </CommandGroup>
@@ -29,8 +31,10 @@ export function Preview() {
     <div className="w-[320px]">
       <Command>
         <CommandInput placeholder="Type a command…" autoFocus={false} />
-        <CommandList>
+        <div role="status">
           <CommandEmpty>No results.</CommandEmpty>
+        </div>
+        <CommandList>
           <CommandGroup heading="Actions">
             <CommandItem>
               Deploy<CommandShortcut>⌘D</CommandShortcut>
