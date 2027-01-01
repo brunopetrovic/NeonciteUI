@@ -8,9 +8,7 @@ Neoncite/UI is an opinionated, dark-mode-only React component system built aroun
 
 ## Status
 
-Neoncite/UI v0.3.0 is the current public release. [Release notes](https://github.com/brunopetrovic/NeonciteUI/releases/tag/v0.3.0) · [CLI on npm](https://www.npmjs.com/package/neoncite) · [UI on npm](https://www.npmjs.com/package/@neoncite/ui)
-
-Source currently targets v0.3.1. Use a starter ZIP for a complete project with the latest source and matching theme.
+Neoncite/UI v0.3.1 is the current public release. [Release notes](https://github.com/brunopetrovic/NeonciteUI/releases/tag/v0.3.1) · [CLI on npm](https://www.npmjs.com/package/neoncite) · [UI on npm](https://www.npmjs.com/package/@neoncite/ui)
 
 > Neoncite/UI is intentionally dark-mode only. The current source responds to `prefers-contrast: more` by strengthening hairlines and muted text and reducing decorative glows. Check the [accessibility guide](https://neoncite-ui.thorus.workers.dev/docs/accessibility) if your project requires light mode or a dedicated high-contrast theme.
 
@@ -83,26 +81,26 @@ Use the gallery below the editor to test and install individual components. Cont
 In a React project with Tailwind CSS v4, use the CLI to install component source.
 
 ```bash
-npx neoncite@0.3.0 init -y
-npx neoncite@0.3.0 add button card dialog
+npx neoncite@0.3.1 init -y
+npx neoncite@0.3.1 add button card dialog
 ```
 
 The CLI creates `neoncite.json`, installs shared dependencies, scaffolds `cn()` when missing and imports the theme from your global stylesheet. By default, component files go into `src/components/neoncite/`. Internal imports use relative paths. Omit `-y` to choose custom destinations.
 
-For automation, run `npx neoncite@0.3.0 add button -y` to install dependencies without prompting. After `npx neoncite@0.3.0 add theme-ocean`, add `@import "./styles/theme-ocean.css";` immediately after the base `./neoncite.css` import in `src/index.css` or `src/globals.css`. Adjust the relative path if your stylesheet lives elsewhere.
+For automation, run `npx neoncite@0.3.1 add button -y` to install dependencies without prompting. After `npx neoncite@0.3.1 add theme-ocean`, add `@import "./styles/theme-ocean.css";` immediately after the base `./neoncite.css` import in `src/index.css` or `src/globals.css`. Adjust the relative path if your stylesheet lives elsewhere.
 
-The [live registry](https://neoncite-ui.thorus.workers.dev/r/index.json) tracks `main`. To pin a new project to the v0.3.0 snapshot, pass `--registry https://raw.githubusercontent.com/brunopetrovic/NeonciteUI/v0.3.0/public/r` to `init`. To switch an existing project, edit the `registry` field of `neoncite.json`. The current production URL is `https://neoncite-ui.thorus.workers.dev/r`.
+The [live registry](https://neoncite-ui.thorus.workers.dev/r/index.json) tracks `main`. To pin a new project to the v0.3.1 snapshot, pass `--registry https://raw.githubusercontent.com/brunopetrovic/NeonciteUI/v0.3.1/public/r` to `init`. To switch an existing project, edit the `registry` field of `neoncite.json`. The current production URL is `https://neoncite-ui.thorus.workers.dev/r`.
 
 If you are upgrading an existing theme, run the following command and review your overrides. It imports versioned defaults before your existing stylesheet so your local values keep their precedence.
 
 ```bash
-npx neoncite@0.3.0 init -y --update-theme
+npx neoncite@0.3.1 init -y --update-theme
 ```
 
 ### Versioned imports
 
 ```bash
-npm install @neoncite/ui@0.3.0
+npm install @neoncite/ui@0.3.1
 ```
 
 Import the tokens after Tailwind in your global stylesheet.
@@ -165,8 +163,8 @@ Otherwise, import from the component path relative to your application source as
 The [CLI reference](https://neoncite-ui.thorus.workers.dev/docs/cli) covers initialization, theme updates, installation, search and source comparisons. For example, search for dashboards and check a local component against its registry entry.
 
 ```bash
-npx neoncite@0.3.0 list dashboard --type block --json
-npx neoncite@0.3.0 diff button
+npx neoncite@0.3.1 list dashboard --type block --json
+npx neoncite@0.3.1 diff button
 ```
 
 The CLI checks each downloaded file against its SHA-256 digest in the registry metadata before writing or comparing it. Always use a trusted registry.
