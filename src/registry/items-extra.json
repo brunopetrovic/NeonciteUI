@@ -145,11 +145,11 @@
   {
     "slug": "combobox",
     "name": "Combobox",
-    "description": "Searchable select composed from Command and Popover.",
+    "description": "Searchable single or multiple selection with grouped options.",
     "category": "form",
     "targetPath": "components/neoncite/combobox.tsx",
-    "dependencies": ["lucide-react"],
-    "registryDeps": ["button", "command", "popover"],
+    "dependencies": ["cmdk", "lucide-react"],
+    "registryDeps": ["button", "popover"],
     "accent": "text-neon-cyan",
     "icon": "Search"
   },

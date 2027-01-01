@@ -32,3 +32,34 @@ it("searches descriptions, toggles multiple values and restores focus on clear",
   expect(change).toHaveBeenLastCalledWith([]);
   expect(trigger).toHaveFocus();
 });
+
+it("wraps around disabled options and closes after a single selection", async () => {
+  const user = userEvent.setup();
+  const change = vi.fn();
+  render(
+    <Combobox
+      label="Region"
+      onValueChange={change}
+      options={[
+        { value: "lon", label: "London" },
+        { value: "tyo", label: "Tokyo", disabled: true },
+        { value: "sin", label: "Singapore" },
+      ]}
+    />,
+  );
+  const trigger = screen.getByRole("combobox", { name: /Region/ });
+  await user.click(trigger);
+  const search = await screen.findByPlaceholderText("Search…");
+  const singapore = screen.getByRole("option", { name: "Singapore" });
+  await user.keyboard("{ArrowDown}");
+  expect(search).toHaveAttribute("aria-activedescendant", singapore.id);
+  await user.keyboard("{ArrowDown}");
+  expect(search).toHaveAttribute(
+    "aria-activedescendant",
+    screen.getByRole("option", { name: "London" }).id,
+  );
+  await user.keyboard("{ArrowUp}{Enter}");
+  expect(change).toHaveBeenCalledWith("sin");
+  expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
+  expect(trigger).toHaveFocus();
+});

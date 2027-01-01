@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/page-head";
 import { lazy, Suspense } from "react";
 import { SiteMain } from "@/components/site/SiteMain";
 import { StarterLink } from "@/components/docs/StarterLink";
@@ -30,17 +31,10 @@ export const Route = createFileRoute("/components/$slug")({
     // that Seroval cannot serialize during SSR.
     return { slug: item.slug, name: item.name, description: item.description };
   },
-  head: ({ loaderData: item }) => {
-    if (!item) return { meta: [{ title: "Not found" }] };
-    return {
-      meta: [
-        { title: `${item.name} — Neoncite/UI` },
-        { name: "description", content: item.description },
-        { property: "og:title", content: `${item.name} — Neoncite/UI` },
-        { property: "og:description", content: item.description },
-      ],
-    };
-  },
+  head: ({ match, loaderData: item }) =>
+    item
+      ? pageHead(match.pathname, `${item.name} — Neoncite/UI`, item.description, "components")
+      : {},
   component: ComponentPage,
   notFoundComponent: () => (
     <SiteMain className="min-h-screen flex items-center justify-center bg-[color:var(--surface-0)]">

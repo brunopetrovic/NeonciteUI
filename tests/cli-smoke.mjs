@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
-import { spawn } from "node:child_process";
+import { execFile, spawn } from "node:child_process";
 import fs from "node:fs/promises";
 import http from "node:http";
 import os from "node:os";
 import path from "node:path";
+import { promisify } from "node:util";
 
 const root = process.cwd();
 const cliDir = path.join(root, "packages/cli");
@@ -141,7 +142,25 @@ try {
   await run("npm", ["install", "--no-audit", "--no-fund"], temp);
   const cli = path.join(temp, "node_modules/neoncite/dist/index.js");
   await run("node", [cli, "init", "-y", "--registry", registry], temp);
+  const add = (...items) => {
+    const result = promisify(execFile)(process.execPath, [cli, "add", ...items], { cwd: temp });
+    result.child.stdin.end();
+    return result;
+  };
+  await assert.rejects(add("button"), { code: 1, stderr: /add button -y/ });
+  await assert.rejects(fs.access(path.join(temp, "src/components/neoncite/button.tsx")), {
+    code: "ENOENT",
+  });
   await run("node", [cli, "add", "button", "data-table", "dialog", "stats-strip", "-y"], temp);
+
+  const entry = path.join(temp, "src/index.css");
+  const before = await fs.readFile(entry, "utf8");
+  const { stdout } = await add("theme-ocean");
+  assert.match(stdout, /src\/index\.css/);
+  const preset = '@import "./styles/theme-ocean.css";';
+  assert.ok(stdout.includes(preset), stdout);
+  assert.equal(await fs.readFile(entry, "utf8"), before);
+  await fs.appendFile(entry, `\n${preset}\n`);
 
   await fs.writeFile(
     path.join(temp, "src/App.tsx"),
@@ -173,6 +192,15 @@ export default function App() {
   assert.match(stats, /from "\.\.\/kpi-card"/);
 
   await run("npm", ["run", "build"], temp);
+  const assets = path.join(temp, "dist/assets");
+  const stylesheet = (await fs.readdir(assets)).find((file) => file.endsWith(".css"));
+  const css = await fs.readFile(path.join(assets, stylesheet), "utf8");
+  assert.match(css, /--primary:\s*#(?:3399ff|39f)\b/i, "Ocean preset missing from production CSS");
+
+  // Next.js uses a nested entry. A subsequent add should print the adjusted import even on skip.
+  await fs.mkdir(path.join(temp, "src/app"));
+  await fs.rename(entry, path.join(temp, "src/app/globals.css"));
+  assert.match((await add("theme-ocean")).stdout, /@import "\.\.\/styles\/theme-ocean\.css";/);
   console.log(`[clean-room] Vite project passed at ${temp}`);
 } finally {
   await new Promise((resolve) => server.close(resolve));

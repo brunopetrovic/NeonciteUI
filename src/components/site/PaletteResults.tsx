@@ -1,4 +1,4 @@
-import { Fragment, useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { defaultFilter } from "cmdk";
 import { BookOpen, Layers, Palette, Sparkles, Terminal, Home } from "lucide-react";
@@ -9,7 +9,6 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-  CommandSeparator,
   CommandShortcut,
 } from "@/registry/ui/command";
 import { REGISTRY, type RegistryItem } from "@/registry";
@@ -119,35 +118,37 @@ export default function PaletteResults({ onNavigate }: { onNavigate: () => void 
     <Command loop shouldFilter={false} className="h-auto border-0 bg-transparent">
       <CommandInput
         autoFocus
+        className="placeholder:text-muted-foreground"
         onValueChange={setQuery}
         placeholder="Search components, blocks, docs…"
       />
       <CommandList>
         <CommandEmpty>No results.</CommandEmpty>
         {search(normalize(query)).map(({ heading, items }, i) => (
-          <Fragment key={heading}>
-            {i > 0 && <CommandSeparator />}
-            <CommandGroup heading={heading}>
-              {items.map((item) => (
-                <CommandItem
-                  key={item.path}
-                  value={item.path}
-                  onSelect={() => {
-                    onNavigate();
-                    void navigate({ to: item.path });
-                  }}
-                >
-                  <item.icon
-                    size={14}
-                    className={item.accent ?? "text-muted-foreground"}
-                    strokeWidth={2.5}
-                  />
-                  {item.label}
-                  {item.hint && <CommandShortcut>{item.hint}</CommandShortcut>}
-                </CommandItem>
-              ))}
-            </CommandGroup>
-          </Fragment>
+          <CommandGroup
+            key={heading}
+            heading={heading}
+            className={i > 0 ? "border-t border-hairline" : undefined}
+          >
+            {items.map((item) => (
+              <CommandItem
+                key={item.path}
+                value={item.path}
+                onSelect={() => {
+                  onNavigate();
+                  void navigate({ to: item.path });
+                }}
+              >
+                <item.icon
+                  size={14}
+                  className={item.accent ?? "text-muted-foreground"}
+                  strokeWidth={2.5}
+                />
+                {item.label}
+                {item.hint && <CommandShortcut>{item.hint}</CommandShortcut>}
+              </CommandItem>
+            ))}
+          </CommandGroup>
         ))}
       </CommandList>
       <div

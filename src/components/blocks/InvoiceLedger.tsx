@@ -22,7 +22,7 @@ export function InvoiceLedger() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-2xl font-semibold tracking-tight">Invoices</h2>
           <select
-            className="h-10 rounded-lg border border-hairline bg-surface-0 px-3 text-sm text-foreground focus-visible:outline-ring"
+            className="h-10 rounded-lg border border-hairline bg-surface-0 px-3 text-sm text-foreground focus-visible:outline-ring [color-scheme:dark]"
             aria-label="Sort invoices"
             value={sort}
             onChange={(e) => setSort(e.target.value)}

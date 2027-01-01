@@ -1,6 +1,6 @@
 "use client";
 import { cn } from "@/lib/utils";
-import { useState } from "react";
+import { useRef, useState } from "react";
 export function TransferList({
   label,
   value,
@@ -18,6 +18,7 @@ export function TransferList({
   disabled?: boolean;
   className?: string;
 }) {
+  const focusTarget = useRef<{ item: string; included: boolean } | null>(null);
   const [marked, setMarked] = useState<string[]>([]);
   return (
     <fieldset
@@ -46,13 +47,20 @@ export function TransferList({
                 >
                   <input
                     type="checkbox"
+                    ref={(node) => {
+                      const target = focusTarget.current;
+                      if (node && target?.item === item && target.included === included) {
+                        focusTarget.current = null;
+                        node.focus();
+                      }
+                    }}
                     checked={marked.includes(item)}
                     onChange={(e) =>
                       setMarked(
                         e.target.checked ? [...marked, item] : marked.filter((x) => x !== item),
                       )
                     }
-                    className="accent-neon-cyan"
+                    className="accent-neon-cyan focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                   />
                   <span className="truncate">{item}</span>
                 </label>
@@ -63,6 +71,7 @@ export function TransferList({
               className="rounded-lg bg-neon-cyan/10 py-2 text-neon-cyan disabled:opacity-50"
               disabled={!selected.length}
               onClick={() => {
+                focusTarget.current = { item: selected[0], included: !included };
                 onValueChange(
                   included
                     ? value.filter((item) => !selected.includes(item))

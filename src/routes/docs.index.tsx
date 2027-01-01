@@ -1,18 +1,16 @@
+import { pageHead } from "@/lib/page-head";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Blocks, Braces, Palette, Terminal, Zap } from "lucide-react";
 import { PUBLIC_VERSION, SOURCE_IS_PUBLIC, SOURCE_VERSION } from "@/lib/release-status";
 
 export const Route = createFileRoute("/docs/")({
-  head: () => ({
-    meta: [
-      { title: "Documentation — Neoncite/UI" },
-      {
-        name: "description",
-        content:
-          "Learn how to install, customize, and use Neoncite/UI components and its source-first registry.",
-      },
-    ],
-  }),
+  head: ({ match }) =>
+    pageHead(
+      match.pathname,
+      "Documentation — Neoncite/UI",
+      "Learn how to install, customize, and use Neoncite/UI components and its source-first registry.",
+      "docs",
+    ),
   component: DocsOverview,
 });
 

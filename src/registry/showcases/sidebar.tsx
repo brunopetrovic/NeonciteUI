@@ -13,9 +13,9 @@ export function Preview() {
     <SidebarProvider className="rounded-lg border border-hairline">
       <Sidebar className="w-44">
         <SidebarHeader>Workspace</SidebarHeader>
-        <SidebarContent>
+        <SidebarContent aria-label="Workspace">
           <SidebarGroup>
-            <SidebarGroupLabel>Library</SidebarGroupLabel>
+            <SidebarGroupLabel as="h2">Library</SidebarGroupLabel>
             <a href="/components">Components</a>
             <a href="/blocks">Blocks</a>
           </SidebarGroup>
@@ -42,9 +42,9 @@ export function Demo() {
     <SidebarProvider className="rounded-lg border border-hairline">
       <Sidebar className="w-44">
         <SidebarHeader>Workspace</SidebarHeader>
-        <SidebarContent>
+        <SidebarContent aria-label="Workspace">
           <SidebarGroup>
-            <SidebarGroupLabel>Library</SidebarGroupLabel>
+            <SidebarGroupLabel as="h2">Library</SidebarGroupLabel>
             <a href="/components">Components</a>
             <a href="/blocks">Blocks</a>
           </SidebarGroup>

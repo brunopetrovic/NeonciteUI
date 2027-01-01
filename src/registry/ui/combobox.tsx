@@ -1,16 +1,9 @@
 "use client";
 import * as React from "react";
-import { Check, ChevronsUpDown, X } from "lucide-react";
+import { Check, ChevronsUpDown, Search, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/registry/ui/button";
-import {
-  Command,
-  CommandEmpty,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-} from "@/registry/ui/command";
+import { defaultFilter } from "cmdk";
 import { Popover, PopoverContent, PopoverTrigger } from "@/registry/ui/popover";
 
 export interface ComboboxOption {
@@ -69,12 +62,6 @@ export function Combobox(props: ComboboxProps | MultiComboboxProps) {
           ? [props.value]
           : [];
   const selection = options.filter((option) => values.includes(option.value));
-  const groups = new Map<string, ComboboxOption[]>();
-  for (const option of options) {
-    const group = option.group ?? "";
-    if (!groups.has(group)) groups.set(group, []);
-    groups.get(group)!.push(option);
-  }
   function change(next: string[]) {
     if (props.value === undefined) setInternal(next);
     if (props.multiple) props.onValueChange?.(next);
@@ -138,61 +125,31 @@ export function Combobox(props: ComboboxProps | MultiComboboxProps) {
           className="w-[var(--radix-popover-trigger-width)] p-0"
           align="start"
         >
-          <Command label={label ?? placeholder} loop>
-            <CommandInput aria-label={searchPlaceholder} placeholder={searchPlaceholder} />
-            <CommandList>
-              <CommandEmpty>{emptyText}</CommandEmpty>
-              {[...groups].map(([group, members]) => (
-                <CommandGroup key={group} heading={group || undefined}>
-                  {members.map((option) => {
-                    const checked = values.includes(option.value);
-                    return (
-                      <CommandItem
-                        key={option.value}
-                        value={option.value}
-                        keywords={[option.label, group, option.description ?? ""]}
-                        disabled={option.disabled}
-                        onSelect={() =>
-                          change(
-                            !props.multiple
-                              ? [option.value]
-                              : checked
-                                ? values.filter((v) => v !== option.value)
-                                : [...values, option.value],
-                          )
-                        }
-                      >
-                        <Check
-                          aria-hidden
-                          className={cn(
-                            "me-2 size-4 shrink-0 text-primary",
-                            !checked && "opacity-0",
-                          )}
-                        />
-                        <span>
-                          {option.label}
-                          {option.description && (
-                            <span className="block text-xs text-muted-foreground">
-                              {option.description}
-                            </span>
-                          )}
-                          {checked && <span className="sr-only"> (selected)</span>}
-                        </span>
-                      </CommandItem>
-                    );
-                  })}
-                </CommandGroup>
-              ))}
-            </CommandList>
-            {props.multiple && (
-              <div
-                role="status"
-                className="border-t border-hairline px-3 py-2 text-xs text-muted-foreground"
-              >
-                {selection.length} selected
-              </div>
-            )}
-          </Command>
+          <ComboboxMenu
+            options={options}
+            label={label ?? placeholder}
+            searchPlaceholder={searchPlaceholder}
+            emptyText={emptyText}
+            multiple={props.multiple}
+            values={values}
+            onSelect={(value) =>
+              change(
+                !props.multiple
+                  ? [value]
+                  : values.includes(value)
+                    ? values.filter((v) => v !== value)
+                    : [...values, value],
+              )
+            }
+          />
+          {props.multiple && (
+            <div
+              role="status"
+              className="border-t border-hairline px-3 py-2 text-xs text-muted-foreground"
+            >
+              {selection.length} selected
+            </div>
+          )}
         </PopoverContent>
       </Popover>
       {clearable && values.length > 0 && (
@@ -211,5 +168,165 @@ export function Combobox(props: ComboboxProps | MultiComboboxProps) {
         </Button>
       )}
     </div>
+  );
+}
+
+// cmdk uses aria-selected for its keyboard cursor. Keep the same fuzzy matching
+// but expose cursor movement via aria-activedescendant and committed values via aria-selected.
+function ComboboxMenu({
+  options,
+  label,
+  multiple,
+  values,
+  searchPlaceholder,
+  emptyText,
+  onSelect,
+}: Pick<CommonProps, "options" | "searchPlaceholder" | "emptyText"> & {
+  label: string;
+  multiple?: boolean;
+  values: string[];
+  onSelect: (value: string) => void;
+}) {
+  const id = React.useId();
+  const [query, setQuery] = React.useState("");
+  const [highlight, setHighlight] = React.useState<string>();
+  const groups = React.useMemo(() => {
+    const matches = options
+      .map((option, index) => ({
+        ...option,
+        id: id + "-" + index,
+        score: query
+          ? defaultFilter(option.value, query, [
+              option.label,
+              option.group ?? "",
+              option.description ?? "",
+            ])
+          : 1,
+      }))
+      .filter((option) => option.score > 0)
+      .sort((a, b) => b.score - a.score);
+    const grouped = new Map<string, typeof matches>();
+    for (const option of matches) {
+      const group = option.group ?? "";
+      if (!grouped.has(group)) grouped.set(group, []);
+      grouped.get(group)!.push(option);
+    }
+    return [...grouped];
+  }, [options, query, id]);
+  const enabled = groups.flatMap(([, items]) => items.filter((option) => !option.disabled));
+  const index = Math.max(
+    0,
+    enabled.findIndex((option) => option.value === highlight),
+  );
+  const active = enabled[index];
+
+  function navigate(event: React.KeyboardEvent<HTMLInputElement>) {
+    if (event.nativeEvent.isComposing || !active) return;
+    if (event.key === "Enter") {
+      event.preventDefault();
+      onSelect(active.value);
+      return;
+    }
+    if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
+    event.preventDefault();
+    const step = event.key === "ArrowDown" ? 1 : -1;
+    const next = enabled[(index + step + enabled.length) % enabled.length];
+    setHighlight(next.value);
+    document.getElementById(next.id)?.scrollIntoView({ block: "nearest" });
+  }
+
+  return (
+    <>
+      <div className="flex items-center border-b border-hairline px-3">
+        <Search aria-hidden className="me-2 size-4 shrink-0 text-muted-foreground" />
+        <input
+          role="combobox"
+          aria-label={searchPlaceholder}
+          aria-expanded
+          aria-controls={id}
+          aria-autocomplete="list"
+          aria-activedescendant={active?.id}
+          autoComplete="off"
+          placeholder={searchPlaceholder}
+          className="h-11 w-full min-w-0 bg-transparent text-[13px] outline-none placeholder:text-muted-foreground"
+          value={query}
+          onChange={(event) => {
+            setQuery(event.target.value);
+            setHighlight(undefined);
+          }}
+          onKeyDown={navigate}
+        />
+      </div>
+      <div
+        id={id}
+        role="listbox"
+        aria-label={label}
+        aria-multiselectable={multiple}
+        className="max-h-[300px] overflow-y-auto p-1"
+      >
+        {groups.map(([group, members]) => (
+          <div
+            key={group}
+            role={group ? "group" : undefined}
+            aria-label={group || undefined}
+            className="p-1"
+          >
+            {group && (
+              <div
+                aria-hidden
+                className="px-2 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground"
+              >
+                {group}
+              </div>
+            )}
+            {members.map((option) => {
+              const checked = values.includes(option.value);
+              return (
+                <div
+                  key={option.value}
+                  id={option.id}
+                  role="option"
+                  aria-selected={checked}
+                  aria-disabled={option.disabled}
+                  onPointerMove={(event) => {
+                    if (!option.disabled && event.pointerType !== "touch")
+                      setHighlight(option.value);
+                  }}
+                  onMouseDown={(event) => event.preventDefault()}
+                  onClick={() => {
+                    if (!option.disabled) onSelect(option.value);
+                  }}
+                  className={cn(
+                    "flex cursor-default items-center gap-2 rounded-[8px] px-2 py-1.5 text-[13px] aria-disabled:opacity-50",
+                    active === option && "bg-neon-pink/10 shadow-[inset_2px_0_0_var(--neon-pink)]",
+                  )}
+                >
+                  <Check
+                    aria-hidden
+                    className={cn("me-2 size-4 shrink-0 text-primary", !checked && "opacity-0")}
+                  />
+                  <span>
+                    {option.label}
+                    {option.description && (
+                      <span className="block text-xs text-muted-foreground">
+                        {option.description}
+                      </span>
+                    )}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        ))}
+      </div>
+      {!groups.length && (
+        <div
+          role="status"
+          className="py-6 text-center font-mono text-[11px] uppercase tracking-widest text-muted-foreground"
+        >
+          {emptyText}
+        </div>
+      )}
+    </>
   );
 }

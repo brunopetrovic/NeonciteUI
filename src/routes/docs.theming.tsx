@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/page-head";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CodeBlock } from "@/components/docs/CodeBlock";
 import { useRegistrySetup } from "@/hooks/use-registry-setup";
@@ -5,16 +6,13 @@ import { CopyButton } from "@/registry/ui/copy-button";
 import { neonColors, THEME_PRESETS } from "@/hooks/use-theme-builder";
 
 export const Route = createFileRoute("/docs/theming")({
-  head: () => ({
-    meta: [
-      { title: "Theming — Neoncite/UI" },
-      {
-        name: "description",
-        content:
-          "Customize Neoncite's dark-only token system, install official presets, and export CSS, JSON, or DTCG tokens.",
-      },
-    ],
-  }),
+  head: ({ match }) =>
+    pageHead(
+      match.pathname,
+      "Theming — Neoncite/UI",
+      "Customize Neoncite's dark-only token system, install official presets, and export CSS, JSON, or DTCG tokens.",
+      "docs",
+    ),
   component: ThemingPage,
 });
 
@@ -34,6 +32,10 @@ function ThemingPage() {
 
       <section className="mb-12">
         <h2 className="text-[20px] font-mono font-bold neon-cyan mb-4">Official dark presets</h2>
+        <p className="mb-4 text-sm leading-6 text-zinc-300">
+          After running <code>init</code>, choose a preset below. The command saves its CSS in{" "}
+          <code>src/styles</code>. Follow the import step below to apply it.
+        </p>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {THEME_PRESETS.map((preset) => (
             <div
@@ -56,6 +58,28 @@ function ThemingPage() {
             </div>
           ))}
         </div>
+      </section>
+
+      <section id="activate-preset" className="mb-12 scroll-mt-24">
+        <h2 className="mb-4 font-mono text-[20px] font-bold neon-cyan">Activate a preset</h2>
+        <p className="mb-4 text-sm leading-6 text-zinc-300">
+          In the global stylesheet your app loads, put the import printed by the CLI immediately
+          after the <code>neoncite.css</code> import. Keep only one preset active. For Ocean in a
+          Vite project, the imports look like this.
+        </p>
+        <CodeBlock
+          language="css"
+          filename="src/index.css"
+          code={
+            '@import "tailwindcss";\n@import "./neoncite.css";\n@import "./styles/theme-ocean.css";'
+          }
+        />
+        <p className="mt-4 text-sm leading-6 text-zinc-300">
+          Paths are relative to the stylesheet. From <code>src/app/globals.css</code>, use{" "}
+          <code className="break-all">{'@import "../styles/theme-ocean.css";'}</code> instead. With
+          Ocean active, the primary color changes to <code>#3399ff</code>. Remove the preset import
+          to return to the base theme.
+        </p>
       </section>
 
       <section className="mb-12">

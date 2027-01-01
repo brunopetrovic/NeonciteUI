@@ -174,6 +174,8 @@ test("Theme Builder persists, shares, and remains accessible", async ({ page }, 
   await expect(ocean).toHaveAttribute("aria-pressed", "true", { timeout: 30_000 });
   await expectNoSeriousA11yViolations(page);
   if (testInfo.project.name === "chromium-desktop") {
+    // Reload restores the save button's scroll position, including the sticky header.
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
     await expect(page).toHaveScreenshot("theme-builder-desktop.png", { fullPage: true });
   }
 });

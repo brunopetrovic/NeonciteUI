@@ -980,6 +980,12 @@ const fundamentals = {
         "Set ordered resting heights as viewport fractions or pixel strings.",
       ),
       prop("modal", "boolean", "Limit interaction to the drawer while open.", "true"),
+      prop(
+        "autoFocus",
+        "boolean",
+        "Move focus inside on open. Enabled by default for modal drawers.",
+        "modal",
+      ),
     ],
     ["closed", "dragging", "open", "snapped"],
     modalKeys,
@@ -2598,7 +2604,7 @@ const reference: Record<
     ],
     states: ["available", "marked", "included", "disabled"],
     guidance:
-      "Use unique options. Pick one or more items on either side, then activate the corresponding transfer button.",
+      "Use unique options. Pick one or more items on either side, then activate the corresponding transfer button. Focus moves to the first transferred checkbox.",
     keyboard: [
       {
         key: "Tab",
@@ -3613,6 +3619,13 @@ const reference: Record<
         type: "left | right",
         description: "Placement of the rail and sheet.",
       },
+      prop("SidebarContent.aria-label", "string", "Give the navigation landmark a unique name."),
+      prop(
+        "SidebarGroupLabel.as",
+        '"h2" | "h3" | "h4" | "h5" | "h6"',
+        "Match the heading to the surrounding document.",
+        '"h3"',
+      ),
     ],
     guidance:
       "Place SidebarTrigger outside Sidebar. On small screens Escape closes the modal sheet and restores focus.",

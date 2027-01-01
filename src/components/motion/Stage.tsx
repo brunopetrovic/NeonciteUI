@@ -209,7 +209,7 @@ export function Stage({
             value={rate}
             disabled={reduced !== false}
             onChange={(e) => setRate(Number(e.target.value))}
-            className="ms-1 max-w-[70px] rounded-md border border-hairline bg-surface-2 p-1 font-mono text-[11px] text-zinc-200 sm:ms-3"
+            className="ms-1 max-w-[70px] rounded-md border border-hairline bg-surface-2 p-1 font-mono text-[11px] text-zinc-200 sm:ms-3 [color-scheme:dark]"
           >
             {[0.25, 0.5, 1, 1.5, 2].map((n) => (
               <option key={n} value={n}>

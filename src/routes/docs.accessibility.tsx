@@ -1,16 +1,14 @@
+import { pageHead } from "@/lib/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/docs/accessibility")({
-  head: () => ({
-    meta: [
-      { title: "Accessibility — Neoncite/UI" },
-      {
-        name: "description",
-        content:
-          "Accessibility constraints and support guidance for Neoncite/UI's dark-only component system.",
-      },
-    ],
-  }),
+  head: ({ match }) =>
+    pageHead(
+      match.pathname,
+      "Accessibility — Neoncite/UI",
+      "Accessibility constraints and support guidance for Neoncite/UI's dark-only component system.",
+      "docs",
+    ),
   component: AccessibilityPage,
 });
 

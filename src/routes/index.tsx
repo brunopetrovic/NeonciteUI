@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/page-head";
 import { SiteMain } from "@/components/site/SiteMain";
 import { MotionShelf } from "@/components/site/MotionShelf";
 import { Button } from "@/registry/ui/button";
@@ -27,7 +28,16 @@ import { Switch } from "@/registry/ui/switch";
 import { CopyButton } from "@/registry/ui/copy-button";
 import { Slider } from "@/registry/ui/slider";
 
-export const Route = createFileRoute("/")({ component: Landing });
+export const Route = createFileRoute("/")({
+  head: ({ match }) =>
+    pageHead(
+      match.pathname,
+      "Neoncite/UI — Machined components for the web",
+      "An opinionated React component library with OLED-black surfaces, hardware rim lighting, and neon accents. Built on Radix UI and Tailwind CSS v4.",
+      "home",
+    ),
+  component: Landing,
+});
 
 const samples = [
   {
@@ -243,7 +253,7 @@ function Landing() {
                 <a
                   href="/starters/button.zip"
                   download="neoncite-button.zip"
-                  className="mt-5 inline-flex items-center gap-2 font-mono text-xs leading-5 text-zinc-400 hover:text-neon-cyan"
+                  className="mt-5 flex min-h-10 w-fit items-center gap-2 font-mono text-xs leading-5 text-zinc-400 hover:text-neon-cyan"
                 >
                   <ArrowUpRight aria-hidden size={15} /> Download Button starter ZIP with preview
                   theme

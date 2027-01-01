@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.1 (unreleased)
+
+- Fixed focus containment in the Drawer example, wired the Dialog actions and preserved keyboard focus when moving items between lists.
+- Separated focus and selection in Combobox, improved field and error-page contrast, and corrected sidebar and preview semantics.
+- Made native select values readable in WebKit. Fixed command palette keyboard handling, accessible grouping and shortcut hints.
+- Added a copyable theme command and documented how to import the downloaded preset. The CLI reports unanswered prompts in automation. Use `-y` for unattended installs.
+- Updated starter animation styles to tw-animate-css 1.5.0, added canonical sharing metadata and stabilized embedded preview sizing.
+
 ## 0.3.0
 
 ### Neoncite Motion

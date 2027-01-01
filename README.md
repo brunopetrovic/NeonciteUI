@@ -10,6 +10,8 @@ Neoncite/UI is an opinionated, dark-mode-only React component system built aroun
 
 Neoncite/UI v0.3.0 is the current public release. [Release notes](https://github.com/brunopetrovic/NeonciteUI/releases/tag/v0.3.0) · [CLI on npm](https://www.npmjs.com/package/neoncite) · [UI on npm](https://www.npmjs.com/package/@neoncite/ui)
 
+Source currently targets v0.3.1. Use a starter ZIP for a complete project with the latest source and matching theme.
+
 > Neoncite/UI is intentionally dark-mode only. The current source responds to `prefers-contrast: more` by strengthening hairlines and muted text and reducing decorative glows. Check the [accessibility guide](https://neoncite-ui.thorus.workers.dev/docs/accessibility) if your project requires light mode or a dedicated high-contrast theme.
 
 ## Design principles
@@ -86,6 +88,8 @@ npx neoncite@0.3.0 add button card dialog
 ```
 
 The CLI creates `neoncite.json`, installs shared dependencies, scaffolds `cn()` when missing and imports the theme from your global stylesheet. By default, component files go into `src/components/neoncite/`. Internal imports use relative paths. Omit `-y` to choose custom destinations.
+
+For automation, run `npx neoncite@0.3.0 add button -y` to install dependencies without prompting. After `npx neoncite@0.3.0 add theme-ocean`, add `@import "./styles/theme-ocean.css";` immediately after the base `./neoncite.css` import in `src/index.css` or `src/globals.css`. Adjust the relative path if your stylesheet lives elsewhere.
 
 The [live registry](https://neoncite-ui.thorus.workers.dev/r/index.json) tracks `main`. To pin a new project to the v0.3.0 snapshot, pass `--registry https://raw.githubusercontent.com/brunopetrovic/NeonciteUI/v0.3.0/public/r` to `init`. To switch an existing project, edit the `registry` field of `neoncite.json`. The current production URL is `https://neoncite-ui.thorus.workers.dev/r`.
 

@@ -10,17 +10,16 @@ export const Route = createFileRoute("/preview/$slug")({
     return block;
   },
   head: ({ loaderData }) => ({
-    meta: [
-      { title: `${loaderData?.name ?? "Block"} demo — Neoncite/UI` },
-      { name: "robots", content: "noindex" },
-    ],
+    meta: loaderData ? [{ title: `${loaderData.name} demo — Neoncite/UI` }] : [],
   }),
   component: PreviewPage,
 });
 function PreviewPage() {
   const { slug } = Route.useParams();
+  const { name } = Route.useLoaderData();
   return (
     <SiteMain className="mx-auto max-w-[1600px]">
+      <h1 className="sr-only">{name} interactive demo</h1>
       <p className="px-4 py-2 text-center font-mono text-xs text-muted-foreground">
         Interactive demo · Sample data
       </p>

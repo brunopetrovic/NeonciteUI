@@ -1,8 +1,9 @@
+import { pageHead } from "@/lib/page-head";
 import { useRegistrySetup } from "@/hooks/use-registry-setup";
 import { SiteMain } from "@/components/site/SiteMain";
 import { SegmentedControl } from "@/registry/ui/segmented-control";
 import { RadialBreakdown } from "@/registry/ui/radial-breakdown";
-import { createFileRoute, useHydrated } from "@tanstack/react-router";
+import { createFileRoute, Link, useHydrated } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { Button } from "@/registry/ui/button";
@@ -31,16 +32,13 @@ import {
 import { useEffect, useRef, useState } from "react";
 
 export const Route = createFileRoute("/themes")({
-  head: () => ({
-    meta: [
-      { title: "Themes — Neoncite/UI" },
-      {
-        name: "description",
-        content:
-          "Build, validate, save, share, import, and export dark-only Neoncite themes with real component previews.",
-      },
-    ],
-  }),
+  head: ({ match }) =>
+    pageHead(
+      match.pathname,
+      "Themes — Neoncite/UI",
+      "Build, validate, save, share, import, and export dark-only Neoncite themes with real component previews.",
+      "themes",
+    ),
   component: ThemesPage,
 });
 
@@ -57,6 +55,7 @@ function downloadText(filename: string, content: string, type = "text/plain") {
 function ThemesPage() {
   const theme = useThemeBuilder();
   const { cli } = useRegistrySetup();
+  const presetCommand = theme.matchingPreset && `${cli} add ${theme.matchingPreset.slug}`;
   const fileInput = useRef<HTMLInputElement>(null);
   const [themeName, setThemeName] = useState("");
   const [demo, setDemo] = useState("controls");
@@ -169,10 +168,10 @@ function ThemesPage() {
                 key={preset.slug}
                 type="button"
                 disabled={!hydrated}
-                aria-pressed={theme.activePreset === preset.name}
+                aria-pressed={theme.matchingPreset === preset}
                 onClick={() => theme.applyPreset(preset)}
                 className={`group relative rounded-[14px] border p-4 text-left motion-safe:transition-colors motion-safe:active:scale-[.99] ${
-                  theme.activePreset === preset.name
+                  theme.matchingPreset === preset
                     ? "border-white/20 bg-white/[0.06] shadow-[0_0_20px_rgba(255,255,255,.05)]"
                     : "border-[color:var(--hairline)] bg-[color:var(--surface-1)] hover:border-white/10"
                 }`}
@@ -189,11 +188,38 @@ function ThemesPage() {
                 <div className="font-mono text-[12px] font-semibold text-foreground">
                   {preset.name}
                 </div>
-                <code className="mt-2 block truncate font-mono text-[9px] text-muted-foreground">
-                  {cli} add {preset.slug}
-                </code>
               </button>
             ))}
+          </div>
+          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-hairline bg-surface-1 px-4 py-2 text-xs">
+            {presetCommand ? (
+              <>
+                <div className="flex min-w-0 flex-1 basis-72 items-center gap-2">
+                  <code className="min-w-0 flex-1 select-all [overflow-wrap:anywhere]">
+                    {presetCommand}
+                  </code>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    aria-label="Copy preset command"
+                    onClick={() => copy(presetCommand, "Preset command copied")}
+                  >
+                    <Copy className="size-3.5" /> Copy
+                  </Button>
+                </div>
+                <Link
+                  to="/docs/theming"
+                  hash="activate-preset"
+                  className="text-accent underline-offset-4 hover:underline"
+                >
+                  Activate preset
+                </Link>
+              </>
+            ) : (
+              <p className="py-2 text-muted-foreground">
+                Use Copy CSS to install your custom theme.
+              </p>
+            )}
           </div>
         </section>
 

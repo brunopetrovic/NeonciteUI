@@ -126,7 +126,7 @@ function Editor({ lab: { fields, Demo, template }, slug, custom, save }: Props &
   );
 }
 const inputClass =
-  "mt-1.5 block min-h-9 w-full rounded-lg border border-hairline bg-black px-2.5 py-2 text-sm text-foreground";
+  "mt-1.5 block min-h-9 w-full rounded-lg border border-hairline bg-black px-2.5 py-2 text-sm text-foreground [color-scheme:dark]";
 function FieldInput({
   field,
   value,

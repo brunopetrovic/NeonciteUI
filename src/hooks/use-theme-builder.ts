@@ -49,6 +49,12 @@ export const THEME_PRESETS: ThemePreset[] = z
   .parse(presetData)
   .map((preset) => ({ ...preset, icon: iconMap[preset.name] ?? Palette }));
 
+const configKeys = Object.keys(ThemeConfigSchema.shape) as (keyof ThemeConfig)[];
+
+function findPreset(config: ThemeConfig) {
+  return THEME_PRESETS.find((preset) => configKeys.every((key) => preset[key] === config[key]));
+}
+
 export const neonColors = [
   { name: "Pink", value: "#ff2a9d" },
   { name: "Cyan", value: "#00f0ff" },
@@ -290,11 +296,7 @@ export function useThemeBuilder() {
       const saved = localStorage.getItem(ACTIVE_THEME_KEY);
       if (saved) {
         const config = normalizeImportedTheme(JSON.parse(saved));
-        const keys = Object.keys(ThemeConfigSchema.shape) as (keyof ThemeConfig)[];
-        const preset = THEME_PRESETS.find((candidate) =>
-          keys.every((key) => candidate[key] === config[key]),
-        );
-        applyConfig(config, preset?.name);
+        applyConfig(config, findPreset(config)?.name);
       }
     } catch {
       // Keep the built-in preset. Loading the builder never writes to storage.
@@ -461,6 +463,7 @@ export function useThemeBuilder() {
 
   return {
     activePreset,
+    matchingPreset: findPreset(currentConfig),
     accent,
     applyPreset,
     contrastChecks,

@@ -11,8 +11,9 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 import { z } from "zod";
 
-const CLI_VERSION = "0.3.0";
+const CLI_VERSION = "0.3.1";
 const DEFAULT_REGISTRY = "https://neoncite-ui.thorus.workers.dev/r";
+const DEFAULT_CSS_ENTRY = "src/globals.css";
 const BOOTSTRAP_DEPS = ["clsx", "tailwind-merge", "tw-animate-css"];
 
 function configSchemaUrl(registry: string) {
@@ -62,6 +63,20 @@ const ConfigSchema = z
 
 const program = new Command();
 program.name("neoncite").description("Neoncite UI design system CLI").version(CLI_VERSION);
+
+function promptOptions(command: string) {
+  // prompts can leave its promise pending on EOF, allowing Node to exit with code 0.
+  if (!process.stdin.isTTY) {
+    throw new Error(
+      `An interactive terminal is required. To accept the defaults, run neoncite ${command} -y.`,
+    );
+  }
+  return {
+    onCancel() {
+      throw new Error("Cancelled before applying changes.");
+    },
+  };
+}
 
 async function exists(p: string) {
   try {
@@ -240,15 +255,20 @@ async function findCssEntry(cwd: string) {
     if (!(await exists(absolute))) continue;
     firstExisting ??= absolute;
     const content = await fs.readFile(absolute, "utf8");
-    if (content.includes("tailwindcss")) return { path: absolute, created: false };
+    if (content.includes("tailwindcss")) return absolute;
   }
 
-  if (firstExisting) return { path: firstExisting, created: false };
+  return firstExisting;
+}
 
-  const created = path.join(cwd, "src/globals.css");
-  await fs.mkdir(path.dirname(created), { recursive: true });
-  await fs.writeFile(created, '@import "tailwindcss";\n');
-  return { path: created, created: true };
+async function showPresetImports(cwd: string, presets: string[]) {
+  const existingEntry = await findCssEntry(cwd);
+  const entry = existingEntry ?? path.join(cwd, DEFAULT_CSS_ENTRY);
+  if (!existingEntry) console.log("Run neoncite init -y to create the base stylesheet first.");
+  console.log(
+    `To activate a preset, place ${presets.length === 1 ? "this import" : "one of these imports"} after the neoncite.css import in ${path.relative(cwd, entry)}.`,
+  );
+  for (const preset of presets) console.log(`@import "${relativeImport(entry, preset)}";`);
 }
 
 async function ensureUtils(cwd: string, config: NeonciteConfig) {
@@ -265,12 +285,17 @@ async function ensureUtils(cwd: string, config: NeonciteConfig) {
 }
 
 async function ensureThemeCss(cwd: string, updateTheme = false) {
-  const cssEntry = await findCssEntry(cwd);
-  const dir = path.dirname(cssEntry.path);
+  const existingEntry = await findCssEntry(cwd);
+  const entry = existingEntry ?? path.join(cwd, DEFAULT_CSS_ENTRY);
+  const dir = path.dirname(entry);
+  if (!existingEntry) {
+    await fs.mkdir(dir, { recursive: true });
+    await fs.writeFile(entry, '@import "tailwindcss";\n');
+  }
   const themePath = path.join(dir, "neoncite.css");
   const themeCss = await fs.readFile(new URL("../theme.css", import.meta.url), "utf8");
   const current = await readOptionalFile(themePath);
-  const original = await fs.readFile(cssEntry.path, "utf8");
+  const original = await fs.readFile(entry, "utf8");
   const newline = original.includes("\r\n") ? "\r\n" : "\n";
   let entryContent = original;
 
@@ -325,23 +350,21 @@ async function ensureThemeCss(cwd: string, updateTheme = false) {
   }
 
   if (entryContent !== original) {
-    await fs.writeFile(cssEntry.path, entryContent);
-    console.log(
-      kleur.green("  ~ ") + `${path.relative(cwd, cssEntry.path)} (imported Neoncite theme)`,
-    );
+    await fs.writeFile(entry, entryContent);
+    console.log(kleur.green("  ~ ") + `${path.relative(cwd, entry)} (imported Neoncite theme)`);
   }
 
   if (!entryContent.includes("tailwindcss")) {
     console.log(
       kleur.yellow("  ! ") +
-        `${path.relative(cwd, cssEntry.path)} does not appear to import Tailwind CSS. Add @import "tailwindcss"; before the Neoncite import.`,
+        `${path.relative(cwd, entry)} does not appear to import Tailwind CSS. Add @import "tailwindcss"; before the Neoncite import.`,
     );
   }
 
-  if (cssEntry.created) {
+  if (!existingEntry) {
     console.log(
       kleur.yellow("  ! ") +
-        `Created ${path.relative(cwd, cssEntry.path)}. Import this stylesheet from your application entry point.`,
+        `Created ${path.relative(cwd, entry)}. Import this stylesheet from your application entry point.`,
     );
   }
 }
@@ -391,15 +414,18 @@ program
     } else {
       const answers = opts.yes
         ? { components: "@/components", utils: "@/lib/utils" }
-        : await prompts([
-            {
-              type: "text",
-              name: "components",
-              message: "Components alias",
-              initial: "@/components",
-            },
-            { type: "text", name: "utils", message: "Utils alias", initial: "@/lib/utils" },
-          ]);
+        : await prompts(
+            [
+              {
+                type: "text",
+                name: "components",
+                message: "Components alias",
+                initial: "@/components",
+              },
+              { type: "text", name: "utils", message: "Utils alias", initial: "@/lib/utils" },
+            ],
+            promptOptions("init"),
+          );
 
       config = ConfigSchema.parse({
         $schema: configSchemaUrl(registry),
@@ -430,7 +456,7 @@ program
   .command("add [items...]")
   .description("Add one or more components, blocks, or themes from the Neoncite registry")
   .option("-a, --all", "Add all UI components from the registry")
-  .option("-y, --yes", "Skip confirmation prompts")
+  .option("-y, --yes", "Approve dependency installation without prompting (use in CI)")
   .option("-o, --overwrite", "Overwrite existing files")
   .action(async (names: string[], opts: { all?: boolean; yes?: boolean; overwrite?: boolean }) => {
     const cwd = process.cwd();
@@ -448,8 +474,7 @@ program
     }
 
     if (itemsToResolve.length === 0) {
-      console.log(kleur.red("No registry items specified."));
-      return;
+      throw new Error("No registry items specified.");
     }
 
     console.log(kleur.dim(`Resolving ${itemsToResolve.length} registry item(s) and dependencies…`));
@@ -467,21 +492,26 @@ program
     const allDeps = [...new Set(items.flatMap((i) => i.dependencies))];
     if (allDeps.length) {
       if (!opts.yes) {
-        const { ok } = await prompts({
-          type: "confirm",
-          name: "ok",
-          message: `Install ${allDeps.length} npm dep(s)?`,
-          initial: true,
-        });
+        const { ok } = await prompts(
+          {
+            type: "confirm",
+            name: "ok",
+            message: `Install ${allDeps.length} npm dep(s)?`,
+            initial: true,
+          },
+          promptOptions(opts.all ? "add --all" : `add ${names.join(" ")}`),
+        );
         if (!ok) return;
       }
       await installDeps(allDeps, pm, cwd);
     }
 
+    const presets: string[] = [];
     for (const item of items) {
       for (const f of item.files) {
         verifyRegistryIntegrity(item.name, f);
         const target = registryTarget(cwd, f, config);
+        if (item.type === "registry:theme" && target.endsWith(".css")) presets.push(target);
         if ((await exists(target)) && !opts.overwrite) {
           console.log(
             kleur.yellow("  skip ") +
@@ -496,6 +526,7 @@ program
       }
     }
     console.log(kleur.green(`\n✓ Added ${items.length} registry item(s).`));
+    if (presets.length) await showPresetImports(cwd, presets);
   });
 
 program
