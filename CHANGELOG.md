@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.1 (unreleased)
+## 0.3.1
 
 - Fixed focus containment in the Drawer example, wired the Dialog actions and preserved keyboard focus when moving items between lists.
 - Separated focus and selection in Combobox, improved field and error-page contrast, and corrected sidebar and preview semantics.
