@@ -17,7 +17,7 @@ export const SelectTrigger = React.forwardRef<
     className={cn(
       "flex h-10 w-full items-center justify-between rounded-[10px] bg-[color:var(--recessed-bg)] px-3.5 py-2 text-[13px] text-foreground",
       "border border-[color:var(--hairline)] shadow-[var(--recessed-shadow)]",
-      "placeholder:text-muted-foreground/60 motion-safe:transition-all",
+      "data-[placeholder]:text-muted-foreground motion-safe:transition-all",
       "focus:outline-none focus:border-[color:var(--ring)]/60 focus:shadow-[var(--recessed-shadow)] focus:ring-[3px] focus:ring-[color:var(--ring)]/15",
       "disabled:cursor-not-allowed disabled:opacity-40 [&>span]:line-clamp-1",
       className,

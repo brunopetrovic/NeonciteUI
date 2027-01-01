@@ -61,6 +61,19 @@ for (const [label, config, error] of [
   });
 }
 
+test("init requires explicit defaults when no terminal can answer setup questions", (t) => {
+  const { file, snapshot } = project(t);
+  const before = snapshot();
+  const result = spawnSync(process.execPath, [cli, "init"], {
+    cwd: file("."),
+    encoding: "utf8",
+    stdio: ["ignore", "pipe", "pipe"],
+  });
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /init -y/);
+  assert.deepEqual(snapshot(), before);
+});
+
 test("init uses app globals, references the project schema and rejects registry conflicts", (t) => {
   const { init, read, snapshot } = project(t);
   const result = init("--registry", registry);

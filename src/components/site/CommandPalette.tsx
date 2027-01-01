@@ -73,6 +73,17 @@ export function CommandPaletteProvider({ children }: { children: React.ReactNode
           />
           <DialogPrimitive.Content
             ref={fitPalette}
+            // Autofocus can precede Radix's document-level Escape listener.
+            onKeyDown={(event) => {
+              if (
+                event.key === "Escape" &&
+                !event.defaultPrevented &&
+                !event.nativeEvent.isComposing
+              ) {
+                event.preventDefault();
+                setOpen(false);
+              }
+            }}
             onCloseAutoFocus={(event) => {
               event.preventDefault();
               invoker.current?.focus({ preventScroll: true });
@@ -114,6 +125,7 @@ export function CommandPaletteProvider({ children }: { children: React.ReactNode
 export function CommandPaletteTrigger({ className }: { className?: string }) {
   const { setOpen } = useCommandPalette();
   const hydrated = useHydrated();
+  const isApple = hydrated && /Mac|iPhone|iPad|iPod/.test(navigator.platform);
   return (
     <button
       type="button"
@@ -124,6 +136,7 @@ export function CommandPaletteTrigger({ className }: { className?: string }) {
       )}
       disabled={!hydrated}
       aria-label="Open command palette"
+      aria-keyshortcuts="Control+k Meta+k"
     >
       <svg
         width="12"
@@ -142,7 +155,7 @@ export function CommandPaletteTrigger({ className }: { className?: string }) {
         Search
       </span>
       <kbd className="hidden sm:inline-flex items-center rounded border border-[color:var(--hairline)] bg-[color:var(--surface-3)] px-1.5 py-0.5 font-mono text-[10px] tracking-widest">
-        ⌘K
+        {isApple ? "⌘K" : "Ctrl+K"}
       </kbd>
     </button>
   );

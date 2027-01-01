@@ -32,7 +32,7 @@ export function BudgetEnvelope() {
           <label className="grid gap-2">
             Spending limit
             <select
-              className="h-10 rounded-lg border border-hairline bg-surface-0 px-3 text-sm text-foreground focus-visible:outline-ring"
+              className="h-10 rounded-lg border border-hairline bg-surface-0 px-3 text-sm text-foreground focus-visible:outline-ring [color-scheme:dark]"
               value={limit}
               onChange={(e) => setLimit(+e.target.value)}
             >

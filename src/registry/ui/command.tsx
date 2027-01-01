@@ -33,7 +33,7 @@ export const CommandInput = React.forwardRef<
       ref={ref}
       className={cn(
         "flex h-11 w-full rounded-md bg-transparent py-3 text-[13px] outline-none",
-        "placeholder:text-muted-foreground/60 disabled:cursor-not-allowed disabled:opacity-50",
+        "placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50",
         className,
       )}
       {...props}

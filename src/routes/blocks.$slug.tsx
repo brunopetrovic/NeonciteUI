@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/page-head";
 import { SiteMain } from "@/components/site/SiteMain";
 import { StarterLink } from "@/components/docs/StarterLink";
 import { createFileRoute, Link, notFound, useHydrated } from "@tanstack/react-router";
@@ -18,19 +19,16 @@ export const Route = createFileRoute("/blocks/$slug")({
     if (!block) throw notFound();
     return { block };
   },
-  head: ({ loaderData }) => {
+  head: ({ match, loaderData }) => {
     const block = loaderData?.block;
-    return {
-      meta: [
-        { title: block ? `${block.name} Block — Neoncite/UI` : "Block not found — Neoncite/UI" },
-        {
-          name: "description",
-          content: block
-            ? `Preview and install the ${block.name} Neoncite registry Block.`
-            : "The requested Neoncite Block does not exist.",
-        },
-      ],
-    };
+    return block
+      ? pageHead(
+          match.pathname,
+          `${block.name} Block — Neoncite/UI`,
+          `Preview and install the ${block.name} Neoncite registry Block.`,
+          "blocks",
+        )
+      : {};
   },
   component: BlockDetailPage,
 });
@@ -52,21 +50,28 @@ function BlockViewport({ block, viewport }: { block: BlockMetadata; viewport: Vi
     const node = frame.current;
     if (!node || typeof ResizeObserver === "undefined") return;
     let observer: ResizeObserver | undefined;
+    let pending = 0;
     function measure() {
       observer?.disconnect();
+      cancelAnimationFrame(pending);
       const main = node?.contentDocument?.querySelector("main");
       if (!node || !main) return;
-      const resize = () => {
-        node.style.height = Math.ceil(main.getBoundingClientRect().height) + "px";
-      };
-      observer = new ResizeObserver(resize);
+      // A frame height write can trigger another layout inside the embedded
+      // document. Commit it outside the ResizeObserver delivery cycle.
+      observer = new ResizeObserver(() => {
+        cancelAnimationFrame(pending);
+        pending = requestAnimationFrame(() => {
+          const height = Math.ceil(main.getBoundingClientRect().height) + "px";
+          if (node.style.height !== height) node.style.height = height;
+        });
+      });
       observer.observe(main);
-      resize();
     }
     node.addEventListener("load", measure);
     measure();
     return () => {
       node.removeEventListener("load", measure);
+      cancelAnimationFrame(pending);
       observer?.disconnect();
     };
   }, []);

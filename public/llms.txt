@@ -33,6 +33,8 @@ npx neoncite@0.3.0 add button combobox terminal
 npx neoncite@0.3.0 add telemetry-dashboard
 npx neoncite@0.3.0 add theme-ocean
 
+For unattended installs use npx neoncite@0.3.0 add button -y. To activate Ocean, put @import "./styles/theme-ocean.css"; after the base ./neoncite.css import in src/index.css or src/globals.css. Resolve the path relative to the importing stylesheet.
+
 The live registry tracks main. To pin the release snapshot, use --registry https://raw.githubusercontent.com/brunopetrovic/NeonciteUI/v0.3.0/public/r with init. In an existing neoncite.json, edit the registry field.
 
 For versioned imports, run npm install @neoncite/ui@0.3.0. Import "tailwindcss" before "@neoncite/ui/tokens.css" in the app stylesheet. Import Button from "@neoncite/ui" or "@neoncite/ui/button". Import ChartContainer from "@neoncite/ui/chart" with Recharts installed.

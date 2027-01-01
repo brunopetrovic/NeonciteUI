@@ -44,7 +44,7 @@ export function ReturnRequest() {
             <label className="grid gap-2">
               Item
               <select
-                className="h-10 rounded-lg border border-hairline bg-surface-0 px-3 text-sm text-foreground focus-visible:outline-ring"
+                className="h-10 rounded-lg border border-hairline bg-surface-0 px-3 text-sm text-foreground focus-visible:outline-ring [color-scheme:dark]"
                 value={item}
                 onChange={(e) => setItem(e.target.value)}
               >
@@ -56,7 +56,7 @@ export function ReturnRequest() {
               Reason
               <select
                 required
-                className="h-10 rounded-lg border border-hairline bg-surface-0 px-3 text-sm text-foreground focus-visible:outline-ring"
+                className="h-10 rounded-lg border border-hairline bg-surface-0 px-3 text-sm text-foreground focus-visible:outline-ring [color-scheme:dark]"
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
               >

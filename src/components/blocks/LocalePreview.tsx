@@ -38,7 +38,7 @@ export function LocalePreview() {
           <label className="grid gap-2">
             Locale
             <select
-              className="h-10 rounded-lg border border-hairline bg-surface-0 px-3 text-sm text-foreground focus-visible:outline-ring"
+              className="h-10 rounded-lg border border-hairline bg-surface-0 px-3 text-sm text-foreground focus-visible:outline-ring [color-scheme:dark]"
               value={locale}
               onChange={(e) => setLocale(e.target.value)}
             >
@@ -52,7 +52,7 @@ export function LocalePreview() {
           <label className="grid gap-2">
             Time zone
             <select
-              className="h-10 rounded-lg border border-hairline bg-surface-0 px-3 text-sm text-foreground focus-visible:outline-ring"
+              className="h-10 rounded-lg border border-hairline bg-surface-0 px-3 text-sm text-foreground focus-visible:outline-ring [color-scheme:dark]"
               value={zone}
               onChange={(e) => setZone(e.target.value)}
             >

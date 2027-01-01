@@ -1,8 +1,10 @@
 import { Button } from "@/registry/ui/button";
 import {
   Drawer,
+  DrawerClose,
   DrawerContent,
   DrawerDescription,
+  DrawerFooter,
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
@@ -18,6 +20,11 @@ export function Preview() {
           <DrawerTitle>Deployment controls</DrawerTitle>
           <DrawerDescription>Review runtime actions before execution.</DrawerDescription>
         </DrawerHeader>
+        <DrawerFooter>
+          <DrawerClose asChild>
+            <Button variant="outline">Close drawer</Button>
+          </DrawerClose>
+        </DrawerFooter>
       </DrawerContent>
     </Drawer>
   );
@@ -25,8 +32,10 @@ export function Preview() {
 export const usage = `import { Button } from "@/components/neoncite/button";
 import {
   Drawer,
+  DrawerClose,
   DrawerContent,
   DrawerDescription,
+  DrawerFooter,
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
@@ -43,6 +52,11 @@ export function Demo() {
           <DrawerTitle>Deployment controls</DrawerTitle>
           <DrawerDescription>Review runtime actions before execution.</DrawerDescription>
         </DrawerHeader>
+        <DrawerFooter>
+          <DrawerClose asChild>
+            <Button variant="outline">Close drawer</Button>
+          </DrawerClose>
+        </DrawerFooter>
       </DrawerContent>
     </Drawer>
   );

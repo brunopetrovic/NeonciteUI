@@ -47,7 +47,7 @@ export const DialogContent = React.forwardRef<
         <div className="absolute left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[var(--neon-pink)]/40 to-transparent animate-scan motion-reduce:hidden" />
       </div>
       {children}
-      <DialogPrimitive.Close className="absolute right-4 top-4 rounded-sm text-muted-foreground opacity-70 ring-offset-background motion-safe:transition-opacity hover:opacity-100 focus:outline-none">
+      <DialogPrimitive.Close className="absolute right-4 top-4 rounded-sm text-muted-foreground opacity-70 ring-offset-background motion-safe:transition-opacity hover:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
         <X className="h-4 w-4" />
         <span className="sr-only">Close</span>
       </DialogPrimitive.Close>

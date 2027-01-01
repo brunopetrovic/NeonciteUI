@@ -19,7 +19,7 @@
       "description": "Recessed input with rim lighting and neon focus ring.",
       "dependencies": [],
       "registryDependencies": [],
-      "integrity": "sha256-MjKUOOGTg0Wms+i50Jw3cP+66IP41WeUSs1xxIkjdg4="
+      "integrity": "sha256-FoZzX90mJKsL+v9B0FOuBjhgCD6YrbKSOwv/kEO0bFs="
     },
     {
       "name": "textarea",
@@ -27,7 +27,7 @@
       "description": "Recessed multi-line input with neon focus state.",
       "dependencies": [],
       "registryDependencies": [],
-      "integrity": "sha256-Hoku5A54F/vho1JuJiAd8JBulz+bCKUrsncIhn4IuZQ="
+      "integrity": "sha256-/FIsFgV01G/IP3K8UpT7fTDSii+jYqDjWZK/QPk8jkk="
     },
     {
       "name": "card",
@@ -78,7 +78,7 @@
       "registryDependencies": [
         "button"
       ],
-      "integrity": "sha256-+LNYX78Ke130kEmn3iKsuZGiMlxgD/GMpUfTKwn/psI="
+      "integrity": "sha256-Op1rQKo+AOLCZCDRnJBHomtug3iJG9hlMyayF/hHlb4="
     },
     {
       "name": "tooltip",
@@ -207,7 +207,7 @@
         "lucide-react"
       ],
       "registryDependencies": [],
-      "integrity": "sha256-pcUJdeja5aZtonLseRzLYIIGLiI08NIXsabBMaEdFnA="
+      "integrity": "sha256-73aRcHXjHhFCRrsqeltBmZAaQxAPcm2pRLLWqtgK+G0="
     },
     {
       "name": "sheet",
@@ -292,7 +292,7 @@
         "lucide-react"
       ],
       "registryDependencies": [],
-      "integrity": "sha256-TiATISGr5XaU4U2DQRT6wMBaZtFJIMTkyQay9Rz7Xqo="
+      "integrity": "sha256-7ioYV400/8BjjIL71CyW5f6bblpJ4bJgtXd6DfxHOCw="
     },
     {
       "name": "chart",
@@ -462,7 +462,7 @@
         "vaul"
       ],
       "registryDependencies": [],
-      "integrity": "sha256-smjgn8nXIMGCTiZcqw+5vbbioISr/lwfRULNAhgSgC4="
+      "integrity": "sha256-xRfdhCNZ56IgeWiUbZT530PgtgzUPhCMMVHj23Un5yU="
     },
     {
       "name": "carousel",
@@ -492,16 +492,16 @@
     {
       "name": "combobox",
       "type": "registry:ui",
-      "description": "Searchable select composed from Command and Popover.",
+      "description": "Searchable single or multiple selection with grouped options.",
       "dependencies": [
+        "cmdk",
         "lucide-react"
       ],
       "registryDependencies": [
         "button",
-        "command",
         "popover"
       ],
-      "integrity": "sha256-DsxtK6ykziFnM6fJDavYI8YxU3DcbbwKh4P0VaYPxq8="
+      "integrity": "sha256-ITEtWHJZkM/MtVdJIch+2TU6Moefm35AhWxqNUaPSbw="
     },
     {
       "name": "date-picker",
@@ -1001,7 +1001,7 @@
       "registryDependencies": [
         "sheet"
       ],
-      "integrity": "sha256-19iiYQvMLMbMdtNvUyFNemchK0MZBZYLrUFuUr7Zmwc="
+      "integrity": "sha256-uS3a/w/G1c8/s6l3ggaTc1gsp2K5Nta7uc9xxS4o9B0="
     },
     {
       "name": "toast",
@@ -1291,7 +1291,7 @@
       "description": "Move selected items between available and included lists.",
       "dependencies": [],
       "registryDependencies": [],
-      "integrity": "sha256-NE+cpJL5QX5f9M3UAsEC7IZoVYM0j8KDSNgswQYNwNU="
+      "integrity": "sha256-zU/sbGo1OfM0mLlBuMaw0jPEBZfJUoHuXsgDaI+Mjvw="
     },
     {
       "name": "waterfall-chart",
@@ -2161,7 +2161,7 @@
       "registryDependencies": [
         "button"
       ],
-      "integrity": "sha256-aIL+h/sdJpldyzCfp6u1h20CKCkC34IyswtFYdsnZqc="
+      "integrity": "sha256-24zarDXB2MDVnk59BQVR+2TFnXE5jWUtasLMsCRF3LY="
     },
     {
       "name": "proposal-builder",
@@ -2181,7 +2181,7 @@
       "registryDependencies": [
         "segmented-control"
       ],
-      "integrity": "sha256-wHGNSu1GEZYnKLtHSxgbl5/wERHeBoPz7zvaCAxQpr4="
+      "integrity": "sha256-HC3/v++ZJuGumdbIyfcnzJx34EJTwlUR5JW6HX6sguo="
     },
     {
       "name": "lead-pipeline",
@@ -2247,7 +2247,7 @@
         "button",
         "segmented-control"
       ],
-      "integrity": "sha256-6MbXPLW0F0EJnGbOpiCCpIy3Kfl4fI6mL/CtLMZiwJE="
+      "integrity": "sha256-Ubrx1rcpbcrdzHLgWqdEIBZiuzGUNJfVExImTMEksYY="
     },
     {
       "name": "order-tracker",
@@ -2290,7 +2290,7 @@
       "registryDependencies": [
         "button"
       ],
-      "integrity": "sha256-SShKld7zMfHLj2/3m+9gPobiBB7VKI6HFNUWOuyPRO8="
+      "integrity": "sha256-1ItBYCaKD24MvileMDkMbsnf4+XGJ8keR9fI+ExxPRE="
     },
     {
       "name": "credit-pack",
@@ -2407,7 +2407,7 @@
       "registryDependencies": [
         "switch"
       ],
-      "integrity": "sha256-Lv0QQGvsDXBd7hLRnrJRXRc+MUMs8Hvrh5OdIyHXnns="
+      "integrity": "sha256-Xr9LsSokIfwgcuz/AnWndvBc8eDNSbH8/osjb3F9GZo="
     },
     {
       "name": "locale-preview",
@@ -2418,7 +2418,7 @@
       "registryDependencies": [
         "switch"
       ],
-      "integrity": "sha256-LD38N93TkupylR/pe4thaoOEVPodey1lTwN2UF48HZM="
+      "integrity": "sha256-99qYZCR/DJW9Q9K48qy0Tbz1bTABpqvWf9yDOaUN9p0="
     },
     {
       "name": "domain-rules",
@@ -2454,7 +2454,7 @@
         "button",
         "input"
       ],
-      "integrity": "sha256-owKEyoEYOv+PEW8TA1qsmnTrsSvhM6PU/Bh+qjHcTHg="
+      "integrity": "sha256-daUU5L0LjW4PCDuxhbJlQzK1w4Mmnil3vS6rgriVYlA="
     },
     {
       "name": "feature-bento",
@@ -2610,7 +2610,7 @@
         "button",
         "switch"
       ],
-      "integrity": "sha256-Eq/9pVHUCV0m3GgGjNqQhQyVToH36CbFAPWJEurfpug="
+      "integrity": "sha256-87eCatSyd7Nx5Y0NLnCJ8o/8D8VQtoqA77wmk8I+JPs="
     },
     {
       "name": "cta-banner",

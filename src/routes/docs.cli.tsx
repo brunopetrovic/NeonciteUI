@@ -1,20 +1,18 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { pageHead } from "@/lib/page-head";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { PreviewRegistry } from "@/components/docs/PreviewRegistry";
 import { PUBLIC_CLI, useRegistrySetup } from "@/hooks/use-registry-setup";
 import { PUBLIC_VERSION, SOURCE_VERSION } from "@/lib/release-status";
 import { CodeBlock } from "@/components/docs/CodeBlock";
 
 export const Route = createFileRoute("/docs/cli")({
-  head: () => ({
-    meta: [
-      { title: "CLI Reference — Neoncite/UI" },
-      {
-        name: "description",
-        content:
-          "The neoncite CLI: initialize projects and install UI components, Blocks, and dark themes from the Neoncite registry.",
-      },
-    ],
-  }),
+  head: ({ match }) =>
+    pageHead(
+      match.pathname,
+      "CLI Reference — Neoncite/UI",
+      "The neoncite CLI: initialize projects and install UI components, Blocks, and dark themes from the Neoncite registry.",
+      "docs",
+    ),
   component: CliPage,
 });
 
@@ -36,6 +34,21 @@ function CliPage() {
       cmd: "add <item...>",
       desc: "Install components, blocks or dark themes. The CLI resolves registry dependencies recursively, installs npm dependencies, preserves nested block paths and rewrites internal imports to relative paths.",
       example: `${cli} add button combobox terminal\n${cli} add telemetry-dashboard\n${cli} add theme-ocean`,
+      note: (
+        <p className="mt-3 text-sm leading-6 text-zinc-300">
+          To activate Ocean, import <code>theme-ocean.css</code> after <code>neoncite.css</code>
+          in your global stylesheet. Use the relative path printed by the CLI. See{" "}
+          <Link to="/docs/theming" hash="activate-preset" className="underline">
+            preset import examples
+          </Link>
+          .
+        </p>
+      ),
+    },
+    {
+      cmd: "add -y",
+      desc: "For scripts and CI, pass -y to approve dependency installation. Without a terminal, the CLI exits with an error if it needs confirmation. Existing files are still skipped unless you specify --overwrite.",
+      example: `${cli} add button -y`,
     },
     {
       cmd: "add --all",
@@ -75,11 +88,9 @@ function CliPage() {
             Using the published v{PUBLIC_VERSION} CLI
           </summary>
           <p className="my-3">
-            The published CLI defaults to an old Worker address. Use the registry from its Git tag
-            for <code>init</code> and <code>list</code>. In an existing project, change the{" "}
-            <code>registry</code> field in <code>neoncite.json</code> directly. The v
-            {SOURCE_VERSION} source CLI adds SHA-256 integrity checks, search filters, JSON output
-            and <code>--update-theme</code>.
+            To pin component source to the published CLI version, use its Git tag for{" "}
+            <code>init</code> and <code>list</code>. In an existing project, change the{" "}
+            <code>registry</code> field in <code>neoncite.json</code> directly.
           </p>
           <CodeBlock
             code={`${PUBLIC_CLI} init -y --registry ${releaseRegistry}\n${PUBLIC_CLI} list --registry ${releaseRegistry}\n${PUBLIC_CLI} add button\n${PUBLIC_CLI} diff button`}
@@ -94,6 +105,7 @@ function CliPage() {
             <h2 className="text-[18px] font-mono font-bold mb-2 neon-white">{command.cmd}</h2>
             <p className="text-[13px] text-muted-foreground mb-3 leading-relaxed">{command.desc}</p>
             <CodeBlock code={command.example} language="bash" />
+            {command.note}
           </section>
         ))}
       </div>

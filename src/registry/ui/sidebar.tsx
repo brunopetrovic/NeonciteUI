@@ -152,9 +152,13 @@ export function SidebarGroup({ className, ...props }: React.ComponentPropsWithou
   return <section className={cn("grid gap-1", className)} {...props} />;
 }
 
-export function SidebarGroupLabel({ className, ...props }: React.ComponentPropsWithoutRef<"h3">) {
+export function SidebarGroupLabel({
+  as: Heading = "h3",
+  className,
+  ...props
+}: React.ComponentPropsWithoutRef<"h3"> & { as?: "h2" | "h3" | "h4" | "h5" | "h6" }) {
   return (
-    <h3
+    <Heading
       className={cn("px-2 py-1 font-mono text-xs uppercase text-muted-foreground", className)}
       {...props}
     />

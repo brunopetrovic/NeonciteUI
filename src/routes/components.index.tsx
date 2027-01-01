@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/page-head";
 import { useRegistrySetup } from "@/hooks/use-registry-setup";
 import { SiteMain } from "@/components/site/SiteMain";
 import { createFileRoute, Link, useHydrated } from "@tanstack/react-router";
@@ -44,16 +45,13 @@ export const Route = createFileRoute("/components/")({
     q: typeof search.q === "string" ? search.q : undefined,
     view: search.view === "list" ? "list" : undefined,
   }),
-  head: () => ({
-    meta: [
-      { title: "Components — Neoncite/UI" },
-      {
-        name: "description",
-        content:
-          "Search Neoncite React components, inspect working examples and install source files.",
-      },
-    ],
-  }),
+  head: ({ match }) =>
+    pageHead(
+      match.pathname,
+      "Components — Neoncite/UI",
+      "Search Neoncite React components, inspect working examples and install source files.",
+      "components",
+    ),
   component: ComponentsIndex,
 });
 
@@ -314,7 +312,7 @@ function ComponentsIndex() {
                 if (e.key === "Escape") changeQuery("");
               }}
               aria-label="Filter components"
-              placeholder="Search components…"
+              placeholder="Search…"
               className="h-full min-w-0 flex-1 scroll-mt-24 text-sm focus-visible:outline-none"
             />
             {query && (

@@ -1,32 +1,44 @@
+import { pageHead } from "@/lib/page-head";
 import { SiteMain } from "@/components/site/SiteMain";
 import { GitCommitHorizontal } from "lucide-react";
 import { Timeline } from "@/registry/ui/timeline";
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
-import { PUBLIC_VERSION, SOURCE_IS_PUBLIC, SOURCE_VERSION } from "@/lib/release-status";
+import { SOURCE_IS_PUBLIC, SOURCE_VERSION } from "@/lib/release-status";
 
 export const Route = createFileRoute("/changelog")({
-  head: () => ({
-    meta: [
-      { title: "Changelog — Neoncite/UI" },
-      {
-        name: "description",
-        content: "Release notes and notable changes for Neoncite/UI and the Neoncite CLI.",
-      },
-    ],
-  }),
+  head: ({ match }) =>
+    pageHead(
+      match.pathname,
+      "Changelog — Neoncite/UI",
+      "Release notes and notable changes for Neoncite/UI and the Neoncite CLI.",
+      "docs",
+    ),
   component: ChangelogPage,
 });
 
-// Keep the historical entry distinct when the new packages become public.
-const previousVersion = SOURCE_IS_PUBLIC ? "0.2.0" : PUBLIC_VERSION;
+const previousVersion = "0.2.0";
 const releases = [
   {
     version: `Neoncite/UI ${SOURCE_VERSION}`,
     status: SOURCE_IS_PUBLIC ? "current release" : "next release",
     textAccent: "neon-cyan",
     dotAccent: "bg-[color:var(--neon-cyan)]",
+    summary: "Keyboard access, clearer controls and more reliable installation.",
+    changes: [
+      "Improved focus in drawers, dialogs and transfer lists. Combobox now distinguishes selection from keyboard focus.",
+      "Made form hints and native dropdowns easier to read, including in WebKit.",
+      "Improved the search palette, mobile catalog, theme commands and block previews.",
+      "Added theme import instructions and explicit CLI feedback for unanswered prompts. Use -y for unattended installs.",
+      "Updated starter animation styles and added page-specific sharing metadata.",
+    ],
+  },
+  {
+    version: "Neoncite/UI 0.3.0",
+    status: SOURCE_IS_PUBLIC ? "previous release" : "current public release",
+    textAccent: "neon-pink",
+    dotAccent: "bg-[color:var(--neon-pink)]",
     summary: "Neoncite Motion, shared design tokens and verified source installs.",
     changes: [
       "Added Motion Lab with editable spring curves, a timeline scrubber and copyable React and CSS examples.",
@@ -44,7 +56,7 @@ const releases = [
   },
   {
     version: `Neoncite/UI ${previousVersion}`,
-    status: SOURCE_IS_PUBLIC ? "previous release" : "current public release",
+    status: "previous release",
     textAccent: "neon-pink",
     dotAccent: "bg-[color:var(--neon-pink)]",
     summary: "Complete Neoncite/UI component, Block, theme, CLI, and package system.",

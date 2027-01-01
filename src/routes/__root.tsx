@@ -14,8 +14,6 @@ import appCss from "../styles.css?url";
 
 import { CommandPaletteProvider } from "@/components/site/CommandPalette";
 
-const ORIGIN = "https://neoncite-ui.thorus.workers.dev";
-
 function NotFoundComponent() {
   return (
     <SiteMain className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -27,7 +25,7 @@ function NotFoundComponent() {
         <div className="mt-6">
           <Link
             to="/"
-            className="inline-flex items-center justify-center rounded-[10px] border border-[color:var(--neon-pink)]/40 bg-[color:var(--neon-pink)] px-4 py-2 text-sm font-semibold text-white shadow-[0_0_24px_rgba(255,42,157,0.3)] transition-shadow hover:shadow-[0_0_30px_rgba(255,42,157,0.45)]"
+            className="inline-flex items-center justify-center rounded-[10px] border border-[color:var(--neon-pink)]/40 bg-[color:var(--neon-pink)] px-4 py-2 text-sm font-semibold text-black shadow-[0_0_24px_rgba(255,42,157,0.3)] transition-shadow hover:shadow-[0_0_30px_rgba(255,42,157,0.45)]"
           >
             Return home
           </Link>
@@ -79,34 +77,9 @@ export const Route = createRootRoute({
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "theme-color", content: "#000000" },
-      { title: "Neoncite/UI — Machined components for the web" },
-      {
-        name: "description",
-        content:
-          "An opinionated React component library with OLED-black surfaces, hardware rim lighting, and neon accents. Built on Radix UI and Tailwind CSS v4.",
-      },
+      { title: "Page not found — Neoncite/UI" },
+      { name: "robots", content: "noindex" },
       { name: "author", content: "Neoncite" },
-      { property: "og:title", content: "Neoncite/UI — Machined components for the web" },
-      {
-        property: "og:description",
-        content:
-          "OLED-black surfaces, hardware rim lighting, and neon accents. Source components built on Radix UI and Tailwind CSS v4.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "Neoncite/UI" },
-      { property: "og:image", content: `${ORIGIN}/og-neoncite.svg` },
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
-      {
-        property: "og:image:alt",
-        content: "Neoncite/UI — machined React components for technical products",
-      },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: `${ORIGIN}/og-neoncite.svg` },
-      {
-        name: "twitter:image:alt",
-        content: "Neoncite/UI — machined React components for technical products",
-      },
     ],
     links: [
       { rel: "stylesheet", href: appCss },

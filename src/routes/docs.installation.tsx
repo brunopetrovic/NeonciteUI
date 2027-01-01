@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/page-head";
 import { useRegistrySetup } from "@/hooks/use-registry-setup";
 import { StarterLink } from "@/components/docs/StarterLink";
 import { createFileRoute } from "@tanstack/react-router";
@@ -5,16 +6,13 @@ import { CodeBlock } from "@/components/docs/CodeBlock";
 import { PUBLIC_VERSION, SOURCE_VERSION } from "@/lib/release-status";
 
 export const Route = createFileRoute("/docs/installation")({
-  head: () => ({
-    meta: [
-      { title: "Installation — Neoncite/UI" },
-      {
-        name: "description",
-        content:
-          "Install Neoncite/UI source components in a React + Tailwind CSS v4 project with the Neoncite CLI.",
-      },
-    ],
-  }),
+  head: ({ match }) =>
+    pageHead(
+      match.pathname,
+      "Installation — Neoncite/UI",
+      "Install Neoncite/UI source components in a React + Tailwind CSS v4 project with the Neoncite CLI.",
+      "docs",
+    ),
   component: InstallationPage,
 });
 
@@ -48,8 +46,8 @@ function InstallationPage() {
             Use the current source in an existing app
           </h2>
           <p>
-            This catalog uses v{SOURCE_VERSION} source. The published v{PUBLIC_VERSION} CLI copies
-            an older theme even if you change the registry. Build the matching CLI from the same{" "}
+            This catalog uses v{SOURCE_VERSION} source. The published v{PUBLIC_VERSION} CLI bundles
+            its own theme. Build the matching CLI from the same{" "}
             <a className="underline" href="https://github.com/brunopetrovic/NeonciteUI">
               NeonciteUI revision
             </a>{" "}
@@ -112,7 +110,9 @@ function InstallationPage() {
           Resolves registry dependencies, installs required npm packages, rewrites internal imports
           to relative paths, and writes component source under{" "}
           <code className="text-foreground">src/components/neoncite</code> with the default
-          configuration.
+          configuration. In scripts and CI, use{" "}
+          <code className="text-foreground">add button -y</code> to approve dependency installation
+          without a prompt.
         </p>
         <CodeBlock code={`${cli} add button`} language="bash" />
       </section>

@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/page-head";
 import { SiteMain } from "@/components/site/SiteMain";
 import { createFileRoute, useRouterState, useHydrated } from "@tanstack/react-router";
 import { useState } from "react";
@@ -15,16 +16,13 @@ export const Route = createFileRoute("/blocks/")({
     category: typeof q.category === "string" ? q.category : undefined,
     view: q.view === "live" ? "live" : undefined,
   }),
-  head: () => ({
-    meta: [
-      { title: "Blocks — Neoncite/UI" },
-      {
-        name: "description",
-        content:
-          "Explore interactive dashboards, AI consoles and landing sections. Inspect their source and install individual React blocks.",
-      },
-    ],
-  }),
+  head: ({ match }) =>
+    pageHead(
+      match.pathname,
+      "Blocks — Neoncite/UI",
+      "Explore interactive dashboards, AI consoles and landing sections. Inspect their source and install individual React blocks.",
+      "blocks",
+    ),
   component: BlocksPage,
 });
 const categories = ["All", ...new Set(BLOCKS.map((block) => block.category))];

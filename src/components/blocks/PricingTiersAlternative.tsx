@@ -66,7 +66,7 @@ export function PricingTiersAlternative() {
           <label className="grid gap-2">
             Current plan
             <select
-              className="h-10 rounded-lg border border-hairline bg-surface-0 px-3 text-sm text-foreground focus-visible:outline-ring w-full"
+              className="h-10 rounded-lg border border-hairline bg-surface-0 px-3 text-sm text-foreground focus-visible:outline-ring w-full [color-scheme:dark]"
               value={from}
               onChange={(e) => {
                 const next = +e.target.value;
@@ -85,7 +85,7 @@ export function PricingTiersAlternative() {
           <label className="grid gap-2">
             Compare with
             <select
-              className="h-10 rounded-lg border border-hairline bg-surface-0 px-3 text-sm text-foreground focus-visible:outline-ring w-full"
+              className="h-10 rounded-lg border border-hairline bg-surface-0 px-3 text-sm text-foreground focus-visible:outline-ring w-full [color-scheme:dark]"
               value={to}
               onChange={(e) => {
                 const next = +e.target.value;

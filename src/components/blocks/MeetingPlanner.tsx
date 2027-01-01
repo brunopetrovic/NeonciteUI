@@ -59,7 +59,7 @@ export function MeetingPlanner() {
           <label className="grid gap-2">
             Display times in
             <select
-              className="h-10 rounded-lg border border-hairline bg-surface-0 px-3 text-sm text-foreground focus-visible:outline-ring w-full"
+              className="h-10 rounded-lg border border-hairline bg-surface-0 px-3 text-sm text-foreground focus-visible:outline-ring w-full [color-scheme:dark]"
               value={zone}
               onChange={(e) => setZone(e.target.value)}
             >

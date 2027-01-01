@@ -80,7 +80,7 @@ Update the coordinated source version in:
 
 Keep `PUBLIC_VERSION` on the last verified release and `SOURCE_IS_PUBLIC=false` until publication succeeds.
 
-Update `CHANGELOG.md` using an `## X.Y.Z (unreleased)` heading.
+Update `CHANGELOG.md` using an `## X.Y.Z (unreleased)` heading. Set the installation commands and registry snapshot in the two package READMEs to the source version before packing. npm ships those files with the release. Preserve historical migration notes. Keep the public site and repository landing page on the verified version until publication succeeds.
 
 ### 2. Validate the release branch
 
@@ -131,7 +131,7 @@ After npm and GitHub verification:
 - set `PUBLIC_VERSION` equal to `SOURCE_VERSION`,
 - set `SOURCE_IS_PUBLIC=true`,
 - change `## X.Y.Z (unreleased)` to `## X.Y.Z` in `CHANGELOG.md`,
-- update installation examples in both READMEs and `public/llms.txt` for the newly published version,
+- update installation examples in the root README and `public/llms.txt` for the newly published version,
 - run `npm run validate` and `node scripts/validate-version-parity.mjs`,
 - merge the finalization PR to `main`,
 - verify the production Cloudflare deployment succeeds.
