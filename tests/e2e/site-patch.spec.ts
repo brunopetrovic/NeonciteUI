@@ -95,3 +95,39 @@ test("native select controls use a dark color scheme", async ({ page }) => {
       await expect(select).toHaveCSS("color-scheme", "dark");
   }
 });
+
+test("search announces no matches outside the listbox and recovers when cleared", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const surface of ["palette", "command"]) {
+    await page.goto(surface === "palette" ? "/components" : "/components/command");
+    if (surface === "palette") {
+      await page.getByRole("button", { name: "Open command palette" }).click();
+    }
+    const root =
+      surface === "palette"
+        ? page.getByRole("dialog", { name: "Command palette" })
+        : page.locator("[data-preview-container]").first();
+    const search = root.getByRole("combobox");
+    const list = root.getByRole("listbox");
+    const status = root.locator('[role="status"]').filter({ hasText: "No results." });
+    await expect(search).toBeVisible({ timeout: 30000 });
+    const label = surface === "palette" ? "Dialog" : "Deploy";
+    await search.fill(label);
+    await expect(list.getByRole("option", { name: new RegExp(label) }).first()).toBeVisible();
+    await search.fill("zzzz-no-such-entry-qqqq");
+    await expect(list.getByRole("option")).toHaveCount(0);
+    const scan = await new AxeBuilder({ page })
+      .include("[cmdk-list]")
+      .withRules(["aria-required-children"])
+      .analyze();
+    expect(scan.violations.map((v) => v.id)).toEqual([]);
+    await expect(status).toBeVisible();
+    await expect(list).not.toContainText("No results.");
+    await expect(search).toBeFocused();
+    await search.fill("");
+    await expect(status).toHaveCount(0);
+    await expect(list.getByRole("option").first()).toBeVisible();
+  }
+});

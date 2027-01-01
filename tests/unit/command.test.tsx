@@ -13,8 +13,10 @@ function Example({ onSelect = () => {} }: { onSelect?: (value: string) => void }
   return (
     <Command label="Command search">
       <CommandInput placeholder="Search commands" />
-      <CommandList>
+      <div role="status">
         <CommandEmpty>No matches</CommandEmpty>
+      </div>
+      <CommandList>
         <CommandItem value="deploy" onSelect={onSelect}>
           Deploy
         </CommandItem>

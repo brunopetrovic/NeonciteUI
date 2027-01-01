@@ -122,8 +122,10 @@ export default function PaletteResults({ onNavigate }: { onNavigate: () => void 
         onValueChange={setQuery}
         placeholder="Search components, blocks, docs…"
       />
-      <CommandList>
+      <div role="status">
         <CommandEmpty>No results.</CommandEmpty>
+      </div>
+      <CommandList>
         {search(normalize(query)).map(({ heading, items }, i) => (
           <CommandGroup
             key={heading}
