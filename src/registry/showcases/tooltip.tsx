@@ -18,7 +18,7 @@ export function Demo() {
 export function Preview() {
   return (
     <TooltipProvider>
-      <Tooltip open>
+      <Tooltip>
         <TooltipTrigger asChild>
           <Button variant="ghost">Hover me</Button>
         </TooltipTrigger>

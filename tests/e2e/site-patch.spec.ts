@@ -131,3 +131,37 @@ test("search announces no matches outside the listbox and recovers when cleared"
     await expect(list.getByRole("option").first()).toBeVisible();
   }
 });
+
+test("the Tooltip preview leaves Escape available to search and opens on focus", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/components?q=tooltip");
+  const hint = page.locator('[role="tooltip"]').filter({ hasText: "System uptime" });
+  // Wait for this lazy preview. Its inert catalog copy must not install a dismissable layer.
+  await expect(
+    page.locator("[data-preview-container]").getByText("Hover me", { exact: true }),
+  ).toBeAttached({ timeout: 30000 });
+  await expect(hint).toHaveCount(0);
+  const filter = page.getByRole("textbox", { name: "Filter components" });
+  for (let i = 0; i < 2; i++) {
+    await filter.press("Control+k");
+    const palette = page.getByRole("dialog", { name: "Command palette" });
+    await expect(palette.getByRole("combobox")).toBeFocused({ timeout: 30000 });
+    await page.keyboard.press("Escape");
+    await expect(palette).toHaveCount(0);
+    await expect(filter).toBeFocused();
+  }
+  await page.goto("/components/tooltip");
+  const target = page
+    .locator("[data-preview-container]")
+    .first()
+    .getByRole("button", { name: "Hover me" });
+  await expect(target).toBeVisible({ timeout: 30000 });
+  await expect(hint).toHaveCount(0);
+  await target.focus();
+  await expect(hint).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(hint).toHaveCount(0);
+  await expect(target).toBeFocused();
+});
